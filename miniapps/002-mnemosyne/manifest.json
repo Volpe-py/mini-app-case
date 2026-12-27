@@ -1,0 +1,27 @@
+{
+  "id": "mnemosyne",
+  "number": 2,
+  "name": "Mnemosyne",
+  "mythological_meaning": "Yunan mitolojisinde hafıza tanrıçası — anı ve ekranı kayda alan",
+  "category": "Araçlar",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Sesli/sessiz ekran ve tuval kaydı, gizlilik maskesi, dokunuş vurgulayıcı, akıllı kırpma ve 30 sn replay tamponu.",
+  "description": "Mnemosyne; endüstriyel kayıt stüdyosu estetiğinde çalışan, gizlilik blur bölgesi, eğitim videoları için dokunuş halkası, çift ses kanalı mikseri, geriye dönük 30 saniyelik replay tamponu ve kayıt arşivi/kırpma aracı sunan kapsamlı kayıt uygulamasıdır.",
+  "features": [
+    "Gizlilik Maskesi (Blur Bölgesi): Ekranda belirlenen dikdörtgen alanı kayıt öncesi otomatik bulanıklaştırma",
+    "Dokunuş & Jest Vurgulayıcı: Ekrana dokunulan noktaları halka animasyonuyla vurgulama",
+    "Akıllı Kırpma & Hafif WebM/GIF Dışa Aktarma Önizleyici",
+    "Çift Ses Kanalı Mikseri (Sistem Sesi + Mikrofon seviye kaydırıcıları ve canlı VU metre)",
+    "Geriye Dönük 'Son 30 Saniyeyi Kaydet' (Replay Buffer) Dairesel Tampon Kaydedici"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — MediaRecorder / Canvas kayıt stüdyosu, gizlilik maskesi, mikser ve arşiv."
+  ],
+  "theme_dna": "Endüstriyel mat kömür (#0d0f12) yüzey, tek kırmızı kayıt çekirdeği (#ef4444), hassas monospaced zaman sayacı ve yüzen kontrol barı.",
+  "permissions": [
+    "audio"
+  ],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='6' width='24' height='16' rx='3' stroke='#eef2f8' stroke-width='2'/><circle cx='16' cy='14' r='4' fill='#ef4444'/><path d='M11 26H21' stroke='#8b9ab2' stroke-width='2' stroke-linecap='round'/></svg>"
+}

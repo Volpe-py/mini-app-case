@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-27T23:24:01Z",
+  "updated_at": "2026-12-27T23:33:56Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -37,6 +37,127 @@
       "sha256": "ecd831e96f13bf8b91d45e4c057462425e96ec3cf71b5d175475c4ac8b03d382",
       "size_bytes": 4334,
       "updated_at": "2026-12-27T23:24:01Z"
+    },
+    {
+      "id": "phaethon",
+      "number": 1,
+      "name": "Phaethon",
+      "mythological_meaning": "Yunan mitolojisinde güneş arabasını süren figür — yolculuk ve paylaşım",
+      "category": "Ulaşım",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Gerçek zamanlı araç/koltuk paylaşımı, adil yakıt bölüşümü, vibe eşleştirme ve güvenli rota takibi.",
+      "description": "Phaethon; kampüs, iş ve şehirler arası yolculuklarda adil maliyet paylaşımı, yolculuk atmosferi (vibe) filtreleri, rota sapma güvenlik kalkanı, ortak mola oylaması ve haftalık düzenli servis havuzu sunan tam teşekküllü araç paylaşım uygulamasıdır.",
+      "features": [
+        "Yakıt & Karbon Adil Bölüşüm Hesaplayıcısı (araç tüketimi, kişi sayısı ve iniş mesafesine göre kuruşu kuruşuna)",
+        "Yolculuk Vibe Eşleştiricisi (Sessiz / Müzik & Sohbet / Klima / Mola sıklığı filtreleri)",
+        "Güvenli Rota Sapma Alarmı & Tek Dokunuşlu Acil Kişi Bilgilendirme Kartı",
+        "Ortak Çalma Listesi & Mola Noktası Canlı Oylama Paneli",
+        "Düzenli Kampüs / İş Haftalık Servis Havuzu Takvimi"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün araç paylaşım modülü, yerel kalıcı depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Harita çizgili buz beyazı (#f4f7fa) ve koyu asfalt grisi (#1b222c) zemin, keskin kehribar (#e08e26) aksiyon vurguları, alt çekmeceli hızlı rezervasyon.",
+      "permissions": [
+        "location"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='11' stroke='#e08e26' stroke-width='2'/><path d='M8 19L12 11H20L24 19' stroke='#eef2f8' stroke-width='2' stroke-linejoin='round'/><circle cx='11.5' cy='20' r='1.8' fill='#e08e26'/><circle cx='20.5' cy='20' r='1.8' fill='#e08e26'/></svg>",
+      "package_path": "dist/packages/phaethon.macpkg",
+      "sha256": "8a574fc769464d6568e818a9b768100a72aa349d7a26607bc4516d0221639969",
+      "size_bytes": 4902,
+      "updated_at": "2026-12-27T23:33:56Z"
+    },
+    {
+      "id": "mnemosyne",
+      "number": 2,
+      "name": "Mnemosyne",
+      "mythological_meaning": "Yunan mitolojisinde hafıza tanrıçası — anı ve ekranı kayda alan",
+      "category": "Araçlar",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Sesli/sessiz ekran ve tuval kaydı, gizlilik maskesi, dokunuş vurgulayıcı, akıllı kırpma ve 30 sn replay tamponu.",
+      "description": "Mnemosyne; endüstriyel kayıt stüdyosu estetiğinde çalışan, gizlilik blur bölgesi, eğitim videoları için dokunuş halkası, çift ses kanalı mikseri, geriye dönük 30 saniyelik replay tamponu ve kayıt arşivi/kırpma aracı sunan kapsamlı kayıt uygulamasıdır.",
+      "features": [
+        "Gizlilik Maskesi (Blur Bölgesi): Ekranda belirlenen dikdörtgen alanı kayıt öncesi otomatik bulanıklaştırma",
+        "Dokunuş & Jest Vurgulayıcı: Ekrana dokunulan noktaları halka animasyonuyla vurgulama",
+        "Akıllı Kırpma & Hafif WebM/GIF Dışa Aktarma Önizleyici",
+        "Çift Ses Kanalı Mikseri (Sistem Sesi + Mikrofon seviye kaydırıcıları ve canlı VU metre)",
+        "Geriye Dönük 'Son 30 Saniyeyi Kaydet' (Replay Buffer) Dairesel Tampon Kaydedici"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — MediaRecorder / Canvas kayıt stüdyosu, gizlilik maskesi, mikser ve arşiv."
+      ],
+      "theme_dna": "Endüstriyel mat kömür (#0d0f12) yüzey, tek kırmızı kayıt çekirdeği (#ef4444), hassas monospaced zaman sayacı ve yüzen kontrol barı.",
+      "permissions": [
+        "audio"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='6' width='24' height='16' rx='3' stroke='#eef2f8' stroke-width='2'/><circle cx='16' cy='14' r='4' fill='#ef4444'/><path d='M11 26H21' stroke='#8b9ab2' stroke-width='2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/mnemosyne.macpkg",
+      "sha256": "4a29df5eab88d912b6ebbcf1d8d0b8e2d5a299f2fd3c69ee82ec9f4634c4c574",
+      "size_bytes": 7559,
+      "updated_at": "2026-12-27T23:33:56Z"
+    },
+    {
+      "id": "hermes",
+      "number": 3,
+      "name": "Hermes",
+      "mythological_meaning": "Tanrıların hızlı habercisi — kesintisiz ve güvenli iletişim",
+      "category": "İletişim",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Ultra temiz monokrom mesajlaşma, kendi kendini imha eden fısıltı modu, sessiz zamanlı gönderim ve sohbet içi anket/fiş bölüşümü.",
+      "description": "Hermes; dikkat dağıtmayan tipografik arayüzüyle yerel/P2P ağ sohbeti, okunduktan sonra silinen şifreli fısıltı baloncukları, sessiz/zamanlanmış gönderim, sohbet içi hızlı anket ve hesap bölüşüm kartları ile sesli not hızlandırıcısını tek çatı altında sunar.",
+      "features": [
+        "Yerel Ağ / P2P Oturum Kodu & Manuel SDP/QR Bağlantı Hazırlayıcı (İnternetsiz LAN sohbet destekli)",
+        "Kendi Kendini İmha Eden Fısıltı Modu (5s / 15s / 30s geri sayımla silinen mesaj baloncukları)",
+        "Sessiz & Zamanlanmış Gönderim (Rahatsız etmeden veya seçili dakikada teslim)",
+        "Sohbet İçi Hızlı Anket, Görev ve Ortak Fiş Bölüşümü Kartları",
+        "Sesli Mesaj Kaydı, 1.0x/1.5x/2.0x Hızlandırma ve Zaman Damgalı Not Ekleme"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — monokrom sohbet motoru, fısıltı zamanlayıcı, anket/fiş kartları ve sesli not."
+      ],
+      "theme_dna": "Saf mürekkep siyahı (#0c0d10) ve kağıt beyazı (#f5f6f8) yüksek kontrastlı monokrom tipografi, ince 1px çizgiler, sıfır gereksiz süsleme.",
+      "permissions": [
+        "audio"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 8.5C5 6.8 6.3 5.5 8 5.5H24C25.7 5.5 27 6.8 27 8.5V19.5C27 21.2 25.7 22.5 24 22.5H13L7 27V22.5H8C6.3 22.5 5 21.2 5 19.5V8.5Z' stroke='#eef2f8' stroke-width='2' stroke-linejoin='round'/><path d='M10 12H22M10 16H17' stroke='#9fb8c6' stroke-width='2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/hermes.macpkg",
+      "sha256": "c62eea4b92823a46c76787fe1642e5d2dd76229a634b2b494a10cc0505977679",
+      "size_bytes": 6837,
+      "updated_at": "2026-12-27T23:33:56Z"
+    },
+    {
+      "id": "terminus",
+      "number": 4,
+      "name": "Terminus",
+      "mythological_meaning": "Roma mitolojisinde sınırlar ve durak noktaları tanrısı",
+      "category": "Ulaşım",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Otopark bulucu, kat/sütun hafızalı 'Arabam Nerede?', kademeli ücret sayacı ve yürüyüş süresi geri sayımı.",
+      "description": "Terminus; yüksek kontrastlı trafik tabelası estetiğiyle tek elle sürüş dostu otopark yönetimi, kat/sütun/GPS araç konumu kaydı, kademeli tarife ücret sayacı, topluluk boş yer sinyali ve gölge/güvenlik puanlaması sunar.",
+      "features": [
+        "'Arabam Nerede?' Kat, Blok, Sütun & GPS Pusula Hafızası (fotoğraf notu + araca yön oku)",
+        "Kademeli Park Süresi & Ücret Sayacı (sonraki ücret dilimine 10 dk kala uyarı)",
+        "Topluluk 'Şimdi Çıkıyorum' Canlı Boş Yer İşaretçisi ve Sokak Listesi",
+        "Gölge, Aydınlatma & Güvenlik Puanı (güneş açısına göre gölge tahmini)",
+        "AVM / Havalimanı Kapıdan Araca Yürüyüş Süresi Hesaplayıcı"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — araba konumu hafızası, canlı tarife sayacı, topluluk boş yer ve güvenlik puanı."
+      ],
+      "theme_dna": "Yüksek kontrastlı trafik tabelası estetiği: derin kobalt mavisi (#103778), keskin beyaz (#ffffff), reflektör sarısı (#facc15) uyarılar, büyük tek el butonları.",
+      "permissions": [
+        "location",
+        "notifications"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='4' width='24' height='24' rx='6' fill='#1d4ed8' stroke='#ffffff' stroke-width='1.8'/><path d='M12 22V10H17.5C19.7 10 21 11.3 21 13.5C21 15.7 19.7 17 17.5 17H12' stroke='#ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/terminus.macpkg",
+      "sha256": "65ec93582c05d046cfaab54fd9dc575ea500f1a4e6c2e99717bcaac6b4a59219",
+      "size_bytes": 5477,
+      "updated_at": "2026-12-27T23:33:56Z"
     }
   ]
 }

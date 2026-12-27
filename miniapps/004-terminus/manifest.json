@@ -1,0 +1,28 @@
+{
+  "id": "terminus",
+  "number": 4,
+  "name": "Terminus",
+  "mythological_meaning": "Roma mitolojisinde sınırlar ve durak noktaları tanrısı",
+  "category": "Ulaşım",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Otopark bulucu, kat/sütun hafızalı 'Arabam Nerede?', kademeli ücret sayacı ve yürüyüş süresi geri sayımı.",
+  "description": "Terminus; yüksek kontrastlı trafik tabelası estetiğiyle tek elle sürüş dostu otopark yönetimi, kat/sütun/GPS araç konumu kaydı, kademeli tarife ücret sayacı, topluluk boş yer sinyali ve gölge/güvenlik puanlaması sunar.",
+  "features": [
+    "'Arabam Nerede?' Kat, Blok, Sütun & GPS Pusula Hafızası (fotoğraf notu + araca yön oku)",
+    "Kademeli Park Süresi & Ücret Sayacı (sonraki ücret dilimine 10 dk kala uyarı)",
+    "Topluluk 'Şimdi Çıkıyorum' Canlı Boş Yer İşaretçisi ve Sokak Listesi",
+    "Gölge, Aydınlatma & Güvenlik Puanı (güneş açısına göre gölge tahmini)",
+    "AVM / Havalimanı Kapıdan Araca Yürüyüş Süresi Hesaplayıcı"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — araba konumu hafızası, canlı tarife sayacı, topluluk boş yer ve güvenlik puanı."
+  ],
+  "theme_dna": "Yüksek kontrastlı trafik tabelası estetiği: derin kobalt mavisi (#103778), keskin beyaz (#ffffff), reflektör sarısı (#facc15) uyarılar, büyük tek el butonları.",
+  "permissions": [
+    "location",
+    "notifications"
+  ],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='4' width='24' height='24' rx='6' fill='#1d4ed8' stroke='#ffffff' stroke-width='1.8'/><path d='M12 22V10H17.5C19.7 10 21 11.3 21 13.5C21 15.7 19.7 17 17.5 17H12' stroke='#ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+}

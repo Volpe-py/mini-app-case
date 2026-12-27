@@ -1,0 +1,27 @@
+{
+  "id": "phaethon",
+  "number": 1,
+  "name": "Phaethon",
+  "mythological_meaning": "Yunan mitolojisinde güneş arabasını süren figür — yolculuk ve paylaşım",
+  "category": "Ulaşım",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Gerçek zamanlı araç/koltuk paylaşımı, adil yakıt bölüşümü, vibe eşleştirme ve güvenli rota takibi.",
+  "description": "Phaethon; kampüs, iş ve şehirler arası yolculuklarda adil maliyet paylaşımı, yolculuk atmosferi (vibe) filtreleri, rota sapma güvenlik kalkanı, ortak mola oylaması ve haftalık düzenli servis havuzu sunan tam teşekküllü araç paylaşım uygulamasıdır.",
+  "features": [
+    "Yakıt & Karbon Adil Bölüşüm Hesaplayıcısı (araç tüketimi, kişi sayısı ve iniş mesafesine göre kuruşu kuruşuna)",
+    "Yolculuk Vibe Eşleştiricisi (Sessiz / Müzik & Sohbet / Klima / Mola sıklığı filtreleri)",
+    "Güvenli Rota Sapma Alarmı & Tek Dokunuşlu Acil Kişi Bilgilendirme Kartı",
+    "Ortak Çalma Listesi & Mola Noktası Canlı Oylama Paneli",
+    "Düzenli Kampüs / İş Haftalık Servis Havuzu Takvimi"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün araç paylaşım modülü, yerel kalıcı depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Harita çizgili buz beyazı (#f4f7fa) ve koyu asfalt grisi (#1b222c) zemin, keskin kehribar (#e08e26) aksiyon vurguları, alt çekmeceli hızlı rezervasyon.",
+  "permissions": [
+    "location"
+  ],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='11' stroke='#e08e26' stroke-width='2'/><path d='M8 19L12 11H20L24 19' stroke='#eef2f8' stroke-width='2' stroke-linejoin='round'/><circle cx='11.5' cy='20' r='1.8' fill='#e08e26'/><circle cx='20.5' cy='20' r='1.8' fill='#e08e26'/></svg>"
+}

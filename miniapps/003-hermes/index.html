@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hermes — Anlık Mesajlaşma</title>
+  <style>
+    :root { --bg:#0c0d10; --panel:#13151a; --line:#242731; --ink:#f5f6f8; --muted:#8c93a3; --accent:#e5e7eb; --warn:#f59e0b; --danger:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    html,body { height:100%; background:var(--bg); color:var(--ink); font-family:Inter,system-ui,sans-serif; overflow:hidden; }
+    body { display:flex; flex-direction:column; }
+    .hidden { display:none !important; }
+    button,input,select { font-family:inherit; color:inherit; }
+    button { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:8px 11px; font-size:12px; font-weight:700; cursor:pointer; }
+    button.solid { background:var(--ink); color:var(--bg); border-color:transparent; }
+    input,select { background:#090a0d; border:1px solid var(--line); border-radius:10px; padding:9px 11px; font-size:13px; width:100%; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:12px 58px 12px 14px; border-bottom:1px solid var(--line); background:var(--panel); gap:8px; }
+    header h1 { font-size:16px; font-weight:800; letter-spacing:0.3px; }
+    .sub { font-size:11px; color:var(--muted); }
+    .row { display:flex; align-items:center; gap:7px; }
+    .screen { flex:1; overflow-y:auto; display:flex; flex-direction:column; }
+    .room-list { padding:12px; display:grid; gap:8px; }
+    .room-card { border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:12px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
+    .room-card strong { font-size:14px; }
+    .pill { font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+    .pill.whisper { color:#fbbf24; border-color:#78350f; }
+    .chat-wrap { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+    .chat-tools { display:flex; gap:6px; padding:8px 12px; border-bottom:1px solid var(--line); overflow-x:auto; background:#0f1116; }
+    .chat-tools button { white-space:nowrap; font-size:11px; padding:6px 9px; }
+    .chat-tools button.active { background:var(--ink); color:var(--bg); }
+    .feed { flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:8px; }
+    .msg { max-width:86%; padding:10px 12px; border-radius:12px; border:1px solid var(--line); font-size:13.5px; line-height:1.4; }
+    .msg.mine { align-self:flex-end; background:#f5f6f8; color:#0c0d10; border-color:#f5f6f8; }
+    .msg.mine .meta { color:#4b5563; }
+    .msg.peer { align-self:flex-start; background:var(--panel); }
+    .msg.sys { align-self:center; font-size:11px; color:var(--muted); border-style:dashed; padding:5px 10px; }
+    .meta { font-size:10px; color:var(--muted); margin-bottom:4px; display:flex; justify-content:space-between; gap:8px; }
+    .poll-opt { display:flex; justify-content:space-between; margin-top:6px; padding:6px 8px; border-radius:8px; border:1px solid currentColor; opacity:0.9; font-size:12px; cursor:pointer; }
+    .composer { display:flex; gap:6px; padding:9px 10px; border-top:1px solid var(--line); background:var(--panel); }
+    .composer input { flex:1; }
+    .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,0.75); display:none; align-items:flex-end; justify-content:center; z-index:40; padding:12px; }
+    .modal-bg.open { display:flex; }
+    .modal { width:min(460px,100%); background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; display:grid; gap:10px; max-height:82vh; overflow-y:auto; }
+    textarea { width:100%; background:#090a0d; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:9px; font-family:monospace; font-size:11.5px; min-height:70px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <button id="btnBack" class="hidden">←</button>
+      <div>
+        <h1 id="hdrTitle">Hermes</h1>
+        <div id="hdrSub" class="sub">Monokrom Hızlı &amp; Yerel Mesajlaşma</div>
+      </div>
+    </div>
+    <div class="row">
+      <button id="btnLan">LAN/P2P</button>
+      <button id="btnNewRoom" class="solid">+ Oda</button>
+    </div>
+  </header>
+
+  <section id="viewRooms" class="screen">
+    <div id="roomList" class="room-list"></div>
+  </section>
+
+  <section id="viewChat" class="chat-wrap hidden">
+    <div class="chat-tools">
+      <button id="btnWhisper">Fısıltı: Kapalı</button>
+      <button id="btnSilent">Sessiz: Kapalı</button>
+      <button id="btnSchedule">Zamanla</button>
+      <button id="btnPoll">+ Anket</button>
+      <button id="btnBill">+ Fiş Böl</button>
+      <button id="btnVoice">Ses Notu</button>
+    </div>
+    <div id="feed" class="feed"></div>
+    <form id="compForm" class="composer">
+      <input id="msgIn" placeholder="Mesaj yaz..." autocomplete="off" />
+      <button type="submit" class="solid">Gönder</button>
+    </form>
+  </section>
+
+  <div id="modalBg" class="modal-bg">
+    <div class="modal">
+      <div class="row" style="justify-content:space-between;">
+        <strong id="modalTitle">Araç</strong>
+        <button id="btnCloseModal">✕</button>
+      </div>
+      <div id="modalBody" style="display:grid;gap:9px;"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    const APP_ID = "hermes";
+    const B = window.MACBridge;
+    const $ = (id) => document.getElementById(id);
+    const load = (k, d) => { try { const r = B ? B.storageGet(APP_ID, k) : localStorage.getItem(APP_ID + ":" + k); return r ? JSON.parse(r) : d; } catch (_) { return d; } };
+    const save = (k, v) => { const s = JSON.stringify(v); if (B) B.storageSet(APP_ID, k, s); else localStorage.setItem(APP_ID + ":" + k, s); };
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+    let rooms = load("rooms", [
+      { id: "genel", name: "Yerel Ağ Odası", tag: "LAN", msgs: [{ id: "m0", from: "peer", text: "Hermes hazır. Fısıltı, zamanlı gönderim, anket veya fiş bölüşümü deneyebilirsin.", ts: Date.now() }] },
+      { id: "notlar", name: "Kişisel Hızlı Notlar", tag: "Özel", msgs: [] }
+    ]);
+    let activeId = null;
+    let whisperSec = 0; // 0, 5, 15, 30
+    let silentMode = false;
+    let modalOpen = false;
+    let voiceRate = 1.0;
+
+    function openModal(title, html, bindFn) {
+      $("modalTitle").textContent = title;
+      $("modalBody").innerHTML = html;
+      $("modalBg").classList.add("open");
+      modalOpen = true;
+      if (bindFn) bindFn();
+    }
+    function closeModal() {
+      $("modalBg").classList.remove("open");
+      modalOpen = false;
+    }
+
+    window.MACAppBack = function () {
+      if (modalOpen) { closeModal(); return true; }
+      if (activeId) { activeId = null; render(); return true; }
+      return false;
+    };
+
+    function getRoom() { return rooms.find((r) => r.id === activeId); }
+    function persist() { save("rooms", rooms); }
+
+    function render() {
+      $("btnBack").classList.toggle("hidden", !activeId);
+      $("viewRooms").classList.toggle("hidden", !!activeId);
+      $("viewChat").classList.toggle("hidden", !activeId);
+      if (!activeId) {
+        $("hdrTitle").textContent = "Hermes";
+        $("hdrSub").textContent = `${rooms.length} oda · İnternetsiz yerel depolama`;
+        $("roomList").innerHTML = rooms.map((r) => {
+          const last = r.msgs[r.msgs.length - 1];
+          return `<div class="room-card" data-open="${esc(r.id)}">
+            <div><strong>${esc(r.name)}</strong><div class="sub">${esc(last ? (last.text || last.kind) : "Henüz mesaj yok")}</div></div>
+            <span class="pill">${esc(r.tag)} · ${r.msgs.length}</span>
+          </div>`;
+        }).join("");
+        $("roomList").querySelectorAll("[data-open]").forEach((el) => el.onclick = () => { activeId = el.dataset.open; render(); });
+        return;
+      }
+      const r = getRoom();
+      $("hdrTitle").textContent = r.name;
+      $("hdrSub").textContent = `${r.tag} · ${whisperSec ? `Fısıltı ${whisperSec}s` : "Kalıcı"}`;
+      $("btnWhisper").textContent = whisperSec ? `Fısıltı: ${whisperSec}s` : "Fısıltı: Kapalı";
+      $("btnWhisper").classList.toggle("active", whisperSec > 0);
+      $("btnSilent").textContent = silentMode ? "Sessiz: Açık" : "Sessiz: Kapalı";
+      $("btnSilent").classList.toggle("active", silentMode);
+
+      const now = Date.now();
+      r.msgs = r.msgs.filter((m) => !m.expiresAt || m.expiresAt > now);
+      $("feed").innerHTML = r.msgs.map((m) => {
+        const tm = new Date(m.ts).toLocaleTimeString("tr-TR", { hour:"2-digit", minute:"2-digit" });
+        const tags = [m.silent ? "Sessiz" : "", m.expiresAt ? `⏳ ${Math.max(1, Math.ceil((m.expiresAt - now)/1000))}s` : ""].filter(Boolean).join(" · ");
+        if (m.kind === "poll") {
+          const opts = m.options.map((o, i) => `<div class="poll-opt" data-vote="${m.id}:${i}"><span>${esc(o.label)}</span><strong>${o.votes} oy</strong></div>`).join("");
+          return `<div class="msg ${m.from}"><div class="meta"><span>Anket</span><span>${tm}</span></div><strong>${esc(m.question)}</strong>${opts}</div>`;
+        }
+        if (m.kind === "bill") {
+          return `<div class="msg ${m.from}"><div class="meta"><span>Fiş Bölüşümü</span><span>${tm}</span></div><strong>${esc(m.title)}</strong><div>Toplam: ${m.total} TL ÷ ${m.people} kişi = <b>${(m.total / m.people).toFixed(2)} TL</b></div></div>`;
+        }
+        if (m.kind === "voice") {
+          return `<div class="msg ${m.from}"><div class="meta"><span>Sesli Not (${m.dur}s)</span><span>${tm}</span></div>
+            <div class="row" style="margin-top:4px;"><button data-vplay="${m.id}">▶ ${voiceRate}x</button><button data-vspeed="${m.id}">Hız</button><button data-vnote="${m.id}">+ Not</button></div>
+            ${m.note ? `<div class="sub" style="margin-top:5px;">Not: ${esc(m.note)}</div>` : ""}</div>`;
+        }
+        return `<div class="msg ${m.from}"><div class="meta"><span>${tags || "Mesaj"}</span><span>${tm}</span></div><div>${esc(m.text)}</div></div>`;
+      }).join("");
+      $("feed").scrollTop = $("feed").scrollHeight;
+
+      $("feed").querySelectorAll("[data-vote]").forEach((el) => el.onclick = () => {
+        const [mid, idx] = el.dataset.vote.split(":");
+        const msg = r.msgs.find((x) => x.id === mid);
+        if (msg) { msg.options[Number(idx)].votes += 1; persist(); render(); B?.vibrate?.(20); }
+      });
+      $("feed").querySelectorAll("[data-vspeed]").forEach((el) => el.onclick = () => {
+        voiceRate = voiceRate === 1 ? 1.5 : voiceRate === 1.5 ? 2 : 1;
+        render();
+      });
+      $("feed").querySelectorAll("[data-vplay]").forEach((el) => el.onclick = () => {
+        B?.vibrate?.(20);
+        el.textContent = `Oynuyor (${voiceRate}x)...`;
+        setTimeout(() => render(), 1200);
+      });
+      $("feed").querySelectorAll("[data-vnote]").forEach((el) => el.onclick = () => {
+        const msg = r.msgs.find((x) => x.id === el.dataset.vnote);
+        openModal("Ses Notuna Zaman Damgalı Açıklama", `<input id="vnIn" value="${esc(msg?.note || "")}" placeholder="Örn: 00:08 toplantı saati" /><button id="vnSave" class="solid">Kaydet</button>`, () => {
+          $("vnSave").onclick = () => { if (msg) { msg.note = $("vnIn").value.trim(); persist(); } closeModal(); render(); };
+        });
+      });
+    }
+
+    setInterval(() => {
+      if (!activeId) return;
+      const r = getRoom();
+      if (r && r.msgs.some((m) => m.expiresAt)) { persist(); render(); }
+    }, 1000);
+
+    $("btnBack").onclick = () => window.MACAppBack();
+    $("btnCloseModal").onclick = closeModal;
+    $("modalBg").onclick = (e) => { if (e.target.id === "modalBg") closeModal(); };
+
+    $("btnNewRoom").onclick = () => openModal("Yeni Sohbet Odası", `<input id="nrName" placeholder="Oda / Kişi adı" /><button id="nrGo" class="solid">Oluştur</button>`, () => {
+      $("nrGo").onclick = () => {
+        const name = $("nrName").value.trim();
+        if (!name) return;
+        const id = "r_" + Date.now();
+        rooms.unshift({ id, name, tag: "Yerel", msgs: [] });
+        persist(); closeModal(); activeId = id; render();
+      };
+    });
+
+    $("btnLan").onclick = () => {
+      const code = "HRM-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      openModal("İnternetsiz LAN / P2P Eşleştirme", `
+        <div class="sub">Aynı Wi-Fi ağındaki cihazla bu oturum kodunu veya WebRTC SDP teklifini paylaş:</div>
+        <input id="lanCode" value="${code}" readonly />
+        <button id="lanCopy" class="solid">Oturum Kodunu Kopyala</button>
+        <textarea id="lanSdp" placeholder="Karşı cihazın P2P teklif/yanıt kodunu buraya yapıştır..."></textarea>
+        <button id="lanBind">Odayı Bağla</button>`, () => {
+        $("lanCopy").onclick = () => { B ? B.copyText($("lanCode").value) : navigator.clipboard?.writeText($("lanCode").value); $("lanCopy").textContent = "Kopyalandı ✓"; };
+        $("lanBind").onclick = () => {
+          const id = "lan_" + Date.now();
+          rooms.unshift({ id, name: "P2P " + $("lanCode").value, tag: "LAN P2P", msgs: [{ id: "s1", from: "sys", text: "Yerel P2P oturum kanalı hazırlandı.", ts: Date.now() }] });
+          persist(); closeModal(); activeId = id; render();
+        };
+      });
+    };
+
+    $("btnWhisper").onclick = () => { whisperSec = whisperSec === 0 ? 5 : whisperSec === 5 ? 15 : whisperSec === 15 ? 30 : 0; render(); };
+    $("btnSilent").onclick = () => { silentMode = !silentMode; render(); };
+
+    $("btnSchedule").onclick = () => openModal("Zamanlanmış Mesaj", `<input id="scTxt" placeholder="Mesaj içeriği" /><select id="scMin"><option value="5">5 saniye sonra (demo)</option><option value="60">1 dakika sonra</option><option value="300">5 dakika sonra</option></select><button id="scGo" class="solid">Kuyruğa Al</button>`, () => {
+      $("scGo").onclick = () => {
+        const txt = $("scTxt").value.trim(); const sec = Number($("scMin").value);
+        if (!txt) return;
+        const targetRoom = activeId;
+        closeModal();
+        setTimeout(() => {
+          const r = rooms.find((x) => x.id === targetRoom);
+          if (r) { r.msgs.push({ id: "sc_" + Date.now(), from: "mine", text: "⏰ " + txt, silent: true, ts: Date.now() }); persist(); if (activeId === targetRoom) render(); B?.notify?.("Hermes", "Zamanlanmış mesaj iletildi"); }
+        }, sec * 1000);
+      };
+    });
+
+    $("btnPoll").onclick = () => openModal("Sohbet İçi Hızlı Anket", `<input id="plQ" placeholder="Soru (örn: Akşam nereye gidelim?)" /><input id="plA" placeholder="Seçenek 1" /><input id="plB" placeholder="Seçenek 2" /><button id="plGo" class="solid">Anketi Gönder</button>`, () => {
+      $("plGo").onclick = () => {
+        const q = $("plQ").value.trim(), a = $("plA").value.trim(), b = $("plB").value.trim();
+        if (!q || !a || !b) return;
+        getRoom().msgs.push({ id: "p_" + Date.now(), from: "mine", kind: "poll", question: q, options: [{ label: a, votes: 0 }, { label: b, votes: 0 }], ts: Date.now() });
+        persist(); closeModal(); render();
+      };
+    });
+
+    $("btnBill").onclick = () => openModal("Sohbet İçi Fiş Bölüşümü", `<input id="blT" placeholder="Başlık (örn: Kahve & Tatlı)" /><input id="blSum" type="number" placeholder="Toplam TL" /><input id="blP" type="number" value="2" min="1" placeholder="Kişi sayısı" /><button id="blGo" class="solid">Kartı Gönder</button>`, () => {
+      $("blGo").onclick = () => {
+        const title = $("blT").value.trim() || "Ortak Hesap";
+        const total = Number($("blSum").value || 0), people = Math.max(1, Number($("blP").value || 1));
+        if (total <= 0) return;
+        getRoom().msgs.push({ id: "b_" + Date.now(), from: "mine", kind: "bill", title, total, people, ts: Date.now() });
+        persist(); closeModal(); render();
+      };
+    });
+
+    $("btnVoice").onclick = () => {
+      let sec = 0, tmr = null;
+      openModal("Sesli Mesaj Kaydet", `<div id="vrTimer" style="font-size:24px;font-weight:800;text-align:center;">00:00</div><button id="vrStop" class="solid">Kaydı Bitir ve Gönder</button>`, () => {
+        tmr = setInterval(() => { sec++; $("vrTimer").textContent = "00:" + String(sec).padStart(2, "0"); }, 1000);
+        $("vrStop").onclick = () => {
+          clearInterval(tmr);
+          getRoom().msgs.push({ id: "v_" + Date.now(), from: "mine", kind: "voice", dur: Math.max(1, sec), note: "", ts: Date.now() });
+          persist(); closeModal(); render(); B?.vibrate?.(30);
+        };
+      });
+    };
+
+    $("compForm").onsubmit = (e) => {
+      e.preventDefault();
+      const txt = $("msgIn").value.trim();
+      if (!txt || !activeId) return;
+      $("msgIn").value = "";
+      getRoom().msgs.push({
+        id: "m_" + Date.now(), from: "mine", text: txt, silent: silentMode,
+        expiresAt: whisperSec ? Date.now() + whisperSec * 1000 : null,
+        ts: Date.now()
+      });
+      persist(); render(); B?.vibrate?.(15);
+    };
+
+    render();
+  })();
+  </script>
+</body>
+</html>

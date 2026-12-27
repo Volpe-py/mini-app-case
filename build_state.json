@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 1,
+  "completed_count": 5,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -13,7 +13,43 @@
       "sha256": "ecd831e96f13bf8b",
       "size_bytes": 4334,
       "updated_at": "2026-12-27T23:24:01Z"
+    },
+    "phaethon": {
+      "number": 1,
+      "name": "Phaethon",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "8a574fc769464d65",
+      "size_bytes": 4902,
+      "updated_at": "2026-12-27T23:33:56Z"
+    },
+    "mnemosyne": {
+      "number": 2,
+      "name": "Mnemosyne",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "4a29df5eab88d912",
+      "size_bytes": 7559,
+      "updated_at": "2026-12-27T23:33:56Z"
+    },
+    "hermes": {
+      "number": 3,
+      "name": "Hermes",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "c62eea4b92823a46",
+      "size_bytes": 6837,
+      "updated_at": "2026-12-27T23:33:56Z"
+    },
+    "terminus": {
+      "number": 4,
+      "name": "Terminus",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "65ec93582c05d046",
+      "size_bytes": 5477,
+      "updated_at": "2026-12-27T23:33:56Z"
     }
   },
-  "updated_at": "2026-12-27T23:24:01Z"
+  "updated_at": "2026-12-27T23:33:56Z"
 }

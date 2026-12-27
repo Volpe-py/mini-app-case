@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Phaethon</title>
+<style>
+:root{--bg:#f4f7fa;--dark:#1c232d;--amber:#d97706;}
+body{margin:0;font-family:sans-serif;background:var(--bg);color:#333;overflow:hidden;}
+header{height:56px;background:var(--dark);color:#fff;display:flex;align-items:center;padding:0 16px;position:relative;}
+header .spacer{position:absolute;right:0;top:0;width:44px;height:56px;}
+main{height:calc(100vh-56px);overflow:auto;padding:8px;}
+nav button{background:none;border:none;color:#fff;margin-right:8px;cursor:pointer;}
+nav button:hover{color:var(--amber);}
+.tab{display:none;}
+.tab.active{display:block;}
+.chip{display:inline-block;padding:4px 8px;margin:2px;background:var(--dark);color:#fff;border-radius:12px;cursor:pointer;}
+.chip.active{background:var(--amber);}
+button{background:var(--amber);border:none;color:#fff;padding:8px 12px;margin:4px 0;border-radius:4px;cursor:pointer;}
+button:hover{opacity:.9;}
+.modal{position:fixed;bottom:0;left:0;right:0;background:#fff;max-height:80%;border-top-left-radius:12px;border-top-right-radius:12px;box-shadow:0 -2px 8px rgba(0,0,0,.2);transform:translateY(100%);transition:transform .3s;}
+.modal.open{transform:translateY(0);}
+.modal .close{position:absolute;top:8px;right:8px;background:none;color:#333;font-size:20px;cursor:pointer;}
+.list{list-style:none;padding:0;margin:0;}
+.list li{padding:8px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;}
+</style>
+</head>
+<body>
+<header>
+<span>Phaethon</span>
+<div class="spacer"></div>
+</header>
+<main>
+<nav>
+<button data-tab="pool">Ride Pool</button>
+<button data-tab="calc">Yakıt/CO₂</button>
+<button data-tab="guard">Güvenlik</button>
+<button data-tab="playlist">Playlist</button>
+<button data-tab="schedule">Program</button>
+</nav>
+
+<div id="pool" class="tab active">
+<h2>Ride Pool</h2>
+<div id="filterChips"></div>
+<ul id="rideList" class="list"></ul>
+<button id="createRideBtn">Yeni Yolculuk Oluştur</button>
+</div>
+
+<div id="calc" class="tab">
+<h2>Yakıt & CO₂ Hesaplayıcı</h2>
+<form id="calcForm">
+<label>Mesafe (km): <input type="number" id="dist" required></label><br>
+<label>Yakıt tüketimi (L/100km): <input type="number" step="0.1" id="cons" required></label><br>
+<label>Yakıt fiyatı (TL/L): <input type="number" step="0.01" id="price" required></label><br>
+<label>Yolcu sayısı: <input type="number" id="passengers" min="1" value="1" required></label><br>
+<label>İniş km (virgül): <input type="text" id="drops" placeholder="örnek: 5,12"></label><br>
+<button type="submit">Hesapla</button>
+</form>
+<div id="calcResult"></div>
+</div>
+
+<div id="guard" class="tab">
+<h2>Güvenlik</h2>
+<label>Yol dışı metre: <input type="number" id="offDist" value="0"></label>
+<button id="simulateOff">Simüle Et</button>
+<div id="alertCard" style="display:none;background:#ffe5e5;padding:8px;margin-top:8px;border:1px solid #f00;">
+<strong>Uyarı!</strong> Yol dışına çıktınız.<br>
+<button id="shareAlert">Paylaş</button>
+<button id="notifyAlert">Bildirim Gönder</button>
+</div>
+</div>
+
+<div id="playlist" class="tab">
+<h2>Playlist & Dinlenme Noktası Oylaması</h2>
+<input type="text" id="songInput" placeholder="Şarkı ekle">
+<button id="addSong">Ekle</button>
+<ul id="songList" class="list"></ul>
+<h3>Dinlenme Noktası Oylama</h3>
+<input type="text" id="stopInput" placeholder="Nokta ekle">
+<button id="addStop">Ekle</button>
+<ul id="stopList" class="list"></ul>
+</div>
+
+<div id="schedule" class="tab">
+<h2>Haftalık Program</h2>
+<div id="scheduleList"></div>
+<button id="addSchedule">Yeni Program Ekle</button>
+</div>
+</main>
+
+<div id="modal" class="modal">
+<span class="close" onclick="closeModal()">&times;</span>
+<div id="modalContent"></div>
+</div>
+
+<script>
+(function(){
+const APP_ID='phaethon';
+function storageGet(k){return (window.MACBridge&&window.MACBridge.storageGet?window.MACBridge.storageGet(APP_ID,k):localStorage.getItem(APP_ID+'_'+k));}
+function storageSet(k,v){if(window.MACBridge&&window.MACBridge.storageSet)window.MACBridge.storageSet(APP_ID,k,v);else localStorage.setItem(APP_ID+'_'+k,v);}
+function vibrate(){if(window.MACBridge&&window.MACBridge.vibrate)window.MACBridge.vibrate(30);}
+function copyText(t){if(window.MACBridge&&window.MACBridge.copyText)window.MACBridge.copyText(t);else navigator.clipboard.writeText(t);}
+function shareText(t){if(window.MACBridge&&window.MACBridge.shareText)window.MACBridge.shareText(t);else if(navigator.share)navigator.share({text:t});}
+function notify(t){if(window.MACBridge&&window.MACBridge.notify)window.MACBridge.notify(t);else alert(t);}
+function getLocation(cb){if(window.MACBridge&&window.MACBridge.getLocation)window.MACBridge.getLocation(cb);else navigator.geolocation.getCurrentPosition(p=>cb(p.coords),()=>cb(null));}
+window.MACAppBack=function(){if(document.getElementById('modal').classList.contains('open')){closeModal();return true;}return false;};
+
+/* Tabs */
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(b.dataset.tab).classList.add('active');}));
+
+/* Ride Pool */
+const chips=['Sessiz','Müzik/Sohbet','Klima','Hızlı Mola'];
+const filterDiv=document.getElementById('filterChips');
+chips.forEach(c=>{const el=document.createElement('span');el.className='chip';el.textContent=c;el.addEventListener('click',()=>{el.classList.toggle('active');renderRides();});filterDiv.appendChild(el);});
+function loadRides(){return JSON.parse(storageGet('rides')||'[]');}
+function saveRides(r){storageSet('rides',JSON.stringify(r));}
+function renderRides(){const list=document.getElementById('rideList');list.innerHTML='';const rides=loadRides();const activeFilters=[...filterDiv.querySelectorAll('.chip.active')].map(c=>c.textContent);
+rides.forEach((r,i)=>{if(activeFilters.length && !activeFilters.every(f=>r.tags.includes(f)))return;const li=document.createElement('li');li.textContent=`${r.title} (${r.seats} boş)`;const btn=document.createElement('button');btn.textContent='Rezervasyon';btn.onclick=()=>{if(r.seats>0){r.seats--;saveRides(rides);renderRides();notify('Koltuk rezerve edildi');vibrate();}else notify('Koltuk yok');};li.appendChild(btn);list.appendChild(li);});}
+document.getElementById('createRideBtn').onclick=()=>{openModal('Yeni Yolculuk',`<label>Başlık: <input id="rideTitle"></label><br><label>Koltuk: <input type="number" id="rideSeats" min="1"></label><br><label>Etiketler (virgül): <input id="rideTags"></label><br><button id="saveRide">Kaydet</button>`);document.getElementById('saveRide').onclick=()=>{const title=document.getElementById('rideTitle').value;const seats=parseInt(document.getElementById('rideSeats').value);const tags=document.getElementById('rideTags').value.split(',').map(t=>t.trim()).filter(Boolean);if(title&&seats){const rides=loadRides();rides.push({title,seats,tags});saveRides(rides);renderRides();closeModal();}else alert('Eksik bilgi');};};
+renderRides();
+
+/* Calculator */
+document.getElementById('calcForm').onsubmit=e=>{e.preventDefault();const km=parseFloat(document.getElementById('dist').value);const cons=parseFloat(document.getElementById('cons').value);const price=parseFloat(document.getElementById('price').value);const pax=parseInt(document.getElementById('passengers').value);const drops=document.getElementById('drops').value.split(',').map(v=>parseFloat(v)||0);
+let totalFuel=km*cons/100;let totalCost=totalFuel*price;let perPerson=totalCost/pax;let totalCO2=totalFuel*2.31;
+let result=`Toplam maliyet: ${totalCost.toFixed(2)} TL<br>Kişi başı: ${perPerson.toFixed(2)} TL<br>Toplam CO₂: ${totalCO2.toFixed(2)} kg`;
+document.getElementById('calcResult').innerHTML=result;storageSet('lastCalc',result);};
+
+/* Guard */
+document.getElementById('simulateOff').onclick=()=>{const off=parseInt(document.getElementById('offDist').value)||0;if(off>0){document.getElementById('alertCard').style.display='block';vibrate();}else document.getElementById('alertCard').style.display='none';};
+document.getElementById('shareAlert').onclick=()=>{shareText('Yol dışına çıktım!');};
+document.getElementById('notifyAlert').onclick=()=>{notify('Yol dışı uyarısı gönderildi');};
+
+/* Playlist */
+function loadSongs(){return JSON.parse(storageGet('songs')||'[]');}
+function saveSongs(s){storageSet('songs',JSON.stringify(s));}
+function renderSongs(){const ul=document.getElementById('songList');ul.innerHTML='';loadSongs().forEach(s=>{const li=document.createElement('li');li.textContent=s.title;const up=document.createElement('button');up.textContent='👍 '+s.votes;up.onclick=()=>{s.votes++;saveSongs(loadSongs());renderSongs();};li.appendChild(up);ul.appendChild(li);});}
+document.getElementById('addSong').onclick=()=>{const txt=document.getElementById('songInput').value.trim();if(txt){const songs=loadSongs();songs.push({title:txt,votes:0});saveSongs(songs);renderSongs();document.getElementById('songInput').value='';}};
+renderSongs();
+
+function loadStops(){return JSON.parse(storageGet('stops')||'[]');}
+function saveStops(s){storageSet('stops',JSON.stringify(s));}
+function renderStops(){const ul=document.getElementById('stopList');ul.innerHTML='';loadStops().forEach(s=>{const li=document.createElement('li');li.textContent=s.name;const up=document.createElement('button');up.textContent='👍 '+s.votes;up.onclick=()=>{s.votes++;saveStops(loadStops());renderStops();};li.appendChild(up);ul.appendChild(li);});}
+document.getElementById('addStop').onclick=()=>{const txt=document.getElementById('stopInput').value.trim();if(txt){const stops=loadStops();stops.push({name:txt,votes:0});saveStops(stops);renderStops();document.getElementById('stopInput').value='';}};
+renderStops();
+
+/* Schedule */
+function loadSchedule(){return JSON.parse(storageGet('schedule')||'[]');}
+function saveSchedule(s){storageSet('schedule',JSON.stringify(s));}
+function renderSchedule(){const div=document.getElementById('scheduleList');div.innerHTML='';loadSchedule().forEach(item=>{const p=document.createElement('p');p.textContent=`${item.day}: ${item.time}`;div.appendChild(p);});}
+document.getElementById('addSchedule').onclick=()=>{openModal('Yeni Program',`<label>Gün (Mon-Fri): <input id="schDay"></label><br><label>Saat: <input id="schTime" type="time"></label><br><button id="saveSch">Kaydet</button>`);document.getElementById('saveSch').onclick=()=>{const day=document.getElementById('schDay').value.trim();const time=document.getElementById('schTime').value;if(day&&time){const sch=loadSchedule();sch.push({day,time});saveSchedule(sch);renderSchedule();closeModal();}else alert('Eksik');};};
+renderSchedule();
+
+/* Modal helpers */
+function openModal(title,html){document.getElementById('modalContent').innerHTML=`<h3>${title}</h3>`+html;document.getElementById('modal').classList.add('open');}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+})();
+</script>
+</body>
+</html>

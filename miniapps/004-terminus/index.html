@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Terminus – Park ve Araç Bulucu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --cobalt:#0f2d62;
+    --beyaz:#ffffff;
+    --sari:#facc15;
+    --gri:#f2f2f2;
+    --koyu:#111;
+}
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f9f9f9;
+    color:#222;
+}
+header{
+    background:var(--cobalt);
+    color:var(--beyaz);
+    padding:12px 16px;
+    position:relative;
+}
+header .back{
+    position:absolute;
+    right:44px;
+    top:12px;
+    background:var(--sari);
+    color:#000;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:bold;
+    cursor:pointer;
+}
+h1{
+    margin:0;
+    font-size:1.2rem;
+}
+nav{
+    display:flex;
+    background:var(--cobalt);
+}
+nav button{
+    flex:1;
+    padding:12px;
+    border:none;
+    background:var(--cobalt);
+    color:var(--beyaz);
+    font-size:1rem;
+    cursor:pointer;
+}
+nav button.active{
+    background:var(--sari);
+    color:#000;
+}
+section{
+    display:none;
+    padding:16px;
+}
+section.active{
+    display:block;
+}
+button.big{
+    width:100%;
+    padding:14px;
+    margin:8px 0;
+    font-size:1.1rem;
+    background:var(--cobalt);
+    color:var(--beyaz);
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+button.big.yellow{
+    background:var(--sari);
+    color:#000;
+}
+input, select{
+    width:100%;
+    padding:8px;
+    margin:6px 0;
+    border:1px solid #ccc;
+    border-radius:4px;
+    font-size:1rem;
+}
+.progress{
+    width:100%;
+    height:12px;
+    background:#ddd;
+    border-radius:6px;
+    overflow:hidden;
+    margin:8px 0;
+}
+.progress div{
+    height:100%;
+    background:var(--sari);
+    width:0%;
+}
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+.modal.active{
+    display:flex;
+}
+.modal .content{
+    background:#fff;
+    padding:16px;
+    border-radius:8px;
+    max-width:90%;
+    width:300px;
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>Terminus</h1>
+    <div class="back" onclick="if(!window.MACAppBack()){}">← Kasa</div>
+</header>
+<nav>
+    <button id="tab-ara" class="active">Arabam Nerede?</button>
+    <button id="tab-ucret">Ücret Zamanlayıcı</button>
+    <button id="tab-topluluk">Topluluk</button>
+    <button id="tab-guv">Güven & Gölge</button>
+    <button id="tab-yol">Yol Hesapla</button>
+</nav>
+
+<section id="sec-ara" class="active">
+    <h2>Arabam Nerede?</h2>
+    <label>Kat</label>
+    <select id="floor">
+        <option>B3</option>
+        <option>B2</option>
+        <option>B1</option>
+        <option>Kat 1</option>
+        <option>Kat 2</option>
+        <option>Kat 3</option>
+        <option>Kat 4</option>
+        <option>Kat 5</option>
+    </select>
+    <label>Bölge / Renk</label>
+    <input type="text" id="zone" placeholder="Örn: A1, Kırmızı">
+    <label>Sütun No</label>
+    <input type="number" id="column" min="1" placeholder="1">
+    <button class="big" onclick="captureLocation()">GPS Konumunu Al</button>
+    <div id="locDisplay" style="margin-top:8px;"></div>
+    <button class="big yellow" onclick="saveCar()">Kaydet</button>
+</section>
+
+<section id="sec-ucret">
+    <h2>Park Ücreti Zamanlayıcı</h2>
+    <label>Başlangıç Zamanı</label>
+    <input type="datetime-local" id="startTime">
+    <button class="big" onclick="startTimer()">Başlat</button>
+    <div id="timerInfo" style="margin-top:12px;">
+        <div>Geçen Süre: <span id="elapsed">00:00:00</span></div>
+        <div>Şu Anki Ücret: <span id="currentCost">0₺</span></div>
+        <div class="progress"><div id="progressBar"></div></div>
+    </div>
+</section>
+
+<section id="sec-topluluk">
+    <h2>Topluluk Spot Board</h2>
+    <button class="big yellow" onclick="broadcastExit()">Şimdi Çıkıyorum</button>
+    <h3>Yakındaki Boş Alanlar</h3>
+    <ul id="spotList"></ul>
+</section>
+
+<section id="sec-guv">
+    <h2>Gölge & Güven Skoru</h2>
+    <button class="big" onclick="calcShadeSafety()">Skoru Hesapla</button>
+    <div id="shadeScore" style="margin-top:12px;"></div>
+</section>
+
+<section id="sec-yol">
+    <h2>Kapı‑Araç Yürüyüş Süresi</h2>
+    <label>Kapı No</label>
+    <input type="text" id="gateNo" placeholder="Örn: A12">
+    <label>Araba Kat / Bölge / Sütun</label>
+    <input type="text" id="carLoc" placeholder="Kat 2, B3, 5">
+    <button class="big" onclick="calcWalk()">Hesapla</button>
+    <div id="walkResult" style="margin-top:12px;"></div>
+</section>
+
+<div class="modal" id="modal">
+    <div class="content">
+        <p id="modalMsg"></p>
+        <button class="big" onclick="closeModal()">Tamam</button>
+    </div>
+</div>
+
+<script>
+/* ---------- MACBridge fallback ---------- */
+window.MACBridge = window.MACBridge || {
+    storageGet: (app, key) => Promise.resolve(localStorage.getItem(app+':'+key)),
+    storageSet: (app, key, val) => { localStorage.setItem(app+':'+key, val); return Promise.resolve(); },
+    vibrate: (ms)=>{ if(navigator.vibrate) navigator.vibrate(ms); },
+    notify: (msg)=>{ alert(msg); },
+    getLocation: ()=>{ return new Promise((res,rej)=>{ if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude})); } else rej(); }); },
+    copyText: (txt)=>{ navigator.clipboard?.writeText(txt); },
+    shareText: (txt)=>{ if(navigator.share){ navigator.share({text:txt}); } else alert('Paylaşım desteklenmiyor'); },
+    setTorch: (on)=>{}
+};
+const APP_ID='terminus';
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll('nav button').forEach(btn=>{
+    btn.addEventListener('click',()=>{ switchTab(btn.id.split('-')[1]); });
+});
+function switchTab(name){
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.getElementById('sec-'+name).classList.add('active');
+    document.getElementById('tab-'+name).classList.add('active');
+}
+
+/* ---------- Modal ---------- */
+function showModal(msg){
+    document.getElementById('modalMsg').textContent=msg;
+    document.getElementById('modal').classList.add('active');
+}
+function closeModal(){
+    document.getElementById('modal').classList.remove('active');
+}
+
+/* ---------- 1) Arabam Nerede? ---------- */
+async function captureLocation(){
+    try{
+        const pos = await MACBridge.getLocation();
+        const txt = `Lat: ${pos.lat.toFixed(5)}, Lng: ${pos.lng.toFixed(5)}`;
+        document.getElementById('locDisplay').textContent=txt;
+        MACBridge.vibrate(30);
+    }catch(e){
+        showModal('Konum alınamadı.');
+    }
+}
+async function saveCar(){
+    const data = {
+        floor: document.getElementById('floor').value,
+        zone: document.getElementById('zone').value,
+        column: document.getElementById('column').value,
+        location: document.getElementById('locDisplay').textContent
+    };
+    await MACBridge.storageSet(APP_ID,'carInfo',JSON.stringify(data));
+    showModal('Araç bilgileri kaydedildi.');
+}
+
+/* ---------- 2) Live Tiered Parking Fee Timer ---------- */
+let timerInterval=null;
+const tiers = [
+    {max:60, price:2},          // 0-1h
+    {max:180, price:5},         // 1-3h
+    {max:360, price:8},         // 3-6h
+    {max:1440, price:12}        // full day
+];
+function startTimer(){
+    const start = new Date(document.getElementById('startTime').value);
+    if(isNaN(start)) { showModal('Başlangıç zamanı seçin.'); return; }
+    clearInterval(timerInterval);
+    timerInterval=setInterval(()=>updateTimer(start),1000);
+}
+function updateTimer(start){
+    const now = new Date();
+    const diffMin = Math.floor((now-start)/60000);
+    const diffSec = Math.floor(((now-start)%60000)/1000);
+    const hrs = String(Math.floor(diffMin/60)).padStart(2,'0');
+    const mins = String(diffMin%60).padStart(2,'0');
+    const secs = String(diffSec).padStart(2,'0');
+    document.getElementById('elapsed').textContent=`${hrs}:${mins}:${secs}`;
+    // calculate cost
+    let cost=0;
+    let nextTierIdx=null;
+    for(let i=0;i<tiers.length;i++){
+        if(diffMin<=tiers[i].max){
+            cost=tiers[i].price;
+            nextTierIdx=i+1;
+            break;
+        }
+    }
+    if(cost===0) cost=tiers[tiers.length-1].price;
+    document.getElementById('currentCost').textContent=`${cost}₺`;
+    // progress bar
+    if(nextTierIdx!==null && nextTierIdx<tiers.length){
+        const nextMax=tiers[nextTierIdx].max;
+        const curMax=tiers[nextTierIdx-1].max;
+        const pct = ((diffMin-curMax)/(nextMax-curMax))*100;
+        document.getElementById('progressBar').style.width=`${pct}%`;
+        if(nextMax-diffMin===10){
+            MACBridge.notify('10 dk içinde fiyat artacak!');
+        }
+    }else{
+        document.getElementById('progressBar').style.width='100%';
+    }
+}
+
+/* ---------- 3) Community Spot Board ---------- */
+let spotData=[];
+function broadcastExit(){
+    const msg = `Şimdi çıkıyorum! Kat: ${document.getElementById('floor').value}, Bölge: ${document.getElementById('zone').value}`;
+    MACBridge.shareText(msg);
+    // store locally for demo
+    spotData.push({msg, time:Date.now()});
+    MACBridge.storageSet(APP_ID,'spots',JSON.stringify(spotData));
+    renderSpots();
+}
+function renderSpots(){
+    const list=document.getElementById('spotList');
+    list.innerHTML='';
+    spotData.slice(-5).reverse().forEach(s=>{
+        const li=document.createElement('li');
+        li.textContent=`${new Date(s.time).toLocaleTimeString()}: ${s.msg}`;
+        list.appendChild(li);
+    });
+}
+(async()=>{
+    const stored=await MACBridge.storageGet(APP_ID,'spots');
+    if(stored){ spotData=JSON.parse(stored); renderSpots(); }
+})();
+
+/* ---------- 4) Shade & Safety Scorer ---------- */
+function calcShadeSafety(){
+    const hour = new Date().getHours();
+    const sunFactor = Math.max(0, Math.cos((hour-12)/12*Math.PI)); // simple sun height
+    const shadeScore = Math.round((1-sunFactor)*10);
+    const lighting = hour>=18||hour<6 ? 'Kötü' : 'İyi';
+    const camera = Math.random()>0.5 ? 'Var' : 'Yok';
+    const total = Math.round((shadeScore + (lighting==='İyi'?8:4) + (camera==='Var'?8:4))/3);
+    const html = `
+        <p>Güneş Durumu: ${sunFactor.toFixed(2)}</p>
+        <p>Gölge Skoru (0‑10): ${shadeScore}</p>
+        <p>Aydınlatma: ${lighting}</p>
+        <p>Kamera: ${camera}</p>
+        <p><strong>Genel Güven Skoru: ${total}/10</strong></p>
+    `;
+    document.getElementById('shadeScore').innerHTML=html;
+}
+
+/* ---------- 5) Walking Time Calculator ---------- */
+function calcWalk(){
+    const gate=document.getElementById('gateNo').value.trim();
+    const car=document.getElementById('carLoc').value.trim();
+    if(!gate||!car){ showModal('Kapı ve araç konumunu girin.'); return; }
+    // Very naive distance: each floor diff = 30m, each column diff = 5m, zone ignored.
+    const floorMap={B3:-3,B2:-2,B1:-1,'Kat 1':1,'Kat 2':2,'Kat 3':3,'Kat 4':4,'Kat 5':5};
+    const parseCar=car.split(',');
+    const carFloor = floorMap[parseCar[0].trim()]||0;
+    const carCol = parseInt(parseCar[2])||0;
+    const gateFloor = 0; // assume ground
+    const gateCol = 0;
+    const floorDist = Math.abs(carFloor-gateFloor)*30;
+    const colDist = Math.abs(carCol-gateCol)*5;
+    const totalDist = floorDist+colDist; // meters
+    const speed = 1.4; // m/s average walking
+    const secs = Math.round(totalDist/speed);
+    const mins = Math.floor(secs/60);
+    const secRem = secs%60;
+    document.getElementById('walkResult').textContent=`Tahmini yürüyüş süresi: ${mins} dk ${secRem} sn`;
+}
+
+/* ---------- MACAppBack ---------- */
+window.MACAppBack = function(){
+    const modal=document.getElementById('modal');
+    if(modal.classList.contains('active')){
+        closeModal();
+        return true;
+    }
+    // no deeper navigation, return false at root
+    return false;
+};
+</script>
+</body>
+</html>
