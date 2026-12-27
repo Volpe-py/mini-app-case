@@ -1,0 +1,25 @@
+{
+  "id": "atalanta",
+  "number": 8,
+  "name": "Atalanta",
+  "mythological_meaning": "Yunan mitolojisinin en hızlı koşucusu — beklemeden al-git ruhu",
+  "category": "Yemek",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Sıra beklemeden ön sipariş, tam vaktinde pişirme sayacı, sabah rutini ve sıfır atık termos indirimi.",
+  "description": "Kafelerden ve restoranlardan yürüyüş mesafene göre tam vaktinde hazır ön sipariş, yüksek parlaklık QR teslimat kartı ve sabah rutini.",
+  "features": [
+    "Yürüyüş/Sürüş Süresine Göre 'Tam Vaktinde Pişir' Zamanlama Planlayıcısı",
+    "Tek Dokunuşlu Sabah Rutini (Favori kahve/sandviç anında tekrar sipariş)",
+    "Canlı Hazırlık Aşaması & Yüksek Kontrastlı QR Teslimat Kartı",
+    "Kendi Termosunla Gel (Sıfır Atık İndirimi + kurtarılan plastik bardak sayacı)",
+    "Saatlik Yoğunluk Tahmin Barı ve En Hızlı Kafe Filtresi"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Dinamik sarı (#eab308) ve mat siyah (#111214) minimal hız şeritleri, büyük teslimat geri sayımı.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 22L15 8L19 15H25L17 26L14 19H7Z' stroke='#eab308' stroke-width='2' stroke-linejoin='round'/></svg>"
+}

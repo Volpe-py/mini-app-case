@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Demeter – Organik Pazar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#f7f4ec;
+  --accent:#3f6212;
+  --txt:#2b2b2b;
+  --card:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:var(--bg);color:var(--txt);padding:16px 16px 48px 16px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+h1{font-size:1.4rem}
+button{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:4px;cursor:pointer}
+button:active{opacity:.8}
+.tab{display:none}
+.tab.active{display:block}
+.nav{display:flex;gap:8px;margin-bottom:12px}
+.nav button{flex:1;background:#e0e0e0;color:#000}
+.nav button.active{background:var(--accent)}
+.card{background:var(--card);border-radius:8px;padding:12px;margin-bottom:12px;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+.input-group{display:flex;gap:4px;margin:4px 0}
+.input-group input{flex:1;padding:6px;border:1px solid #ccc;border-radius:4px}
+.list{max-height:200px;overflow:auto}
+.item{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eee}
+.item:last-child{border:none}
+.highlight{background:#dff0d8}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;visibility:hidden}
+.modal.active{visibility:visible}
+.modal .content{background:#fff;padding:16px;border-radius:8px;width:90%;max-width:400px}
+.close{position:absolute;top:8px;right:8px;background:#f44336;color:#fff;border:none;border-radius:50%;width:24px;height:24px;cursor:pointer}
+#kasa{position:fixed;top:8px;right:8px;background:#fff;padding:6px 10px;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,.2);font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+  <h1>Demeter</h1>
+  <div id="kasa">← Kasa</div>
+</header>
+<div class="nav">
+  <button data-tab="price" class="active">Birim Fiyat</button>
+  <button data-tab="recipe">Tarif Sepeti</button>
+  <button data-tab="stock">Stoğu</button>
+  <button data-tab="budget">Bütçe</button>
+</div>
+
+<!-- 1) Birim Fiyat Dedektifi -->
+<div id="price" class="tab active">
+  <div class="card">
+    <h2>Ürün Ekle</h2>
+    <div class="input-group"><input id="pName" placeholder="Ürün adı"></div>
+    <div class="input-group"><input id="pQty" type="number" placeholder="Miktar (g/lt)"></div>
+    <div class="input-group"><input id="pPrice" type="number" placeholder="Fiyat (TL)"></div>
+    <button id="addProd">Ekle</button>
+  </div>
+  <div class="card">
+    <h2>Ürün Listesi</h2>
+    <div class="list" id="priceList"></div>
+  </div>
+</div>
+
+<!-- 2) Tarife Göre Akıllı Sepet -->
+<div id="recipe" class="tab">
+  <div class="card">
+    <h2>Tarifler</h2>
+    <div class="list" id="recipeList"></div>
+  </div>
+  <div class="card">
+    <h2>Sepet</h2>
+    <div class="list" id="cartList"></div>
+    <div class="input-group"><input id="budgetInput" type="number" placeholder="Bütçe (TL)"></div>
+    <button id="setBudget">Bütçe Ayarla</button>
+  </div>
+</div>
+
+<!-- 3) Tazelik & Ev Stoğu Ömür Hatırlatıcısı -->
+<div id="stock" class="tab">
+  <div class="card">
+    <h2>Stok Ekle</h2>
+    <div class="input-group"><input id="sName" placeholder="Ürün adı"></div>
+    <div class="input-group"><input id="sQty" type="number" placeholder="Miktar"></div>
+    <div class="input-group"><input id="sDays" type="number" placeholder="Günlük tüketim"></div>
+    <button id="addStock">Ekle</button>
+  </div>
+  <div class="card">
+    <h2>Stok Takibi</h2>
+    <div class="list" id="stockList"></div>
+  </div>
+</div>
+
+<!-- 4) Bütçe Tavan Kilidi -->
+<div id="budget" class="tab">
+  <div class="card">
+    <h2>Sepet Toplamı</h2>
+    <div id="totalDisplay">0 TL</div>
+    <button id="checkout">Ödeme</button>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="content"><button class="close" id="closeModal">×</button><div id="modalBody"></div></div>
+</div>
+
+<script>
+/* ---------- MACBridge helpers ---------- */
+const APP_ID='demeter';
+const storage = {
+  get(k){ try{ return JSON.parse(window.MACBridge?.storageGet?.(APP_ID,k) ?? localStorage.getItem(k)) }catch(e){return null} },
+  set(k,v){ const s=JSON.stringify(v); window.MACBridge?.storageSet?.(APP_ID,k,s); localStorage.setItem(k,s); }
+};
+function vibrate(ms){ window.MACBridge?.vibrate?.(ms) ?? navigator.vibrate?.(ms); }
+function copyText(t){ window.MACBridge?.copyText?.(t) ?? navigator.clipboard?.writeText(t); }
+function shareText(t){ window.MACBridge?.shareText?.(t) ?? (alert('Paylaşım: '+t)); }
+function notify(t){ window.MACBridge?.notify?.(t) ?? alert(t); }
+
+/* ---------- State ---------- */
+let products = storage.get('products')||[];
+let cart = storage.get('cart')||[];
+let stock = storage.get('stock')||[];
+let budget = storage.get('budget')||null;
+
+/* ---------- UI Helpers ---------- */
+function renderPriceList(){
+  const list=document.getElementById('priceList');
+  list.innerHTML='';
+  if(products.length===0){list.textContent='Ürün yok.';return;}
+  const cheapest = Math.min(...products.map(p=>p.unitPrice));
+  products.forEach(p=>{
+    const div=document.createElement('div');
+    div.className='item'+(p.unitPrice===cheapest?' highlight':'');
+    div.innerHTML=`<span>${p.name}</span><span>${p.unitPrice.toFixed(2)} TL/${p.unit}</span>`;
+    list.appendChild(div);
+  });
+}
+function renderRecipeList(){
+  const list=document.getElementById('recipeList');
+  list.innerHTML='';
+  const recipes=[
+    {id:1,name:'Menemen',servings:2,ingredients:[{name:'Domates',qty:200,unit:'g'},{name:'Yumurta',qty:2,unit:'ad'}]},
+    {id:2,name:'Kısır',servings:4,ingredients:[{name:'Bulgur',qty:200,unit:'g'},{name:'Domates Salçası',qty:30,unit:'g'}]}
+  ];
+  recipes.forEach(r=>{
+    const div=document.createElement('div');
+    div.className='item';
+    div.innerHTML=`<span>${r.name}</span><button data-id="${r.id}">Sepete Ekle</button>`;
+    div.querySelector('button').onclick=()=>addRecipeToCart(r);
+    list.appendChild(div);
+  });
+}
+function renderCart(){
+  const list=document.getElementById('cartList');
+  list.innerHTML='';
+  if(cart.length===0){list.textContent='Sepet boş.';return;}
+  cart.forEach((c,i)=>{
+    const div=document.createElement('div');
+    div.className='item';
+    div.innerHTML=`<span>${c.name} x${c.qty}</span><span>${c.total.toFixed(2)} TL</span>`;
+    list.appendChild(div);
+  });
+  updateTotal();
+}
+function renderStock(){
+  const list=document.getElementById('stockList');
+  list.innerHTML='';
+  if(stock.length===0){list.textContent='Stok yok.';return;}
+  stock.forEach(s=>{
+    const daysLeft=Math.max(0,Math.ceil((s.qty/s.daily).toFixed(0)));
+    const div=document.createElement('div');
+    div.className='item'+(daysLeft<=2?' highlight':'');
+    div.innerHTML=`<span>${s.name}</span><span>${daysLeft} gün</span>`;
+    list.appendChild(div);
+  });
+}
+function updateTotal(){
+  const total=cart.reduce((a,c)=>a+c.total,0);
+  document.getElementById('totalDisplay').textContent=total.toFixed(2)+' TL';
+  if(budget!==null && total>budget){
+    notify('Bütçeniz aşıldı! Lüks ürünleri gözden geçirin.');
+  }
+}
+
+/* ---------- Feature Implementations ---------- */
+// 1) Birim Fiyat Dedektifi
+document.getElementById('addProd').onclick=()=>{
+  const name=document.getElementById('pName').value.trim();
+  const qty=parseFloat(document.getElementById('pQty').value);
+  const price=parseFloat(document.getElementById('pPrice').value);
+  if(!name||!qty||!price){notify('Tüm alanları doldurun');return;}
+  const unit = qty>=1000?'kg':'g';
+  const unitQty = unit==='kg'?qty/1000:qty;
+  const unitPrice = price/unitQty;
+  products.push({name,qty,price,unit,unitPrice});
+  storage.set('products',products);
+  renderPriceList();
+  vibrate(25);
+};
+
+/* 2) Tarife Göre Akıllı Sepet */
+function addRecipeToCart(recipe){
+  const people=prompt('Kaç kişi için?',recipe.servings);
+  const factor=people/recipe.servings;
+  recipe.ingredients.forEach(ing=>{
+    const qty=ing.qty*factor;
+    const total=qty*0.01; // dummy price per unit
+    cart.push({name:ing.name,qty:Math.round(qty),total});
+  });
+  storage.set('cart',cart);
+  renderCart();
+}
+
+/* 3) Akıllı İkame (simplified) */
+function suggestAlternative(productName){
+  // dummy data
+  const alternatives=[{name:productName+' (Ucuza)',price:0.8},{name:productName+' (Aynı Marka)',price:1.0}];
+  return alternatives;
+}
+
+/* 4) Tazelik & Ev Stoğu */
+document.getElementById('addStock').onclick=()=>{
+  const name=document.getElementById('sName').value.trim();
+  const qty=parseFloat(document.getElementById('sQty').value);
+  const daily=parseFloat(document.getElementById('sDays').value);
+  if(!name||!qty||!daily){notify('Tüm alanları doldurun');return;}
+  stock.push({name,qty,daily});
+  storage.set('stock',stock);
+  renderStock();
+  vibrate(25);
+};
+
+/* 5) Bütçe Tavan Kilidi */
+document.getElementById('setBudget').onclick=()=>{
+  const val=parseFloat(document.getElementById('budgetInput').value);
+  if(isNaN(val)){notify('Geçerli bir tutar girin');return;}
+  budget=val;
+  storage.set('budget',budget);
+  notify('Bütçe '+budget+' TL olarak ayarlandı');
+};
+document.getElementById('checkout').onclick=()=>{
+  if(budget!==null && cart.reduce((a,c)=>a+c.total,0)>budget){
+    if(!confirm('Bütçeniz aşıldı. Yine de devam etmek istiyor musunuz?'))return;
+  }
+  notify('Ödeme tamamlandı. Teşekkürler!');
+  cart=[];
+  storage.set('cart',cart);
+  renderCart();
+};
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll('.nav button').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const target=btn.dataset.tab;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.id===target));
+  };
+});
+
+/* ---------- Modal & Back handling ---------- */
+let modalStack=0;
+function openModal(content){
+  document.getElementById('modalBody').innerHTML=content;
+  document.getElementById('modal').classList.add('active');
+  modalStack++;
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('active');
+  modalStack=Math.max(0,modalStack-1);
+}
+document.getElementById('closeModal').onclick=closeModal;
+window.MACAppBack=function(){
+  if(modalStack>0){closeModal();return true;}
+  const activeTab=document.querySelector('.tab.active').id;
+  if(activeTab!=='price'){document.querySelector('.nav button[data-tab="price"]').click();return true;}
+  return false;
+};
+
+/* ---------- Initial Render ---------- */
+renderPriceList();
+renderRecipeList();
+renderCart();
+renderStock();
+</script>
+</body>
+</html>

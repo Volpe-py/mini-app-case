@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Atalanta – Anında Sipariş</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --yellow:#eab308;
+  --black:#111214;
+  --bg:#fafafa;
+  --txt:#222;
+  --radius:8px;
+}
+body{
+  margin:0;font-family:sans-serif;background:var(--bg);color:var(--txt);
+  -webkit-tap-highlight-color:transparent;
+}
+header{
+  position:fixed;top:0;left:0;right:0;height:56px;
+  background:var(--black);color:#fff;display:flex;align-items:center;
+  padding:0 16px;z-index:10;
+}
+header .back{position:absolute;right:48px;background:var(--yellow);color:#000;
+  padding:4px 8px;border-radius:var(--radius);font-weight:bold;cursor:pointer;}
+main{padding:72px 16px 16px;}
+section{margin-bottom:24px;}
+h2{margin:0 0 8px;color:var(--black);}
+button{
+  background:var(--yellow);border:none;color:#000;padding:8px 12px;
+  border-radius:var(--radius);font-size:1rem;cursor:pointer;
+}
+button:active{background:#d99e00;}
+input,select{
+  width:100%;padding:8px;margin:4px 0;border:1px solid #ccc;
+  border-radius:var(--radius);font-size:1rem;
+}
+.modal{
+  position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);
+  display:flex;align-items:center;justify-content:center;z-index:20;
+}
+.modal .card{
+  background:#fff;padding:16px;border-radius:var(--radius);max-width:90%;
+  text-align:center;position:relative;
+}
+.modal .close{
+  position:absolute;top:8px;right:8px;background:var(--yellow);
+  border:none;padding:4px 8px;border-radius:var(--radius);cursor:pointer;
+}
+.progress{
+  height:8px;background:#ddd;border-radius:var(--radius);overflow:hidden;
+}
+.progress div{height:100%;background:var(--yellow);width:0;}
+.bar{display:flex;align-items:center;margin:4px 0;}
+.bar span{flex:1;}
+.bar input{flex:2;margin-left:8px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Atalanta</h1>
+  <div class="back" onclick="if(!window.MACAppBack()){}">← Kasa</div>
+</header>
+<main id="app">
+  <!-- 1) Zamanlama Planlayıcı -->
+  <section id="plan">
+    <h2>Tam Vaktinde Pişir</h2>
+    <label>Ulaşım Şekli</label>
+    <select id="modeSelect">
+      <option value="walk">Yürüyüş</option>
+      <option value="drive">Sürüş</option>
+    </select>
+    <label>Hedef Kafe</label>
+    <select id="cafeSelect"></select>
+    <button onclick="scheduleOrder()">Planla</button>
+    <div id="scheduleInfo"></div>
+  </section>
+
+  <!-- 2) Sabah Rutini -->
+  <section id="morning">
+    <h2>Sabah Rutini</h2>
+    <label>Favori Ürün</label>
+    <select id="favSelect">
+      <option value="kahve">Kahve</option>
+      <option value="sandvic">Sandviç</option>
+      <option value="bagel">Bagel</option>
+    </select>
+    <button onclick="quickOrder()">Tek Dokunuşla Sipariş</button>
+  </section>
+
+  <!-- 3) QR Teslimat Kartı -->
+  <section id="qr">
+    <h2>QR Teslimat Kartı</h2>
+    <button onclick="showQR()">QR Görüntüle</button>
+    <div id="qrCountdown" class="progress"><div></div></div>
+  </section>
+
+  <!-- 4) Sıfır Atık İndirimi -->
+  <section id="zero">
+    <h2>Sıfır Atık İndirimi</h2>
+    <button onclick="addReusable()">Termosla Gel (+%5)</button>
+    <div>Kurtarılan Bardak: <span id="bottleCount">0</span></div>
+  </section>
+
+  <!-- 5) Yoğunluk Barı -->
+  <section id="density">
+    <h2>Yoğunluk & En Hızlı Kafe</h2>
+    <div class="bar"><span>Şu Anki Yoğunluk</span><input type="range" id="hourSlider" min="0" max="23" value="12"></div>
+    <div id="densityInfo"></div>
+    <button onclick="filterFastest()">En Hızlı Kafeyi Göster</button>
+  </section>
+</main>
+
+<div id="modal" class="modal" style="display:none;">
+  <div class="card">
+    <button class="close" onclick="hideModal()">X</button>
+    <canvas id="qrCanvas" width="200" height="200"></canvas>
+    <div id="qrText"></div>
+    <button onclick="copyQR()">Kopyala</button>
+    <button onclick="shareQR()">Paylaş</button>
+  </div>
+</div>
+
+<script>
+/* ---------- Persistence Helper ---------- */
+const APP_ID='atalanta';
+const storage = {
+  get(k){ return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? localStorage.getItem(k); },
+  set(k,v){ (window.MACBridge?.storageSet?.(APP_ID,k,v)) ?? localStorage.setItem(k,v); }
+};
+
+/* ---------- Mock Cafe Data ---------- */
+const cafes = [
+  {id:1,name:'Kahve Durağı',lat:41.015137,lon:28.979530,walk:5,drive:2},
+  {id:2,name:'Simitçi',lat:41.012345,lon:28.976543,walk:8,drive:3},
+  {id:3,name:'Bistro',lat:41.018765,lon:28.982210,walk:12,drive:5}
+];
+
+/* ---------- Init ---------- */
+document.addEventListener('DOMContentLoaded',()=> {
+  populateCafes();
+  loadState();
+  updateDensity();
+  window.addEventListener('visibilitychange',()=>{ if(!document.hidden) updateDensity(); });
+});
+
+/* ---------- UI Population ---------- */
+function populateCafes(){
+  const sel=document.getElementById('cafeSelect');
+  cafes.forEach(c=>{ const o=document.createElement('option'); o.value=c.id; o.textContent=c.name; sel.appendChild(o); });
+}
+function loadState(){
+  document.getElementById('bottleCount').textContent=storage.get('bottles')||0;
+}
+
+/* ---------- 1) Zamanlama Planlayıcı ---------- */
+function scheduleOrder(){
+  const mode=document.getElementById('modeSelect').value;
+  const cafeId=+document.getElementById('cafeSelect').value;
+  const cafe=cafes.find(c=>c.id===cafeId);
+  const minutes=mode==='walk'?cafe.walk:cafe.drive;
+  const now=new Date();
+  const target=new Date(now.getTime()+minutes*60000);
+  const info=`${cafe.name} için ${minutes} dk içinde hazırlanacak. Hazır: ${target.toLocaleTimeString()}`;
+  document.getElementById('scheduleInfo').textContent=info;
+  vibrate(25);
+  notify('Planlama tamamlandı',info);
+  storage.set('scheduled',JSON.stringify({cafeId,mode,ready:target}));
+}
+
+/* ---------- 2) Sabah Rutini ---------- */
+function quickOrder(){
+  const fav=document.getElementById('favSelect').value;
+  const order={item:fav,time:new Date().toISOString()};
+  storage.set('lastMorning',JSON.stringify(order));
+  notify('Sabah Rutini',`${fav} siparişiniz alındı!`);
+  vibrate(25);
+}
+
+/* ---------- 3) QR Teslimat Kartı ---------- */
+let qrTimer=null;
+function showQR(){
+  const modal=document.getElementById('modal');
+  modal.style.display='flex';
+  const canvas=document.getElementById('qrCanvas');
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,200,200);
+  ctx.fillStyle='#000';
+  // Simple placeholder QR pattern
+  for(let i=0;i<25;i++){
+    for(let j=0;j<25;j++){
+      if(Math.random()<0.3) ctx.fillRect(i*8,j*8,8,8);
+    }
+  }
+  const order=storage.get('scheduled')||'{}';
+  document.getElementById('qrText').textContent=`Sipariş: ${order}`;
+  startQRCountdown();
+}
+function hideModal(){ document.getElementById('modal').style.display='none'; stopQRCountdown(); }
+function startQRCountdown(){
+  const bar=document.querySelector('#qrCountdown div');
+  let percent=100;
+  bar.style.width='100%';
+  clearInterval(qrTimer);
+  qrTimer=setInterval(()=>{ percent-=1; bar.style.width=percent+'%'; if(percent<=0){ hideModal(); } },600);
+}
+function stopQRCountdown(){ clearInterval(qrTimer); }
+function copyQR(){ copyText(document.getElementById('qrText').textContent); }
+function shareQR(){ shareText(document.getElementById('qrText').textContent); }
+
+/* ---------- 4) Sıfır Atık ---------- */
+function addReusable(){
+  let cnt=+storage.get('bottles')||0;
+  cnt+=1;
+  storage.set('bottles',cnt);
+  document.getElementById('bottleCount').textContent=cnt;
+  notify('Sıfır Atık','+1 termos, %5 indirim kazandınız');
+  vibrate(25);
+}
+
+/* ---------- 5) Yoğunluk Barı ---------- */
+function updateDensity(){
+  const hour=document.getElementById('hourSlider').value;
+  const level=Math.round( (Math.sin(hour/24*Math.PI*2)+1)*50 ); // mock 0-100
+  document.getElementById('densityInfo').textContent=`${hour}:00 – Yoğunluk: %${level}`;
+}
+document.getElementById('hourSlider').addEventListener('input',updateDensity);
+function filterFastest(){
+  const mode=document.getElementById('modeSelect').value;
+  const sorted=cafes.slice().sort((a,b)=> (mode==='walk'?a.walk:b.drive)-(mode==='walk'?b.walk:a.drive));
+  const fastest=sorted[0];
+  notify('En Hızlı Kafe',fastest.name);
+  vibrate(25);
+}
+
+/* ---------- Helper APIs ---------- */
+function vibrate(ms){ (window.MACBridge?.vibrate?.(ms)) ?? navigator.vibrate?.(ms); }
+function copyText(txt){ (window.MACBridge?.copyText?.(txt)) ?? navigator.clipboard?.writeText(txt); }
+function shareText(txt){ (window.MACBridge?.shareText?.(txt)) ?? (navigator.share?.({text:txt}) ); }
+function notify(title,msg){ (window.MACBridge?.notify?.(title,msg)) ?? alert(`${title}: ${msg}`); }
+function getLocation(){ return new Promise(res=>{ (window.MACBridge?.getLocation?.())?.then(res) ?? navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude}),()=>res(null)); }); }
+function setTorch(on){ (window.MACBridge?.setTorch?.(on)) ?? console.log('torch',on); }
+
+/* ---------- Back Navigation ---------- */
+window.MACAppBack=function(){
+  const modal=document.getElementById('modal');
+  if(modal.style.display==='flex'){ hideModal(); return true; }
+  return false;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Hestia – Sıcak Terakota Restoran Keşfi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --primary:#c2410c;
+    --bg:#faf5ef;
+    --dark:#291d18;
+    --text:#291d18;
+    --accent:#e68a5a;
+}
+html,body{
+    margin:0;
+    padding:0;
+    font-family:system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    height:100%;
+    overflow:hidden;
+}
+header{
+    height:56px;
+    line-height:56px;
+    background:var(--primary);
+    color:#fff;
+    text-align:center;
+    position:relative;
+    font-weight:600;
+    font-size:1.2rem;
+}
+header .pill{
+    position:absolute;
+    top:4px;
+    right:48px; /* breathing room */
+    background:#fff;
+    color:var(--primary);
+    padding:4px 8px;
+    border-radius:12px;
+    font-size:0.9rem;
+    cursor:pointer;
+}
+nav{
+    display:flex;
+    background:#fff;
+    border-bottom:1px solid #ddd;
+}
+nav button{
+    flex:1;
+    padding:12px;
+    border:none;
+    background:none;
+    font-weight:600;
+    color:var(--dark);
+}
+nav button.active{
+    border-bottom:3px solid var(--primary);
+    color:var(--primary);
+}
+section{
+    display:none;
+    padding:12px;
+    overflow-y:auto;
+    height:calc(100vh - 56px - 44px);
+}
+section.active{display:block;}
+/* Wheel */
+#wheel{
+    width:200px;
+    height:200px;
+    margin:0 auto;
+    border-radius:50%;
+    border:8px solid var(--primary);
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+}
+#wheel div{
+    position:absolute;
+    width:50%;
+    height:50%;
+    top:50%;
+    left:50%;
+    transform-origin:0% 0%;
+    background:var(--primary);
+    color:#fff;
+    text-align:center;
+    line-height:1.2;
+    font-size:0.9rem;
+    padding:4px;
+}
+#spinBtn{
+    display:block;
+    margin:12px auto;
+    padding:8px 16px;
+    background:var(--primary);
+    color:#fff;
+    border:none;
+    border-radius:4px;
+    font-weight:600;
+}
+#modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+#modal .content{
+    background:#fff;
+    padding:16px;
+    border-radius:8px;
+    max-width:90%;
+}
+button.close{
+    background:none;
+    border:none;
+    font-size:1.2rem;
+    position:absolute;
+    top:8px;
+    right:8px;
+    cursor:pointer;
+}
+.item{
+    border:1px solid #ddd;
+    border-radius:6px;
+    padding:8px;
+    margin:8px 0;
+    background:#fff;
+}
+.item.red{
+    border-color:#e00;
+}
+.item .price{
+    color:var(--primary);
+    font-weight:600;
+}
+input,select{
+    width:100%;
+    padding:6px;
+    margin:4px 0 12px;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+footer{
+    height:44px;
+    line-height:44px;
+    background:#fff;
+    border-top:1px solid #ddd;
+    text-align:center;
+    font-size:0.9rem;
+    color:#555;
+}
+</style>
+</head>
+<body>
+<header>
+    Hestia – Sıcak Terakota Restoran Keşfi
+    <div class="pill" onclick="window.MACBridge?.navigateBack?.()">← Kasa</div>
+</header>
+<nav>
+    <button id="tabExplore" class="active">Keşfet</button>
+    <button id="tabCart">Sepet</button>
+    <button id="tabSettings">Ayarlar</button>
+</nav>
+
+<section id="explore" class="active">
+    <h2>Ne Yesem? Karar Çarkı</h2>
+    <div id="wheel"></div>
+    <button id="spinBtn">Çarkı Döndür</button>
+
+    <h3>Filtreler</h3>
+    <label>Ruh Hali</label>
+    <select id="filterMood">
+        <option value="">Hepsi</option>
+        <option value="mutlu">Mutlu</option>
+        <option value="hüzünlü">Hüzünlü</option>
+        <option value="enerjik">Enerjik</option>
+    </select>
+    <label>Bütçe (TL)</label>
+    <select id="filterBudget">
+        <option value="">Hepsi</option>
+        <option value="low">0‑30</option>
+        <option value="mid">30‑60</option>
+        <option value="high">60+</option>
+    </select>
+    <label>Süre (dakika)</label>
+    <select id="filterTime">
+        <option value="">Hepsi</option>
+        <option value="short">0‑30</option>
+        <option value="medium">30‑60</option>
+        <option value="long">60+</option>
+    </select>
+
+    <h2>Menü</h2>
+    <div id="menuList"></div>
+</section>
+
+<section id="cart">
+    <h2>Sepet</h2>
+    <div id="cartList"></div>
+    <div id="macroSummary"></div>
+    <h3>Grup Siparişi</h3>
+    <label>Kişi Sayısı</label>
+    <input type="number" id="groupPeople" min="1" value="1">
+    <label>Kurye Ücreti (TL)</label>
+    <input type="number" id="groupDelivery" min="0" step="0.5" value="0">
+    <label>İndirim Kuponu (TL)</label>
+    <input type="number" id="groupDiscount" min="0" step="0.5" value="0">
+    <button id="calcSplit">Payı Hesapla</button>
+    <div id="splitResult"></div>
+</section>
+
+<section id="settings">
+    <h2>Alerjen & Diyet Kalkanı</h2>
+    <label><input type="checkbox" value="gluten"> Gluten</label><br>
+    <label><input type="checkbox" value="fıstık"> Fıstık</label><br>
+    <label><input type="checkbox" value="süt"> Süt</label><br>
+    <label><input type="checkbox" value="yumurta"> Yumurta</label><br>
+    <button id="saveAllergens">Kaydet</button>
+</section>
+
+<footer>© 2026 Hestia – Sıcak Ev Yemeği</footer>
+
+<div id="modal"><div class="content"><button class="close" onclick="closeModal()">✖</button><div id="modalBody"></div></div></div>
+
+<script>
+/* ---------- MACBridge fallback ---------- */
+(function(){
+    const storage = window.localStorage;
+    window.MACBridge = window.MACBridge || {};
+    window.MACBridge.storageGet = function(appId,key){
+        try{
+            const raw = storage.getItem(appId+':'+key);
+            return raw===null?null:JSON.parse(raw);
+        }catch(e){return null;}
+    };
+    window.MACBridge.storageSet = function(appId,key,value){
+        try{
+            storage.setItem(appId+':'+key,JSON.stringify(value));
+        }catch(e){}
+    };
+    window.MACBridge.vibrate = window.MACBridge.vibrate || function(ms){ if(navigator.vibrate) navigator.vibrate(ms); };
+    window.MACBridge.copyText = window.MACBridge.copyText || function(txt){ navigator.clipboard?.writeText(txt); };
+    window.MACBridge.shareText = window.MACBridge.shareText || function(txt){ if(navigator.share) navigator.share({text:txt}); };
+    window.MACBridge.notify = window.MACBridge.notify || function(msg){ alert(msg); };
+    window.MACBridge.getLocation = window.MACBridge.getLocation || function(cb){ if(navigator.geolocation) navigator.geolocation.getCurrentPosition(p=>cb(p.coords)); };
+    window.MACBridge.setTorch = window.MACBridge.setTorch || function(on){};
+})();
+const APP_ID='hestia';
+
+/* ---------- Data ---------- */
+const dishes = [
+    {id:1,name:'Köz Patlıcan Kebabı',price:45,delivery:5,cal:350,prot:12,carb:45,fat:10,allergens:['gluten'],mood:'mutlu',budget:'mid',time:'short'},
+    {id:2,name:'Fırında Levrek',price:70,delivery:7,cal:420,prot:30,carb:5,fat:22,allergens:['balık'],mood:'enerjik',budget:'high',time:'medium'},
+    {id:3,name:'Sebzeli Güveç',price:30,delivery:4,cal:250,prot:8,carb:35,fat:8,allergens:['süt'],mood:'hüzünlü',budget:'low',time:'short'},
+    {id:4,name:'Kremalı Mantı',price:55,delivery:6,cal:500,prot:20,carb:60,fat:15,allergens:['gluten','süt','yumurta'],mood:'mutlu',budget:'mid',time:'long'},
+    {id:5,name:'Vegan Falafel Wrap',price:40,delivery:5,cal:380,prot:14,carb:45,fat:12,allergens:['susam'],mood:'enerjik',budget:'mid',time:'short'}
+];
+
+/* ---------- State ---------- */
+let cart = MACBridge.storageGet(APP_ID,'cart')||[];
+let allergens = MACBridge.storageGet(APP_ID,'allergens')||[];
+
+/* ---------- UI Helpers ---------- */
+function $(id){return document.getElementById(id);}
+function renderMenu(){
+    const list = $('menuList');
+    list.innerHTML='';
+    const mood = $('filterMood').value;
+    const budget = $('filterBudget').value;
+    const time = $('filterTime').value;
+    const filtered = dishes.filter(d=>{
+        return (!mood||d.mood===mood) &&
+               (!budget||d.budget===budget) &&
+               (!time||d.time===time);
+    });
+    filtered.sort((a,b)=>realCost(a)-realCost(b));
+    filtered.forEach(d=>{
+        const div=document.createElement('div');
+        div.className='item';
+        if(allergens.some(a=>d.allergens.includes(a))) div.classList.add('red');
+        div.innerHTML=`
+            <strong>${d.name}</strong><br>
+            <span class="price">${realCost(d).toFixed(2)} TL</span> (Ürün ${d.price} TL + Kargo ${d.delivery} TL)
+            <br>Kalori: ${d.cal} kcal
+            <br>Alerjen: ${d.allergens.join(', ')||'Yok'}
+            <br><button onclick="addToCart(${d.id})">Sepete Ekle</button>
+        `;
+        list.appendChild(div);
+    });
+}
+function realCost(d){
+    const coupon = Number($('groupDiscount')?.value||0);
+    return d.price + d.delivery - coupon;
+}
+function addToCart(id){
+    const dish = dishes.find(x=>x.id===id);
+    cart.push({id:dish.id,qty:1});
+    saveCart();
+    MACBridge.vibrate(25);
+    MACBridge.notify(`${dish.name} sepete eklendi`);
+    renderCart();
+}
+function saveCart(){
+    MACBridge.storageSet(APP_ID,'cart',cart);
+}
+function renderCart(){
+    const list=$('cartList');
+    list.innerHTML='';
+    if(cart.length===0){list.innerHTML='<p>Sepetiniz boş.</p>';return;}
+    const summary={cal:0,prot:0,carb:0,fat:0,total:0};
+    cart.forEach((c,i)=>{
+        const dish=dishes.find(d=>d.id===c.id);
+        const div=document.createElement('div');
+        div.className='item';
+        div.innerHTML=`
+            <strong>${dish.name}</strong> x ${c.qty}
+            <br><span class="price">${(realCost(dish)*c.qty).toFixed(2)} TL</span>
+            <br><button onclick="removeFromCart(${i})">Sil</button>
+        `;
+        list.appendChild(div);
+        summary.cal+=dish.cal*c.qty;
+        summary.prot+=dish.prot*c.qty;
+        summary.carb+=dish.carb*c.qty;
+        summary.fat+=dish.fat*c.qty;
+        summary.total+=realCost(dish)*c.qty;
+    });
+    const macro=$('macroSummary');
+    macro.innerHTML=`
+        <strong>Makro Özeti</strong><br>
+        Kalori: ${summary.cal} kcal |
+        Protein: ${summary.prot} g |
+        Karbonhidrat: ${summary.carb} g |
+        Yağ: ${summary.fat} g |
+        Toplam: ${summary.total.toFixed(2)} TL
+    `;
+}
+function removeFromCart(idx){
+    cart.splice(idx,1);
+    saveCart();
+    renderCart();
+}
+function initWheel(){
+    const wheel=$('wheel');
+    const sections=5;
+    const colors=[var(--primary),var(--accent),var(--primary),var(--accent),var(--primary)];
+    const labels=['Patlıcan','Levrek','Sebze','Mantı','Falafel'];
+    for(let i=0;i<sections;i++){
+        const div=document.createElement('div');
+        const angle=i*72;
+        div.style.transform=`rotate(${angle}deg) translate(-50%,-100%)`;
+        div.style.background=colors[i%colors.length];
+        div.textContent=labels[i];
+        wheel.appendChild(div);
+    }
+}
+let spinning=false;
+function spinWheel(){
+    if(spinning) return;
+    spinning=true;
+    const wheel=$('wheel');
+    const spinDeg=Math.random()*360+1080; // at least 3 rotations
+    wheel.style.transition='transform 3s cubic-bezier(0.33,1,0.68,1)';
+    wheel.style.transform=`rotate(${spinDeg}deg)`;
+    setTimeout(()=>{
+        wheel.style.transition='none';
+        const finalDeg=spinDeg%360;
+        const index=Math.floor(((360-finalDeg)+36)%360/72)%5;
+        const chosen=dishes[index];
+        showModal(`Önerimiz: <strong>${chosen.name}</strong><br>Net Maliyet: ${realCost(chosen).toFixed(2)} TL`);
+        MACBridge.vibrate(50);
+        spinning=false;
+    },3000);
+}
+function showModal(html){
+    $('modalBody').innerHTML=html;
+    $('modal').style.display='flex';
+}
+function closeModal(){
+    $('modal').style.display='none';
+}
+function saveAllergens(){
+    const checks=document.querySelectorAll('#settings input[type=checkbox]');
+    allergens=[];
+    checks.forEach(ch=>{if(ch.checked) allergens.push(ch.value);});
+    MACBridge.storageSet(APP_ID,'allergens',allergens);
+    renderMenu();
+    MACBridge.notify('Alerjen tercihleri kaydedildi');
+}
+function calcSplit(){
+    const people=Number($('groupPeople').value)||1;
+    const delivery=Number($('groupDelivery').value)||0;
+    const discount=Number($('groupDiscount').value)||0;
+    const total=cart.reduce((sum,c)=>sum+realCost(dishes.find(d=>d.id===c.id))*c.qty,0);
+    const net=total+delivery-discount;
+    const per=Math.max(0,net/people).toFixed(2);
+    $('splitResult').innerHTML=`Her kişi: ${per} TL (Toplam ${net.toFixed(2)} TL)`;
+}
+function initTabs(){
+    const tabs=document.querySelectorAll('nav button');
+    tabs.forEach(btn=>{
+        btn.addEventListener('click',()=>{
+            tabs.forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+            $(btn.id.replace('tab','')).classList.add('active');
+        });
+    });
+}
+function loadState(){
+    // restore allergen checkboxes
+    const checks=document.querySelectorAll('#settings input[type=checkbox]');
+    checks.forEach(ch=>{ch.checked=allergens.includes(ch.value);});
+}
+function MACAppBack(){
+    if($('modal').style.display==='flex'){
+        closeModal();
+        return true;
+    }
+    return false;
+}
+
+/* ---------- Init ---------- */
+initWheel();
+renderMenu();
+renderCart();
+initTabs();
+loadState();
+$('spinBtn').addEventListener('click',spinWheel);
+$('saveAllergens').addEventListener('click',saveAllergens);
+$('calcSplit').addEventListener('click',calcSplit);
+</script>
+</body>
+</html>

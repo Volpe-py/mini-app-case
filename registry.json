@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-27T23:33:56Z",
+  "updated_at": "2026-12-27T23:36:48Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -158,6 +158,122 @@
       "sha256": "65ec93582c05d046cfaab54fd9dc575ea500f1a4e6c2e99717bcaac6b4a59219",
       "size_bytes": 5477,
       "updated_at": "2026-12-27T23:33:56Z"
+    },
+    {
+      "id": "heimdall",
+      "number": 5,
+      "name": "Heimdall",
+      "mythological_meaning": "İskandinav mitolojisinde her şeyi gören ve duyan gök köprüsü nöbetçisi",
+      "category": "Güvenlik",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Hareket algılamalı nöbetçi kamera, ses desibel tetikleyicisi, ivmeölçer tuzağı ve caydırıcı siren.",
+      "description": "Eski veya mevcut telefonu hareket, ses ve ivmeölçer sensörleriyle akıllı dış çevre güvenlik nöbetçisine dönüştüren komuta paneli.",
+      "features": [
+        "Kamera Hareket Algılama Bölgesi (Motion Zone): Seçili alandaki piksel değişimini izleyip anlık fotoğraf/olay kaydetme",
+        "Ses Desibel Eşiği Tetikleyicisi (Web Audio mikrofon seviye grafiği + eşik aşımında alarm)",
+        "Caydırıcı Web Audio Siren & Sahte Evde Varlık Işık/Ses Simülasyonu",
+        "Kapı/Çekmece İvmeölçer Hareket Tuzağı (DeviceMotion + manuel test tetiği)",
+        "Olay Zaman Çizelgesi & OLED Pil Koruma (Karartmalı Nöbet) Modu"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Koyu antrasit (#0d1015) güvenlik komuta paneli, yeşil/kehribar/kırmızı LED durum ışıkları, teknik monospaced olay günlüğü.",
+      "permissions": [
+        "camera",
+        "audio",
+        "notifications"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 4L27 9V16#34d39927 22.5 22 27 16 29#34d39910 27 5 22.5 5 16V9L16 4Z' stroke='#34d399' stroke-width='2'/><circle cx='16' cy='16' r='3.5' fill='#eef2f8'/></svg>",
+      "package_path": "dist/packages/heimdall.macpkg",
+      "sha256": "c245840110befcc4b4415c6bde3958cd75693d1e07a0b0e5412188fb34e496c6",
+      "size_bytes": 5661,
+      "updated_at": "2026-12-27T23:36:48Z"
+    },
+    {
+      "id": "demeter",
+      "number": 6,
+      "name": "Demeter",
+      "mythological_meaning": "Yunan mitolojisinde bereket, tarım ve hasat tanrıçası",
+      "category": "Alışveriş",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Market sepeti, kg/lt birim fiyat dedektifi, tarife göre sepet doldurucu ve bütçe tavan kilidi.",
+      "description": "Organik pazar estetiğinde market alışverişi planlama, gizli gramaj oyunlarını yakalayan birim fiyat analizörü ve ev stoğu takipçisi.",
+      "features": [
+        "Birim Fiyat (kg/lt) Dedektifi: Farklı gramajlı 2+ ürünü anında kg/lt fiyatına çevirip en kârlısını vurgulama",
+        "Tarife Göre Akıllı Sepet: Kişi sayısına göre ölçeklenen hazır yemek tariflerinden tek tıkla sepet doldurma",
+        "Akıllı İkame Tercih Kuralları (En ucuz muadil / Aynı marka farklı gramaj / İptal et)",
+        "Tazelik & Ev Stoğu Ömür Hatırlatıcısı (süt, yumurta, sebze tüketim geri sayımı)",
+        "Bütçe Tavan Kilidi: TL limiti aşıldığında lüks kalemleri işaretleyip alternatif önerme"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Doğal krem (#f7f4ec), zeytin yeşili (#3f6212) ve taze yaprak kartları, ferah manav/pazar tipografisi.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 27V7M16 12#65a30d12 12 9 9 9 6#65a30d12 6 15 8 16 12ZM16 17#65a30d20 17 23 14 23 11#65a30d20 11 17 13 16 17Z' stroke='#65a30d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/demeter.macpkg",
+      "sha256": "3bfa80623bf86b084134faded9c246984146de2ec75ee90142ecbaf8e5507efd",
+      "size_bytes": 4774,
+      "updated_at": "2026-12-27T23:36:48Z"
+    },
+    {
+      "id": "hestia",
+      "number": 7,
+      "name": "Hestia",
+      "mythological_meaning": "Yunan mitolojisinde ocak, yuva ve sıcak ev yemeği tanrıçası",
+      "category": "Yemek",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Yemek siparişi, 'Ne Yesem?' karar çarkı, alerjen kalkanı, grup hesap bölücü ve makro şeffaflığı.",
+      "description": "Sıcak toprak/terakota tonlarında restoran keşfi, alerjen kalkanı, grup siparişi bölücüsü ve net gerçek maliyet karşılaştırıcısı.",
+      "features": [
+        "'Ne Yesem?' Karar Çarkı & Ruh Hali/Bütçe/Süre Filtresi (3 saniyede net öneri)",
+        "Alerjen & Diyet Kalkanı: Seçili alerjenleri (gluten, fıstık, süt vb.) tüm menüde kırmızı uyarıyla işaretleme",
+        "Grup Siparişi & Otomatik Hesap + Kurye/İndirim Payı Bölücü",
+        "Sepet Canlı Kalori & Protein/Karbonhidrat/Yağ Makro Özeti",
+        "Gerçek Maliyet Sıralayıcı (ürün + getirme ücreti - kupon sonrası net tutar)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Sıcak terakota (#c2410c), kırık krem (#faf5ef) ve koyu kahve (#291d18) iştah açıcı sade menü hiyerarşisi.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 5#ea580c12 10 10 13 10 17#ea580c10 20.8 12.7 24 16 24#ea580c19.3 24 22 20.8 22 17#ea580c22 13 19.5 9.5 16 5Z' stroke='#ea580c' stroke-width='2'/><path d='M9 27H23' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/hestia.macpkg",
+      "sha256": "45eb5fef57e2172a7fc7405e65475efa48adadf180f5ca1d3c1eaf92bbb6b98e",
+      "size_bytes": 5665,
+      "updated_at": "2026-12-27T23:36:48Z"
+    },
+    {
+      "id": "atalanta",
+      "number": 8,
+      "name": "Atalanta",
+      "mythological_meaning": "Yunan mitolojisinin en hızlı koşucusu — beklemeden al-git ruhu",
+      "category": "Yemek",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Sıra beklemeden ön sipariş, tam vaktinde pişirme sayacı, sabah rutini ve sıfır atık termos indirimi.",
+      "description": "Kafelerden ve restoranlardan yürüyüş mesafene göre tam vaktinde hazır ön sipariş, yüksek parlaklık QR teslimat kartı ve sabah rutini.",
+      "features": [
+        "Yürüyüş/Sürüş Süresine Göre 'Tam Vaktinde Pişir' Zamanlama Planlayıcısı",
+        "Tek Dokunuşlu Sabah Rutini (Favori kahve/sandviç anında tekrar sipariş)",
+        "Canlı Hazırlık Aşaması & Yüksek Kontrastlı QR Teslimat Kartı",
+        "Kendi Termosunla Gel (Sıfır Atık İndirimi + kurtarılan plastik bardak sayacı)",
+        "Saatlik Yoğunluk Tahmin Barı ve En Hızlı Kafe Filtresi"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Dinamik sarı (#eab308) ve mat siyah (#111214) minimal hız şeritleri, büyük teslimat geri sayımı.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 22L15 8L19 15H25L17 26L14 19H7Z' stroke='#eab308' stroke-width='2' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/atalanta.macpkg",
+      "sha256": "f3524514bfabdf58ce138c41def56d7d069dd448bfb010d19ccb610056470892",
+      "size_bytes": 4533,
+      "updated_at": "2026-12-27T23:36:48Z"
     }
   ]
 }

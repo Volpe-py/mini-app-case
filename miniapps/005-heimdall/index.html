@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Heimdall – Güvenlik Komuta Paneli</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --bg:#0d1015;
+    --txt:#e0e0e0;
+    --accent:#00ff7f;
+    --warn:#ffbf00;
+    --danger:#ff4c4c;
+    --font-mono:monospace;
+}
+html,body{
+    margin:0;
+    padding:0;
+    height:100%;
+    background:var(--bg);
+    color:var(--txt);
+    font-family:Arial,Helvetica,sans-serif;
+    overflow:hidden;
+}
+#app{
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    padding:8px 8px 0 8px;
+    box-sizing:border-box;
+}
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:48px;
+    padding-right:48px; /* breathing room */
+}
+header h1{
+    margin:0;
+    font-size:1.2rem;
+    font-weight:normal;
+}
+nav{
+    display:flex;
+    gap:8px;
+}
+nav button{
+    flex:1;
+    padding:6px;
+    background:rgba(255,255,255,0.1);
+    border:none;
+    color:var(--txt);
+    font-size:0.9rem;
+    cursor:pointer;
+}
+nav button.active{
+    background:var(--accent);
+}
+section{
+    flex:1;
+    overflow:auto;
+    display:none;
+}
+section.active{
+    display:block;
+}
+canvas{
+    width:100%;
+    max-height:200px;
+    background:#000;
+}
+#log{
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    white-space:pre-wrap;
+    background:#111;
+    padding:4px;
+    margin-top:4px;
+    max-height:120px;
+    overflow:auto;
+}
+.status{
+    display:flex;
+    gap:4px;
+    margin-top:4px;
+}
+.status span{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#555;
+}
+.status .green{background:var(--accent);}
+.status .amber{background:var(--warn);}
+.status .red{background:var(--danger);}
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:10;
+}
+.modal .content{
+    background:#222;
+    padding:12px;
+    border-radius:4px;
+    max-width:90%;
+    max-height:80%;
+    overflow:auto;
+}
+button{
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div id="app">
+    <header>
+        <h1>Heimdall</h1>
+        <div id="host-pill"></div>
+    </header>
+    <nav>
+        <button data-tab="motion">Kamera</button>
+        <button data-tab="audio">Ses</button>
+        <button data-tab="siren">Siren</button>
+        <button data-tab="accel">İvmeölçer</button>
+        <button data-tab="timeline">Zaman Çizelgesi</button>
+    </nav>
+
+    <!-- Kamera Hareket Algılama -->
+    <section id="motion">
+        <video id="camVideo" autoplay playsinline muted style="width:100%;max-height:200px;background:#000;"></video>
+        <canvas id="camCanvas"></canvas>
+        <label>İzleme Bölgesi (px): 
+            <input type="number" id="zoneX" placeholder="X" style="width:40px;">
+            <input type="number" id="zoneY" placeholder="Y" style="width:40px;">
+            <input type="number" id="zoneW" placeholder="W" style="width:40px;">
+            <input type="number" id="zoneH" placeholder="H" style="width:40px;">
+        </label>
+        <button id="startMotion">Algılamayı Başlat</button>
+        <div class="status"><span id="motionLed" class="red"></span>Durum</div>
+    </section>
+
+    <!-- Ses Desibel Eşiği -->
+    <section id="audio">
+        <canvas id="audioCanvas"></canvas>
+        <label>Eşik (dB): <input type="range" id="audioThresh" min="30" max="100" value="70"></label>
+        <button id="startAudio">Mikrofona Başla</button>
+        <div class="status"><span id="audioLed" class="red"></span>Durum</div>
+    </section>
+
+    <!-- Siren & Sahte Evde Varlık -->
+    <section id="siren">
+        <button id="playSiren">Siren Çal</button>
+        <button id="stopSiren">Siren Durdur</button>
+        <button id="toggleFake">Sahte Varlık Simülasyonu</button>
+        <div class="status"><span id="sirenLed" class="red"></span>Durum</div>
+    </section>
+
+    <!-- İvmeölçer Hareket Tuzağı -->
+    <section id="accel">
+        <button id="startAccel">İvmeölçeri Dinle</button>
+        <button id="testAccel">Manuel Test</button>
+        <div class="status"><span id="accelLed" class="red"></span>Durum</div>
+    </section>
+
+    <!-- Zaman Çizelgesi & OLED Pil Koruma -->
+    <section id="timeline">
+        <div id="log"></div>
+        <button id="clearLog">Temizle</button>
+        <div class="status"><span id="batteryLed" class="green"></span>Batarya</div>
+    </section>
+</div>
+
+<script>
+/* ---------- Persistence Helper ---------- */
+const APP_ID = 'heimdall';
+const storage = {
+    get(k){
+        if(window.MACBridge?.storageGet){
+            return window.MACBridge.storageGet(APP_ID,k);
+        }
+        return JSON.parse(localStorage.getItem(APP_ID+'_'+k));
+    },
+    set(k,v){
+        if(window.MACBridge?.storageSet){
+            window.MACBridge.storageSet(APP_ID,k,v);
+        }else{
+            localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));
+        }
+    }
+};
+
+/* ---------- UI Navigation ---------- */
+const tabs = document.querySelectorAll('nav button');
+const sections = document.querySelectorAll('section');
+let currentTab = null;
+tabs.forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+function switchTab(name){
+    tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+    sections.forEach(s=>s.classList.toggle('active',s.id===name));
+    currentTab=name;
+}
+switchTab('motion');
+
+/* ---------- Log Helper ---------- */
+function addLog(msg){
+    const log=document.getElementById('log');
+    const ts=new Date().toLocaleTimeString();
+    log.textContent+=`[${ts}] ${msg}\n`;
+    log.scrollTop=log.scrollHeight;
+    const logs=storage.get('log')||[];
+    logs.push({t:Date.now(),msg});
+    storage.set('log',logs);
+}
+
+/* ---------- Camera Motion Detection ---------- */
+let camStream=null, camCtx=null, prevImg=null;
+document.getElementById('startMotion').onclick=async()=>{
+    const video=document.getElementById('camVideo');
+    const canvas=document.getElementById('camCanvas');
+    const led=document.getElementById('motionLed');
+    if(!camStream){
+        try{
+            camStream=await navigator.mediaDevices.getUserMedia({video:true});
+            video.srcObject=camStream;
+            await video.play();
+            camCtx=canvas.getContext('2d');
+            led.className='green';
+            addLog('Kamera başlatıldı');
+        }catch(e){
+            led.className='red';
+            addLog('Kamera hatası: '+e);
+            return;
+        }
+    }
+    const zone={x:+document.getElementById('zoneX').value||0,
+                y:+document.getElementById('zoneY').value||0,
+                w:+document.getElementById('zoneW').value||100,
+                h:+document.getElementById('zoneH').value||100};
+    const capture=()=>{ // called ~2fps
+        camCtx.drawImage(video,0,0,canvas.width,canvas.height);
+        const img=camCtx.getImageData(zone.x,zone.y,zone.w,zone.h);
+        if(prevImg){
+            let diff=0;
+            for(let i=0;i<img.data.length;i+=4){
+                diff+=Math.abs(img.data[i]-prevImg.data[i]);
+                diff+=Math.abs(img.data[i+1]-prevImg.data[i+1]);
+                diff+=Math.abs(img.data[i+2]-prevImg.data[i+2]);
+            }
+            const change=diff/(zone.w*zone.h);
+            if(change>30){
+                led.className='red';
+                addLog('Hareket algılandı, fotoğraf kaydedildi');
+                // fotoğrafı dataURL olarak loga ekle
+                const snap=canvas.toDataURL('image/jpeg',0.6);
+                addLog('Fotoğraf: '+snap);
+                window.MACBridge?.notify?.('Hareket tespit edildi');
+                if(window.MACBridge?.vibrate) window.MACBridge.vibrate(25);
+                led.className='green';
+            }
+        }
+        prevImg=img;
+    };
+    if(window.motionInterval) clearInterval(window.motionInterval);
+    window.motionInterval=setInterval(capture,500);
+};
+
+/* ---------- Audio Level & Threshold ---------- */
+let audioCtx=null, analyser=null, audioData=null, audioAnim=null;
+document.getElementById('startAudio').onclick=async()=>{
+    const led=document.getElementById('audioLed');
+    const canvas=document.getElementById('audioCanvas');
+    const ctx=canvas.getContext('2d');
+    const thresh=document.getElementById('audioThresh');
+    if(!audioCtx){
+        try{
+            const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+            audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+            const source=audioCtx.createMediaStreamSource(stream);
+            analyser=audioCtx.createAnalyser();
+            analyser.fftSize=256;
+            source.connect(analyser);
+            audioData=new Uint8Array(analyser.frequencyBinCount);
+            led.className='green';
+            addLog('Mikrofon başlatıldı');
+        }catch(e){
+            led.className='red';
+            addLog('Mikrofon hatası: '+e);
+            return;
+        }
+    }
+    const draw=()=>{
+        analyser.getByteFrequencyData(audioData);
+        const max=Math.max(...audioData);
+        const db=20*Math.log10(max/255);
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle='lime';
+        ctx.fillRect(0,canvas.height-(db+100),canvas.width,db+100);
+        if(db>thresh.value){
+            led.className='red';
+            addLog('Ses eşiği aşıldı: '+db.toFixed(1)+' dB');
+            window.MACBridge?.notify?.('Ses alarmı');
+            if(window.MACBridge?.vibrate) window.MACBridge.vibrate(25);
+            led.className='green';
+        }
+        audioAnim=requestAnimationFrame(draw);
+    };
+    if(audioAnim) cancelAnimationFrame(audioAnim);
+    audioAnim=requestAnimationFrame(draw);
+};
+
+/* ---------- Siren & Fake Presence ---------- */
+let sirenOsc=null, fakeInterval=null;
+document.getElementById('playSiren').onclick=()=>{
+    if(sirenOsc) return;
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    sirenOsc=ctx.createOscillator();
+    sirenOsc.type='sawtooth';
+    sirenOsc.frequency.setValueAtTime(440,ctx.currentTime);
+    sirenOsc.connect(ctx.destination);
+    sirenOsc.start();
+    document.getElementById('sirenLed').className='red';
+    addLog('Siren çalıyor');
+};
+document.getElementById('stopSiren').onclick=()=>{
+    if(sirenOsc){
+        sirenOsc.stop();
+        sirenOsc.disconnect();
+        sirenOsc=null;
+        document.getElementById('sirenLed').className='green';
+        addLog('Siren durduruldu');
+    }
+};
+document.getElementById('toggleFake').onclick=()=>{
+    if(fakeInterval){
+        clearInterval(fakeInterval);
+        fakeInterval=null;
+        document.getElementById('sirenLed').className='green';
+        addLog('Sahte varlık simülasyonu kapandı');
+    }else{
+        fakeInterval=setInterval(()=>{
+            const colors=['green','amber','red'];
+            const c=colors[Math.floor(Math.random()*colors.length)];
+            document.getElementById('sirenLed').className=c;
+            addLog('Sahte ışık: '+c);
+        },800);
+        addLog('Sahte varlık simülasyonu başladı');
+    }
+};
+
+/* ---------- Accelerometer Trap ---------- */
+let accelListener=null;
+document.getElementById('startAccel').onclick=()=>{
+    const led=document.getElementById('accelLed');
+    if(typeof DeviceMotionEvent==='undefined'){
+        led.className='red';
+        addLog('İvmeölçer desteklenmiyor');
+        return;
+    }
+    if(accelListener){
+        window.removeEventListener('devicemotion',accelListener);
+        accelListener=null;
+        led.className='green';
+        addLog('İvmeölçer dinleme durduruldu');
+        return;
+    }
+    accelListener=e=>{
+        const a=Math.sqrt(e.acceleration.x**2+e.acceleration.y**2+e.acceleration.z**2);
+        if(a>15){
+            led.className='red';
+            addLog('İvme tetikleme: '+a.toFixed(1));
+            window.MACBridge?.notify?.('İvme alarmı');
+            if(window.MACBridge?.vibrate) window.MACBridge.vibrate(25);
+            led.className='green';
+        }
+    };
+    window.addEventListener('devicemotion',accelListener);
+    led.className='green';
+    addLog('İvmeölçer dinleniyor');
+};
+document.getElementById('testAccel').onclick=()=>{
+    const led=document.getElementById('accelLed');
+    led.className='red';
+    addLog('Manuel ivme test tetiklendi');
+    window.MACBridge?.notify?.('Manuel ivme alarmı');
+    if(window.MACBridge?.vibrate) window.MACBridge.vibrate(25);
+    led.className='green';
+};
+
+/* ---------- Battery & OLED Protection ---------- */
+if('getBattery' in navigator){
+    navigator.getBattery().then(b=>{
+        const led=document.getElementById('batteryLed');
+        function update(){
+            const level=b.level;
+            if(level<0.2){
+                document.body.style.filter='brightness(0.5)';
+                led.className='red';
+                addLog('Düşük batarya: '+Math.round(level*100)+'% – OLED koruma aktif');
+            }else if(level<0.5){
+                document.body.style.filter='brightness(0.8)';
+                led.className='amber';
+                addLog('Orta batarya: '+Math.round(level*100)+'%');
+            }else{
+                document.body.style.filter='brightness(1)';
+                led.className='green';
+                addLog('Yüksek batarya: '+Math.round(level*100)+'%');
+            }
+        }
+        b.addEventListener('levelchange',update);
+        update();
+    });
+}
+
+/* ---------- Timeline Log Load ---------- */
+(function loadLog(){
+    const saved=storage.get('log')||[];
+    saved.forEach(e=>addLog(e.msg));
+})();
+
+/* ---------- Clear Log ---------- */
+document.getElementById('clearLog').onclick(()=>{
+    document.getElementById('log').textContent='';
+    storage.set('log',[]);
+    addLog('Log temizlendi');
+});
+
+/* ---------- MACAppBack Implementation ---------- */
+let modalStack=[];
+window.MACAppBack=function(){
+    if(modalStack.length){
+        const m=modalStack.pop();
+        document.body.removeChild(m);
+        return true;
+    }
+    return false;
+};
+
+/* ---------- Fallbacks for MACBridge APIs ---------- */
+window.MACBridge=window.MACBridge||{
+    vibrate: (ms)=>navigator.vibrate?.(ms),
+    notify: (msg)=>alert(msg),
+    copyText: (txt)=>navigator.clipboard?.writeText(txt),
+    shareText: (txt)=>navigator.share?.({text:txt}),
+    getLocation: ()=>new Promise((res,rej)=>navigator.geolocation?.getCurrentPosition(res,rej)),
+    setTorch: (on)=>{/* no torch on web */},
+    storageGet: (app,key)=>JSON.parse(localStorage.getItem(app+'_'+key)),
+    storageSet: (app,key,val)=>localStorage.setItem(app+'_'+key,JSON.stringify(val))
+};
+
+/* ---------- Host Pill Placeholder (breathing room) ---------- */
+document.getElementById('host-pill').innerHTML='← Kasa';
+</script>
+</body>
+</html>

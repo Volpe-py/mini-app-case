@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 5,
+  "completed_count": 9,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -49,7 +49,43 @@
       "sha256": "65ec93582c05d046",
       "size_bytes": 5477,
       "updated_at": "2026-12-27T23:33:56Z"
+    },
+    "heimdall": {
+      "number": 5,
+      "name": "Heimdall",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "c245840110befcc4",
+      "size_bytes": 5661,
+      "updated_at": "2026-12-27T23:36:48Z"
+    },
+    "demeter": {
+      "number": 6,
+      "name": "Demeter",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "3bfa80623bf86b08",
+      "size_bytes": 4774,
+      "updated_at": "2026-12-27T23:36:48Z"
+    },
+    "hestia": {
+      "number": 7,
+      "name": "Hestia",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "45eb5fef57e2172a",
+      "size_bytes": 5665,
+      "updated_at": "2026-12-27T23:36:48Z"
+    },
+    "atalanta": {
+      "number": 8,
+      "name": "Atalanta",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "f3524514bfabdf58",
+      "size_bytes": 4533,
+      "updated_at": "2026-12-27T23:36:48Z"
     }
   },
-  "updated_at": "2026-12-27T23:33:56Z"
+  "updated_at": "2026-12-27T23:36:48Z"
 }

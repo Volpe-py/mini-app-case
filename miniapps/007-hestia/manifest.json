@@ -1,0 +1,25 @@
+{
+  "id": "hestia",
+  "number": 7,
+  "name": "Hestia",
+  "mythological_meaning": "Yunan mitolojisinde ocak, yuva ve sıcak ev yemeği tanrıçası",
+  "category": "Yemek",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Yemek siparişi, 'Ne Yesem?' karar çarkı, alerjen kalkanı, grup hesap bölücü ve makro şeffaflığı.",
+  "description": "Sıcak toprak/terakota tonlarında restoran keşfi, alerjen kalkanı, grup siparişi bölücüsü ve net gerçek maliyet karşılaştırıcısı.",
+  "features": [
+    "'Ne Yesem?' Karar Çarkı & Ruh Hali/Bütçe/Süre Filtresi (3 saniyede net öneri)",
+    "Alerjen & Diyet Kalkanı: Seçili alerjenleri (gluten, fıstık, süt vb.) tüm menüde kırmızı uyarıyla işaretleme",
+    "Grup Siparişi & Otomatik Hesap + Kurye/İndirim Payı Bölücü",
+    "Sepet Canlı Kalori & Protein/Karbonhidrat/Yağ Makro Özeti",
+    "Gerçek Maliyet Sıralayıcı (ürün + getirme ücreti - kupon sonrası net tutar)"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Sıcak terakota (#c2410c), kırık krem (#faf5ef) ve koyu kahve (#291d18) iştah açıcı sade menü hiyerarşisi.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 5#ea580c12 10 10 13 10 17#ea580c10 20.8 12.7 24 16 24#ea580c19.3 24 22 20.8 22 17#ea580c22 13 19.5 9.5 16 5Z' stroke='#ea580c' stroke-width='2'/><path d='M9 27H23' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>"
+}
