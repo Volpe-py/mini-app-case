@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 13,
+  "completed_count": 14,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -121,7 +121,16 @@
       "sha256": "35b7b6eaca64ba39",
       "size_bytes": 4876,
       "updated_at": "2026-12-27T23:39:49Z"
+    },
+    "nike": {
+      "number": 21,
+      "name": "Nike",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "c4f75fc23f2f96cf",
+      "size_bytes": 4677,
+      "updated_at": "2026-12-27T23:40:08Z"
     }
   },
-  "updated_at": "2026-12-27T23:39:49Z"
+  "updated_at": "2026-12-27T23:40:08Z"
 }

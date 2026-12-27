@@ -1,0 +1,25 @@
+{
+  "id": "nike",
+  "number": 21,
+  "name": "Nike",
+  "mythological_meaning": "Yunan mitolojisinde zaferin kanatlı tanrıçası",
+  "category": "Spor",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Fantezi spor kadro kurucu, xPts form analizörü, kaptanlık risk simülatörü ve mini arkadaş ligi.",
+  "description": "Stadyum skorbordu estetiğinde bütçeli fantezi kadro yönetimi, beklenen puan (xPts) ve kaptanlık risk simülasyonu.",
+  "features": [
+    "Bütçeli Fantezi Kadro Kurucu (Futbol / Basketbol / E-Spor branş şablonları)",
+    "Oyuncu Form & xPts (Beklenen Puan) Analizörü",
+    "Kaptanlık Risk Simülatörü (Güvenli Kaptan vs. Sürpriz Differential puan etkisi)",
+    "Bütçe Optimizasyon Yardımcısı (en yüksek puan/milyon verimli yedek önerileri)",
+    "Mini Arkadaş Ligi & Haftalık Maç Simülasyon Tablosu"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Gece stadyumu koyu zemin (#090d12), çim yeşili (#22c55e) ve skorbord kehribarı (#f59e0b) istatistik barları.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 24L13 8L18 17L25 10L21 24H7Z' stroke='#22c55e' stroke-width='2' stroke-linejoin='round'/></svg>"
+}

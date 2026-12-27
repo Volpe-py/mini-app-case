@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Nike Mini‑App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --bg:#090d12;
+    --green:#22c55e;
+    --orange:#f59e0b;
+    --text:#e5e7eb;
+    --card:#1e293b;
+    --radius:8px;
+    --gap:12px;
+    --font:"Arial",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font);}
+body{
+    background:var(--bg);
+    color:var(--text);
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+header{
+    position:relative;
+    padding:16px;
+    text-align:center;
+    font-size:1.4rem;
+    font-weight:bold;
+}
+header .pill{
+    position:absolute;
+    top:16px;
+    right:48px;
+    background:var(--orange);
+    color:#000;
+    padding:4px 8px;
+    border-radius:var(--radius);
+    font-size:0.9rem;
+}
+nav{
+    display:flex;
+    justify-content:space-around;
+    background:var(--card);
+    padding:var(--gap);
+}
+nav button{
+    flex:1;
+    margin:0 var(--gap);
+    padding:8px;
+    background:var(--green);
+    border:none;
+    border-radius:var(--radius);
+    color:#000;
+    font-weight:bold;
+}
+nav button.active{background:var(--orange);}
+main{
+    flex:1;
+    overflow:auto;
+    padding:var(--gap);
+}
+section{display:none;}
+section.active{display:block;}
+.card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:var(--gap);
+    margin-bottom:var(--gap);
+}
+input,select,button{
+    width:100%;
+    padding:8px;
+    margin-top:var(--gap);
+    border:none;
+    border-radius:var(--radius);
+}
+button{background:var(--green);color:#000;font-weight:bold;}
+button:hover{background:var(--orange);}
+.bar{
+    height:8px;
+    border-radius:var(--radius);
+    background:var(--orange);
+    margin-top:4px;
+}
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    visibility:hidden;
+}
+.modal.active{visibility:visible;}
+.modal .content{
+    background:var(--card);
+    padding:var(--gap);
+    border-radius:var(--radius);
+    width:90%;
+    max-width:400px;
+}
+.close{
+    text-align:right;
+    cursor:pointer;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+<header>
+    Nike (Spor)
+    <div class="pill">← Kasa</div>
+</header>
+<nav>
+    <button data-tab="builder" class="active">Kadroyu Kur</button>
+    <button data-tab="analyzer">Form & xPts</button>
+    <button data-tab="captain">Kaptan Risk</button>
+    <button data-tab="optimizer">Bütçe Opt.</button>
+    <button data-tab="league">Lig & Sim</button>
+</nav>
+<main>
+    <!-- 1) Bütçeli Fantezi Kadro Kurucu -->
+    <section id="builder" class="active">
+        <div class="card">
+            <h3>Branş Seç</h3>
+            <select id="sportSelect">
+                <option value="football">Futbol</option>
+                <option value="basketball">Basketbol</option>
+                <option value="esport">E‑Spor</option>
+            </select>
+        </div>
+        <div class="card">
+            <h3>Oyuncu Ekle</h3>
+            <input type="text" id="playerName" placeholder="Oyuncu adı">
+            <input type="number" id="playerCost" placeholder="Maliyet (M$)">
+            <input type="number" id="playerPts" placeholder="Beklenen Puan (xPts)">
+            <button id="addPlayerBtn">Ekle</button>
+        </div>
+        <div class="card">
+            <h3>Kadro</h3>
+            <ul id="teamList"></ul>
+            <p>Toplam Bütçe: <span id="totalCost">0</span> M$ / <span id="budgetLimit">100</span> M$</p>
+        </div>
+    </section>
+
+    <!-- 2) Oyuncu Form & xPts Analizörü -->
+    <section id="analyzer">
+        <div class="card">
+            <h3>Oyuncu Analizi</h3>
+            <input type="text" id="searchPlayer" placeholder="Oyuncu ara">
+            <ul id="analysisList"></ul>
+        </div>
+    </section>
+
+    <!-- 3) Kaptanlık Risk Simülatörü -->
+    <section id="captain">
+        <div class="card">
+            <h3>Kaptan Seç</h3>
+            <select id="captainSelect"></select>
+            <label><input type="checkbox" id="safeCaptain"> Güvenli Kaptan</label>
+            <button id="simulateCaptainBtn">Simülasyon</button>
+            <p id="captainResult"></p>
+        </div>
+    </section>
+
+    <!-- 4) Bütçe Optimizasyon Yardımcısı -->
+    <section id="optimizer">
+        <div class="card">
+            <h3>Yedek Önerileri</h3>
+            <button id="suggestBtn">Önerileri Göster</button>
+            <ul id="suggestList"></ul>
+        </div>
+    </section>
+
+    <!-- 5) Mini Arkadaş Ligi & Haftalık Maç Simülasyonu -->
+    <section id="league">
+        <div class="card">
+            <h3>Lig Tablosu</h3>
+            <button id="simulateLeagueBtn">Haftayı Simüle Et</button>
+            <table id="leagueTable" style="width:100%;border-collapse:collapse;">
+                <thead><tr><th>Takım</th><th>Puan</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<div id="modal" class="modal">
+    <div class="content">
+        <div class="close" onclick="closeModal()">✕</div>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+/* ---------- Persistence Helper ---------- */
+const APP_ID='nike';
+const storage = {
+    get(k){ 
+        if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID,k);
+        return JSON.parse(localStorage.getItem(APP_ID+'_'+k)||'null');
+    },
+    set(k,v){
+        if(window.MACBridge?.storageSet) window.MACBridge.storageSet(APP_ID,k,v);
+        else localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));
+    }
+};
+
+/* ---------- UI Helpers ---------- */
+function vibrate(ms=25){ if(window.MACBridge?.vibrate) window.MACBridge.vibrate(ms); else navigator.vibrate?.(ms); }
+function copyText(txt){ if(window.MACBridge?.copyText) window.MACBridge.copyText(txt); else navigator.clipboard?.writeText(txt); }
+function shareText(txt){ if(window.MACBridge?.shareText) window.MACBridge.shareText(txt); else navigator.share?.({text:txt}); }
+function notify(msg){ if(window.MACBridge?.notify) window.MACBridge.notify(msg); else alert(msg); }
+function getLocation(){ if(window.MACBridge?.getLocation) window.MACBridge.getLocation(); else navigator.geolocation?.getCurrentPosition(()=>{}); }
+function setTorch(on){ if(window.MACBridge?.setTorch) window.MACBridge.setTorch(on); }
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll('nav button').forEach(btn=>{
+    btn.addEventListener('click',()=>{ 
+        document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const target=btn.dataset.tab;
+        document.querySelectorAll('main section').forEach(s=>s.classList.toggle('active',s.id===target));
+    });
+});
+
+/* ---------- 1) Kadro Kurucu ---------- */
+let team = storage.get('team')||[];
+const budgetLimit = 100;
+function renderTeam(){
+    const list=document.getElementById('teamList');
+    list.innerHTML='';
+    let total=0;
+    team.forEach((p,i)=>{
+        total+=p.cost;
+        const li=document.createElement('li');
+        li.textContent=`${p.name} – ${p.cost}M$ – ${p.pts}xPts`;
+        const rm=document.createElement('button');
+        rm.textContent='Sil';
+        rm.style.marginLeft='8px';
+        rm.onclick=()=>{ team.splice(i,1); saveTeam(); };
+        li.appendChild(rm);
+        list.appendChild(li);
+    });
+    document.getElementById('totalCost').textContent=total;
+}
+function saveTeam(){ storage.set('team',team); renderTeam(); renderCaptainOptions(); }
+document.getElementById('addPlayerBtn').onclick=()=>{
+    const name=document.getElementById('playerName').value.trim();
+    const cost=+document.getElementById('playerCost').value;
+    const pts=+document.getElementById('playerPts').value;
+    if(!name||!cost||!pts) return notify('Tüm alanları doldurun');
+    team.push({name,cost,pts});
+    document.getElementById('playerName').value='';
+    document.getElementById('playerCost').value='';
+    document.getElementById('playerPts').value='';
+    vibrate();
+    saveTeam();
+};
+renderTeam();
+
+/* ---------- 2) Form & xPts Analizörü ---------- */
+function renderAnalysis(filter=''){
+    const list=document.getElementById('analysisList');
+    list.innerHTML='';
+    const filtered=team.filter(p=>p.name.toLowerCase().includes(filter.toLowerCase()));
+    filtered.forEach(p=>{
+        const li=document.createElement('li');
+        li.textContent=`${p.name} – Form: ${Math.round(Math.random()*10)} – ${p.pts}xPts`;
+        const bar=document.createElement('div');
+        bar.className='bar';
+        bar.style.width=(p.pts/20*100)+'%';
+        li.appendChild(bar);
+        list.appendChild(li);
+    });
+}
+document.getElementById('searchPlayer').addEventListener('input',e=>renderAnalysis(e.target.value));
+renderAnalysis();
+
+/* ---------- 3) Kaptan Risk Simülatörü ---------- */
+function renderCaptainOptions(){
+    const sel=document.getElementById('captainSelect');
+    sel.innerHTML='';
+    team.forEach(p=>{
+        const opt=document.createElement('option');
+        opt.value=p.name;
+        opt.textContent=p.name;
+        sel.appendChild(opt);
+    });
+}
+document.getElementById('simulateCaptainBtn').onclick=()=>{
+    const captainName=document.getElementById('captainSelect').value;
+    const safe=document.getElementById('safeCaptain').checked;
+    const captain=team.find(p=>p.name===captainName);
+    if(!captain){ notify('Kaptan seçilmedi'); return; }
+    const diff=safe? Math.round(captain.pts*0.05) : Math.round(captain.pts*0.2);
+    const result=`${captain.name} ${safe?'güvenli':'sürpriz'} kaptan. Puan farkı: ${diff}`;
+    document.getElementById('captainResult').textContent=result;
+    vibrate();
+};
+
+/* ---------- 4) Bütçe Optimizasyon Yardımcısı ---------- */
+document.getElementById('suggestBtn').onclick=()=>{
+    const remaining=budgetLimit - team.reduce((a,p)=>a+p.cost,0);
+    const candidates=team.filter(p=>p.cost<=remaining).sort((a,b)=>b.pts/a.cost - a.pts/b.cost);
+    const list=document.getElementById('suggestList');
+    list.innerHTML='';
+    candidates.slice(0,5).forEach(p=>{
+        const li=document.createElement('li');
+        li.textContent=`${p.name} – ${p.cost}M$ – ${p.pts}xPts (Verim: ${(p.pts/p.cost).toFixed(2)})`;
+        list.appendChild(li);
+    });
+};
+
+/* ---------- 5) Mini Arkadaş Ligi ---------- */
+const friends=['Ali','Ayşe','Mehmet','Elif','Can'];
+function simulateLeague(){
+    const tbody=document.querySelector('#leagueTable tbody');
+    tbody.innerHTML='';
+    friends.forEach(name=>{
+        const pts=Math.round(Math.random()*100);
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${name}</td><td>${pts}</td>`;
+        tbody.appendChild(tr);
+    });
+}
+document.getElementById('simulateLeagueBtn').onclick=()=>{ simulateLeague(); vibrate(); };
+simulateLeague();
+
+/* ---------- Modal & Back Handling ---------- */
+function openModal(content){
+    document.getElementById('modalBody').innerHTML=content;
+    document.getElementById('modal').classList.add('active');
+}
+function closeModal(){
+    document.getElementById('modal').classList.remove('active');
+}
+window.MACAppBack=function(){
+    const modal=document.getElementById('modal');
+    if(modal.classList.contains('active')){ closeModal(); return true; }
+    return false;
+};
+
+/* ---------- Initial Render ---------- */
+renderCaptainOptions();
+</script>
+</body>
+</html>
