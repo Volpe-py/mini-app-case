@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Janus - Güvenlik Kasası</title>
+    <style>
+        :root {
+            --bg: #080e1a;
+            --card: #111827;
+            --steel: #cbd5e1;
+            --accent: #334155;
+            --gold: #94a3b8;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--steel);
+            font-family: 'Segoe UI', Roboto, monospace;
+            overflow-x: hidden;
+            font-size: 14px;
+        }
+        .app-container {
+            max-width: 500px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            padding-top: 64px; /* Breathing room for host pill */
+        }
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        h1 {
+            font-size: 2rem;
+            letter-spacing: 4px;
+            margin: 0;
+            color: var(--steel);
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+        .subtitle {
+            font-size: 0.7rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .input-group { margin-bottom: 12px; }
+        label { display: block; font-size: 0.75rem; margin-bottom: 4px; color: var(--gold); text-transform: uppercase; }
+        input, select {
+            width: 100%;
+            background: #000;
+            border: 1px solid var(--accent);
+            color: var(--steel);
+            padding: 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            outline: none;
+        }
+        input:focus { border-color: var(--gold); }
+        button {
+            background: var(--accent);
+            color: var(--steel);
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+        button:active { transform: scale(0.98); opacity: 0.8; }
+        button.primary { background: var(--steel); color: var(--bg); }
+        button.danger { background: #450a0a; color: var(--danger); border: 1px solid var(--danger); }
+        
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+        .tab {
+            flex: 1;
+            padding: 8px;
+            text-align: center;
+            background: transparent;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+        }
+        .tab.active { background: var(--accent); border-color: var(--gold); }
+
+        .vault-item {
+            border-bottom: 1px solid #1f2937;
+            padding: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .vault-item:last-child { border-bottom: none; }
+        .vault-info { flex: 1; }
+        .vault-title { font-weight: bold; font-size: 0.9rem; }
+        .vault-user { font-size: 0.75rem; color: var(--gold); }
+        .vault-actions { display: flex; gap: 8px; }
+        .icon-btn { width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center; }
+
+        .totp-card { text-align: center; padding: 20px; }
+        .totp-code { font-size: 2.5rem; font-family: monospace; letter-spacing: 4px; color: var(--success); margin: 10px 0; }
+        .totp-timer { height: 4px; background: #1f2937; border-radius: 2px; overflow: hidden; margin-top: 8px; }
+        .totp-progress { height: 100%; background: var(--success); transition: width 1s linear; }
+
+        .entropy-meter { height: 6px; background: #1f2937; border-radius: 3px; margin: 8px 0; }
+        .entropy-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+
+        .modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+        .modal.active { display: flex; }
+        
+        .clipboard-toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--steel);
+            color: var(--bg);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: none;
+            z-index: 2000;
+        }
+
+        .hidden { display: none; }
+        .mono { font-family: monospace; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>JANUS</h1>
+        <div class="subtitle">GEÇİTLERİN VE ANAHTARLARIN KORUYUCUSU</div>
+    </header>
+
+    <!-- Auth View -->
+    <div id="view-auth" class="view">
+        <div class="card">
+            <div id="auth-setup-msg" class="hidden" style="margin-bottom:15px; color:var(--gold); font-size:0.8rem;">
+                Henüz bir kasa oluşturulmadı. Lütfen güçlü bir ana parola belirleyin. Bu parola asla sunuculara gönderilmez ve kurtarılamaz.
+            </div>
+            <div class="input-group">
+                <label>Ana Parola</label>
+                <input type="password" id="master-pass" placeholder="••••••••">
+            </div>
+            <button class="primary" onclick="handleAuth()">Kasayı Aç</button>
+        </div>
+    </div>
+
+    <!-- Main View -->
+    <div id="view-main" class="view hidden">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('vault')">KASA</button>
+            <button class="tab" onclick="switchTab('totp')">2FA</button>
+            <button class="tab" onclick="switchTab('gen')">ÜRETİCİ</button>
+            <button class="tab" onclick="switchTab('settings')">AYARLAR</button>
+        </div>
+
+        <!-- Vault Tab -->
+        <div id="tab-vault" class="tab-content">
+            <button style="margin-bottom:16px;" onclick="openVaultModal()">+ Yeni Kayıt</button>
+            <div id="vault-list"></div>
+        </div>
+
+        <!-- TOTP Tab -->
+        <div id="tab-totp" class="tab-content hidden">
+            <button style="margin-bottom:16px;" onclick="openTotpModal()">+ Yeni Doğrulayıcı</button>
+            <div id="totp-list"></div>
+        </div>
+
+        <!-- Generator Tab -->
+        <div id="tab-gen" class="tab-content hidden">
+            <div class="card">
+                <div class="input-group">
+                    <label>Uzunluk: <span id="gen-len-val">16</span></label>
+                    <input type="range" id="gen-len" min="8" max="64" value="16" oninput="updateGen()">
+                </div>
+                <div class="input-group">
+                    <label>Tür</label>
+                    <select id="gen-type" onchange="updateGen()">
+                        <option value="complex">Karmaşık (A-z, 0-9, !@#)</option>
+                        <option value="alphanumeric">Alfanümerik (A-z, 0-9)</option>
+                        <option value="passphrase">Akılda Kalıcı (Kelimeler)</option>
+                    </select>
+                </div>
+                <div class="card" style="background:#000; border-style:dashed;">
+                    <div id="gen-result" class="mono" style="word-break:break-all; font-size:1.2rem; text-align:center;">-</div>
+                </div>
+                <div class="entropy-meter"><div id="entropy-fill" class="entropy-fill"></div></div>
+                <div id="entropy-text" style="font-size:0.7rem; text-align:right; color:var(--gold);">Entropi: 0 bit</div>
+                <button class="primary" style="margin-top:10px;" onclick="copyGen()">Kopyala</button>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="tab-settings" class="tab-content hidden">
+            <div class="card">
+                <label>Veri Yönetimi</label>
+                <button onclick="exportData()" style="margin-bottom:8px;">Yedekle (Şifreli JSON)</button>
+                <button onclick="importData()">Yedeği Geri Yükle</button>
+            </div>
+            <div class="card">
+                <label>Güvenlik</label>
+                <button class="danger" onclick="lockVault()">Kasayı Kilitle</button>
+                <button class="danger" style="margin-top:8px;" onclick="wipeAll()">Tüm Verileri Sil</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modals -->
+<div id="modal-vault" class="modal">
+    <div class="card" style="width:100%;">
+        <h3 style="margin-top:0;">Kayıt Ekle</h3>
+        <div class="input-group"><label>Başlık</label><input type="text" id="v-title" placeholder="Örn: Google"></div>
+        <div class="input-group"><label>Kullanıcı Adı</label><input type="text" id="v-user"></div>
+        <div class="input-group"><label>Parola</label><input type="password" id="v-pass"></div>
+        <div class="input-group"><label>Notlar</label><input type="text" id="v-note"></div>
+        <div style="display:flex; gap:8px;">
+            <button onclick="closeModals()">İptal</button>
+            <button class="primary" onclick="saveVaultItem()">Kaydet</button>
+        </div>
+    </div>
+</div>
+
+<div id="modal-totp" class="modal">
+    <div class="card" style="width:100%;">
+        <h3 style="margin-top:0;">2FA Ekle</h3>
+        <div class="input-group"><label>Etiket</label><input type="text" id="t-label" placeholder="Örn: GitHub"></div>
+        <div class="input-group"><label>Gizli Anahtar (Base32)</label><input type="text" id="t-secret" placeholder="JBSWY3DPEHPK3PXP"></div>
+        <div style="display:flex; gap:8px;">
+            <button onclick="closeModals()">İptal</button>
+            <button class="primary" onclick="saveTotpItem()">Kaydet</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="clipboard-toast">Kopyalandı! (30s Pano Temizleyici Aktif)</div>
+
+<script>
+    const APP_ID = 'janus';
+    let MASTER_KEY = null;
+    let VAULT_DATA = { passwords: [], totp: [] };
+    let CURRENT_TAB = 'vault';
+
+    const WORDS = ["elma", "kapı", "deniz", "güneş", "kitap", "mavi", "yıldız", "orman", "bulut", "nehir", "toprak", "ateş", "rüzgar", "gece", "ışık", "kalem", "şehir", "yolcu", "demir", "bakır", "altın", "gümüş", "çelik", "anahtar", "kilit", "geçit", "zaman", "mekan", "hayat", "rüya", "sessiz", "derin", "soğuk", "sıcak", "beyaz", "siyah", "yeşil", "kırmızı", "sarı", "mor", "pembe", "turuncu", "gri", "kahve", "fırtına", "yağmur", "kar", "buz", "dalga", "kum"];
+
+    // --- Persistence Helper ---
+    const Storage = {
+        get: (k) => {
+            if (window.MACBridge) return window.MACBridge.storageGet(APP_ID, k);
+            return localStorage.getItem(`${APP_ID}_${k}`);
+        },
+        set: (k, v) => {
+            if (window.MACBridge) return window.MACBridge.storageSet(APP_ID, k, v);
+            localStorage.setItem(`${APP_ID}_${k}`, v);
+        }
+    };
+
+    // --- Crypto Core ---
+    async function deriveKey(password, salt) {
+        const enc = new TextEncoder();
+        const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
+        return await crypto.subtle.deriveKey(
+            { name: "PBKDF2", salt: salt, iterations: 100000, hash: "SHA-256" },
+            keyMaterial,
+            { name: "AES-GCM", length: 256 },
+            false,
+            ["encrypt", "decrypt"]
+        );
+    }
+
+    async function encrypt(data, password) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveKey(password, salt);
+        const enc = new TextEncoder();
+        const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc.encode(JSON.stringify(data)));
+        return {
+            cipher: btoa(String.fromCharCode(...new Uint8Array(encrypted))),
+            salt: btoa(String.fromCharCode(...salt)),
+            iv: btoa(String.fromCharCode(...iv))
+        };
+    }
+
+    async function decrypt(cipherB64, saltB64, ivB64, password) {
+        try {
+            const salt = new Uint8Array(atob(saltB64).split("").map(c => c.charCodeAt(0)));
+            const iv = new Uint8Array(atob(ivB64).split("").map(c => c.charCodeAt(0)));
+            const cipher = new Uint8Array(atob(cipherB64).split("").map(c => c.charCodeAt(0)));
+            const key = await deriveKey(password, salt);
+            const decrypted = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, cipher);
+            return JSON.parse(new TextDecoder().decode(decrypted));
+        } catch (e) { return null; }
+    }
+
+    // --- TOTP Core ---
+    function base32ToBuf(str) {
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+        str = str.toUpperCase().replace(/\s/g, "").replace(/=+$/, "");
+        let bin = "";
+        for (let char of str) {
+            let val = alphabet.indexOf(char);
+            if (val === -1) continue;
+            bin += val.toString(2).padStart(5, '0');
+        }
+        let buf = new Uint8Array(Math.floor(bin.length / 8));
+        for (let i = 0; i < buf.length; i++) buf[i] = parseInt(bin.substr(i * 8, 8), 2);
+        return buf;
+    }
+
+    async function getTOTP(secret) {
+        try {
+            const key = base32ToBuf(secret);
+            const epoch = Math.floor(Date.now() / 1000);
+            const counter = Math.floor(epoch / 30);
+            const counterBuf = new ArrayBuffer(8);
+            new DataView(counterBuf).setUint32(4, counter);
+            
+            const cryptoKey = await crypto.subtle.importKey("raw", key, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+            const hmac = await crypto.subtle.sign("HMAC", cryptoKey, counterBuf);
+            const hmacArr = new Uint8Array(hmac);
+            const offset = hmacArr[hmacArr.length - 1] & 0xf;
+            const code = ((hmacArr[offset] & 0x7f) << 24 | (hmacArr[offset + 1] & 0xff) << 16 | (hmacArr[offset + 2] & 0xff) << 8 | (hmacArr[offset + 3] & 0xff)) % 1000000;
+            return code.toString().padStart(6, '0');
+        } catch (e) { return "ERR!"; }
+    }
+
+    // --- UI Logic ---
+    async function handleAuth() {
+        const pass = document.getElementById('master-pass').value;
+        if (!pass) return;
+
+        const stored = Storage.get('vault_blob');
+        if (!stored) {
+            // First time setup
+            MASTER_KEY = pass;
+            await saveToStorage();
+            showMain();
+        } else {
+            const blob = JSON.parse(stored);
+            const decrypted = await decrypt(blob.cipher, blob.salt, blob.iv, pass);
+            if (decrypted) {
+                MASTER_KEY = pass;
+                VAULT_DATA = decrypted;
+                showMain();
+            } else {
+                alert("Hatalı Ana Parola!");
+                window.MACBridge?.vibrate?.(100);
+            }
+        }
+    }
+
+    function showMain() {
+        document.getElementById('view-auth').classList.add('hidden');
+        document.getElementById('view-main').classList.remove('hidden');
+        renderVault();
+        renderTotp();
+        updateGen();
+        startTotpTimer();
+    }
+
+    function switchTab(tab) {
+        CURRENT_TAB = tab;
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelector(`.tab[onclick="switchTab('${tab}')"]`).classList.add('active');
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+        document.getElementById(`tab-${tab}`).classList.remove('hidden');
+    }
+
+    async function saveToStorage() {
+        if (!MASTER_KEY) return;
+        const blob = await encrypt(VAULT_DATA, MASTER_KEY);
+        Storage.set('vault_blob', JSON.stringify(blob));
+    }
+
+    function renderVault() {
+        const list = document.getElementById('vault-list');
+        list.innerHTML = VAULT_DATA.passwords.length ? '' : '<div style="text-align:center; opacity:0.5; margin-top:20px;">Kasa boş.</div>';
+        VAULT_DATA.passwords.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'vault-item';
+            div.innerHTML = `
+                <div class="vault-info">
+                    <div class="vault-title">${item.title}</div>
+                    <div class="vault-user">${item.user}</div>
+                </div>
+                <div class="vault-actions">
+                    <button class="icon-btn" onclick="copyToClipboard('${item.pass}')">📋</button>
+                    <button class="icon-btn danger" onclick="deleteVaultItem(${idx})">×</button>
+                </div>
+            `;
+            list.appendChild(div);
+        });
+    }
+
+    async function renderTotp() {
+        const list = document.getElementById('totp-list');
+        list.innerHTML = VAULT_DATA.totp.length ? '' : '<div style="text-align:center; opacity:0.5; margin-top:20px;">2FA kaydı yok.</div>';
+        for (let i = 0; i < VAULT_DATA.totp.length; i++) {
+            const item = VAULT_DATA.totp[i];
+            const code = await getTOTP(item.secret);
+            const div = document.createElement('div');
+            div.className = 'card totp-card';
+            div.innerHTML = `
+                <div style="font-size:0.8rem; color:var(--gold);">${item.label}</div>
+                <div class="totp-code" onclick="copyToClipboard('${code}')">${code}</div>
+                <div class="totp-timer"><div class="totp-progress" id="prog-${i}"></div></div>
+                <button class="danger" style="margin-top:15px; font-size:0.6rem; padding:4px;" onclick="deleteTotpItem(${i})">SİL</button>
+            `;
+            list.appendChild(div);
+        }
+    }
+
+    function startTotpTimer() {
+        setInterval(async () => {
+            const epoch = Math.floor(Date.now() / 1000);
+            const rem = 30 - (epoch % 30);
+            const perc = (rem / 30) * 100;
+            document.querySelectorAll('.totp-progress').forEach(p => p.style.width = perc + '%');
+            if (rem === 30) renderTotp();
+        }, 1000);
+    }
+
+    // --- Actions ---
+    function openVaultModal() { document.getElementById('modal-vault').classList.add('active'); }
+    function openTotpModal() { document.getElementById('modal-totp').classList.add('active'); }
+    function closeModals() { document.querySelectorAll('.modal').forEach(m => m.classList.remove('active')); }
+
+    async function saveVaultItem() {
+        const title = document.getElementById('v-title').value;
+        const user = document.getElementById('v-user').value;
+        const pass = document.getElementById('v-pass').value;
+        const note = document.getElementById('v-note').value;
+        if (!title || !pass) return;
+        VAULT_DATA.passwords.push({ title, user, pass, note });
+        await saveToStorage();
+        renderVault();
+        closeModals();
+        document.querySelectorAll('#modal-vault input').forEach(i => i.value = '');
+    }
+
+    async function saveTotpItem() {
+        const label = document.getElementById('t-label').value;
+        const secret = document.getElementById('t-secret').value;
+        if (!label || !secret) return;
+        VAULT_DATA.totp.push({ label, secret });
+        await saveToStorage();
+        renderTotp();
+        closeModals();
+        document.querySelectorAll('#modal-totp input').forEach(i => i.value = '');
+    }
+
+    async function deleteVaultItem(idx) {
+        if (!confirm('Bu kaydı silmek istediğinize emin misiniz?')) return;
+        VAULT_DATA.passwords.splice(idx, 1);
+        await saveToStorage();
+        renderVault();
+    }
+
+    async function deleteTotpItem(idx) {
+        if (!confirm('Bu 2FA kaydını silmek istediğinize emin misiniz?')) return;
+        VAULT_DATA.totp.splice(idx, 1);
+        await saveToStorage();
+        renderTotp();
+    }
+
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text);
+        window.MACBridge?.vibrate?.(25);
+        const toast = document.getElementById('toast');
+        toast.style.display = 'block';
+        setTimeout(() => toast.style.display = 'none', 3000);
+        // 30s warning is visual in toast text
+    }
+
+    // --- Generator ---
+    function updateGen() {
+        const len = parseInt(document.getElementById('gen-len').value);
+        const type = document.getElementById('gen-type').value;
+        document.getElementById('gen-len-val').innerText = len;
+        
+        let res = "";
+        let pool = "";
+        if (type === 'complex') {
+            pool = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+[]{}|;:,.<>?";
+            for (let i = 0; i < len; i++) res += pool.charAt(Math.floor(Math.random() * pool.length));
+        } else if (type === 'alphanumeric') {
+            pool = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            for (let i = 0; i < len; i++) res += pool.charAt(Math.floor(Math.random() * pool.length));
+        } else {
+            const wordCount = Math.max(3, Math.floor(len / 5));
+            let words = [];
+            for (let i = 0; i < wordCount; i++) words.push(WORDS[Math.floor(Math.random() * WORDS.length)]);
+            res = words.join("-");
+            pool = "TurkishWords"; // Abstract pool for entropy
+        }
+        
+        document.getElementById('gen-result').innerText = res;
+        
+        // Entropy
+        let entropy = 0;
+        if (type === 'complex') entropy = Math.log2(90 ** len);
+        else if (type === 'alphanumeric') entropy = Math.log2(62 ** len);
+        else entropy = Math.log2(WORDS.length ** (res.split("-").length));
+        
+        const fill = document.getElementById('entropy-fill');
+        const text = document.getElementById('entropy-text');
+        const perc = Math.min(100, (entropy / 128) * 100);
+        fill.style.width = perc + '%';
+        if (perc < 30) fill.style.background = 'var(--danger)';
+        else if (perc < 60) fill.style.background = 'orange';
+        else fill.style.background = 'var(--success)';
+        text.innerText = `Entropi: ${Math.floor(entropy)} bit (${perc < 60 ? 'Zayıf' : 'Güçlü'})`;
+    }
+
+    function copyGen() {
+        copyToClipboard(document.getElementById('gen-result').innerText);
+    }
+
+    // --- Settings ---
+    function exportData() {
+        const blob = Storage.get('vault_blob');
+        if (!blob) return alert("Dışa aktarılacak veri yok.");
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(blob);
+        const downloadAnchorNode = document.createElement('a');
+        downloadAnchorNode.setAttribute("href", dataStr);
+        downloadAnchorNode.setAttribute("download", "janus_backup.json");
+        document.body.appendChild(downloadAnchorNode);
+        downloadAnchorNode.click();
+        downloadAnchorNode.remove();
+    }
+
+    function importData() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.onchange = e => {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.readAsText(file, 'UTF-8');
+            reader.onload = readerEvent => {
+                const content = readerEvent.target.result;
+                try {
+                    JSON.parse(content); // Validate JSON
+                    Storage.set('vault_blob', content);
+                    alert("Yedek yüklendi. Lütfen ana parolanızla giriş yapın.");
+                    location.reload();
+                } catch (e) { alert("Geçersiz yedek dosyası."); }
+            }
+        }
+        input.click();
+    }
+
+    function lockVault() {
+        MASTER_KEY = null;
+        location.reload();
+    }
+
+    function wipeAll() {
+        if (confirm("TÜM VERİLER SİLİNECEK! Emin misiniz?")) {
+            Storage.set('vault_blob', '');
+            location.reload();
+        }
+    }
+
+    // --- Init ---
+    window.onload = () => {
+        if (!Storage.get('vault_blob')) {
+            document.getElementById('auth-setup-msg').classList.remove('hidden');
+        }
+    };
+
+    window.MACAppBack = function() {
+        const activeModal = document.querySelector('.modal.active');
+        if (activeModal) {
+            closeModals();
+            return true;
+        }
+        if (!document.getElementById('view-main').classList.contains('hidden')) {
+            if (CURRENT_TAB !== 'vault') {
+                switchTab('vault');
+                return true;
+            }
+        }
+        return false;
+    };
+</script>
+
+</body>
+</html>

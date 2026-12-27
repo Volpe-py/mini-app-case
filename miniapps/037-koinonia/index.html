@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Koinonia</title>
+    <style>
+        :root {
+            --bg: #f8f7f4;
+            --text: #2c3e50;
+            --accent: #7d8e7d;
+            --muted: #a0a0a0;
+            --border: #e0ddd5;
+            --card-bg: #ffffff;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Layout */
+        #app {
+            max-width: 600px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 80px;
+        }
+
+        header {
+            padding: 20px;
+            padding-top: 40px;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: serif;
+            font-size: 24px;
+            margin: 0;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .circles-nav {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            scrollbar-width: none;
+        }
+        .circles-nav::-webkit-scrollbar { display: none; }
+
+        .circle-chip {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            font-size: 13px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .circle-chip.active {
+            background: var(--text);
+            color: var(--bg);
+            border-color: var(--text);
+        }
+
+        /* Feed */
+        .feed {
+            padding: 15px;
+        }
+
+        .post-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .post-meta {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .post-content {
+            font-size: 16px;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 20px;
+            border-top: 1px solid var(--bg);
+            padding-top: 10px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0;
+        }
+
+        .end-card {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        /* Daily Question */
+        .daily-box {
+            background: #f0eee6;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .daily-box h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+
+        .daily-box p { margin: 0 0 15px 0; font-size: 17px; font-weight: 500; }
+
+        /* Time Capsule */
+        .capsule-card {
+            background: #2c3e50;
+            color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        .capsule-card.locked { opacity: 0.8; filter: grayscale(0.5); }
+        .capsule-card.locked::after {
+            content: "🔒 Kilitli";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 18px;
+            background: rgba(0,0,0,0.4);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        /* Navigation */
+        nav.bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .nav-item.active { color: var(--text); font-weight: bold; }
+        .nav-item svg { display: block; margin: 0 auto 4px; width: 24px; height: 24px; }
+
+        /* Modal / Create */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            padding: 20px;
+        }
+        .modal.active { display: flex; }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 15px;
+            font-size: 18px;
+            font-family: inherit;
+            resize: none;
+            outline: none;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            background: var(--text);
+            color: var(--bg);
+            border: none;
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 8px;
+            color: var(--muted);
+        }
+        select, input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            background: #fff;
+            border-radius: 4px;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <!-- Header -->
+    <header id="main-header">
+        <div class="header-top">
+            <h1>Koinonia</h1>
+            <div style="width: 48px;"></div> <!-- Breathing room -->
+        </div>
+        <div class="circles-nav" id="circle-tabs">
+            <div class="circle-chip active" onclick="setCircle('all')">Hepsi</div>
+            <div class="circle-chip" onclick="setCircle('family')">Aile</div>
+            <div class="circle-chip" onclick="setCircle('friends')">Dostlar</div>
+            <div class="circle-chip" onclick="setCircle('work')">İş/Okul</div>
+        </div>
+    </header>
+
+    <!-- Views -->
+    <main id="view-feed" class="view">
+        <div class="daily-box" id="daily-question-container">
+            <h3>Günün Sorusu</h3>
+            <p id="daily-q-text">Bugün seni en çok ne gülümsetti?</p>
+            <div id="daily-answer-area">
+                <button class="action-btn" onclick="openDailyAnswer()" style="text-decoration: underline;">Yanıtla...</button>
+            </div>
+        </div>
+        <div class="feed" id="feed-container">
+            <!-- Posts injected here -->
+        </div>
+    </main>
+
+    <main id="view-capsule" class="view hidden">
+        <div class="feed">
+            <h2 style="font-family: serif; font-weight: 400;">Zaman Kapsülleri</h2>
+            <p style="font-size: 14px; color: var(--muted); margin-bottom: 20px;">Gelecekteki kendine veya sevdiklerine notlar bırak. Belirlenen tarihe kadar kilitli kalır.</p>
+            <div id="capsule-container">
+                <!-- Capsules injected here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchView('feed')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            Akış
+        </button>
+        <button class="nav-item" onclick="openCreate('post')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Paylaş
+        </button>
+        <button class="nav-item" onclick="switchView('capsule')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Kapsül
+        </button>
+    </nav>
+
+    <!-- Create Modal -->
+    <div id="modal-create" class="modal">
+        <div class="header-top">
+            <h2 id="modal-title" style="font-family: serif; font-weight: 400;">Yeni Paylaşım</h2>
+            <button class="action-btn" onclick="closeModal()">Kapat</button>
+        </div>
+        <div id="post-fields">
+            <div class="input-group">
+                <label>Çember Seç</label>
+                <select id="post-circle">
+                    <option value="family">Aile</option>
+                    <option value="friends">Dostlar</option>
+                    <option value="work">İş/Okul</option>
+                </select>
+            </div>
+        </div>
+        <div id="capsule-fields" class="hidden">
+            <div class="input-group">
+                <label>Açılış Tarihi</label>
+                <input type="date" id="capsule-date">
+            </div>
+        </div>
+        <textarea id="post-text" placeholder="Neler düşünüyorsun?"></textarea>
+        <button class="btn-primary" onclick="savePost()">Yayınla</button>
+    </div>
+</div>
+
+<script>
+    const APP_ID = 'koinonia';
+    let state = {
+        view: 'feed',
+        circle: 'all',
+        posts: [],
+        capsules: [],
+        dailyAnswer: '',
+        lastDailyDate: ''
+    };
+
+    const DAILY_QUESTION = "Bugün seni en çok ne gülümsetti?";
+
+    // Persistence
+    function loadData() {
+        const saved = window.MACBridge?.storageGet ? 
+            window.MACBridge.storageGet(APP_ID, 'state') : 
+            localStorage.getItem(APP_ID + '_state');
+        
+        if (saved) {
+            try {
+                const parsed = typeof saved === 'string' ? JSON.parse(saved) : saved;
+                state = { ...state, ...parsed };
+            } catch(e) { console.error(e); }
+        } else {
+            // Initial dummy data
+            state.posts = [
+                { id: 1, text: "Bugün doğada uzun bir yürüyüş yaptım. Sessizlik ne kadar kıymetli.", circle: 'friends', ts: Date.now() - 3600000, likes: 0, liked: false },
+                { id: 2, text: "Yeni bir kitap bitirdim: 'Yavaşlığın Keşfi'. Tam Koinonia ruhuna uygun.", circle: 'family', ts: Date.now() - 86400000, likes: 0, liked: false }
+            ];
+        }
+        render();
+    }
+
+    function saveData() {
+        const data = JSON.stringify(state);
+        if (window.MACBridge?.storageSet) {
+            window.MACBridge.storageSet(APP_ID, 'state', data);
+        } else {
+            localStorage.setItem(APP_ID + '_state', data);
+        }
+    }
+
+    // Navigation
+    function switchView(view) {
+        state.view = view;
+        document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+        document.getElementById(`view-${view}`).classList.remove('hidden');
+        
+        document.querySelectorAll('.nav-item').forEach((btn, idx) => {
+            btn.classList.toggle('active', (idx === 0 && view === 'feed') || (idx === 2 && view === 'capsule'));
+        });
+
+        if (view === 'feed') document.getElementById('main-header').classList.remove('hidden');
+        else document.getElementById('main-header').classList.add('hidden');
+        
+        render();
+    }
+
+    function setCircle(circle) {
+        state.circle = circle;
+        document.querySelectorAll('.circle-chip').forEach(chip => {
+            chip.classList.toggle('active', chip.innerText.toLowerCase().includes(circle === 'all' ? 'hepsi' : (circle === 'family' ? 'aile' : (circle === 'friends' ? 'dostlar' : 'iş'))));
+        });
+        render();
+    }
+
+    // Modals
+    let createMode = 'post';
+    function openCreate(mode) {
+        createMode = mode;
+        const modal = document.getElementById('modal-create');
+        modal.classList.add('active');
+        document.getElementById('modal-title').innerText = mode === 'post' ? 'Yeni Paylaşım' : 'Zaman Kapsülü';
+        document.getElementById('post-fields').classList.toggle('hidden', mode !== 'post');
+        document.getElementById('capsule-fields').classList.toggle('hidden', mode !== 'capsule');
+        document.getElementById('post-text').value = '';
+        
+        if (mode === 'capsule') {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('capsule-date').value = tomorrow.toISOString().split('T')[0];
+        }
+    }
+
+    function openDailyAnswer() {
+        openCreate('post');
+        document.getElementById('post-text').value = `#GününSorusu: `;
+    }
+
+    function closeModal() {
+        document.getElementById('modal-create').classList.remove('active');
+    }
+
+    window.MACAppBack = function() {
+        if (document.getElementById('modal-create').classList.contains('active')) {
+            closeModal();
+            return true;
+        }
+        if (state.view !== 'feed') {
+            switchView('feed');
+            return true;
+        }
+        return false;
+    };
+
+    // Actions
+    function savePost() {
+        const text = document.getElementById('post-text').value.trim();
+        if (!text) return;
+
+        if (createMode === 'post') {
+            const newPost = {
+                id: Date.now(),
+                text: text,
+                circle: document.getElementById('post-circle').value,
+                ts: Date.now(),
+                likes: 0,
+                liked: false
+            };
+            state.posts.unshift(newPost);
+            if (text.includes('#GününSorusu')) {
+                state.dailyAnswer = text;
+                state.lastDailyDate = new Date().toDateString();
+            }
+        } else {
+            const unlockDate = document.getElementById('capsule-date').value;
+            const newCapsule = {
+                id: Date.now(),
+                text: text,
+                unlockDate: new Date(unlockDate).getTime(),
+                ts: Date.now()
+            };
+            state.capsules.unshift(newCapsule);
+        }
+
+        saveData();
+        closeModal();
+        render();
+        window.MACBridge?.vibrate?.(25);
+    }
+
+    function toggleLike(id) {
+        const post = state.posts.find(p => p.id === id);
+        if (post) {
+            post.liked = !post.liked;
+            post.likes += post.liked ? 1 : -1;
+            saveData();
+            render();
+            window.MACBridge?.vibrate?.(25);
+        }
+    }
+
+    function sharePost(text) {
+        if (window.MACBridge?.shareText) {
+            window.MACBridge.shareText(text);
+        } else {
+            alert("Paylaşıldı: " + text.substring(0, 20) + "...");
+        }
+    }
+
+    // Rendering
+    function render() {
+        if (state.view === 'feed') {
+            renderFeed();
+        } else if (state.view === 'capsule') {
+            renderCapsules();
+        }
+        
+        // Daily Question Status
+        const dailyArea = document.getElementById('daily-answer-area');
+        if (state.lastDailyDate === new Date().toDateString()) {
+            dailyArea.innerHTML = `<p style="font-size:14px; color:var(--accent); font-style:italic;">Bugünkü yanıtını paylaştın. Teşekkürler.</p>`;
+        } else {
+            dailyArea.innerHTML = `<button class="action-btn" onclick="openDailyAnswer()" style="text-decoration: underline;">Yanıtla...</button>`;
+        }
+    }
+
+    function renderFeed() {
+        const container = document.getElementById('feed-container');
+        let filtered = state.posts;
+        if (state.circle !== 'all') {
+            filtered = state.posts.filter(p => p.circle === state.circle);
+        }
+
+        // Limit to 15 posts
+        const limited = filtered.slice(0, 15);
+        
+        let html = '';
+        limited.forEach(post => {
+            const dateStr = new Date(post.ts).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+            html += `
+                <div class="post-card">
+                    <div class="post-meta">
+                        <span>${post.circle.toUpperCase()}</span>
+                        <span>${dateStr}</span>
+                    </div>
+                    <div class="post-content">${post.text}</div>
+                    <div class="post-actions">
+                        <button class="action-btn" onclick="toggleLike(${post.id})">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="${post.liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                            ${post.liked ? 'Beğenildi' : 'Beğen'}
+                        </button>
+                        <button class="action-btn" onclick="sharePost('${post.text.replace(/'/g, "\\'")}')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                                <polyline points="16 6 12 2 8 6"></polyline>
+                                <line x1="12" y1="2" x2="12" y2="15"></line>
+                            </svg>
+                            Paylaş
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+
+        if (filtered.length > 0) {
+            html += `
+                <div class="end-card">
+                    <p>Hepsini Gördün ✨</p>
+                    <p style="font-size: 12px;">Bugünlük bu kadar. Şimdi ana dönme vakti.</p>
+                </div>
+            `;
+        } else {
+            html = `<div class="end-card">Henüz paylaşım yok.</div>`;
+        }
+
+        container.innerHTML = html;
+    }
+
+    function renderCapsules() {
+        const container = document.getElementById('capsule-container');
+        const now = Date.now();
+        
+        let html = `<button class="btn-primary" style="width:100%; margin-bottom:20px;" onclick="openCreate('capsule')">+ Yeni Kapsül Oluştur</button>`;
+        
+        state.capsules.forEach(cap => {
+            const isLocked = cap.unlockDate > now;
+            const dateStr = new Date(cap.unlockDate).toLocaleDateString('tr-TR');
+            
+            html += `
+                <div class="capsule-card ${isLocked ? 'locked' : ''}">
+                    <div style="font-size: 12px; margin-bottom: 10px; opacity: 0.8;">
+                        Açılış: ${dateStr}
+                    </div>
+                    <div class="post-content">
+                        ${isLocked ? '................................................................................................' : cap.text}
+                    </div>
+                </div>
+            `;
+        });
+
+        if (state.capsules.length === 0) {
+            html += `<div class="end-card">Henüz zaman kapsülün yok.</div>`;
+        }
+
+        container.innerHTML = html;
+    }
+
+    // Init
+    loadData();
+</script>
+
+</body>
+</html>

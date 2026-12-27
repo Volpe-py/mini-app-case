@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Minerva – İş Dosya Yönetimi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#f5f3ee;
+  --header:#1e293b;
+  --accent:#28a745;
+  --text:#111;
+  --muted:#555;
+  --radius:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:var(--bg);color:var(--text);padding:16px;padding-top:64px}
+header{
+  position:fixed;top:0;left:0;right:0;height:48px;
+  background:var(--header);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:10;
+}
+header h1{font-size:1rem;font-weight:600}
+header .back{background:var(--accent);color:#fff;padding:4px 8px;border-radius:4px;cursor:pointer}
+nav{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto}
+nav button{
+  flex:1;background:var(--header);color:#fff;padding:8px;border:none;border-radius:var(--radius);
+  cursor:pointer;white-space:nowrap;min-width:80px;
+}
+nav button.active{background:var(--accent)}
+section{display:none}
+section.active{display:block}
+.card{
+  background:#fff;padding:12px;margin-bottom:12px;border-radius:var(--radius);box-shadow:0 1px 3px rgba(0,0,0,0.1);
+}
+.card h2{font-size:1rem;margin-bottom:8px;color:var(--header)}
+.badge{background:var(--accent);color:#fff;padding:2px 6px;border-radius:4px;font-size:0.8rem;display:inline-block}
+.input-group{display:flex;gap:4px;margin:4px 0}
+.input-group input, .input-group select{
+  flex:1;padding:6px;border:1px solid #ccc;border-radius:4px;
+}
+.btn{
+  background:var(--header);color:#fff;padding:6px 12px;border:none;border-radius:var(--radius);
+  cursor:pointer;margin-top:4px;
+}
+.btn.small{padding:4px 8px;font-size:0.85rem}
+.list{list-style:none}
+.list li{padding:6px 0;border-bottom:1px solid #eee}
+.list li:last-child{border:none}
+.toast{
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+  background:#333;color:#fff;padding:8px 16px;border-radius:var(--radius);opacity:0;transition:opacity .3s;
+}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="back" onclick="handleBack()">← Kasa</div>
+  <h1>Minerva</h1>
+  <div style="width:48px"></div>
+</header>
+
+<nav>
+  <button data-tab="roadmap" class="active">Ruhsat Yol Haritaları</button>
+  <button data-tab="radar">Yenileme Radarı</button>
+  <button data-tab="vault">Evrak Kasası</button>
+  <button data-tab="cost">Maliyet Hesaplayıcı</button>
+  <button data-tab="sim">Öz‑Denetim Simülasyonu</button>
+</nav>
+
+<section id="roadmap" class="active">
+  <div class="card">
+    <h2>Sektöre Özel Ruhsat Yol Haritaları</h2>
+    <select id="sectorSelect" class="input-group">
+      <option value="">Sektör seçin</option>
+      <option value="kafe">Kafe / Restoran</option>
+      <option value="e-ticaret">E‑Ticaret</option>
+      <option value="yazilim">Yazılım Şahıs Şirketi</option>
+      <option value="atolye">Atölye</option>
+    </select>
+    <div id="roadmapContent"></div>
+  </div>
+</section>
+
+<section id="radar">
+  <div class="card">
+    <h2>Belge Yenileme & Geçerlilik Radarı</h2>
+    <ul class="list" id="radarList"></ul>
+  </div>
+</section>
+
+<section id="vault">
+  <div class="card">
+    <h2>Dijital Evrak & Ruhsat Numarası Kasası</h2>
+    <div class="input-group">
+      <input type="text" id="docTitle" placeholder="Evrak adı">
+      <input type="text" id="docNumber" placeholder="Ruhsat No">
+    </div>
+    <button class="btn" onclick="addDocument()">Ekle</button>
+    <ul class="list" id="docList"></ul>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="card">
+    <h2>Kurulum Maliyeti & Harç Kalem Hesaplayıcı</h2>
+    <div class="input-group"><input type="number" id="baseCost" placeholder="Temel Maliyet (TL)"></div>
+    <div class="input-group"><input type="number" id="licenseFee" placeholder="Ruhsat Harcı (TL)"></div>
+    <div class="input-group"><input type="number" id="otherFee" placeholder="Diğer Ücretler (TL)"></div>
+    <button class="btn" onclick="calcCost()">Hesapla</button>
+    <div id="costResult" class="badge" style="margin-top:8px;display:none"></div>
+  </div>
+</section>
+
+<section id="sim">
+  <div class="card">
+    <h2>Puanlı Öz‑Denetim Hazırlık Simülasyonu</h2>
+    <div id="simQuestion"></div>
+    <div class="input-group"><input type="number" id="simAnswer" placeholder="Cevap (0‑100)"></div>
+    <button class="btn" onclick="submitSim()">Gönder</button>
+    <div id="simScore" class="badge" style="margin-top:8px;display:none"></div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Persistence Helper ---------- */
+const APP_ID = 'minerva';
+const storage = {
+  get(k){ return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? localStorage.getItem(k); },
+  set(k,v){ if(window.MACBridge?.storageSet){ window.MACBridge.storageSet(APP_ID,k,v); } else { localStorage.setItem(k,v); } }
+};
+
+/* ---------- UI Navigation ---------- */
+const tabs = document.querySelectorAll('nav button');
+const sections = document.querySelectorAll('section');
+let navStack = [];
+
+tabs.forEach(btn=>btn.addEventListener('click',()=>{
+  const target = btn.dataset.tab;
+  tabs.forEach(b=>b.classList.toggle('active',b===btn));
+  sections.forEach(s=>s.classList.toggle('active',s.id===target));
+  navStack = []; // reset back stack on top level change
+}));
+
+function handleBack(){
+  if(navStack.length){
+    const last = navStack.pop();
+    last();
+    return true;
+  }
+  return false;
+}
+window.MACAppBack = handleBack;
+
+/* ---------- Toast ---------- */
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2000);
+}
+
+/* ---------- Vibrate Helper ---------- */
+function vibrate(){ if(window.MACBridge?.vibrate){ window.MACBridge.vibrate(25); } else if(navigator.vibrate){ navigator.vibrate(25); } }
+
+/* ---------- 1) Ruhsat Yol Haritaları ---------- */
+const roadmapData = {
+  kafe:`<ul class="list">
+    <li>İşyeri Açma ve Çalışma Ruhsatı <span class="badge">30 gün</span></li>
+    <li>Gıda Üretim İzni <span class="badge">45 gün</span></li>
+    <li>Alkol Satışı İzni (varsa) <span class="badge">60 gün</span></li>
+  </ul>`,
+  "e-ticaret":`<ul class="list">
+    <li>Elektronik Ticaret Bilgi Sistemi (ETB) Kaydı <span class="badge">15 gün</span></li>
+    <li>Vergi Dairesi Kayıt Belgesi <span class="badge">7 gün</span></li>
+    <li>Ödeme Altyapısı Sözleşmesi <span class="badge">20 gün</span></li>
+  </ul>`,
+  yazilim:`<ul class="list">
+    <li>Şahıs Şirketi Tescili <span class="badge">10 gün</span></li>
+    <li>Vergi Levhası <span class="badge">5 gün</span></li>
+    <li>Fikri Mülkiyet Bildirimi (opsiyonel) <span class="badge">30 gün</span></li>
+  </ul>`,
+  atolye:`<ul class="list">
+    <li>İşyeri Açma ve Çalışma Ruhsatı <span class="badge">25 gün</span></li>
+    <li>Çevre İzin Belgesi <span class="badge">40 gün</span></li>
+    <li>İş Sağlığı ve Güvenliği Eğitimi <span class="badge">15 gün</span></li>
+  </ul>`
+};
+document.getElementById('sectorSelect').addEventListener('change',e=>{
+  const val=e.target.value;
+  const container=document.getElementById('roadmapContent');
+  container.innerHTML = val ? roadmapData[val] : '';
+});
+
+/* ---------- 2) Belge Yenileme Radarı ---------- */
+function loadRadar(){
+  const now=Date.now();
+  const docs=JSON.parse(storage.get('documents')||'[]');
+  const upcoming=docs.filter(d=>d.expiry && (d.expiry-now)<=90*24*60*60*1000)
+                    .sort((a,b)=>a.expiry-b.expiry);
+  const list=document.getElementById('radarList');
+  list.innerHTML='';
+  upcoming.forEach(d=>{
+    const days=Math.ceil((d.expiry-now)/(24*60*60*1000));
+    const li=document.createElement('li');
+    li.textContent=`${d.title} – ${days} gün kaldı`;
+    if(days<=7) li.style.color='red';
+    else if(days<=30) li.style.color='orange';
+    else li.style.color='green';
+    list.appendChild(li);
+  });
+}
+
+/* ---------- 3) Evrak Kasası ---------- */
+function addDocument(){
+  const title=document.getElementById('docTitle').value.trim();
+  const number=document.getElementById('docNumber').value.trim();
+  if(!title){ toast('Evrak adı girin'); return; }
+  const docs=JSON.parse(storage.get('documents')||'[]');
+  const expiry=prompt('Geçerlilik tarihi (YYYY-AA-GG) - boş bırakılırsa yok', '');
+  let expiryMs=null;
+  if(expiry){
+    const ts=Date.parse(expiry);
+    if(!isNaN(ts)) expiryMs=ts;
+  }
+  docs.push({title, number, expiry:expiryMs});
+  storage.set('documents',JSON.stringify(docs));
+  document.getElementById('docTitle').value='';document.getElementById('docNumber').value='';
+  renderDocs(); loadRadar(); vibrate(); toast('Eklendi');
+}
+function renderDocs(){
+  const list=document.getElementById('docList');
+  const docs=JSON.parse(storage.get('documents')||'[]');
+  list.innerHTML='';
+  docs.forEach((d,i)=>{
+    const li=document.createElement('li');
+    li.textContent=`${d.title} – ${d.number||'—'}`;
+    const del=document.createElement('button');
+    del.textContent='Sil';
+    del.className='btn small';
+    del.onclick=()=>{ docs.splice(i,1); storage.set('documents',JSON.stringify(docs)); renderDocs(); loadRadar(); };
+    li.appendChild(del);
+    list.appendChild(li);
+  });
+}
+renderDocs();
+
+/* ---------- 4) Maliyet Hesaplayıcı ---------- */
+function calcCost(){
+  const base=parseFloat(document.getElementById('baseCost').value)||0;
+  const license=parseFloat(document.getElementById('licenseFee').value)||0;
+  const other=parseFloat(document.getElementById('otherFee').value)||0;
+  const total=base+license+other;
+  const el=document.getElementById('costResult');
+  el.textContent=`Toplam: ${total.toLocaleString('tr-TR')} TL`;
+  el.style.display='inline-block';
+  vibrate();
+}
+
+/* ---------- 5) Öz‑Denetim Simülasyonu ---------- */
+const simQuestions=[
+  {q:'İşyeri açma sürecinde en kritik adım kaç gündür?',a:30},
+  {q:'Ruhsat yenileme süresi en fazla kaç gün önceden hatırlatılmalı?',a:90},
+  {q:'Maliyet hesaplayıcıda vergiler % kaç eklenir?',a:18}
+];
+let simIndex=0;
+function loadSim(){
+  const q=simQuestions[simIndex];
+  document.getElementById('simQuestion').textContent=`Soru ${simIndex+1}: ${q.q}`;
+  document.getElementById('simScore').style.display='none';
+}
+function submitSim(){
+  const ans=parseFloat(document.getElementById('simAnswer').value);
+  const correct=simQuestions[simIndex].a;
+  const diff=Math.abs(ans-correct);
+  const score=Math.max(0,100-Math.round(diff*2));
+  const el=document.getElementById('simScore');
+  el.textContent=`Puan: ${score}`;
+  el.style.display='inline-block';
+  simIndex=(simIndex+1)%simQuestions.length;
+  loadSim();
+  vibrate();
+}
+loadSim();
+
+/* ---------- Initial Load ---------- */
+loadRadar();
+</script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Atlas – Kargo Konsolu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#f8f9fa;
+  --txt:#111827;
+  --accent:#ea580c;
+  --radius:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:var(--bg);color:var(--txt);padding:16px;padding-top:56px}
+header{
+  position:fixed;top:0;left:0;right:0;height:48px;
+  background:#fff;border-bottom:1px solid #e5e7eb;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;z-index:10;
+}
+header .pill{
+  background:var(--accent);color:#fff;padding:4px 12px;
+  border-radius:12px;font-size:14px;cursor:pointer;
+}
+nav{display:flex;gap:8px;margin-bottom:16px}
+nav button{
+  flex:1;background:var(--accent);color:#fff;border:none;
+  padding:8px;border-radius:var(--radius);font-size:14px;
+}
+section{display:none}
+section.active{display:block}
+.card{
+  background:#fff;border:1px solid #e5e7eb;border-radius:var(--radius);
+  padding:12px;margin-bottom:12px;
+}
+input,select,button{
+  width:100%;padding:8px;margin-top:4px;border:1px solid #d1d5db;
+  border-radius:var(--radius);font-size:14px;
+}
+button{background:var(--accent);color:#fff;border:none;cursor:pointer}
+button:active{opacity:.8}
+.timeline{position:relative;padding-left:24px}
+.timeline::before{
+  content:"";position:absolute;left:12px;top:0;width:2px;height:100%;
+  background:#d1d5db;
+}
+.timeline-item{
+  position:relative;margin-bottom:12px;padding-left:12px;
+}
+.timeline-item::before{
+  content:"";position:absolute;left:-6px;top:4px;width:12px;height:12px;
+  background:var(--accent);border-radius:50%;
+}
+.modal{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,.5);display:flex;align-items:center;
+  justify-content:center;z-index:20;display:none;
+}
+.modal.active{display:flex}
+.modal .content{
+  background:#fff;padding:16px;border-radius:var(--radius);
+  width:90%;max-width:400px;max-height:90%;overflow:auto;
+}
+canvas{border:1px solid #d1d5db;width:100%;height:150px;touch-action:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="pill" onclick="MACAppBack()">← Kasa</div>
+  <div>Atlas</div>
+  <div></div>
+</header>
+
+<nav>
+  <button data-tab="timeline">Takip Panosu</button>
+  <button data-tab="route">Rota Sıralayıcı</button>
+  <button data-tab="desi">Desi Hesaplayıcı</button>
+  <button data-tab="pod">Teslimat Kanıtı</button>
+  <button data-tab="cold">Soğuk Zincir</button>
+</nav>
+
+<section id="timeline" class="active">
+  <div class="card">
+    <h3>Kargo Takip</h3>
+    <div id="timelineList" class="timeline"></div>
+    <button onclick="addShipment()">Yeni Kargo Ekle</button>
+  </div>
+</section>
+
+<section id="route">
+  <div class="card">
+    <h3>Rota Sıralayıcı</h3>
+    <div id="addressList"></div>
+    <button onclick="addAddress()">Adres Ekle</button>
+    <button onclick="sortAddresses()">Sırala (Öncelik → Mesafe)</button>
+  </div>
+</section>
+
+<section id="desi">
+  <div class="card">
+    <h3>Koli Desi & Maliyet</h3>
+    <input type="number" id="len" placeholder="Uzunluk (cm)">
+    <input type="number" id="wid" placeholder="Genişlik (cm)">
+    <input type="number" id="hei" placeholder="Yükseklik (cm)">
+    <button onclick="calcDesi()">Hesapla</button>
+    <div id="desiResult"></div>
+  </div>
+</section>
+
+<section id="pod">
+  <div class="card">
+    <h3>Dijital Teslimat Kanıtı</h3>
+    <canvas id="sigCanvas"></canvas>
+    <button onclick="clearSignature()">Temizle</button>
+    <input type="text" id="receiverName" placeholder="Alıcı Adı">
+    <button onclick="savePOD()">Kaydet</button>
+    <div id="podSaved"></div>
+  </div>
+</section>
+
+<section id="cold">
+  <div class="card">
+    <h3>Soğuk Zincir & Hassas Yük Formu</h3>
+    <input type="number" id="temp" placeholder="Sıcaklık (°C)">
+    <input type="number" id="humidity" placeholder="Nem (%)">
+    <textarea id="notes" placeholder="Özel Talimatlar" rows="3"></textarea>
+    <button onclick="saveColdForm()">Kaydet</button>
+    <div id="coldSaved"></div>
+  </div>
+</section>
+
+<div id="modal" class="modal">
+  <div class="content" id="modalContent"></div>
+</div>
+
+<script>
+// ---------- Persistence ----------
+const APP_ID='atlas';
+const storage = {
+  get(k){
+    if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID,k);
+    return JSON.parse(localStorage.getItem(APP_ID+'_'+k));
+  },
+  set(k,v){
+    if(window.MACBridge?.storageSet) return window.MACBridge.storageSet(APP_ID,k,v);
+    localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));
+  }
+};
+
+// ---------- Helper ----------
+function vibrate(){ if(window.MACBridge?.vibrate) window.MACBridge.vibrate(25); }
+function notify(msg){ if(window.MACBridge?.notify) window.MACBridge.notify(msg); else alert(msg); }
+function copyText(txt){ if(window.MACBridge?.copyText) window.MACBridge.copyText(txt); else navigator.clipboard.writeText(txt); }
+function shareText(txt){ if(window.MACBridge?.shareText) window.MACBridge.shareText(txt); else navigator.share?.({text:txt}); }
+function getLocation(){ return new Promise((res,rej)=>{
+  if(window.MACBridge?.getLocation) window.MACBridge.getLocation(res,rej);
+  else if(navigator.geolocation) navigator.geolocation.getCurrentPosition(p=>res(p.coords),rej);
+  else rej('Location not available');
+});}
+function setTorch(on){ if(window.MACBridge?.setTorch) window.MACBridge.setTorch(on); }
+
+// ---------- Navigation ----------
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.addEventListener('click',()=>{ 
+    vibrate();
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ---------- MACAppBack ----------
+window.MACAppBack = function(){
+  const modal=document.getElementById('modal');
+  if(modal.classList.contains('active')){
+    modal.classList.remove('active');
+    return true;
+  }
+  // no modal open, cannot go back further
+  return false;
+};
+
+// ---------- Timeline ----------
+function renderTimeline(){
+  const list=document.getElementById('timelineList');
+  const data=storage.get('shipments')||[];
+  list.innerHTML='';
+  data.sort((a,b)=>new Date(a.date)-new Date(b.date));
+  data.forEach(item=>{
+    const div=document.createElement('div');
+    div.className='timeline-item';
+    div.innerHTML=`<strong>${item.title}</strong><br>${item.status}<br><small>${new Date(item.date).toLocaleString()}</small>`;
+    list.appendChild(div);
+  });
+}
+function addShipment(){
+  const title=prompt('Kargo Başlığı:');
+  if(!title) return;
+  const status='Hazırlanıyor';
+  const date=new Date().toISOString();
+  const data=storage.get('shipments')||[];
+  data.push({title,status,date});
+  storage.set('shipments',data);
+  renderTimeline();
+  notify('Kargo eklendi');
+}
+renderTimeline();
+
+// ---------- Route ----------
+function renderAddresses(){
+  const container=document.getElementById('addressList');
+  const data=storage.get('addresses')||[];
+  container.innerHTML='';
+  data.forEach((addr,i)=>{
+    const div=document.createElement('div');
+    div.className='card';
+    div.innerHTML=`
+      <strong>${addr.label}</strong><br>
+      ${addr.priority} Öncelik<br>
+      ${addr.distance?addr.distance.toFixed(1)+' km':'Mesafe hesaplanmadı'}<br>
+      <button onclick="removeAddress(${i})">Sil</button>
+    `;
+    container.appendChild(div);
+  });
+}
+function addAddress(){
+  const label=prompt('Adres (örnek: Çankaya, Ankara):');
+  if(!label) return;
+  const priority=prompt('Öncelik (1-5, 1 en yüksek):','3');
+  const data=storage.get('addresses')||[];
+  data.push({label,priority:parseInt(priority)||3});
+  storage.set('addresses',data);
+  renderAddresses();
+}
+function removeAddress(idx){
+  const data=storage.get('addresses')||[];
+  data.splice(idx,1);
+  storage.set('addresses',data);
+  renderAddresses();
+}
+async function sortAddresses(){
+  const data=storage.get('addresses')||[];
+  try{
+    const loc=await getLocation();
+    const userPos={lat:loc.latitude,lon:loc.longitude};
+    // Mock geocoding: random lat/lon for each address
+    data.forEach(a=>{ 
+      if(!a.lat){ a.lat=40+Math.random()*0.5; a.lon=32+Math.random()*0.5; }
+      const d=haversine(userPos.lat,userPos.lon,a.lat,a.lon);
+      a.distance=d;
+    });
+    data.sort((a,b)=>a.priority-b.priority||a.distance-b.distance);
+    storage.set('addresses',data);
+    renderAddresses();
+    notify('Adresler sıralandı');
+  }catch(e){ notify('Konum alınamadı'); }
+}
+function haversine(lat1,lon1,lat2,lon2){
+  const R=6371;
+  const dLat=(lat2-lat1)*Math.PI/180;
+  const dLon=(lon2-lon1)*Math.PI/180;
+  const a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  const c=2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+  return R*c;
+}
+renderAddresses();
+
+// ---------- Desi ----------
+function calcDesi(){
+  const l=+document.getElementById('len').value;
+  const w=+document.getElementById('wid').value;
+  const h=+document.getElementById('hei').value;
+  if(!l||!w||!h){ notify('Tüm ölçüleri girin'); return; }
+  const desi=(l*w*h)/3000;
+  const cost=desi*2.5; // örnek birim fiyat
+  document.getElementById('desiResult').innerHTML=`Desi: ${desi.toFixed(2)}<br>Maliyet: ₺${cost.toFixed(2)}`;
+  vibrate();
+}
+
+// ---------- POD ----------
+let sigPad;
+function initSignature(){
+  const canvas=document.getElementById('sigCanvas');
+  const ctx=canvas.getContext('2d');
+  let drawing=false;
+  function pos(e){
+    const rect=canvas.getBoundingClientRect();
+    const x=e.touches?e.touches[0].clientX:e.clientX;
+    const y=e.touches?e.touches[0].clientY:e.clientY;
+    return {x:x-rect.left, y:y-rect.top};
+  }
+  canvas.addEventListener('pointerdown',e=>{ drawing=true; ctx.beginPath(); const p=pos(e); ctx.moveTo(p.x,p.y); });
+  canvas.addEventListener('pointermove',e=>{ if(!drawing) return; const p=pos(e); ctx.lineTo(p.x,p.y); ctx.strokeStyle='#111827'; ctx.lineWidth=2; ctx.stroke(); });
+  canvas.addEventListener('pointerup',()=>{ drawing=false; });
+  canvas.addEventListener('pointerleave',()=>{ drawing=false; });
+}
+function clearSignature(){
+  const canvas=document.getElementById('sigCanvas');
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+function savePOD(){
+  const name=document.getElementById('receiverName').value.trim();
+  if(!name){ notify('Alıcı adı girin'); return; }
+  const canvas=document.getElementById('sigCanvas');
+  const dataURL=canvas.toDataURL();
+  const pod={name,signature:dataURL,timestamp:new Date().toISOString()};
+  storage.set('pod',pod);
+  document.getElementById('podSaved').innerHTML='Kaydedildi ✔';
+  vibrate();
+}
+initSignature();
+
+// ---------- Cold Chain ----------
+function saveColdForm(){
+  const temp=document.getElementById('temp').value;
+  const hum=document.getElementById('humidity').value;
+  const notes=document.getElementById('notes').value;
+  const form={temp,hum,notes,timestamp:new Date().toISOString()};
+  storage.set('cold',form);
+  document.getElementById('coldSaved').innerHTML='Kaydedildi ✔';
+  vibrate();
+}
+
+// ---------- Modal (generic) ----------
+function showModal(html){
+  const modal=document.getElementById('modal');
+  document.getElementById('modalContent').innerHTML=html;
+  modal.classList.add('active');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('active'); }
+
+// Example usage of modal (not required but kept for future extensions)
+// showModal('<p>Merhaba</p><button onclick="closeModal()">Kapat</button>');
+
+</script>
+</body>
+</html>
