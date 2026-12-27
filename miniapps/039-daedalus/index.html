@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Daedalus Tasarım Stüdyosu</title>
+    <style>
+        :root {
+            --bg-color: #101826;
+            --grid-color: rgba(255, 255, 255, 0.05);
+            --accent-white: #f0f0f0;
+            --oak-wood: #d2b48c;
+            --oak-dark: #a0522d;
+            --blueprint-line: #4a90e2;
+            --text-main: #e0e0e0;
+            --panel-bg: #1a2536;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Grid Background */
+        .drawing-board {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+            z-index: -1;
+        }
+
+        header {
+            padding: 15px;
+            background: rgba(16, 24, 38, 0.9);
+            border-bottom: 1px solid var(--blueprint-line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .app-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--blueprint-line);
+            margin-right: 50px; /* Space for host pill */
+        }
+
+        .nav-tabs {
+            display: flex;
+            overflow-x: auto;
+            background: var(--panel-bg);
+            border-bottom: 1px solid #333;
+            scrollbar-width: none;
+        }
+        .nav-tabs::-webkit-scrollbar { display: none; }
+        .tab {
+            padding: 12px 20px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-size: 0.8rem;
+            border-bottom: 2px solid transparent;
+            opacity: 0.6;
+        }
+        .tab.active {
+            opacity: 1;
+            border-bottom-color: var(--oak-wood);
+            color: var(--oak-wood);
+        }
+
+        .content-area {
+            flex: 1;
+            position: relative;
+            overflow-y: auto;
+            padding-bottom: 80px;
+        }
+
+        /* Planner View */
+        #planner-view {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .room-canvas {
+            position: absolute;
+            border: 2px solid var(--accent-white);
+            background: rgba(255,255,255,0.02);
+            transform-origin: 0 0;
+        }
+
+        .furniture {
+            position: absolute;
+            background: var(--oak-wood);
+            border: 1px solid var(--oak-dark);
+            cursor: move;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #333;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+        .furniture::after {
+            content: '';
+            position: absolute;
+            top: -15px; left: 50%;
+            width: 1px; height: 10px;
+            background: var(--accent-white);
+        }
+
+        .controls-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+        }
+
+        .btn {
+            background: var(--panel-bg);
+            color: white;
+            border: 1px solid var(--blueprint-line);
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            flex: 1;
+            text-align: center;
+        }
+
+        /* Ergonomics & Colors */
+        .card {
+            background: var(--panel-bg);
+            margin: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--oak-wood);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label { display: block; font-size: 0.7rem; margin-bottom: 5px; color: #888; }
+        input, select {
+            width: 100%;
+            background: #0d141f;
+            border: 1px solid #333;
+            color: white;
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .palette-box {
+            display: flex;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .budget-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .measure-arrow {
+            position: absolute;
+            background: var(--accent-white);
+            height: 1px;
+        }
+        .measure-arrow::before, .measure-arrow::after {
+            content: '';
+            position: absolute;
+            width: 6px; height: 6px;
+            border-top: 1px solid var(--accent-white);
+            border-left: 1px solid var(--accent-white);
+        }
+        .measure-arrow::before { left: 0; transform: rotate(-45deg); top: -3px; }
+        .measure-arrow::after { right: 0; transform: rotate(135deg); top: -3px; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="drawing-board"></div>
+
+    <header>
+        <div class="app-title">DAEDALUS STUDIO</div>
+    </header>
+
+    <div class="nav-tabs">
+        <div class="tab active" onclick="switchTab('planner')">PLANLAYICI</div>
+        <div class="tab" onclick="switchTab('colors')">RENKLER</div>
+        <div class="tab" onclick="switchTab('ergo')">ERGONOMİ</div>
+        <div class="tab" onclick="switchTab('budget')">BÜTÇE</div>
+    </div>
+
+    <div class="content-area">
+        <!-- Planner View -->
+        <div id="planner-view">
+            <div id="canvas-container" style="position:relative; width:100%; height:100%; overflow: auto; padding: 50px;">
+                <div id="room-canvas" class="room-canvas">
+                    <!-- Furniture items injected here -->
+                </div>
+            </div>
+            <div class="controls-overlay">
+                <button class="btn" onclick="addFurniture('Koltuk', 180, 90)">+ Koltuk</button>
+                <button class="btn" onclick="addFurniture('Masa', 120, 70)">+ Masa</button>
+                <button class="btn" onclick="addFurniture('Yatak', 160, 200)">+ Yatak</button>
+                <button class="btn" onclick="clearCanvas()">Temizle</button>
+            </div>
+        </div>
+
+        <!-- Colors View -->
+        <div id="colors-view" class="hidden">
+            <div class="card">
+                <h3>60-30-10 Kuralı</h3>
+                <p style="font-size: 0.7rem;">%60 Ana Renk (Duvarlar), %30 İkincil (Mobilya), %10 Vurgu (Aksesuar)</p>
+                <div class="input-group">
+                    <label>Tarz Seçin</label>
+                    <select id="style-select" onchange="generatePalette()">
+                        <option value="nordic">İskandinav (Huzurlu)</option>
+                        <option value="industrial">Endüstriyel (Sert)</option>
+                        <option value="boho">Bohem (Sıcak)</option>
+                        <option value="modern">Modern (Keskin)</option>
+                    </select>
+                </div>
+                <div id="palette-display" class="palette-box"></div>
+                <div id="palette-labels" style="display:flex; justify-content:space-between; font-size:0.6rem; margin-top:5px;">
+                    <span>%60 Duvar</span>
+                    <span>%30 Mobilya</span>
+                    <span>%10 Vurgu</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ergonomics View -->
+        <div id="ergo-view" class="hidden">
+            <div class="card">
+                <h3>TV İzleme Mesafesi</h3>
+                <div class="input-group">
+                    <label>TV Boyutu (İnç)</label>
+                    <input type="number" id="tv-size" value="55" oninput="calcErgo()">
+                </div>
+                <p id="tv-res" style="color: var(--oak-wood); font-weight: bold;"></p>
+            </div>
+            <div class="card">
+                <h3>Çalışma Ergonomisi</h3>
+                <div class="input-group">
+                    <label>Boyunuz (cm)</label>
+                    <input type="number" id="user-height" value="175" oninput="calcErgo()">
+                </div>
+                <p id="desk-res" style="font-size: 0.8rem;"></p>
+            </div>
+        </div>
+
+        <!-- Budget View -->
+        <div id="budget-view" class="hidden">
+            <div class="card">
+                <h3>Mobilya Listesi & Bütçe</h3>
+                <div id="budget-list"></div>
+                <div class="budget-item" style="border-top: 2px solid var(--oak-wood); margin-top: 10px; font-weight: bold;">
+                    <span>TOPLAM</span>
+                    <span id="total-budget">0 TL</span>
+                </div>
+                <div class="input-group" style="margin-top: 20px;">
+                    <input type="text" id="item-name" placeholder="Eşya adı...">
+                    <input type="number" id="item-price" placeholder="Fiyat (TL)" style="margin-top:5px;">
+                    <button class="btn" style="width:100%; margin-top:10px;" onclick="addBudgetItem()">Ekle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const APP_ID = 'daedalus';
+        let state = {
+            room: { w: 400, h: 500 },
+            items: [],
+            budget: [],
+            currentTab: 'planner'
+        };
+
+        const SCALE = 0.6; // 1cm = 0.6px for display
+
+        // Persistence
+        async function saveData() {
+            if (window.MACBridge) {
+                window.MACBridge.storageSet(APP_ID, 'state', JSON.stringify(state));
+            } else {
+                localStorage.setItem(APP_ID + '_state', JSON.stringify(state));
+            }
+        }
+
+        async function loadData() {
+            let saved;
+            if (window.MACBridge) {
+                saved = await window.MACBridge.storageGet(APP_ID, 'state');
+            } else {
+                saved = localStorage.getItem(APP_ID + '_state');
+            }
+            if (saved) {
+                state = JSON.parse(saved);
+                renderPlanner();
+                renderBudget();
+                calcErgo();
+                generatePalette();
+            }
+        }
+
+        // Navigation
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`[onclick="switchTab('${tabId}')"]`).classList.add('active');
+            
+            document.getElementById('planner-view').classList.add('hidden');
+            document.getElementById('colors-view').classList.add('hidden');
+            document.getElementById('ergo-view').classList.add('hidden');
+            document.getElementById('budget-view').classList.add('hidden');
+            
+            document.getElementById(`${tabId}-view`).classList.remove('hidden');
+            state.currentTab = tabId;
+            
+            if(tabId === 'planner') renderPlanner();
+        }
+
+        window.MACAppBack = function() {
+            if (state.currentTab !== 'planner') {
+                switchTab('planner');
+                return true;
+            }
+            return false;
+        };
+
+        // Planner Logic
+        function renderPlanner() {
+            const canvas = document.getElementById('room-canvas');
+            canvas.style.width = (state.room.w * SCALE) + 'px';
+            canvas.style.height = (state.room.h * SCALE) + 'px';
+            canvas.innerHTML = '';
+
+            state.items.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'furniture';
+                div.style.width = (item.w * SCALE) + 'px';
+                div.style.height = (item.h * SCALE) + 'px';
+                div.style.left = (item.x * SCALE) + 'px';
+                div.style.top = (item.y * SCALE) + 'px';
+                div.style.transform = `rotate(${item.r || 0}deg)`;
+                div.innerText = `${item.name}\n${item.w}x${item.h}`;
+                
+                // Simple Drag Logic
+                let isDragging = false;
+                div.onpointerdown = (e) => {
+                    isDragging = true;
+                    div.setPointerCapture(e.pointerId);
+                    window.MACBridge?.vibrate?.(10);
+                };
+                div.onpointermove = (e) => {
+                    if (!isDragging) return;
+                    const rect = canvas.getBoundingClientRect();
+                    item.x = (e.clientX - rect.left - (item.w * SCALE / 2)) / SCALE;
+                    item.y = (e.clientY - rect.top - (item.h * SCALE / 2)) / SCALE;
+                    div.style.left = (item.x * SCALE) + 'px';
+                    div.style.top = (item.y * SCALE) + 'px';
+                };
+                div.onpointerup = () => {
+                    isDragging = false;
+                    saveData();
+                };
+                // Double click to rotate
+                div.ondblclick = () => {
+                    item.r = (item.r || 0) + 45;
+                    div.style.transform = `rotate(${item.r}deg)`;
+                    saveData();
+                };
+
+                canvas.appendChild(div);
+            });
+        }
+
+        function addFurniture(name, w, h) {
+            state.items.push({ name, w, h, x: 20, y: 20, r: 0 });
+            renderPlanner();
+            saveData();
+            window.MACBridge?.vibrate?.(25);
+        }
+
+        function clearCanvas() {
+            if(confirm('Tüm planı temizlemek istediğinize emin misiniz?')) {
+                state.items = [];
+                renderPlanner();
+                saveData();
+            }
+        }
+
+        // Ergonomics
+        function calcErgo() {
+            const tvSize = document.getElementById('tv-size').value;
+            const userH = document.getElementById('user-height').value;
+            
+            // TV: 1.5x to 2.5x screen diagonal
+            const tvDistMin = (tvSize * 2.54 * 1.5 / 100).toFixed(2);
+            const tvDistMax = (tvSize * 2.54 * 2.5 / 100).toFixed(2);
+            document.getElementById('tv-res').innerText = `İdeal Mesafe: ${tvDistMin}m - ${tvDistMax}m`;
+
+            // Desk: Height / 2.2 approx
+            const deskH = Math.round(userH * 0.42);
+            const chairH = Math.round(userH * 0.25);
+            document.getElementById('desk-res').innerHTML = `İdeal Masa Yüksekliği: <b>${deskH} cm</b><br>İdeal Sandalye Yüksekliği: <b>${chairH} cm</b>`;
+        }
+
+        // Colors
+        const palettes = {
+            nordic: ['#F5F5F5', '#D2B48C', '#4A5D23'],
+            industrial: ['#4A4A4A', '#A0522D', '#BDB76B'],
+            boho: ['#FFF8DC', '#CD853F', '#8B4513'],
+            modern: ['#FFFFFF', '#2F4F4F', '#FF4500']
+        };
+
+        function generatePalette() {
+            const style = document.getElementById('style-select').value;
+            const colors = palettes[style];
+            const display = document.getElementById('palette-display');
+            display.innerHTML = `
+                <div style="flex: 6; background: ${colors[0]}"></div>
+                <div style="flex: 3; background: ${colors[1]}"></div>
+                <div style="flex: 1; background: ${colors[2]}"></div>
+            `;
+        }
+
+        // Budget
+        function renderBudget() {
+            const list = document.getElementById('budget-list');
+            list.innerHTML = '';
+            let total = 0;
+            state.budget.forEach((item, idx) => {
+                total += parseFloat(item.price);
+                list.innerHTML += `
+                    <div class="budget-item">
+                        <span>${item.name}</span>
+                        <span>${item.price} TL <button onclick="removeBudgetItem(${idx})" style="background:none; border:none; color:red; margin-left:10px;">X</button></span>
+                    </div>
+                `;
+            });
+            document.getElementById('total-budget').innerText = total.toLocaleString('tr-TR') + ' TL';
+        }
+
+        function addBudgetItem() {
+            const name = document.getElementById('item-name').value;
+            const price = document.getElementById('item-price').value;
+            if (name && price) {
+                state.budget.push({ name, price });
+                document.getElementById('item-name').value = '';
+                document.getElementById('item-price').value = '';
+                renderBudget();
+                saveData();
+            }
+        }
+
+        function removeBudgetItem(idx) {
+            state.budget.splice(idx, 1);
+            renderBudget();
+            saveData();
+        }
+
+        // Init
+        window.onload = () => {
+            loadData();
+            generatePalette();
+            calcErgo();
+        };
+    </script>
+</body>
+</html>

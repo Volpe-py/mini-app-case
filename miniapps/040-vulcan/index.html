@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vulcan | Freelance Konsolu</title>
+    <style>
+        :root {
+            --bg: #121318;
+            --card: #1e1f26;
+            --accent: #ea580c;
+            --text: #e2e8f0;
+            --text-dim: #94a3b8;
+            --border: #2d2e3a;
+            --success: #22c55e;
+            --danger: #ef4444;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        #app { display: flex; flex-direction: column; min-height: 100vh; }
+
+        header {
+            padding: 20px;
+            padding-right: 60px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h1 { margin: 0; font-size: 1.5rem; color: var(--accent); letter-spacing: -0.5px; }
+        header p { margin: 4px 0 0; font-size: 0.85rem; color: var(--text-dim); }
+
+        .tabs {
+            display: flex;
+            background: var(--card);
+            padding: 4px;
+            margin: 15px;
+            border-radius: 12px;
+            gap: 4px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-dim);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .content { flex: 1; padding: 0 15px 100px; }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+        .card-subtitle { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 12px; }
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+        .stat-box { background: rgba(255,255,255,0.03); padding: 10px; border-radius: 8px; }
+        .stat-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; }
+        .stat-value { font-weight: 700; font-size: 1rem; }
+
+        .timer-display {
+            font-family: monospace;
+            font-size: 1.8rem;
+            color: var(--accent);
+            text-align: center;
+            margin: 10px 0;
+            background: rgba(234, 88, 12, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: opacity 0.2s;
+        }
+
+        .btn:active { opacity: 0.7; }
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-ghost { background: rgba(255,255,255,0.05); color: var(--text); }
+        .btn-sm { padding: 6px 12px; font-size: 0.8rem; width: auto; }
+
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 6px; }
+        .input-group input, .input-group select {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 100;
+            display: none;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active { display: block; }
+        .modal-content { background: var(--card); border-radius: 20px; padding: 20px; max-width: 500px; margin: 20px auto; }
+
+        .revision-counter {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .scope-creep-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 28px;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: none;
+            z-index: 50;
+        }
+
+        .profit-indicator {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .profit-bar { height: 100%; background: var(--success); transition: width 0.3s; }
+
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-dim); }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <header>
+        <h1>VULCAN</h1>
+        <p>Zanaatkâr Freelance Konsolu</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn" id="tab-projects" onclick="setTab('projects')">Projeler</button>
+        <button class="tab-btn" id="tab-calc" onclick="setTab('calc')">Hesaplayıcı</button>
+        <button class="tab-btn" id="tab-stats" onclick="setTab('stats')">Analiz</button>
+    </div>
+
+    <div class="content" id="main-content">
+        <!-- Dynamic Content -->
+    </div>
+
+    <button class="fab" onclick="openNewProjectModal()">+</button>
+</div>
+
+<!-- Modals -->
+<div id="modal-project" class="modal">
+    <div class="modal-content">
+        <h2 id="modal-title">Yeni Proje</h2>
+        <div class="input-group">
+            <label>Proje Adı</label>
+            <input type="text" id="p-name" placeholder="örn. E-Ticaret Arayüz">
+        </div>
+        <div class="input-group">
+            <label>Müşteri</label>
+            <input type="text" id="p-client" placeholder="örn. Acme Corp">
+        </div>
+        <div class="input-group">
+            <label>Bütçe (₺)</label>
+            <input type="number" id="p-budget" placeholder="0">
+        </div>
+        <div class="input-group">
+            <label>Revizyon Hakkı</label>
+            <input type="number" id="p-rev-max" value="3">
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn btn-ghost" onclick="closeModals()">İptal</button>
+            <button class="btn btn-primary" onclick="saveProject()">Kaydet</button>
+        </div>
+    </div>
+</div>
+
+<div id="modal-detail" class="modal">
+    <div class="modal-content" id="detail-content">
+        <!-- Dynamic Detail Content -->
+    </div>
+</div>
+
+<script>
+    const APP_ID = 'vulcan';
+    let state = {
+        activeTab: 'projects',
+        projects: [],
+        calc: {
+            target: 30000,
+            expenses: 5000,
+            tax: 20,
+            days: 20,
+            hours: 6
+        },
+        activeTimer: null // { id, start, elapsed }
+    };
+
+    // Persistence
+    function saveState() {
+        if (window.MACBridge) {
+            window.MACBridge.storageSet(APP_ID, 'state', JSON.stringify(state));
+        } else {
+            localStorage.setItem(APP_ID + '_state', JSON.stringify(state));
+        }
+    }
+
+    function loadState() {
+        let saved = null;
+        if (window.MACBridge) {
+            saved = window.MACBridge.storageGet(APP_ID, 'state');
+        } else {
+            saved = localStorage.getItem(APP_ID + '_state');
+        }
+        if (saved) {
+            try { state = JSON.parse(saved); } catch(e) {}
+        }
+        render();
+    }
+
+    // Navigation
+    window.MACAppBack = function() {
+        const modals = document.querySelectorAll('.modal.active');
+        if (modals.length > 0) {
+            closeModals();
+            return true;
+        }
+        return false;
+    };
+
+    function setTab(tab) {
+        state.activeTab = tab;
+        render();
+    }
+
+    function closeModals() {
+        document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+    }
+
+    // Logic
+    function calculateMinHourly() {
+        const totalNeeded = state.calc.target + state.calc.expenses;
+        const totalHours = state.calc.days * state.calc.hours;
+        const baseRate = totalNeeded / totalHours;
+        return baseRate / (1 - (state.calc.tax / 100));
+    }
+
+    function formatMoney(val) {
+        return new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(val);
+    }
+
+    function formatTime(sec) {
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = sec % 60;
+        return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    // Timer Logic
+    let timerInterval = null;
+    function startTimer(id) {
+        if (state.activeTimer && state.activeTimer.id === id) return;
+        
+        // Stop existing
+        if (state.activeTimer) stopTimer();
+
+        const p = state.projects.find(x => x.id === id);
+        state.activeTimer = {
+            id: id,
+            start: Date.now(),
+            elapsed: p.spentSeconds || 0
+        };
+        
+        if (window.MACBridge?.vibrate) window.MACBridge.vibrate(25);
+        saveState();
+        initTimerInterval();
+        render();
+    }
+
+    function stopTimer() {
+        if (!state.activeTimer) return;
+        const p = state.projects.find(x => x.id === state.activeTimer.id);
+        if (p) {
+            const now = Date.now();
+            p.spentSeconds = Math.floor((now - state.activeTimer.start) / 1000) + state.activeTimer.elapsed;
+        }
+        state.activeTimer = null;
+        clearInterval(timerInterval);
+        saveState();
+        render();
+    }
+
+    function initTimerInterval() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (state.activeTimer) {
+                const display = document.getElementById(`timer-${state.activeTimer.id}`);
+                if (display) {
+                    const now = Date.now();
+                    const total = Math.floor((now - state.activeTimer.start) / 1000) + state.activeTimer.elapsed;
+                    display.innerText = formatTime(total);
+                }
+            }
+        }, 1000);
+    }
+
+    // Project Actions
+    function openNewProjectModal() {
+        document.getElementById('modal-title').innerText = "Yeni Proje";
+        document.getElementById('p-name').value = "";
+        document.getElementById('p-client').value = "";
+        document.getElementById('p-budget').value = "";
+        document.getElementById('modal-project').classList.add('active');
+    }
+
+    function saveProject() {
+        const name = document.getElementById('p-name').value;
+        const client = document.getElementById('p-client').value;
+        const budget = parseFloat(document.getElementById('p-budget').value) || 0;
+        const revMax = parseInt(document.getElementById('p-rev-max').value) || 3;
+
+        if (!name) return;
+
+        const newP = {
+            id: Date.now(),
+            name, client, budget,
+            revisionsMax: revMax,
+            revisionsUsed: 0,
+            spentSeconds: 0,
+            extraTasks: [],
+            createdAt: new Date().toISOString()
+        };
+
+        state.projects.unshift(newP);
+        saveState();
+        closeModals();
+        render();
+    }
+
+    function deleteProject(id) {
+        if (confirm('Bu projeyi silmek istediğinize emin misiniz?')) {
+            state.projects = state.projects.filter(p => p.id !== id);
+            if (state.activeTimer?.id === id) stopTimer();
+            saveState();
+            closeModals();
+            render();
+        }
+    }
+
+    function addRevision(id) {
+        const p = state.projects.find(x => x.id === id);
+        if (p.revisionsUsed < p.revisionsMax) {
+            p.revisionsUsed++;
+            saveState();
+            openDetail(id);
+        } else {
+            alert('Revizyon hakkı doldu! Ek ücret talep etmelisiniz.');
+        }
+    }
+
+    function addExtraTask(id) {
+        const task = prompt('Ek iş tanımı:');
+        const fee = parseFloat(prompt('Ek ücret (₺):')) || 0;
+        if (task) {
+            const p = state.projects.find(x => x.id === id);
+            p.extraTasks.push({ task, fee, date: new Date().toLocaleDateString('tr-TR') });
+            saveState();
+            openDetail(id);
+        }
+    }
+
+    function generateQuote(id) {
+        const p = state.projects.find(x => x.id === id);
+        const minRate = calculateMinHourly();
+        const totalExtra = p.extraTasks.reduce((sum, t) => sum + t.fee, 0);
+        const total = p.budget + totalExtra;
+        const kdv = total * 0.20;
+
+        const text = `
+TEKLİF / FATURA ÖZETİ
+---------------------
+Proje: ${p.name}
+Müşteri: ${p.client}
+Tarih: ${new Date().toLocaleDateString('tr-TR')}
+
+Hizmet Bedeli: ${formatMoney(p.budget)}
+Ek İşler: ${formatMoney(totalExtra)}
+KDV (%20): ${formatMoney(kdv)}
+GENEL TOPLAM: ${formatMoney(total + kdv)}
+
+Not: Bu teklif Vulcan tarafından oluşturulmuştur.
+        `.trim();
+
+        if (window.MACBridge?.shareText) {
+            window.MACBridge.shareText(text);
+        } else {
+            alert(text);
+        }
+    }
+
+    function openDetail(id) {
+        const p = state.projects.find(x => x.id === id);
+        const minRate = calculateMinHourly();
+        const spentHours = p.spentSeconds / 3600;
+        const costSoFar = spentHours * minRate;
+        const profit = p.budget - costSoFar;
+        const profitPercent = Math.max(0, Math.min(100, (profit / p.budget) * 100));
+
+        const detailHtml = `
+            <div style="display:flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <h2 style="margin:0">${p.name}</h2>
+                    <p style="color:var(--text-dim); margin:0">${p.client}</p>
+                </div>
+                <button class="btn btn-sm btn-outline" onclick="closeModals()">Kapat</button>
+            </div>
+            
+            <div class="timer-display" id="timer-${p.id}">${formatTime(p.spentSeconds)}</div>
+            
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
+                ${state.activeTimer?.id === p.id 
+                    ? `<button class="btn btn-outline" onclick="stopTimer()" style="border-color:var(--danger); color:var(--danger)">Durdur</button>`
+                    : `<button class="btn btn-primary" onclick="startTimer(${p.id})">Başlat</button>`
+                }
+                <button class="btn btn-ghost" onclick="generateQuote(${p.id})">Teklif Al</button>
+            </div>
+
+            <div class="card" style="background: rgba(0,0,0,0.2); margin: 15px 0;">
+                <div class="stat-label">Kârlılık Analizi</div>
+                <div style="display:flex; justify-content: space-between; margin-top:5px;">
+                    <span>${formatMoney(profit)}</span>
+                    <span style="color:${profit < 0 ? 'var(--danger)' : 'var(--success)'}">%${profitPercent.toFixed(0)}</span>
+                </div>
+                <div class="profit-indicator">
+                    <div class="profit-bar" style="width: ${profitPercent}%; background: ${profit < 0 ? 'var(--danger)' : 'var(--success)'}"></div>
+                </div>
+                <p style="font-size:0.7rem; color:var(--text-dim); margin-top:8px;">
+                    Min. Saatlik Ücretiniz (${formatMoney(minRate)}) üzerinden hesaplanmıştır.
+                </p>
+            </div>
+
+            <div class="revision-counter">
+                <span>Revizyonlar (${p.revisionsUsed}/${p.revisionsMax})</span>
+                <button class="btn btn-sm btn-primary" onclick="addRevision(${p.id})">+1 Kullan</button>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <div style="display:flex; justify-content: space-between; align-items:center; margin-bottom:10px;">
+                    <h4 style="margin:0">Kapsam Kayması (Ek İşler)</h4>
+                    <button class="btn btn-sm btn-outline" onclick="addExtraTask(${p.id})">+ Ekle</button>
+                </div>
+                ${p.extraTasks.length === 0 ? '<p style="font-size:0.8rem; color:var(--text-dim)">Henüz ek iş tanımlanmadı.</p>' : ''}
+                ${p.extraTasks.map(t => `
+                    <div class="scope-creep-item">
+                        <span>${t.task}</span>
+                        <span style="font-weight:bold">${formatMoney(t.fee)}</span>
+                    </div>
+                `).join('')}
+            </div>
+
+            <button class="btn btn-ghost" style="margin-top:30px; color:var(--danger); border: 1px solid rgba(239,68,68,0.2)" onclick="deleteProject(${p.id})">Projeyi Sil</button>
+        `;
+        document.getElementById('detail-content').innerHTML = detailHtml;
+        document.getElementById('modal-detail').classList.add('active');
+    }
+
+    // Rendering
+    function render() {
+        const main = document.getElementById('main-content');
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(`tab-${state.activeTab}`).classList.add('active');
+
+        if (state.activeTab === 'projects') {
+            if (state.projects.length === 0) {
+                main.innerHTML = `<div class="empty-state">Henüz proje yok. Sağ alttaki + butonu ile ilk projenizi ekleyin.</div>`;
+            } else {
+                main.innerHTML = state.projects.map(p => {
+                    const minRate = calculateMinHourly();
+                    const spentHours = p.spentSeconds / 3600;
+                    const cost = spentHours * minRate;
+                    const isOver = cost > p.budget;
+                    
+                    return `
+                        <div class="card" onclick="openDetail(${p.id})">
+                            <div class="card-title">${p.name}</div>
+                            <div class="card-subtitle">${p.client}</div>
+                            <div class="stats-grid">
+                                <div class="stat-box">
+                                    <div class="stat-label">Bütçe</div>
+                                    <div class="stat-value">${formatMoney(p.budget)}</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-label">Süre</div>
+                                    <div class="stat-value" id="timer-${p.id}">${formatTime(p.spentSeconds)}</div>
+                                </div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.75rem;">
+                                <span style="color:var(--text-dim)">Revizyon: ${p.revisionsUsed}/${p.revisionsMax}</span>
+                                <span style="color:${isOver ? 'var(--danger)' : 'var(--success)'}">
+                                    ${isOver ? 'Zararda' : 'Kârda'}
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        } else if (state.activeTab === 'calc') {
+            main.innerHTML = `
+                <div class="card">
+                    <div class="card-title">Finansal Hedefler</div>
+                    <div class="card-subtitle">Minimum saatlik ücretinizi belirleyin.</div>
+                    
+                    <div class="input-group">
+                        <label>Hedef Aylık Net Gelir (₺)</label>
+                        <input type="number" value="${state.calc.target}" onchange="updateCalc('target', this.value)">
+                    </div>
+                    <div class="input-group">
+                        <label>Aylık Sabit Giderler (₺)</label>
+                        <input type="number" value="${state.calc.expenses}" onchange="updateCalc('expenses', this.value)">
+                    </div>
+                    <div class="input-group">
+                        <label>Tahmini Vergi Oranı (%)</label>
+                        <input type="number" value="${state.calc.tax}" onchange="updateCalc('tax', this.value)">
+                    </div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                        <div class="input-group">
+                            <label>Çalışma Günü / Ay</label>
+                            <input type="number" value="${state.calc.days}" onchange="updateCalc('days', this.value)">
+                        </div>
+                        <div class="input-group">
+                            <label>Odaklı Saat / Gün</label>
+                            <input type="number" value="${state.calc.hours}" onchange="updateCalc('hours', this.value)">
+                        </div>
+                    </div>
+
+                    <div class="stat-box" style="background: var(--accent); color: white; margin-top: 10px;">
+                        <div class="stat-label" style="color: rgba(255,255,255,0.8)">İdeal Saatlik Ücretiniz</div>
+                        <div class="stat-value" style="font-size: 1.5rem;">${formatMoney(calculateMinHourly())}</div>
+                    </div>
+                </div>
+            `;
+        } else if (state.activeTab === 'stats') {
+            const totalBudget = state.projects.reduce((s, p) => s + p.budget, 0);
+            const totalSpentSec = state.projects.reduce((s, p) => s + p.spentSeconds, 0);
+            const totalExtra = state.projects.reduce((s, p) => s + p.extraTasks.reduce((ss, t) => ss + t.fee, 0), 0);
+            
+            main.innerHTML = `
+                <div class="card">
+                    <div class="card-title">Genel Bakış</div>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-label">Toplam Ciro</div>
+                            <div class="stat-value">${formatMoney(totalBudget + totalExtra)}</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Toplam Mesai</div>
+                            <div class="stat-value">${(totalSpentSec / 3600).toFixed(1)} Saat</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Ek Gelir</div>
+                            <div class="stat-value">${formatMoney(totalExtra)}</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Proje Sayısı</div>
+                            <div class="stat-value">${state.projects.length}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Verimlilik</div>
+                    <p style="font-size:0.9rem; color:var(--text-dim)">
+                        Ortalama saatlik kazancınız: <b>${totalSpentSec > 0 ? formatMoney((totalBudget + totalExtra) / (totalSpentSec / 3600)) : '₺0'}</b>
+                    </p>
+                </div>
+            `;
+        }
+        
+        if (state.activeTimer) initTimerInterval();
+    }
+
+    function updateCalc(key, val) {
+        state.calc[key] = parseFloat(val) || 0;
+        saveState();
+        render();
+    }
+
+    // Init
+    loadState();
+</script>
+
+</body>
+</html>

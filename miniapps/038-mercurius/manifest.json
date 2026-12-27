@@ -1,0 +1,25 @@
+{
+  "id": "mercurius",
+  "number": 38,
+  "name": "Mercurius",
+  "mythological_meaning": "Roma mitolojisinde ticaret ve alışverişin koruyucu tanrısı",
+  "category": "Alışveriş",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Akıllı ürün karşılaştırıcı, taksit vade farkı hesaplayıcı, 14 gün iade/2 yıl garanti cüzdanı ve bütçe koruması.",
+  "description": "Bilinçli e-ticaret merkezi: yalnızca farklılaşan özellikleri vurgulayan kıyaslama tablosu, gerçek taksit maliyeti ve garanti kasası.",
+  "features": [
+    "Akıllı 3'lü Ürün Karşılaştırma Tablosu (sadece farklılaşan satırları vurgulama toggle'ı)",
+    "Peşin vs. 3/6/9/12 Taksit Vade Farkı & Gerçek Faiz Hesaplayıcısı",
+    "14 Gün İade & 2 Yıl Garanti Bitiş Takip Cüzdanı",
+    "Aylık Alışveriş Limiti & Dürtü Koruması Sepet Uyarıcısı",
+    "Kişisel Satıcı/Mağaza Güven & Kara Liste Notları"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Net vitrin beyazı (#ffffff), keskin kömür tipografi ve çivit mavisi (#4f46e5) aksiyon butonları.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 8H9L11.5 20H23.5L26 11H10.5' stroke='#6366f1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='13' cy='25' r='1.8' fill='#eef2f8'/><circle cx='22' cy='25' r='1.8' fill='#eef2f8'/></svg>"
+}

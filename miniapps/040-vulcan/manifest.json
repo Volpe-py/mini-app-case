@@ -1,0 +1,25 @@
+{
+  "id": "vulcan",
+  "number": 40,
+  "name": "Vulcan",
+  "mythological_meaning": "Bağımsız zanaatkâr ve üretici ateş tanrısı",
+  "category": "İş",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Freelancer stüdyo panosu, gerçek saatlik ücret hesabı, teklif/fatura üretici, kapsam kayması kalkanı ve kronometre.",
+  "description": "Serbest çalışanlar için kârlılık ve proje yönetim konsolu: canlı kronometre, revizyon sayacı ve tek tıkla profesyonel teklif özeti.",
+  "features": [
+    "Gerçek Saatlik Ücret Hesaplayıcı (hedef gelir, vergi, giderler ve tatil günlerine göre minimum saatlik/proje ücreti)",
+    "Tek Tıkla KDV'li Profesyonel Teklif & Fatura Metni/Yazdırılabilir Özet Üretici",
+    "Kapsam Kayması (Scope Creep) Ek İş & Ek Ücret Kalkanı",
+    "Canlı Proje Kronometresi & Gerçek Kârlılık (Teklif / Harcanan Saat) Göstergesi",
+    "Müşteri Revizyon Hakkı Sayacı (örn. 2/3 kullanıldı)"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Modern atölye antrasiti (#121318), kor turuncusu (#ea580c) kronometre vurgusu ve temiz proje kartları.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 18H26L23 25H9L6 18ZM10 18V11H22V18M16 5V8' stroke='#f97316' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/></svg>"
+}

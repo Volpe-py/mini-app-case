@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 38,
+  "completed_count": 42,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -346,7 +346,43 @@
       "sha256": "6860b9dc0250f45f",
       "size_bytes": 6327,
       "updated_at": "2026-12-27T23:51:31Z"
+    },
+    "mercurius": {
+      "number": 38,
+      "name": "Mercurius",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "4014b5b7b6ce6829",
+      "size_bytes": 4939,
+      "updated_at": "2026-12-27T23:52:16Z"
+    },
+    "daedalus": {
+      "number": 39,
+      "name": "Daedalus",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "ea1059c78768c7d4",
+      "size_bytes": 5678,
+      "updated_at": "2026-12-27T23:52:16Z"
+    },
+    "vulcan": {
+      "number": 40,
+      "name": "Vulcan",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "e0c5449bf743f468",
+      "size_bytes": 6914,
+      "updated_at": "2026-12-27T23:52:16Z"
+    },
+    "charon": {
+      "number": 41,
+      "name": "Charon",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "8092bac9b72f1f88",
+      "size_bytes": 6124,
+      "updated_at": "2026-12-27T23:52:16Z"
     }
   },
-  "updated_at": "2026-12-27T23:51:31Z"
+  "updated_at": "2026-12-27T23:52:16Z"
 }

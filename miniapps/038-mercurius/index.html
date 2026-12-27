@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Mercurius – Alışveriş</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#ffffff;
+  --txt:#1f2937;
+  --accent:#4f46e5;
+  --border:#e5e7eb;
+  --radius:8px;
+  --gap:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  padding:16px;
+  padding-right:48px; /* breathing room */
+}
+h1{font-size:1.5rem;margin-bottom:var(--gap);}
+nav{display:flex;gap:var(--gap);margin-bottom:var(--gap);}
+nav button{
+  flex:1;
+  padding:8px;
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  border-radius:var(--radius);
+  font-weight:600;
+}
+section{display:none;padding:var(--gap);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:var(--gap);}
+section.active{display:block;}
+table{width:100%;border-collapse:collapse;margin-top:var(--gap);}
+th,td{border:1px solid var(--border);padding:8px;text-align:center;}
+tr.diff{background:#fffbeb;}
+.toggle{margin-top:var(--gap);}
+input,select,button{padding:8px;border:1px solid var(--border);border-radius:var(--radius);font-size:1rem;}
+button{background:var(--accent);color:#fff;border:none;cursor:pointer;}
+button:active{opacity:0.8;}
+.modal{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;
+  visibility:hidden;opacity:0;transition:opacity .2s;
+}
+.modal.show{visibility:visible;opacity:1;}
+.modal .content{
+  background:#fff;padding:var(--gap);border-radius:var(--radius);width:90%;max-width:400px;
+}
+.close{background:var(--accent);color:#fff;padding:4px 8px;border:none;border-radius:var(--radius);float:right;cursor:pointer;}
+</style>
+</head>
+<body>
+<h1>Mercurius – Alışveriş</h1>
+<nav>
+  <button data-tab="compare">Karşılaştırma</button>
+  <button data-tab="installment">Taksit</button>
+  <button data-tab="warranty">Garanti</button>
+  <button data-tab="limit">Limit</button>
+  <button data-tab="seller">Satıcı</button>
+</nav>
+
+<section id="compare" class="active">
+  <h2>3'lü Ürün Karşılaştırma</h2>
+  <div class="toggle">
+    <label><input type="checkbox" id="diffToggle"> Sadece farklı satırları göster</label>
+  </div>
+  <table id="compareTable">
+    <thead>
+      <tr><th>Özellik</th><th>Ürün A</th><th>Ürün B</th><th>Ürün C</th></tr>
+    </thead>
+    <tbody>
+      <tr data-key="fiyat"><td>Fiyat (TL)</td><td>1999</td><td>2199</td><td>1999</td></tr>
+      <tr data-key="ram"><td>RAM (GB)</td><td>8</td><td>8</td><td>12</td></tr>
+      <tr data-key="ekran"><td>Ekran (inç)</td><td>6.1</td><td>6.5</td><td>6.1</td></tr>
+      <tr data-key="pil"><td>Pil (mAh)</td><td>4000</td><td>4500</td><td>4000</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="installment">
+  <h2>Peşin vs. Taksit Hesaplayıcı</h2>
+  <label>Ürün fiyatı (TL): <input type="number" id="priceInput" min="0"></label><br><br>
+  <label>Taksit sayısı:
+    <select id="termSelect">
+      <option value="3">3</option>
+      <option value="6">6</option>
+      <option value="9">9</option>
+      <option value="12">12</option>
+    </select>
+  </label><br><br>
+  <label>Yıllık faiz (%): <input type="number" id="rateInput" step="0.01" min="0"></label><br><br>
+  <button id="calcBtn">Hesapla</button>
+  <div id="installResult" style="margin-top:var(--gap);"></div>
+</section>
+
+<section id="warranty">
+  <h2>İade & Garanti Takip</h2>
+  <label>Satın alma tarihi: <input type="date" id="purchaseDate"></label><br><br>
+  <button id="trackBtn">Takip Et</button>
+  <div id="warrantyResult" style="margin-top:var(--gap);"></div>
+</section>
+
+<section id="limit">
+  <h2>Aylık Alışveriş Limiti</h2>
+  <label>Ay için limit (TL): <input type="number" id="monthlyLimit" min="0"></label><br><br>
+  <label>Bu ay harcanan (TL): <input type="number" id="spentThisMonth" min="0"></label><br><br>
+  <button id="checkLimitBtn">Kontrol Et</button>
+  <div id="limitResult" style="margin-top:var(--gap);"></div>
+</section>
+
+<section id="seller">
+  <h2>Satıcı Güven Notları</h2>
+  <label>Satıcı adı: <input type="text" id="sellerName"></label><br><br>
+  <label>Güven puanı (1-5): <input type="number" id="sellerScore" min="1" max="5"></label><br><br>
+  <label>Notlar:<br><textarea id="sellerNotes" rows="4" style="width:100%;"></textarea></label><br><br>
+  <button id="saveSellerBtn">Kaydet</button>
+  <div id="sellerList" style="margin-top:var(--gap);"></div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="content">
+    <button class="close" id="closeModal">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const APP_ID = 'mercurius';
+  const storage = {
+    get(k){ return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? localStorage.getItem(k); },
+    set(k,v){ if(window.MACBridge?.storageSet) window.MACBridge.storageSet(APP_ID,k,v); else localStorage.setItem(k,v); }
+  };
+  const vibrate = () => { if(window.MACBridge?.vibrate) window.MACBridge.vibrate(25); else navigator.vibrate?.(25); };
+  const notify = (msg)=>{ if(window.MACBridge?.notify) window.MACBridge.notify(msg); else alert(msg); };
+  const modal = document.getElementById('modal');
+  const modalBody = document.getElementById('modalBody');
+  const closeModal = document.getElementById('closeModal');
+  const modalStack = [];
+
+  window.MACAppBack = function(){
+    if(modalStack.length){
+      closeModal.click();
+      return true;
+    }
+    return false;
+  };
+
+  closeModal.addEventListener('click',()=>{ modal.classList.remove('show'); modalStack.pop(); });
+
+  // Navigation
+  document.querySelectorAll('nav button').forEach(btn=>{
+    btn.addEventListener('click',()=>{ 
+      vibrate();
+      document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // 1) Comparison diff toggle
+  const diffToggle = document.getElementById('diffToggle');
+  const compareTable = document.getElementById('compareTable');
+  const rows = Array.from(compareTable.tBodies[0].rows);
+  const checkDiff = ()=>{
+    rows.forEach(r=>{
+      const cells = Array.from(r.cells).slice(1);
+      const allSame = cells.every(c=>c.textContent===cells[0].textContent);
+      r.classList.toggle('diff',!allSame);
+      if(diffToggle.checked) r.style.display = allSame ? 'none' : '';
+      else r.style.display = '';
+    });
+  };
+  diffToggle.addEventListener('change',()=>{ vibrate(); checkDiff(); });
+  checkDiff();
+
+  // 2) Installment calculator
+  document.getElementById('calcBtn').addEventListener('click',()=>{
+    vibrate();
+    const price = +document.getElementById('priceInput').value;
+    const term = +document.getElementById('termSelect').value;
+    const rate = +document.getElementById('rateInput').value/100;
+    if(!price||!term) return notify('Lütfen fiyat ve taksit sayısını girin.');
+    const monthlyRate = rate/12;
+    const installment = price * (monthlyRate*Math.pow(1+monthlyRate,term)) / (Math.pow(1+monthlyRate,term)-1);
+    const total = installment*term;
+    document.getElementById('installResult').innerHTML = `
+      <p>Aylık taksit: <strong>${installment.toFixed(2)} TL</strong></p>
+      <p>Toplam geri ödeme: <strong>${total.toFixed(2)} TL</strong></p>
+    `;
+  });
+
+  // 3) Warranty tracker
+  document.getElementById('trackBtn').addEventListener('click',()=>{
+    vibrate();
+    const dateStr = document.getElementById('purchaseDate').value;
+    if(!dateStr) return notify('Satın alma tarihini seçin.');
+    const purchase = new Date(dateStr);
+    const now = new Date();
+    const diffDays = Math.floor((now-purchase)/86400000);
+    const returnDays = 14 - diffDays;
+    const warrantyEnd = new Date(purchase);
+    warrantyEnd.setFullYear(warrantyEnd.getFullYear()+2);
+    const warrantyLeft = Math.max(0, Math.floor((warrantyEnd-now)/86400000));
+    document.getElementById('warrantyResult').innerHTML = `
+      <p>İade süresi: <strong>${returnDays>0?returnDays+' gün kaldı':'Süre doldu'}</strong></p>
+      <p>Garanti bitişi: <strong>${warrantyEnd.toLocaleDateString()} (${warrantyLeft} gün kaldı)</strong></p>
+    `;
+  });
+
+  // 4) Monthly limit warning
+  document.getElementById('checkLimitBtn').addEventListener('click',()=>{
+    vibrate();
+    const limit = +document.getElementById('monthlyLimit').value;
+    const spent = +document.getElementById('spentThisMonth').value;
+    if(limit<=0) return notify('Geçerli bir limit girin.');
+    const remaining = limit - spent;
+    const msg = remaining>=0 ? `${remaining} TL kaldı.` : `Limit aşıldı! ${-remaining} TL fazla harcandı.`;
+    document.getElementById('limitResult').textContent = msg;
+    if(remaining<0) notify('Dürtü koruması aktif! Harcamanızı gözden geçirin.');
+  });
+
+  // 5) Seller notes
+  const sellerListDiv = document.getElementById('sellerList');
+  const loadSellers = ()=>{
+    const data = storage.get('sellers');
+    return data ? JSON.parse(data) : [];
+  };
+  const renderSellers = ()=>{
+    const sellers = loadSellers();
+    if(!sellers.length){ sellerListDiv.innerHTML='<p>Henüz satıcı eklenmedi.</p>'; return; }
+    sellerListDiv.innerHTML = sellers.map((s,i)=>`
+      <div style="border:${'1px solid var(--border)'};padding:${'var(--gap)'};margin-bottom:${'var(--gap)'};border-radius:${'var(--radius)'};">
+        <strong>${s.name}</strong> – Puan: ${s.score}<br>
+        <small>${s.notes.replace(/\n/g,'<br>')}</small><br>
+        <button data-idx="${i}" class="editBtn">Düzenle</button>
+        <button data-idx="${i}" class="delBtn">Sil</button>
+      </div>
+    `).join('');
+    sellerListDiv.querySelectorAll('.editBtn').forEach(b=>b.addEventListener('click',editSeller));
+    sellerListDiv.querySelectorAll('.delBtn').forEach(b=>b.addEventListener('click',delSeller));
+  };
+  const saveSellers = (arr)=>{ storage.set('sellers',JSON.stringify(arr)); renderSellers(); };
+  const editSeller = (e)=>{
+    const idx = e.target.dataset.idx;
+    const sellers = loadSellers();
+    const s = sellers[idx];
+    modalBody.innerHTML = `
+      <h3>Satıcı Düzenle</h3>
+      <label>Satıcı adı:<br><input type="text" id="eName" value="${s.name}"></label><br><br>
+      <label>Puan:<br><input type="number" id="eScore" min="1" max="5" value="${s.score}"></label><br><br>
+      <label>Notlar:<br><textarea id="eNotes" rows="4">${s.notes}</textarea></label><br><br>
+      <button id="saveEdit">Kaydet</button>
+    `;
+    modal.classList.add('show');
+    modalStack.push('sellerEdit');
+    document.getElementById('saveEdit').addEventListener('click',()=>{
+      s.name = document.getElementById('eName').value.trim();
+      s.score = +document.getElementById('eScore').value;
+      s.notes = document.getElementById('eNotes').value;
+      saveSellers(sellers);
+      modal.classList.remove('show');
+      modalStack.pop();
+    });
+  };
+  const delSeller = (e)=>{
+    const idx = e.target.dataset.idx;
+    const sellers = loadSellers();
+    sellers.splice(idx,1);
+    saveSellers(sellers);
+  };
+  document.getElementById('saveSellerBtn').addEventListener('click',()=>{
+    vibrate();
+    const name = document.getElementById('sellerName').value.trim();
+    const score = +document.getElementById('sellerScore').value;
+    const notes = document.getElementById('sellerNotes').value;
+    if(!name) return notify('Satıcı adı girin.');
+    const sellers = loadSellers();
+    sellers.push({name,score,notes});
+    saveSellers(sellers);
+    document.getElementById('sellerName').value='';
+    document.getElementById('sellerScore').value='';
+    document.getElementById('sellerNotes').value='';
+  });
+  renderSellers();
+
+  // Persist comparison table edits (optional future extension)
+})();
+</script>
+</body>
+</html>

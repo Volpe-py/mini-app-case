@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-27T23:51:31Z",
+  "updated_at": "2026-12-27T23:52:16Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1095,6 +1095,123 @@
       "sha256": "6860b9dc0250f45f32284986d33b962d712bce465af09487aee1530a85968177",
       "size_bytes": 6327,
       "updated_at": "2026-12-27T23:51:31Z"
+    },
+    {
+      "id": "mercurius",
+      "number": 38,
+      "name": "Mercurius",
+      "mythological_meaning": "Roma mitolojisinde ticaret ve alışverişin koruyucu tanrısı",
+      "category": "Alışveriş",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Akıllı ürün karşılaştırıcı, taksit vade farkı hesaplayıcı, 14 gün iade/2 yıl garanti cüzdanı ve bütçe koruması.",
+      "description": "Bilinçli e-ticaret merkezi: yalnızca farklılaşan özellikleri vurgulayan kıyaslama tablosu, gerçek taksit maliyeti ve garanti kasası.",
+      "features": [
+        "Akıllı 3'lü Ürün Karşılaştırma Tablosu (sadece farklılaşan satırları vurgulama toggle'ı)",
+        "Peşin vs. 3/6/9/12 Taksit Vade Farkı & Gerçek Faiz Hesaplayıcısı",
+        "14 Gün İade & 2 Yıl Garanti Bitiş Takip Cüzdanı",
+        "Aylık Alışveriş Limiti & Dürtü Koruması Sepet Uyarıcısı",
+        "Kişisel Satıcı/Mağaza Güven & Kara Liste Notları"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Net vitrin beyazı (#ffffff), keskin kömür tipografi ve çivit mavisi (#4f46e5) aksiyon butonları.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 8H9L11.5 20H23.5L26 11H10.5' stroke='#6366f1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='13' cy='25' r='1.8' fill='#eef2f8'/><circle cx='22' cy='25' r='1.8' fill='#eef2f8'/></svg>",
+      "package_path": "dist/packages/mercurius.macpkg",
+      "sha256": "4014b5b7b6ce6829882059879c90740c9217655bce05e22b4363f4879233db2f",
+      "size_bytes": 4939,
+      "updated_at": "2026-12-27T23:52:16Z"
+    },
+    {
+      "id": "daedalus",
+      "number": 39,
+      "name": "Daedalus",
+      "mythological_meaning": "Efsanevi mimar, mühendis ve labirent ustası",
+      "category": "Tasarım",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "2D sürükle-bırak oda planlayıcı, 60-30-10 renk paleti çıkarıcı, ergonomi hesaplayıcı ve mobilya bütçesi.",
+      "description": "Mimari taslak estetiğinde iç mekân tasarım stüdyosu: gerçek cm ölçekli 2D kuşbakışı oda planlama ve ergonomi denetimi.",
+      "features": [
+        "Ölçekli 2D Kuşbakışı Oda Planlayıcı (en/boy cm gir, koltuk/masa/yatak sürükle, döndür ve geçiş boşluğu ölç)",
+        "60-30-10 İç Mekân Duvar/Mobilya Renk Paleti Önizleyici & Uyum Üretici",
+        "Altın Oran & Ergonomi Hesaplayıcısı (TV izleme mesafesi, masa-sandalye yüksekliği, halı oranı)",
+        "Kamera / Fotoğraf Üzeri Sanal Tablo & Çerçeve Yerleşim Önizleyici",
+        "Oda Bazlı Mobilya Alışveriş & Toplam Bütçe Listesi"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Mimari çizim masası (#101826), ince ızgara çizgileri, beyaz teknik ölçüm okları ve sıcak meşe mobilya blokları.",
+      "permissions": [
+        "camera"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='5' width='22' height='22' rx='2' stroke='#38bdf8' stroke-width='2'/><path d='M5 15H17V27M17 5V11' stroke='#eef2f8' stroke-width='1.8'/></svg>",
+      "package_path": "dist/packages/daedalus.macpkg",
+      "sha256": "ea1059c78768c7d4c22b51addeb57967a76e80aaa3d05f4f37523892440ec949",
+      "size_bytes": 5678,
+      "updated_at": "2026-12-27T23:52:16Z"
+    },
+    {
+      "id": "vulcan",
+      "number": 40,
+      "name": "Vulcan",
+      "mythological_meaning": "Bağımsız zanaatkâr ve üretici ateş tanrısı",
+      "category": "İş",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Freelancer stüdyo panosu, gerçek saatlik ücret hesabı, teklif/fatura üretici, kapsam kayması kalkanı ve kronometre.",
+      "description": "Serbest çalışanlar için kârlılık ve proje yönetim konsolu: canlı kronometre, revizyon sayacı ve tek tıkla profesyonel teklif özeti.",
+      "features": [
+        "Gerçek Saatlik Ücret Hesaplayıcı (hedef gelir, vergi, giderler ve tatil günlerine göre minimum saatlik/proje ücreti)",
+        "Tek Tıkla KDV'li Profesyonel Teklif & Fatura Metni/Yazdırılabilir Özet Üretici",
+        "Kapsam Kayması (Scope Creep) Ek İş & Ek Ücret Kalkanı",
+        "Canlı Proje Kronometresi & Gerçek Kârlılık (Teklif / Harcanan Saat) Göstergesi",
+        "Müşteri Revizyon Hakkı Sayacı (örn. 2/3 kullanıldı)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Modern atölye antrasiti (#121318), kor turuncusu (#ea580c) kronometre vurgusu ve temiz proje kartları.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 18H26L23 25H9L6 18ZM10 18V11H22V18M16 5V8' stroke='#f97316' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/vulcan.macpkg",
+      "sha256": "e0c5449bf743f468e2feb950cc2ec784d4d176ce72d147c332272e737ec4ebe8",
+      "size_bytes": 6914,
+      "updated_at": "2026-12-27T23:52:16Z"
+    },
+    {
+      "id": "charon",
+      "number": 41,
+      "name": "Charon",
+      "mythological_meaning": "Kıyıdan kıyıya taşıyan mitolojik geçiş rehberi",
+      "category": "Ulaşım",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Metro/otobüs hat rehberi, çevrimdışı sefer saatleri, abonman kârlılık hesabı, durak alarmı ve son sefer sayacı.",
+      "description": "Metro haritası sadeliğinde toplu taşıma asistanı: internetsiz sefer kitapçığı, sonraki araç geri sayımı ve ulaşım kartı bütçesi.",
+      "features": [
+        "Çevrimdışı Kişisel Sefer Saatleri Cep Kitapçığı + 'Sonraki Araca Kaç Dakika Var?' Canlı Sayacı",
+        "'Durağımı Kaçırma' Süre/Durak Yaklaşma Alarmı (titreşim + bildirim)",
+        "Ulaşım Kartı Bakiye & Abonman vs. Tek Biniş Kârlılık Hesaplayıcısı",
+        "En Hızlı / En Az Yürümeli / En Ucuz Rota Karşılaştırıcısı",
+        "Gece Dönüşü Son Sefer Geri Sayım Uyarısı"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Vignelli metro haritası estetiği: net beyaz zemin (#f8fafc), canlı renkli hat çizgileri ve kalın durak düğümleri.",
+      "permissions": [
+        "location",
+        "notifications"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 22L12 10H20L26 22' stroke='#ef4444' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='12' cy='10' r='2.5' fill='#eef2f8'/><circle cx='20' cy='10' r='2.5' fill='#eef2f8'/><path d='M8 17H24' stroke='#38bdf8' stroke-width='2'/></svg>",
+      "package_path": "dist/packages/charon.macpkg",
+      "sha256": "8092bac9b72f1f88a0ea89cf5b112fe385ab83bfd068cd54ecf1201bcec746bb",
+      "size_bytes": 6124,
+      "updated_at": "2026-12-27T23:52:16Z"
     }
   ]
 }

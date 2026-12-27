@@ -1,0 +1,27 @@
+{
+  "id": "daedalus",
+  "number": 39,
+  "name": "Daedalus",
+  "mythological_meaning": "Efsanevi mimar, mühendis ve labirent ustası",
+  "category": "Tasarım",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "2D sürükle-bırak oda planlayıcı, 60-30-10 renk paleti çıkarıcı, ergonomi hesaplayıcı ve mobilya bütçesi.",
+  "description": "Mimari taslak estetiğinde iç mekân tasarım stüdyosu: gerçek cm ölçekli 2D kuşbakışı oda planlama ve ergonomi denetimi.",
+  "features": [
+    "Ölçekli 2D Kuşbakışı Oda Planlayıcı (en/boy cm gir, koltuk/masa/yatak sürükle, döndür ve geçiş boşluğu ölç)",
+    "60-30-10 İç Mekân Duvar/Mobilya Renk Paleti Önizleyici & Uyum Üretici",
+    "Altın Oran & Ergonomi Hesaplayıcısı (TV izleme mesafesi, masa-sandalye yüksekliği, halı oranı)",
+    "Kamera / Fotoğraf Üzeri Sanal Tablo & Çerçeve Yerleşim Önizleyici",
+    "Oda Bazlı Mobilya Alışveriş & Toplam Bütçe Listesi"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Mimari çizim masası (#101826), ince ızgara çizgileri, beyaz teknik ölçüm okları ve sıcak meşe mobilya blokları.",
+  "permissions": [
+    "camera"
+  ],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='5' width='22' height='22' rx='2' stroke='#38bdf8' stroke-width='2'/><path d='M5 15H17V27M17 5V11' stroke='#eef2f8' stroke-width='1.8'/></svg>"
+}
