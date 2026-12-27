@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hephaestus | Endüstriyel Stok</title>
+    <style>
+        :root {
+            --bg: #121316;
+            --yellow: #facc15;
+            --dark-yellow: #ca8a04;
+            --surface: #1e1f23;
+            --text: #e5e7eb;
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.4;
+        }
+
+        .header {
+            padding: 16px;
+            background: var(--surface);
+            border-bottom: 3px solid var(--yellow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: var(--yellow);
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .safe-area { padding-right: 50px; }
+
+        .nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: var(--surface);
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-item {
+            padding: 12px 4px;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #888;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: var(--yellow);
+            border-bottom: 2px solid var(--yellow);
+        }
+
+        .container { padding: 16px; padding-bottom: 80px; }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid #333;
+            border-left: 4px solid var(--yellow);
+            padding: 12px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .card-title { font-weight: 900; font-size: 0.9rem; color: var(--yellow); margin-bottom: 4px; font-family: monospace; }
+        .card-sub { font-size: 0.75rem; color: #999; margin-bottom: 8px; }
+        
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+        .badge-danger { background: var(--danger); color: white; }
+        .badge-warning { background: var(--dark-yellow); color: white; }
+        .badge-shelf { background: #444; color: var(--yellow); font-family: monospace; }
+
+        .shelf-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .shelf-box {
+            aspect-ratio: 1;
+            background: #2a2b2f;
+            border: 1px solid #444;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .shelf-box.active { border-color: var(--yellow); background: #3a3b3f; }
+        .shelf-box.occupied { border-bottom: 3px solid var(--yellow); }
+
+        .btn {
+            background: var(--yellow);
+            color: #000;
+            border: none;
+            padding: 10px 16px;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-sm { padding: 4px 8px; font-size: 0.7rem; }
+        .btn-outline { background: transparent; border: 1px solid var(--yellow); color: var(--yellow); }
+        .btn-danger { background: var(--danger); color: white; }
+
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 0;
+            background: var(--yellow);
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            z-index: 90;
+            border: 2px solid #000;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 200;
+            display: none;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border: 2px solid var(--yellow);
+            padding: 20px;
+            max-width: 500px;
+            margin: 40px auto;
+        }
+
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.75rem; color: var(--yellow); margin-bottom: 4px; font-weight: bold; }
+        .form-group input, .form-group select {
+            width: 100%;
+            background: #2a2b2f;
+            border: 1px solid #444;
+            color: white;
+            padding: 10px;
+            font-family: monospace;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            background: #333;
+            border: 1px solid var(--yellow);
+            color: var(--yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .history-item {
+            font-size: 0.75rem;
+            padding: 8px 0;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .fefo-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 2px 8px;
+            font-size: 0.6rem;
+            font-weight: bold;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="safe-area">
+            <h1>HEPHAESTUS</h1>
+        </div>
+        <div id="status-indicator" style="font-size: 0.6rem; color: var(--yellow); font-family: monospace;">SİSTEM: AKTİF</div>
+    </div>
+
+    <div class="nav">
+        <div class="nav-item active" onclick="switchTab('stok')">STOK</div>
+        <div class="nav-item" onclick="switchTab('raf')">RAF</div>
+        <div class="nav-item" onclick="switchTab('hareket')">HAREKET</div>
+        <div class="nav-item" onclick="switchTab('siparis')">SİPARİŞ</div>
+    </div>
+
+    <div id="view-stok" class="container">
+        <div style="margin-bottom: 16px; display: flex; gap: 8px;">
+            <input type="text" id="search-input" placeholder="SKU veya İsim Ara..." style="flex: 1; background: #2a2b2f; border: 1px solid #444; color: white; padding: 8px; font-size: 0.8rem;" oninput="renderInventory()">
+            <button class="btn btn-sm" onclick="openModal('add')">YENİ</button>
+        </div>
+        <div id="inventory-list"></div>
+    </div>
+
+    <div id="view-raf" class="container" style="display:none;">
+        <div class="card-title">DEPO YERLEŞİM PLANI</div>
+        <div class="card-sub">Koridor A, B, C - Raf 1-5</div>
+        <div class="shelf-grid" id="shelf-grid"></div>
+        <div id="shelf-details" style="margin-top: 20px;"></div>
+    </div>
+
+    <div id="view-hareket" class="container" style="display:none;">
+        <div class="card-title">SON HAREKETLER</div>
+        <div id="history-list"></div>
+    </div>
+
+    <div id="view-siparis" class="container" style="display:none;">
+        <div class="card-title">KRİTİK STOK ALARMLARI</div>
+        <div class="card-sub">Min. seviye altındaki ürünler</div>
+        <div id="order-list"></div>
+        <button class="btn" style="width: 100%; margin-top: 20px;" onclick="shareOrderList()">SİPARİŞ LİSTESİNİ PAYLAŞ</button>
+    </div>
+
+    <div id="modal-add" class="modal">
+        <div class="modal-content">
+            <div class="card-title">YENİ STOK GİRİŞİ</div>
+            <div class="form-group">
+                <label>SKU / BARKOD</label>
+                <input type="text" id="in-sku" placeholder="Örn: KAB-001">
+            </div>
+            <div class="form-group">
+                <label>ÜRÜN ADI</label>
+                <input type="text" id="in-name" placeholder="Örn: Bakır Kablo 5m">
+            </div>
+            <div class="form-group">
+                <label>RAF KONUMU</label>
+                <select id="in-shelf">
+                    <option value="A-01-1">A-01-1</option>
+                    <option value="A-01-2">A-01-2</option>
+                    <option value="B-02-1">B-02-1</option>
+                    <option value="C-03-1">C-03-1</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>MİKTAR</label>
+                <input type="number" id="in-qty" value="0">
+            </div>
+            <div class="form-group">
+                <label>MİN. STOK</label>
+                <input type="number" id="in-min" value="5">
+            </div>
+            <div class="form-group">
+                <label>SON KULLANMA (FEFO)</label>
+                <input type="date" id="in-expiry">
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-outline" style="flex:1" onclick="closeModals()">İPTAL</button>
+                <button class="btn" style="flex:1" onclick="saveStock()">KAYDET</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="fab" onclick="openModal('add')">+</button>
+
+    <script>
+        const APP_ID = 'hephaestus';
+        let inventory = [];
+        let history = [];
+        let currentTab = 'stok';
+        let activeModal = null;
+
+        // Persistence
+        function loadData() {
+            const savedInv = window.MACBridge?.storageGet ? window.MACBridge.storageGet(APP_ID, 'inventory') : localStorage.getItem(APP_ID + '_inventory');
+            const savedHist = window.MACBridge?.storageGet ? window.MACBridge.storageGet(APP_ID, 'history') : localStorage.getItem(APP_ID + '_history');
+            
+            inventory = savedInv ? JSON.parse(savedInv) : [
+                { id: 1, sku: 'MTR-01', name: 'Step Motor Nema 17', shelf: 'A-01-1', qty: 12, min: 5, expiry: '2025-12-31' },
+                { id: 2, sku: 'KAB-05', name: 'Sinyal Kablosu 10m', shelf: 'B-02-1', qty: 3, min: 10, expiry: '2024-06-15' },
+                { id: 3, sku: 'RUL-88', name: 'Rulman 608ZZ', shelf: 'A-01-2', qty: 45, min: 20, expiry: '2026-01-01' }
+            ];
+            history = savedHist ? JSON.parse(savedHist) : [];
+            renderAll();
+        }
+
+        function saveData() {
+            const invStr = JSON.stringify(inventory);
+            const histStr = JSON.stringify(history);
+            if (window.MACBridge?.storageSet) {
+                window.MACBridge.storageSet(APP_ID, 'inventory', invStr);
+                window.MACBridge.storageSet(APP_ID, 'history', histStr);
+            } else {
+                localStorage.setItem(APP_ID + '_inventory', invStr);
+                localStorage.setItem(APP_ID + '_history', histStr);
+            }
+        }
+
+        // Navigation
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelector(`.nav-item[onclick="switchTab('${tab}')"]`).classList.add('active');
+            
+            document.querySelectorAll('.container').forEach(el => el.style.display = 'none');
+            document.getElementById(`view-${tab}`).style.display = 'block';
+            
+            if (tab === 'raf') renderShelfMap();
+            if (tab === 'hareket') renderHistory();
+            if (tab === 'siparis') renderOrders();
+            if (tab === 'stok') renderInventory();
+        }
+
+        // Modals
+        function openModal(id) {
+            activeModal = id;
+            document.getElementById(`modal-${id}`).style.display = 'block';
+        }
+
+        function closeModals() {
+            document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+            activeModal = null;
+        }
+
+        window.MACAppBack = function() {
+            if (activeModal) {
+                closeModals();
+                return true;
+            }
+            if (currentTab !== 'stok') {
+                switchTab('stok');
+                return true;
+            }
+            return false;
+        };
+
+        // Inventory Logic
+        function renderInventory() {
+            const list = document.getElementById('inventory-list');
+            const search = document.getElementById('search-input').value.toLowerCase();
+            
+            // FEFO Sorting: Expiry date ascending
+            const sorted = [...inventory].sort((a, b) => new Date(a.expiry) - new Date(b.expiry));
+            
+            list.innerHTML = '';
+            sorted.filter(item => item.sku.toLowerCase().includes(search) || item.name.toLowerCase().includes(search))
+            .forEach(item => {
+                const isCritical = item.qty <= item.min;
+                const expiryDate = new Date(item.expiry);
+                const today = new Date();
+                const diffDays = Math.ceil((expiryDate - today) / (1000 * 60 * 60 * 24));
+                
+                let expiryClass = 'badge-shelf';
+                if (diffDays < 30) expiryClass = 'badge-danger';
+                else if (diffDays < 90) expiryClass = 'badge-warning';
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="fefo-tag ${expiryClass}">${item.expiry}</div>
+                    <div class="card-title">${item.sku}</div>
+                    <div class="card-sub">${item.name}</div>
+                    <div style="display:flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span class="badge badge-shelf">${item.shelf}</span>
+                            ${isCritical ? '<span class="badge badge-danger">KRİTİK</span>' : ''}
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+                            <span style="font-family: monospace; font-weight: bold; width: 30px; text-align: center;">${item.qty}</span>
+                            <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function updateQty(id, delta) {
+            const item = inventory.find(i => i.id === id);
+            if (item) {
+                const oldQty = item.qty;
+                item.qty = Math.max(0, item.qty + delta);
+                
+                if (oldQty !== item.qty) {
+                    window.MACBridge?.vibrate?.(25);
+                    history.unshift({
+                        sku: item.sku,
+                        type: delta > 0 ? 'GİRİŞ' : 'ÇIKIŞ',
+                        qty: Math.abs(delta),
+                        date: new Date().toLocaleString('tr-TR'),
+                        shelf: item.shelf
+                    });
+                    saveData();
+                    renderInventory();
+                }
+            }
+        }
+
+        function saveStock() {
+            const sku = document.getElementById('in-sku').value;
+            const name = document.getElementById('in-name').value;
+            const shelf = document.getElementById('in-shelf').value;
+            const qty = parseInt(document.getElementById('in-qty').value);
+            const min = parseInt(document.getElementById('in-min').value);
+            const expiry = document.getElementById('in-expiry').value;
+
+            if (!sku || !name) return alert('Lütfen SKU ve İsim girin.');
+
+            const newItem = {
+                id: Date.now(),
+                sku, name, shelf, qty, min, expiry: expiry || '2099-12-31'
+            };
+
+            inventory.push(newItem);
+            history.unshift({
+                sku, type: 'YENİ KAYIT', qty, date: new Date().toLocaleString('tr-TR'), shelf
+            });
+            
+            saveData();
+            closeModals();
+            renderInventory();
+            window.MACBridge?.notify?.("Stok Kaydedildi", `${sku} başarıyla eklendi.`);
+        }
+
+        // Shelf Map Logic
+        function renderShelfMap() {
+            const grid = document.getElementById('shelf-grid');
+            grid.innerHTML = '';
+            const rows = ['A', 'B', 'C'];
+            const cols = [1, 2, 3, 4, 5];
+
+            rows.forEach(r => {
+                cols.forEach(c => {
+                    const shelfCode = `${r}-0${c}-1`;
+                    const itemsOnShelf = inventory.filter(i => i.shelf === shelfCode);
+                    const box = document.createElement('div');
+                    box.className = `shelf-box ${itemsOnShelf.length > 0 ? 'occupied' : ''}`;
+                    box.innerHTML = `<span>${shelfCode}</span><span style="color:var(--yellow)">${itemsOnShelf.length}</span>`;
+                    box.onclick = () => showShelfDetails(shelfCode, itemsOnShelf);
+                    grid.appendChild(box);
+                });
+            });
+        }
+
+        function showShelfDetails(code, items) {
+            const detailDiv = document.getElementById('shelf-details');
+            if (items.length === 0) {
+                detailDiv.innerHTML = `<div class="card-title">${code} BOŞ</div>`;
+                return;
+            }
+            let html = `<div class="card-title">${code} İÇERİĞİ</div>`;
+            items.forEach(item => {
+                html += `<div class="history-item"><span>${item.sku}</span><span>${item.qty} Adet</span></div>`;
+            });
+            detailDiv.innerHTML = html;
+        }
+
+        // History Logic
+        function renderHistory() {
+            const list = document.getElementById('history-list');
+            if (history.length === 0) {
+                list.innerHTML = '<div class="empty-state">Henüz hareket kaydı yok.</div>';
+                return;
+            }
+            list.innerHTML = history.slice(0, 50).map(h => `
+                <div class="history-item">
+                    <div>
+                        <div style="font-weight:bold; color:var(--yellow)">${h.sku}</div>
+                        <div style="font-size:0.6rem; color:#666">${h.date}</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div style="font-weight:bold">${h.type === 'GİRİŞ' ? '+' : h.type === 'ÇIKIŞ' ? '-' : ''}${h.qty}</div>
+                        <div style="font-size:0.6rem">${h.shelf}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Orders Logic
+        function renderOrders() {
+            const list = document.getElementById('order-list');
+            const criticals = inventory.filter(i => i.qty <= i.min);
+            
+            if (criticals.length === 0) {
+                list.innerHTML = '<div class="empty-state">Kritik stokta ürün bulunmuyor.</div>';
+                return;
+            }
+
+            list.innerHTML = criticals.map(i => `
+                <div class="card" style="border-left-color: var(--danger)">
+                    <div class="card-title">${i.sku}</div>
+                    <div class="card-sub">${i.name}</div>
+                    <div style="display:flex; justify-content: space-between; font-size: 0.8rem;">
+                        <span>Mevcut: <b>${i.qty}</b></span>
+                        <span>Min: <b>${i.min}</b></span>
+                        <span style="color:var(--danger)">Eksik: ${i.min - i.qty + 5}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function shareOrderList() {
+            const criticals = inventory.filter(i => i.qty <= i.min);
+            if (criticals.length === 0) return;
+            
+            let text = "HEPHAESTUS TEDARİK LİSTESİ\n-------------------\n";
+            criticals.forEach(i => {
+                text += `${i.sku} - ${i.name}: ${i.min - i.qty + 10} adet talep ediliyor.\n`;
+            });
+            
+            if (window.MACBridge?.shareText) {
+                window.MACBridge.shareText(text);
+            } else {
+                console.log(text);
+                alert("Sipariş listesi konsola yazdırıldı (veya paylaşıldı).");
+            }
+        }
+
+        function renderAll() {
+            renderInventory();
+            renderShelfMap();
+            renderHistory();
+            renderOrders();
+        }
+
+        // Init
+        loadData();
+    </script>
+</body>
+</html>
+</html>

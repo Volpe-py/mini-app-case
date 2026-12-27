@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Themis - Karar Merkezi</title>
+    <style>
+        :root {
+            --navy: #0f1e36;
+            --silver: #c0c0c0;
+            --dark-silver: #4a4a4a;
+            --accent: #e0e0e0;
+            --white: #ffffff;
+            --danger: #ff4d4d;
+            --success: #2ecc71;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--navy);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.4;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 16px;
+            padding-top: 64px; /* Breathing room for host pill */
+        }
+
+        header {
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--dark-silver);
+            padding-bottom: 12px;
+        }
+
+        h1 { font-size: 24px; margin: 0; letter-spacing: 1px; text-transform: uppercase; color: var(--silver); }
+        .subtitle { font-size: 12px; color: var(--silver); opacity: 0.8; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--dark-silver);
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 0; /* Sharp edges as per DNA */
+        }
+
+        .quorum-container {
+            margin-bottom: 20px;
+        }
+
+        .progress-bg {
+            background: #1a2a44;
+            height: 8px;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            background: var(--silver);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .btn {
+            background: var(--silver);
+            color: var(--navy);
+            border: none;
+            padding: 12px 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--silver);
+            color: var(--silver);
+        }
+
+        .btn:active { opacity: 0.8; }
+
+        input, select, textarea {
+            width: 100%;
+            background: #1a2a44;
+            border: 1px solid var(--dark-silver);
+            color: white;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 0;
+            font-size: 14px;
+        }
+
+        .option-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            font-size: 10px;
+            padding: 2px 6px;
+            background: var(--dark-silver);
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .vote-item {
+            border-left: 4px solid var(--silver);
+            padding-left: 12px;
+            margin-bottom: 16px;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--navy);
+            z-index: 1000;
+            padding: 20px;
+            padding-top: 60px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(var(--dark-silver) 1px, transparent 1px),
+                              linear-gradient(90deg, var(--dark-silver) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .result-bar {
+            height: 24px;
+            background: #1a2a44;
+            margin: 4px 0 12px 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .result-fill { background: var(--silver); height: 100%; }
+        .result-label { position: absolute; left: 8px; font-size: 11px; color: white; mix-blend-mode: difference; }
+
+        .hash-tag {
+            font-family: monospace;
+            font-size: 9px;
+            word-break: break-all;
+            color: var(--dark-silver);
+            margin-top: 4px;
+        }
+
+        .proxy-info { font-size: 11px; color: var(--silver); margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="app-container">
+        <header>
+            <h1>THEMIS</h1>
+            <div class="subtitle">Kurumsal Karar ve Oylama Protokolü</div>
+        </header>
+
+        <div id="main-view">
+            <div class="card" id="active-session-card" style="display:none;">
+                <h3 id="active-title" style="margin-top:0">Aktif Oylama</h3>
+                <div class="quorum-container">
+                    <div style="display:flex; justify-content:space-between; font-size:12px;">
+                        <span>Yeter Sayı (Quorum)</span>
+                        <span id="quorum-val">%0</span>
+                    </div>
+                    <div class="progress-bg"><div id="quorum-bar" class="progress-fill" style="width:0%"></div></div>
+                </div>
+                <div id="vote-actions"></div>
+                <button class="btn btn-outline" onclick="showResults()">Sonuçları Gör / Kapat</button>
+            </div>
+
+            <div id="no-session" class="card" style="text-align:center; padding: 40px 20px;">
+                <p>Henüz aktif bir oylama oturumu yok.</p>
+                <button class="btn" onclick="openModal('create-modal')">YENİ OTURUM BAŞLAT</button>
+            </div>
+
+            <div id="history-section">
+                <h4 style="color:var(--silver); border-bottom: 1px solid #333; padding-bottom:5px;">GEÇMİŞ KARARLAR</h4>
+                <div id="history-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Vote Modal -->
+    <div id="create-modal" class="modal">
+        <h2 style="margin-top:0">Yeni Oylama Oluştur</h2>
+        <label>Oylama Konusu / Karar Başlığı</label>
+        <input type="text" id="inp-title" placeholder="Örn: 2024 Bütçe Onayı">
+        
+        <label>Oylama Yöntemi</label>
+        <select id="inp-method">
+            <option value="simple">Basit Çoğunluk (50% + 1)</option>
+            <option value="qualified">Nitelikli Çoğunluk (2/3)</option>
+            <option value="weighted">Ağırlıklı Hisse/Puan</option>
+            <option value="ranked">Dereceli Tercih (Borda)</option>
+        </select>
+
+        <label>Katılımcı Sayısı (Yeter Sayı İçin)</label>
+        <input type="number" id="inp-total" value="10">
+
+        <label>Seçenekler (Her satıra bir tane)</label>
+        <textarea id="inp-options" rows="4" placeholder="Kabul&#10;Red&#10;Çekimser"></textarea>
+
+        <div style="display:flex; gap:10px; margin-bottom:15px;">
+            <label style="font-size:13px;"><input type="checkbox" id="inp-anon"> Anonim Oylama</label>
+        </div>
+
+        <button class="btn" onclick="startSession()">OTURUMU BAŞLAT</button>
+        <button class="btn btn-outline" onclick="closeModal()">İPTAL</button>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="results-modal" class="modal">
+        <h2 id="res-title">Oylama Sonuçları</h2>
+        <div id="res-stats" style="font-size:13px; margin-bottom:15px; color:var(--silver);"></div>
+        <div id="res-bars"></div>
+        <div id="res-log" style="margin-top:20px;">
+            <h4 style="border-bottom:1px solid #444">DOĞRULAMA KAYITLARI (SHA-256)</h4>
+            <div id="res-hashes" style="max-height:150px; overflow-y:auto;"></div>
+        </div>
+        <div style="margin-top:20px;">
+            <button class="btn" onclick="copyMinutes()">TUTANAĞI KOPYALA</button>
+            <button class="btn btn-outline" style="color:var(--danger); border-color:var(--danger);" onclick="finalizeSession()">OTURUMU SONLANDIR VE ARŞİVLE</button>
+            <button class="btn btn-outline" onclick="closeModal()">GERİ DÖN</button>
+        </div>
+    </div>
+
+    <script>
+        const APP_ID = 'themis';
+        let state = {
+            active: null,
+            history: []
+        };
+
+        const bridge = {
+            save: () => {
+                const data = JSON.stringify(state);
+                if (window.MACBridge) window.MACBridge.storageSet(APP_ID, 'state', data);
+                else localStorage.setItem(`${APP_ID}_state`, data);
+            },
+            load: () => {
+                let stored = window.MACBridge ? window.MACBridge.storageGet(APP_ID, 'state') : localStorage.getItem(`${APP_ID}_state`);
+                if (stored) state = JSON.parse(stored);
+                render();
+            },
+            vibrate: () => window.MACBridge?.vibrate?.(25),
+            copy: (txt) => {
+                if (window.MACBridge) window.MACBridge.copyText(txt);
+                else {
+                    const el = document.createElement('textarea');
+                    el.value = txt;
+                    document.body.appendChild(el);
+                    el.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(el);
+                    alert('Kopyalandı!');
+                }
+            }
+        };
+
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function openModal(id) {
+            document.getElementById(id).style.display = 'block';
+        }
+
+        function closeModal() {
+            document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+        }
+
+        window.MACAppBack = function() {
+            const modals = document.querySelectorAll('.modal');
+            for (let m of modals) {
+                if (m.style.display === 'block') {
+                    m.style.display = 'none';
+                    return true;
+                }
+            }
+            return false;
+        };
+
+        function startSession() {
+            const title = document.getElementById('inp-title').value;
+            const method = document.getElementById('inp-method').value;
+            const total = parseInt(document.getElementById('inp-total').value) || 1;
+            const optionsRaw = document.getElementById('inp-options').value.split('\n').filter(o => o.trim());
+            const isAnon = document.getElementById('inp-anon').checked;
+
+            if (!title || optionsRaw.length < 2) {
+                alert("Lütfen başlık ve en az 2 seçenek girin.");
+                return;
+            }
+
+            state.active = {
+                id: Date.now(),
+                title,
+                method,
+                totalEligible: total,
+                options: optionsRaw,
+                isAnon,
+                votes: [],
+                createdAt: new Date().toLocaleString('tr-TR')
+            };
+
+            bridge.save();
+            closeModal();
+            render();
+        }
+
+        async function castVote(optionIdx) {
+            if (!state.active) return;
+            
+            let weight = 1;
+            let proxyName = "";
+
+            if (state.active.method === 'weighted') {
+                const w = prompt("Oy Ağırlığı / Hisse Miktarı:", "1");
+                if (w === null) return;
+                weight = parseFloat(w) || 1;
+            }
+
+            const isProxy = confirm("Bu oy bir vekalet (proxy) oyu mu?");
+            if (isProxy) {
+                proxyName = prompt("Vekalet Veren Kişi/Kurum:", "Bilinmiyor");
+                if (!proxyName) return;
+            }
+
+            const voteData = {
+                optionIdx,
+                weight,
+                proxy: proxyName,
+                timestamp: Date.now(),
+                voter: state.active.isAnon ? "Anonim" : (prompt("Adınız:", "Katılımcı") || "Katılımcı")
+            };
+
+            const hash = await sha256(JSON.stringify(voteData) + Math.random());
+            voteData.hash = hash;
+
+            state.active.votes.push(voteData);
+            bridge.vibrate();
+            bridge.save();
+            render();
+        }
+
+        function render() {
+            const activeCard = document.getElementById('active-session-card');
+            const noSession = document.getElementById('no-session');
+            const historyList = document.getElementById('history-list');
+
+            if (state.active) {
+                activeCard.style.display = 'block';
+                noSession.style.display = 'none';
+                document.getElementById('active-title').innerText = state.active.title;
+                
+                const quorumPercent = Math.min(100, Math.round((state.active.votes.length / state.active.totalEligible) * 100));
+                document.getElementById('quorum-val').innerText = `%${quorumPercent}`;
+                document.getElementById('quorum-bar').style.width = `${quorumPercent}%`;
+
+                const actions = document.getElementById('vote-actions');
+                actions.innerHTML = `<p style="font-size:12px; color:var(--silver)">Yöntem: ${getMethodName(state.active.method)}</p>`;
+                state.active.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'btn';
+                    btn.innerText = opt;
+                    btn.onclick = () => castVote(idx);
+                    actions.appendChild(btn);
+                });
+            } else {
+                activeCard.style.display = 'none';
+                noSession.style.display = 'block';
+            }
+
+            historyList.innerHTML = '';
+            state.history.slice().reverse().forEach(h => {
+                const div = document.createElement('div');
+                div.className = 'card vote-item';
+                div.innerHTML = `
+                    <div style="font-weight:bold">${h.title}</div>
+                    <div style="font-size:11px; color:var(--silver)">${h.createdAt} • ${h.votes.length} Oy • ${h.winner || 'Sonuçlanmadı'}</div>
+                `;
+                historyList.appendChild(div);
+            });
+        }
+
+        function getMethodName(m) {
+            const names = { simple: 'Basit Çoğunluk', qualified: '2/3 Nitelikli', weighted: 'Ağırlıklı', ranked: 'Dereceli' };
+            return names[m] || m;
+        }
+
+        function showResults() {
+            if (!state.active) return;
+            const resModal = document.getElementById('results-modal');
+            document.getElementById('res-title').innerText = state.active.title;
+            
+            const stats = document.getElementById('res-stats');
+            const totalVotes = state.active.votes.length;
+            const totalWeight = state.active.votes.reduce((acc, v) => acc + v.weight, 0);
+            stats.innerHTML = `Toplam Katılım: ${totalVotes} / ${state.active.totalEligible}<br>Toplam Ağırlık: ${totalWeight}`;
+
+            const bars = document.getElementById('res-bars');
+            bars.innerHTML = '';
+            
+            const tallies = state.active.options.map((opt, idx) => {
+                const count = state.active.votes.filter(v => v.optionIdx === idx).reduce((acc, v) => acc + v.weight, 0);
+                return { opt, count };
+            });
+
+            tallies.forEach(t => {
+                const pct = totalWeight > 0 ? (t.count / totalWeight) * 100 : 0;
+                bars.innerHTML += `
+                    <div style="font-size:12px; margin-top:8px;">${t.opt} (${t.count})</div>
+                    <div class="result-bar">
+                        <div class="result-fill" style="width:${pct}%"></div>
+                        <span class="result-label">%${pct.toFixed(1)}</span>
+                    </div>
+                `;
+            });
+
+            const hashes = document.getElementById('res-hashes');
+            hashes.innerHTML = state.active.votes.map(v => `
+                <div style="margin-bottom:8px; border-bottom:1px solid #222; padding-bottom:4px;">
+                    <div style="font-size:10px;">${v.voter} ${v.proxy ? '(Vekaleten: '+v.proxy+')' : ''}</div>
+                    <div class="hash-tag">${v.hash}</div>
+                </div>
+            `).join('');
+
+            openModal('results-modal');
+        }
+
+        function finalizeSession() {
+            if (!confirm("Oylamayı kalıcı olarak sonlandırmak ve arşive taşımak istiyor musunuz?")) return;
+            
+            const totalWeight = state.active.votes.reduce((acc, v) => acc + v.weight, 0);
+            const tallies = state.active.options.map((opt, idx) => {
+                const count = state.active.votes.filter(v => v.optionIdx === idx).reduce((acc, v) => acc + v.weight, 0);
+                return { opt, count };
+            });
+            
+            let winner = "Eşitlik / Karar Yok";
+            if (tallies.length > 0) {
+                const sorted = [...tallies].sort((a, b) => b.count - a.count);
+                if (sorted[0].count > (sorted[1]?.count || 0)) {
+                    winner = sorted[0].opt;
+                }
+            }
+
+            state.active.winner = winner;
+            state.history.push(state.active);
+            state.active = null;
+            bridge.save();
+            closeModal();
+            render();
+        }
+
+        function copyMinutes() {
+            if (!state.active) return;
+            const a = state.active;
+            const totalWeight = a.votes.reduce((acc, v) => acc + v.weight, 0);
+            let md = `# RESMİ KARAR TUTANAĞI\n\n`;
+            md += `**Konu:** ${a.title}\n`;
+            md += `**Tarih:** ${a.createdAt}\n`;
+            md += `**Yöntem:** ${getMethodName(a.method)}\n`;
+            md += `**Katılım:** ${a.votes.length} / ${a.totalEligible}\n\n`;
+            md += `## SONUÇLAR\n`;
+            
+            a.options.forEach((opt, idx) => {
+                const count = a.votes.filter(v => v.optionIdx === idx).reduce((acc, v) => acc + v.weight, 0);
+                const pct = totalWeight > 0 ? (count / totalWeight * 100).toFixed(1) : 0;
+                md += `- ${opt}: ${count} birim (%${pct})\n`;
+            });
+
+            md += `\n## DOĞRULAMA ZİNCİRİ\n`;
+            a.votes.forEach(v => {
+                md += `- ${v.voter}: ${v.hash.substring(0,16)}...\n`;
+            });
+
+            bridge.copy(md);
+        }
+
+        // Init
+        bridge.load();
+    </script>
+</body>
+</html>
+</html>

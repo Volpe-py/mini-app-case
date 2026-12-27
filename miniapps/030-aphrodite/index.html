@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Aphrodite – Kişisel Bakım Asistanı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --bg:#f7f2ee;
+    --accent:#9d4c65;
+    --text:#222;
+    --card:#fff;
+    --radius:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+    font-family:system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    padding:16px;
+    padding-top:48px;
+}
+header{
+    position:fixed;top:0;left:0;right:0;height:48px;
+    background:var(--accent);
+    color:#fff;display:flex;align-items:center;justify-content:space-between;
+    padding:0 12px;z-index:10;
+}
+header button{
+    background:none;border:none;color:#fff;font-size:16px;cursor:pointer;
+}
+nav{
+    display:flex;gap:8px;margin-bottom:12px;
+}
+nav button{
+    flex:1;padding:8px;background:var(--card);border:none;border-radius:var(--radius);
+    color:var(--text);font-weight:600;cursor:pointer;
+}
+nav button.active{background:var(--accent);color:#fff;}
+.card{
+    background:var(--card);border-radius:var(--radius);padding:12px;margin-bottom:12px;
+    box-shadow:0 2px 4px rgba(0,0,0,0.1);
+}
+.card h3{margin-bottom:8px;color:var(--accent);}
+input,select,textarea{
+    width:100%;padding:6px;margin:4px 0 8px;border:1px solid #ccc;border-radius:4px;
+    font-size:14px;
+}
+button.primary{
+    background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:4px;
+    cursor:pointer;width:100%;
+}
+button.secondary{
+    background:#ddd;color:#333;border:none;padding:6px 10px;border-radius:4px;
+    cursor:pointer;margin-right:4px;
+}
+.modal{
+    position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);
+    display:flex;align-items:center;justify-content:center;z-index:20;
+}
+.modal .content{
+    background:var(--card);border-radius:var(--radius);padding:16px;width:90%;max-width:400px;
+}
+.close{
+    position:absolute;top:8px;right:8px;background:none;border:none;font-size:18px;cursor:pointer;
+}
+.list{list-style:none;}
+.list li{padding:6px 0;border-bottom:1px solid #eee;}
+small{color:#666;}
+</style>
+</head>
+<body>
+<header>
+    <button id="backBtn">← Kasa</button>
+    <div>Aphrodite</div>
+    <div style="width:48px;"></div>
+</header>
+
+<nav>
+    <button data-tab="journal" class="active">Geçmiş</button>
+    <button data-tab="routine">Rutin</button>
+    <button data-tab="pao">PAO</button>
+    <button data-tab="budget">Bütçe</button>
+    <button data-tab="reminder">Hatırlatıcı</button>
+</nav>
+
+<div id="content"></div>
+
+<!-- Modals -->
+<div id="modal" class="modal" style="display:none;">
+    <div class="content"><button class="close" id="modalClose">✕</button><div id="modalBody"></div></div>
+</div>
+
+<script>
+/* ---------- MACBridge fallback ---------- */
+const APP_ID='aphrodite';
+const storageGet = (k,def)=> {
+    if (window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID,k);
+    const v = localStorage.getItem(APP_ID+':'+k);
+    return v===null?def:JSON.parse(v);
+};
+const storageSet = (k,v)=> {
+    if (window.MACBridge?.storageSet) return window.MACBridge.storageSet(APP_ID,k,JSON.stringify(v));
+    localStorage.setItem(APP_ID+':'+k,JSON.stringify(v));
+};
+const vibrate = (ms)=> {
+    if (window.MACBridge?.vibrate) window.MACBridge.vibrate(ms);
+    else if (navigator.vibrate) navigator.vibrate(ms);
+};
+const notify = (msg)=> {
+    if (window.MACBridge?.notify) window.MACBridge.notify(msg);
+    else alert(msg);
+};
+
+/* ---------- State ---------- */
+let state = {
+    journal: storageGet('journal',[]),
+    routine: storageGet('routine',{morning:[] , evening:[]}),
+    pao: storageGet('pao',[]),
+    budget: storageGet('budget',[]),
+    reminder: storageGet('reminder',[])
+};
+
+/* ---------- Helpers ---------- */
+function save(key){
+    storageSet(key,state[key]);
+}
+function openModal(html){
+    document.getElementById('modalBody').innerHTML=html;
+    document.getElementById('modal').style.display='flex';
+}
+function closeModal(){
+    document.getElementById('modal').style.display='none';
+}
+document.getElementById('modalClose').onclick=closeModal;
+
+/* ---------- Rendering ---------- */
+function render(){
+    const tab = document.querySelector('nav button.active').dataset.tab;
+    const c = document.getElementById('content');
+    c.innerHTML='';
+    if(tab==='journal') renderJournal(c);
+    else if(tab==='routine') renderRoutine(c);
+    else if(tab==='pao') renderPAO(c);
+    else if(tab==='budget') renderBudget(c);
+    else if(tab==='reminder') renderReminder(c);
+}
+function setActiveTab(btn){
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setActiveTab(b));
+
+/* ---------- Journal ---------- */
+function renderJournal(root){
+    const card = document.createElement('div');card.className='card';
+    const title = document.createElement('h3');title.textContent='Saç/Sakal/Bakım Geçmişi';
+    const addBtn = document.createElement('button');addBtn.className='primary';addBtn.textContent='Yeni Kayıt';
+    addBtn.onclick=()=>openJournalForm();
+    card.append(title,addBtn);
+    const ul=document.createElement('ul');ul.className='list';
+    state.journal.forEach((e,i)=>{
+        const li=document.createElement('li');
+        li.innerHTML=`<strong>${e.date}</strong> – Kesim #: ${e.cut} – Boya: ${e.color}<br>
+        Kuaför: ${e.stylist}<br>Not: ${e.note}
+        <button class="secondary" onclick="editJournal(${i})">Düzenle</button>
+        <button class="secondary" onclick="delJournal(${i})">Sil</button>`;
+        ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    root.appendChild(card);
+}
+function openJournalForm(editIdx){
+    const isEdit=editIdx!==undefined;
+    const entry=isEdit?state.journal[editIdx]:{date:new Date().toLocaleDateString(),cut:'',color:'',stylist:'',note:''};
+    const html=`
+        <h3>${isEdit?'Düzenle':'Yeni'} Kayıt</h3>
+        <label>Tarih</label><input type="date" id="jDate" value="${entry.date.split('.').reverse().join('-')}">
+        <label>Kesim Numarası</label><input type="text" id="jCut" value="${entry.cut}">
+        <label>Boya Kodu</label><input type="text" id="jColor" value="${entry.color}">
+        <label>Kuaför</label><input type="text" id="jStylist" value="${entry.stylist}">
+        <label>Memnuniyet Notu</label><textarea id="jNote">${entry.note}</textarea>
+        <button class="primary" onclick="saveJournal(${isEdit?editIdx:'null'})">Kaydet</button>
+    `;
+    openModal(html);
+}
+function saveJournal(idx){
+    const date=document.getElementById('jDate').value.split('-').reverse().join('.');
+    const cut=document.getElementById('jCut').value;
+    const color=document.getElementById('jColor').value;
+    const stylist=document.getElementById('jStylist').value;
+    const note=document.getElementById('jNote').value;
+    const rec={date,cut,color,stylist,note};
+    if(idx===null) state.journal.push(rec);
+    else state.journal[idx]=rec;
+    save('journal'); closeModal(); render(); vibrate(25);
+}
+function editJournal(i){openJournalForm(i);}
+function delJournal(i){if(confirm('Silinsin mi?')){state.journal.splice(i,1);save('journal');render();}}
+
+/* ---------- Routine ---------- */
+const ingredients = ['Retinol','AHA','BHA','C Vitamini','Niacinamide','Hyaluronik Asit'];
+function renderRoutine(root){
+    const card=document.createElement('div');card.className='card';
+    const title=document.createElement('h3');title.textContent='Cilt Bakım Rutini';
+    card.appendChild(title);
+    const sections=['morning','evening'];
+    sections.forEach(sec=>{
+        const secDiv=document.createElement('div');
+        secDiv.innerHTML=`<strong>${sec==='morning'?'Sabah':'Akşam'}:</strong>`;
+        const ul=document.createElement('ul');ul.className='list';
+        state.routine[sec].forEach((ing,i)=>{
+            const li=document.createElement('li');
+            li.textContent=ing;
+            const rm=document.createElement('button');rm.className='secondary';rm.textContent='Sil';
+            rm.onclick=()=>{state.routine[sec].splice(i,1);save('routine');render();};
+            li.appendChild(rm);
+            ul.appendChild(li);
+        });
+        const add=document.createElement('button');add.className='primary';add.textContent='Ekle';
+        add.onclick=()=>openRoutinePicker(sec);
+        secDiv.append(ul,add);
+        card.appendChild(secDiv);
+    });
+    root.appendChild(card);
+}
+function openRoutinePicker(section){
+    const html=`<h3>${section==='morning'?'Sabah':'Akşam'} İçin Aktif İçerik</h3>
+        ${ingredients.map(i=>`<label><input type="checkbox" value="${i}" ${state.routine[section].includes(i)?'checked':''}> ${i}</label>`).join('<br>')}
+        <button class="primary" onclick="saveRoutine('${section}')">Kaydet</button>`;
+    openModal(html);
+}
+function saveRoutine(section){
+    const checks=document.querySelectorAll('#modalBody input[type=checkbox]');
+    const sel=[];
+    checks.forEach(c=>{if(c.checked) sel.push(c.value);});
+    state.routine[section]=sel;
+    save('routine'); closeModal(); render(); vibrate(25);
+    // Conflict check
+    const conflict = (arr)=>arr.includes('Retinol') && (arr.includes('AHA')||arr.includes('BHA')) && arr.includes('C Vitamini');
+    if(conflict(sel)){
+        notify('Uyarı: Retinol, AHA/BHA ve C Vitamini aynı anda kullanılmamalıdır!');
+    }
+}
+
+/* ---------- PAO ---------- */
+function renderPAO(root){
+    const card=document.createElement('div');card.className='card';
+    const title=document.createElement('h3');title.textContent='Kozmetik PAO Sayacı';
+    const addBtn=document.createElement('button');addBtn.className='primary';addBtn.textContent='Ürün Ekle';
+    addBtn.onclick=()=>openPAOForm();
+    card.append(title,addBtn);
+    const ul=document.createElement('ul');ul.className='list';
+    state.pao.forEach((p,i)=>{
+        const li=document.createElement('li');
+        const openDate=new Date(p.open);
+        const exp=new Date(openDate);
+        exp.setMonth(exp.getMonth()+p.months);
+        const diff=Math.max(0,Math.ceil((exp - new Date())/86400000));
+        li.innerHTML=`<strong>${p.name}</strong> – Açıldı: ${openDate.toLocaleDateString()} – PAO: ${p.months} ay<br>
+        Son Kullanma: ${exp.toLocaleDateString()} – Kalan: ${diff} gün
+        <button class="secondary" onclick="delPAO(${i})">Sil</button>`;
+        ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    root.appendChild(card);
+}
+function openPAOForm(){
+    const html=`<h3>Yeni Ürün</h3>
+        <label>Ürün Adı</label><input type="text" id="pName">
+        <label>Açılış Tarihi</label><input type="date" id="pOpen">
+        <label>PAO Süresi (Ay)</label><select id="pMonths"><option value="6">6</option><option value="12">12</option><option value="24">24</option></select>
+        <button class="primary" onclick="savePAO()">Kaydet</button>`;
+    openModal(html);
+}
+function savePAO(){
+    const name=document.getElementById('pName').value;
+    const open=document.getElementById('pOpen').value;
+    const months=parseInt(document.getElementById('pMonths').value);
+    if(name && open){
+        state.pao.push({name,open,months});
+        save('pao'); closeModal(); render(); vibrate(25);
+    }else notify('Lütfen tüm alanları doldurun.');
+}
+function delPAO(i){if(confirm('Silinsin mi?')){state.pao.splice(i,1);save('pao');render();}}
+
+/* ---------- Budget ---------- */
+const services = [
+    {name:'Kesim',price:30},
+    {name:'Boya',price:45},
+    {name:'Maske',price:20},
+    {name:'Masaj',price:50}
+];
+function renderBudget(root){
+    const card=document.createElement('div');card.className='card';
+    const title=document.createElement('h3');title.textContent='Hizmet & Bütçe Hesaplayıcı';
+    const addBtn=document.createElement('button');addBtn.className='primary';addBtn.textContent='Hizmet Ekle';
+    addBtn.onclick=()=>openBudgetForm();
+    card.append(title,addBtn);
+    const ul=document.createElement('ul');ul.className='list';
+    let total=0;
+    state.budget.forEach((b,i)=>{
+        const li=document.createElement('li');
+        li.innerHTML=`${b.service} × ${b.qty} = ${b.subtotal}₺
+        <button class="secondary" onclick="delBudget(${i})">Sil</button>`;
+        total+=b.subtotal;
+        ul.appendChild(li);
+    });
+    const sum=document.createElement('div');sum.innerHTML=`<strong>Toplam: ${total}₺</strong>`;
+    card.appendChild(ul);card.appendChild(sum);
+    root.appendChild(card);
+}
+function openBudgetForm(){
+    const html=`<h3>Hizmet Seç</h3>
+        <label>Hizmet</label><select id="bService">
+            ${services.map(s=>`<option value="${s.name}" data-price="${s.price}">${s.name} – ${s.price}₺</option>`).join('')}
+        </select>
+        <label>Adet</label><input type="number" id="bQty" min="1" value="1">
+        <button class="primary" onclick="saveBudget()">Ekle</button>`;
+    openModal(html);
+}
+function saveBudget(){
+    const sel=document.getElementById('bService');
+    const name=sel.value;
+    const price=parseInt(sel.selectedOptions[0].dataset.price);
+    const qty=parseInt(document.getElementById('bQty').value);
+    const subtotal=price*qty;
+    state.budget.push({service:name,qty,subtotal});
+    save('budget'); closeModal(); render(); vibrate(25);
+}
+function delBudget(i){if(confirm('Silinsin mi?')){state.budget.splice(i,1);save('budget');render();}}
+
+/* ---------- Reminder ---------- */
+function renderReminder(root){
+    const card=document.createElement('div');card.className='card';
+    const title=document.createElement('h3');title.textContent='Periyodik Bakım Randevu Hatırlatıcı';
+    const addBtn=document.createElement('button');addBtn.className='primary';addBtn.textContent='Randevu Ekle';
+    addBtn.onclick=()=>openReminderForm();
+    card.append(title,addBtn);
+    const ul=document.createElement('ul');ul.className='list';
+    state.reminder.forEach((r,i)=>{
+        const next = computeNext(r);
+        const li=document.createElement('li');
+        li.innerHTML=`${r.title} – ${r.frequency} gün<br>Son: ${new Date(r.last).toLocaleDateString()} – Sonraki: ${next.toLocaleDateString()}
+        <button class="secondary" onclick="delReminder(${i})">Sil</button>`;
+        ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    root.appendChild(card);
+}
+function computeNext(r){
+    const last=new Date(r.last);
+    last.setDate(last.getDate()+r.frequency);
+    return last;
+}
+function openReminderForm(){
+    const html=`<h3>Yeni Randevu</h3>
+        <label>Başlık</label><input type="text" id="rTitle">
+        <label>Periyot (gün)</label><input type="number" id="rFreq" min="1" value="30">
+        <label>Son Tarih</label><input type="date" id="rLast">
+        <button class="primary" onclick="saveReminder()">Kaydet</button>`;
+    openModal(html);
+}
+function saveReminder(){
+    const title=document.getElementById('rTitle').value;
+    const freq=parseInt(document.getElementById('rFreq').value);
+    const last=document.getElementById('rLast').value;
+    if(title && last){
+        state.reminder.push({title,frequency:freq,last});
+        save('reminder'); closeModal(); render(); vibrate(25);
+    }else notify('Lütfen tüm alanları doldurun.');
+}
+function delReminder(i){if(confirm('Silinsin mi?')){state.reminder.splice(i,1);save('reminder');render();}}
+
+/* ---------- Back handling ---------- */
+let modalOpen=false;
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+function updateModalState(){modalOpen=document.getElementById('modal').style.display!=='none';}
+const observer=new MutationObserver(updateModalState);
+observer.observe(document.getElementById('modal'),{attributes:true,attributeFilter:['style']});
+window.MACAppBack=function(){
+    if(modalOpen){closeModal();return true;}
+    // No subview stack, so false at root
+    return false;
+};
+document.getElementById('backBtn').onclick=()=>{if(!window.MACAppBack()) notify('Ana ekrandasınız');};
+
+/* ---------- Init ---------- */
+render();
+</script>
+</body>
+</html>

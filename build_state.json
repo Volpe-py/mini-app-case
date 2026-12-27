@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 30,
+  "completed_count": 34,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -274,7 +274,43 @@
       "sha256": "45610c12b3329d9c",
       "size_bytes": 6206,
       "updated_at": "2026-12-27T23:49:50Z"
+    },
+    "aphrodite": {
+      "number": 30,
+      "name": "Aphrodite",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "c6c80b517b645a62",
+      "size_bytes": 5731,
+      "updated_at": "2026-12-27T23:50:38Z"
+    },
+    "bacchus": {
+      "number": 31,
+      "name": "Bacchus",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "da464ac240261f3f",
+      "size_bytes": 5787,
+      "updated_at": "2026-12-27T23:50:38Z"
+    },
+    "themis": {
+      "number": 32,
+      "name": "Themis",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "e783b2ad2e79c5de",
+      "size_bytes": 6306,
+      "updated_at": "2026-12-27T23:50:38Z"
+    },
+    "hephaestus": {
+      "number": 33,
+      "name": "Hephaestus",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "5180cea8f6b3a9b0",
+      "size_bytes": 6293,
+      "updated_at": "2026-12-27T23:50:38Z"
     }
   },
-  "updated_at": "2026-12-27T23:49:50Z"
+  "updated_at": "2026-12-27T23:50:38Z"
 }

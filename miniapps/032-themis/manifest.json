@@ -1,0 +1,25 @@
+{
+  "id": "themis",
+  "number": 32,
+  "name": "Themis",
+  "mythological_meaning": "Adalet, düzen ve meşru karar tanrıçası",
+  "category": "İş",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Çoklu kurumsal oylama, yeter sayı (quorum), SHA-256 oy doğrulama ve otomatik karar tutanağı.",
+  "description": "Ekipler, kulüpler ve şirketler için şeffaf oylama ve resmi karar tutanağı üreticisi.",
+  "features": [
+    "Çoklu Oylama Yöntemi (Basit Çoğunluk, Nitelikli 2/3, Ağırlıklı Hisse/Puan, Dereceli Tercih)",
+    "Anonim / Açık Oy Modu & Her Oya WebCrypto SHA-256 Doğrulama Kodu",
+    "Canlı Yeter Sayı (Quorum) Yüzde Göstergesi",
+    "Otomatik Resmi Karar Tutanağı (Markdown/Metin kopyala & paylaş)",
+    "Vekâlet (Proxy) & Çekimser Oy Hesaplama Kuralı"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Kurumsal lacivert (#0f1e36), gümüş gri ızgara ve keskin oran çubukları.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 6V26M9 26H23M7 11H25M7 11L4.5 18H9.5L7 11ZM25 11L22.5 18H27.5L25 11Z' stroke='#60a5fa' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>"
+}

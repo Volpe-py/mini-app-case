@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bacchus - Tadım Rehberi</title>
+    <style>
+        :root {
+            --oak: #181113;
+            --burgundy: #9f1239;
+            --brass: #d4a359;
+            --glass: rgba(255, 255, 255, 0.08);
+            --text: #f5f5f5;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--oak);
+            color: var(--text);
+            font-family: 'Segoe UI', Roboto, serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+        header {
+            padding: 20px;
+            padding-right: 60px;
+            border-bottom: 1px solid var(--brass);
+            background: linear-gradient(to bottom, #2a1a1d, var(--oak));
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: var(--brass);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+        .nav-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            background: #0a0708;
+            border-top: 1px solid var(--burgundy);
+            padding: 10px 0;
+            z-index: 100;
+        }
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            font-size: 10px;
+            color: #888;
+            cursor: pointer;
+        }
+        .nav-item.active { color: var(--brass); }
+        .nav-item i { display: block; font-size: 20px; margin-bottom: 4px; }
+
+        /* Age Gate */
+        #age-gate {
+            position: fixed;
+            inset: 0;
+            background: var(--oak);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+        }
+        .btn {
+            background: var(--burgundy);
+            color: white;
+            border: 1px solid var(--brass);
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+        }
+        .btn-outline { background: transparent; border: 1px solid var(--brass); color: var(--brass); }
+
+        /* Cards */
+        .card {
+            background: var(--glass);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--burgundy);
+        }
+        .card h3 { margin: 0 0 10px 0; color: var(--brass); font-size: 18px; }
+
+        /* Aroma Wheel / Sliders */
+        .stat-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .stat-bar { flex: 1; height: 4px; background: #333; margin: 0 10px; position: relative; }
+        .stat-fill { height: 100%; background: var(--brass); }
+
+        /* Bar Checklist */
+        .ingredient-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .ingredient-item {
+            padding: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+        .ingredient-item input { margin-right: 8px; accent-color: var(--burgundy); }
+
+        /* Tracker */
+        .unit-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 6px solid var(--burgundy);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            position: relative;
+        }
+        .unit-circle span { font-size: 32px; font-weight: bold; }
+
+        /* Timer */
+        .timer-display { font-size: 48px; text-align: center; font-family: monospace; color: var(--brass); margin: 10px 0; }
+
+        .hidden { display: none !important; }
+        .tag {
+            display: inline-block;
+            padding: 4px 8px;
+            background: var(--burgundy);
+            font-size: 11px;
+            border-radius: 4px;
+            margin-right: 4px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div id="age-gate">
+        <h1 style="color: var(--brass); font-size: 40px;">BACCHUS</h1>
+        <p>Mahzenimize hoş geldiniz.<br>Devam etmek için 18 yaşından büyük olduğunuzu onaylamanız gerekmektedir.</p>
+        <button class="btn" onclick="verifyAge()">18 YAŞ ÜSTÜYÜM</button>
+        <button class="btn btn-outline" onclick="exitApp()">AYRIL</button>
+    </div>
+
+    <header>
+        <h1 id="view-title">Mahzen</h1>
+    </header>
+
+    <div class="content" id="main-content">
+        <!-- Views will be injected here -->
+    </div>
+
+    <nav class="nav-bar">
+        <div class="nav-item" onclick="switchView('cellar')" id="nav-cellar"><i>🍷</i>Mahzen</div>
+        <div class="nav-item" onclick="switchView('bar')" id="nav-bar"><i>🍸</i>Bar</div>
+        <div class="nav-item" onclick="switchView('tracker')" id="nav-tracker"><i>⚖️</i>Takip</div>
+        <div class="nav-item" onclick="switchView('timer')" id="nav-timer"><i>⏳</i>Soğutma</div>
+    </nav>
+</div>
+
+<script>
+    const APP_ID = 'bacchus';
+    let state = {
+        isAdult: false,
+        view: 'cellar',
+        cellar: [],
+        ingredients: [],
+        units: 0,
+        water: 0,
+        timer: { active: false, seconds: 0, label: '' }
+    };
+
+    const STORAGE = {
+        get: (k) => {
+            try {
+                const v = window.MACBridge ? window.MACBridge.storageGet(APP_ID, k) : localStorage.getItem(`${APP_ID}_${k}`);
+                return v ? JSON.parse(v) : null;
+            } catch { return null; }
+        },
+        set: (k, v) => {
+            const val = JSON.stringify(v);
+            if (window.MACBridge) window.MACBridge.storageSet(APP_ID, k, val);
+            else localStorage.setItem(`${APP_ID}_${k}`, val);
+        }
+    };
+
+    function init() {
+        const saved = STORAGE.get('state');
+        if (saved) state = { ...state, ...saved };
+        
+        if (state.isAdult) {
+            document.getElementById('age-gate').classList.add('hidden');
+        }
+        render();
+    }
+
+    function verifyAge() {
+        state.isAdult = true;
+        saveState();
+        document.getElementById('age-gate').classList.add('hidden');
+        window.MACBridge?.vibrate?.(50);
+    }
+
+    function exitApp() {
+        window.close();
+    }
+
+    function saveState() {
+        STORAGE.set('state', state);
+    }
+
+    function switchView(v) {
+        state.view = v;
+        render();
+        window.MACBridge?.vibrate?.(20);
+    }
+
+    window.MACAppBack = function() {
+        if (state.view !== 'cellar') {
+            switchView('cellar');
+            return true;
+        }
+        return false;
+    };
+
+    const RECIPES = [
+        { name: 'Negroni', ingredients: ['Cin', 'Vermut', 'Campari'], desc: 'Eşit ölçüde karıştırın, portakal kabuğu ile servis edin.' },
+        { name: 'Martini', ingredients: ['Cin', 'Vermut'], desc: '5:1 oranında karıştırın, zeytin ekleyin.' },
+        { name: 'Gin Tonic', ingredients: ['Cin', 'Tonik'], desc: 'Bol buz ve limon dilimi ile.' },
+        { name: 'Virgin Mojito', ingredients: ['Nane', 'Limon', 'Soda'], desc: 'Ezilmiş nane ve şekerle ferahlatıcı mocktail.' },
+        { name: 'Americano', ingredients: ['Campari', 'Vermut', 'Soda'], desc: 'Hafif ve aromatik bir klasik.' }
+    ];
+
+    const ALL_INGREDIENTS = ['Cin', 'Vermut', 'Campari', 'Tonik', 'Soda', 'Limon', 'Nane', 'Viski', 'Votka'];
+
+    function render() {
+        const container = document.getElementById('main-content');
+        const title = document.getElementById('view-title');
+        
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        document.getElementById(`nav-${state.view}`).classList.add('active');
+
+        if (state.view === 'cellar') {
+            title.innerText = "Tadım Defteri";
+            container.innerHTML = `
+                <div class="card">
+                    <h3>Yeni Tadım Notu</h3>
+                    <input type="text" id="wine-name" placeholder="İçecek Adı" style="width:100%; padding:8px; margin-bottom:10px; background:#222; border:1px solid #44; color:white;">
+                    <div class="stat-row"><span>Asidite</span><input type="range" id="wine-acid" min="1" max="5" value="3"></div>
+                    <div class="stat-row"><span>Gövde</span><input type="range" id="wine-body" min="1" max="5" value="3"></div>
+                    <div style="margin-top:10px;">
+                        <button class="btn" onclick="addTasting()">KAYDET</button>
+                    </div>
+                </div>
+                <div id="cellar-list">
+                    ${state.cellar.map((item, idx) => `
+                        <div class="card">
+                            <div style="display:flex; justify-content:space-between;">
+                                <strong>${item.name}</strong>
+                                <span style="color:var(--brass)">★ ${item.acid}/${item.body}</span>
+                            </div>
+                            <div style="margin-top:5px; font-size:12px; opacity:0.7;">${item.date}</div>
+                        </div>
+                    `).reverse().join('')}
+                </div>
+            `;
+        } else if (state.view === 'bar') {
+            title.innerText = "Ev Barı";
+            container.innerHTML = `
+                <div class="card">
+                    <h3>Malzemelerim</h3>
+                    <div class="ingredient-grid">
+                        ${ALL_INGREDIENTS.map(ing => `
+                            <label class="ingredient-item">
+                                <input type="checkbox" ${state.ingredients.includes(ing) ? 'checked' : ''} onchange="toggleIng('${ing}')">
+                                ${ing}
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+                <h3>Hazırlanabilir Tarifler</h3>
+                <div id="recipe-list">
+                    ${RECIPES.filter(r => r.ingredients.every(i => state.ingredients.includes(i))).map(r => `
+                        <div class="card">
+                            <h3>${r.name}</h3>
+                            <p style="font-size:13px; margin:5px 0;">${r.desc}</p>
+                            <div>${r.ingredients.map(i => `<span class="tag">${i}</span>`).join('')}</div>
+                        </div>
+                    `).join('') || '<p style="opacity:0.5">Eldeki malzemelere uygun tarif bulunamadı.</p>'}
+                </div>
+            `;
+        } else if (state.view === 'tracker') {
+            title.innerText = "Bilinçli Tüketim";
+            container.innerHTML = `
+                <div class="card" style="text-align:center;">
+                    <div class="unit-circle">
+                        <span>${state.units}</span>
+                        <small>Ünite</small>
+                    </div>
+                    <p>Günlük Limit: 2 Ünite</p>
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn" style="flex:1" onclick="addUnit(1)">+1 ÜNİTE</button>
+                        <button class="btn btn-outline" style="flex:1" onclick="resetUnits()">SIFIRLA</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Su Takibi</h3>
+                    <p>Alkol tüketirken su içmeyi unutmayın.</p>
+                    <div style="display:flex; align-items:center; justify-content:space-between;">
+                        <span>İçilen: ${state.water} Bardak</span>
+                        <button class="btn" style="width:auto; margin:0;" onclick="addWater()">💧 İÇTİM</button>
+                    </div>
+                </div>
+            `;
+        } else if (state.view === 'timer') {
+            title.innerText = "Soğutma Sayacı";
+            container.innerHTML = `
+                <div class="card" style="text-align:center;">
+                    <div class="timer-display" id="timer-val">${formatTime(state.timer.seconds)}</div>
+                    <p>${state.timer.label || 'İdeal servis sıcaklığı için bekleyin'}</p>
+                    ${state.timer.active ? 
+                        `<button class="btn btn-outline" onclick="stopTimer()">DURDUR</button>` :
+                        `<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                            <button class="btn" onclick="startTimer(900, 'Beyaz Şarap (10°C)')">Beyaz (15dk)</button>
+                            <button class="btn" onclick="startTimer(1800, 'Kırmızı Şarap (18°C)')">Kırmızı (30dk)</button>
+                            <button class="btn" onclick="startTimer(1200, 'Roze (12°C)')">Roze (20dk)</button>
+                            <button class="btn" onclick="startTimer(600, 'Bira/Köpüklü (6°C)')">Soğuk (10dk)</button>
+                        </div>`
+                    }
+                </div>
+                <div class="card">
+                    <small>İpucu: Kırmızı şarapları oda sıcaklığının biraz altında (16-18°C), beyazları ise soğuk (8-12°C) servis etmek aromaları açığa çıkarır.</small>
+                </div>
+            `;
+        }
+    }
+
+    function addTasting() {
+        const name = document.getElementById('wine-name').value;
+        const acid = document.getElementById('wine-acid').value;
+        const body = document.getElementById('wine-body').value;
+        if (!name) return;
+        state.cellar.push({
+            name, acid, body, date: new Date().toLocaleDateString('tr-TR')
+        });
+        saveState();
+        render();
+        window.MACBridge?.vibrate?.(30);
+    }
+
+    function toggleIng(ing) {
+        if (state.ingredients.includes(ing)) {
+            state.ingredients = state.ingredients.filter(i => i !== ing);
+        } else {
+            state.ingredients.push(ing);
+        }
+        saveState();
+        render();
+    }
+
+    function addUnit(n) {
+        state.units += n;
+        if (state.units > 2) {
+            window.MACBridge?.notify?.("Limit Uyarısı", "Günlük önerilen tüketim limitine ulaştınız.");
+        }
+        saveState();
+        render();
+        window.MACBridge?.vibrate?.(40);
+    }
+
+    function resetUnits() {
+        state.units = 0;
+        state.water = 0;
+        saveState();
+        render();
+    }
+
+    function addWater() {
+        state.water += 1;
+        saveState();
+        render();
+        window.MACBridge?.vibrate?.(20);
+    }
+
+    function formatTime(s) {
+        const m = Math.floor(s / 60);
+        const sec = s % 60;
+        return `${m}:${sec.toString().padStart(2, '0')}`;
+    }
+
+    let timerInterval;
+    function startTimer(sec, label) {
+        state.timer = { active: true, seconds: sec, label: label };
+        saveState();
+        render();
+        runTimer();
+    }
+
+    function stopTimer() {
+        state.timer.active = false;
+        clearInterval(timerInterval);
+        saveState();
+        render();
+    }
+
+    function runTimer() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (state.timer.active && state.timer.seconds > 0) {
+                state.timer.seconds--;
+                const el = document.getElementById('timer-val');
+                if (el) el.innerText = formatTime(state.timer.seconds);
+                if (state.timer.seconds === 0) {
+                    state.timer.active = false;
+                    window.MACBridge?.notify?.("Bacchus", "İçeceğiniz ideal sıcaklığa ulaştı!");
+                    window.MACBridge?.vibrate?.(100);
+                    render();
+                }
+            } else {
+                clearInterval(timerInterval);
+            }
+        }, 1000);
+    }
+
+    // Resume timer if active
+    if (state.timer?.active) runTimer();
+
+    init();
+</script>
+
+</body>
+</html></html>
