@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 9,
+  "completed_count": 10,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -85,7 +85,16 @@
       "sha256": "f3524514bfabdf58",
       "size_bytes": 4533,
       "updated_at": "2026-12-27T23:36:48Z"
+    },
+    "vesta": {
+      "number": 9,
+      "name": "Vesta",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "09a067fe74ed6155",
+      "size_bytes": 4869,
+      "updated_at": "2026-12-27T23:37:09Z"
     }
   },
-  "updated_at": "2026-12-27T23:36:48Z"
+  "updated_at": "2026-12-27T23:37:09Z"
 }

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Vesta – Emlak Değerlendirme</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --primary:#0f2942;
+    --bg:#f5f9ff;
+    --glass:#ffffffaa;
+    --text:#212529;
+    --accent:#ff9800;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{
+    background:var(--bg);
+    color:var(--text);
+    padding:16px;
+    padding-top:48px; /* breathing room */
+}
+header{
+    position:fixed;top:0;right:0;left:0;height:48px;
+    background:var(--primary);
+    color:#fff;display:flex;align-items:center;padding:0 16px;
+    z-index:10;
+}
+header .back{
+    cursor:pointer;margin-right:auto;
+}
+h2{margin:24px 0 12px;color:var(--primary)}
+section{background:var(--glass);border-radius:8px;padding:16px;margin-bottom:24px;box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+input,select,button{
+    width:100%;padding:8px;margin:4px 0;border:1px solid #ccc;border-radius:4px;
+}
+button{background:var(--primary);color:#fff;border:none;cursor:pointer;}
+button:active{background:#0a1e33;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;}
+.modal{
+    position:fixed;top:0;left:0;right:0;bottom:0;background:#0008;
+    display:flex;align-items:center;justify-content:center;z-index:20;
+}
+.modal .content{
+    background:var(--glass);padding:16px;border-radius:8px;max-width:90%;
+}
+.hidden{display:none;}
+/* glass effect */
+.glass{backdrop-filter:blur(8px);background:var(--glass);}
+</style>
+</head>
+<body>
+<header>
+    <div class="back" onclick="if(window.MACAppBack()){}">← Kasa</div>
+    <div>Vesta</div>
+</header>
+
+<section id="sun-compass">
+    <h2>AR Güneş & Cephe Pusulası</h2>
+    <label>Seçili Cephe</label>
+    <select id="face-select">
+        <option value="Kuzey">Kuzey</option>
+        <option value="Güney">Güney</option>
+        <option value="Doğu">Doğu</option>
+        <option value="Batı">Batı</option>
+    </select>
+    <button onclick="calcSun()">Güneşlenme Saatlerini Göster</button>
+    <pre id="sun-output"></pre>
+</section>
+
+<section id="room-calc">
+    <h2>Oda Ölçüm & Kat Planı</h2>
+    <div class="grid">
+        <input type="text" id="room-name" placeholder="Oda adı">
+        <input type="number" id="room-w" placeholder="Genişlik (m)" step="0.01">
+        <input type="number" id="room-h" placeholder="Uzunluk (m)" step="0.01">
+    </div>
+    <button onclick="addRoom()">Oda Ekle</button>
+    <ul id="room-list"></ul>
+    <p>Toplam Net: <span id="net-area">0</span> m²</p>
+    <p>Toplam Brüt (+%15): <span id="gross-area">0</span> m²</p>
+</section>
+
+<section id="noise-recorder">
+    <h2>Gürültü Desibel & Çekim Gücü</h2>
+    <button id="rec-btn">Kaydı Başlat</button>
+    <p>Şu anki dB: <span id="db-level">0</span></p>
+    <button onclick="saveNoise()">Kaydı Kaydet</button>
+    <ul id="noise-log"></ul>
+</section>
+
+<section id="compare-houses">
+    <h2>İki Evi Yan Yana Skorlama</h2>
+    <div class="grid">
+        <input type="number" id="rent1" placeholder="Kira 1 (TL)" step="0.01">
+        <input type="number" id="fee1" placeholder="Aidat 1 (TL)" step="0.01">
+        <input type="number" id="trans1" placeholder="Ulaşım 1 (TL)" step="0.01">
+        <input type="number" id="sun1" placeholder="Güneş Puanı 1" step="0.1">
+        <input type="number" id="insul1" placeholder="Yalıtım 1" step="0.1">
+        <input type="number" id="rent2" placeholder="Kira 2 (TL)" step="0.01">
+        <input type="number" id="fee2" placeholder="Aidat 2 (TL)" step="0.01">
+        <input type="number" id="trans2" placeholder="Ulaşım 2 (TL)" step="0.01">
+        <input type="number" id="sun2" placeholder="Güneş Puanı 2" step="0.1">
+        <input type="number" id="insul2" placeholder="Yalıtım 2" step="0.1">
+    </div>
+    <button onclick="compare()">Skoru Hesapla</button>
+    <pre id="compare-output"></pre>
+</section>
+
+<section id="budget-sim">
+    <h2>Taşınma & Tadilat Bütçe Simülatörü</h2>
+    <div class="grid">
+        <input type="number" id="deposit" placeholder="Depozito (TL)" step="0.01">
+        <input type="number" id="agent" placeholder="Emlakçı (TL)" step="0.01">
+        <input type="number" id="move" placeholder="Nakliye (TL)" step="0.01">
+        <input type="number" id="paint" placeholder="Boya (TL)" step="0.01">
+    </div>
+    <button onclick="calcBudget()">Toplamı Göster</button>
+    <p>Toplam Bütçe: <span id="total-budget">0</span> TL</p>
+</section>
+
+<div id="modal" class="modal hidden">
+    <div class="content glass">
+        <p id="modal-msg"></p>
+        <button onclick="closeModal()">Tamam</button>
+    </div>
+</div>
+
+<script>
+/* ---------- MACBridge fallback ---------- */
+const APP_ID='vesta';
+const storage = {
+    get(k){ 
+        if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID,k);
+        return JSON.parse(localStorage.getItem(APP_ID+'_'+k)||'null');
+    },
+    set(k,v){
+        if(window.MACBridge?.storageSet) return window.MACBridge.storageSet(APP_ID,k,v);
+        localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));
+    }
+};
+
+/* ---------- Modal handling & back ---------- */
+let modalStack=[];
+function showModal(msg){
+    document.getElementById('modal-msg').textContent=msg;
+    document.getElementById('modal').classList.remove('hidden');
+    modalStack.push('modal');
+}
+function closeModal(){
+    document.getElementById('modal').classList.add('hidden');
+    modalStack.pop();
+}
+window.MACAppBack=function(){
+    if(modalStack.length){
+        closeModal();
+        return true;
+    }
+    return false;
+};
+
+/* ---------- 1) Sun Compass ---------- */
+function calcSun(){
+    const face=document.getElementById('face-select').value;
+    const now=new Date();
+    const month=now.getMonth()+1;
+    const summer=month>=6 && month<=8;
+    const winter=month===12||month===1||month===2;
+    let start,end;
+    if(face==='Kuzey'){
+        start='08:00'; end='18:00';
+    }else if(face==='Güney'){
+        start=summer?'10:00':'09:00';
+        end=summer?'16:00':'15:00';
+    }else if(face==='Doğu'){
+        start='06:00'; end='12:00';
+    }else{
+        start='12:00'; end='18:00';
+    }
+    document.getElementById('sun-output').textContent=`${face} cephe için ${start} - ${end} arası güneşlenebilir.`;
+}
+
+/* ---------- 2) Room Calculator ---------- */
+let rooms=storage.get('rooms')||[];
+function renderRooms(){
+    const list=document.getElementById('room-list');
+    list.innerHTML='';
+    let net=0;
+    rooms.forEach((r,i)=>{
+        const li=document.createElement('li');
+        li.textContent=`${r.name}: ${r.w}m × ${r.h}m = ${(r.w*r.h).toFixed(2)} m²`;
+        const del=document.createElement('button');
+        del.textContent='Sil';
+        del.onclick=()=>{rooms.splice(i,1);saveRooms();};
+        li.appendChild(del);
+        list.appendChild(li);
+        net+=r.w*r.h;
+    });
+    document.getElementById('net-area').textContent=net.toFixed(2);
+    document.getElementById('gross-area').textContent=(net*1.15).toFixed(2);
+}
+function addRoom(){
+    const name=document.getElementById('room-name').value.trim();
+    const w=parseFloat(document.getElementById('room-w').value);
+    const h=parseFloat(document.getElementById('room-h').value);
+    if(!name||isNaN(w)||isNaN(h)) return showModal('Lütfen tüm alanları doldurun.');
+    rooms.push({name,w,h});
+    saveRooms();
+}
+function saveRooms(){
+    storage.set('rooms',rooms);
+    renderRooms();
+}
+renderRooms();
+
+/* ---------- 3) Noise Recorder ---------- */
+let audioCtx, analyser, micStream;
+let dbInterval;
+document.getElementById('rec-btn').onclick=async()=>{
+    if(micStream){
+        stopRecording();
+        return;
+    }
+    try{
+        const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+        micStream=stream;
+        audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+        const source=audioCtx.createMediaStreamSource(stream);
+        analyser=audioCtx.createAnalyser();
+        analyser.fftSize=256;
+        source.connect(analyser);
+        dbInterval=setInterval(updateDB,200);
+        document.getElementById('rec-btn').textContent='Kaydı Durdur';
+    }catch(e){
+        showModal('Mikrofon erişimi reddedildi.');
+    }
+};
+function stopRecording(){
+    micStream.getTracks().forEach(t=>t.stop());
+    micStream=null;
+    clearInterval(dbInterval);
+    document.getElementById('rec-btn').textContent='Kaydı Başlat';
+}
+function updateDB(){
+    const data=new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteFrequencyData(data);
+    let sum=0;
+    for(let v of data) sum+=v;
+    const avg=sum/data.length;
+    const db= (avg/255*100).toFixed(1);
+    document.getElementById('db-level').textContent=db;
+}
+function saveNoise(){
+    const db=document.getElementById('db-level').textContent;
+    const log=storage.get('noiseLog')||[];
+    log.push({time:new Date().toISOString(),db});
+    storage.set('noiseLog',log);
+    renderNoiseLog();
+}
+function renderNoiseLog(){
+    const ul=document.getElementById('noise-log');
+    ul.innerHTML='';
+    const log=storage.get('noiseLog')||[];
+    log.forEach(item=>{
+        const li=document.createElement('li');
+        li.textContent=`${new Date(item.time).toLocaleString()}: ${item.db} dB`;
+        ul.appendChild(li);
+    });
+}
+renderNoiseLog();
+
+/* ---------- 4) House Comparison ---------- */
+function compare(){
+    const vals=Array.from(document.querySelectorAll('#compare-houses input')).map(i=>parseFloat(i.value)||0);
+    const [r1,a1,t1,s1,i1,r2,a2,t2,s2,i2]=vals;
+    const score1= ( -r1*0.4 - a1*0.2 - t1*0.2 + s1*0.1 + i1*0.1 );
+    const score2= ( -r2*0.4 - a2*0.2 - t2*0.2 + s2*0.1 + i2*0.1 );
+    const better=score1>score2?'1. Ev daha avantajlı':'2. Ev daha avantajlı';
+    document.getElementById('compare-output').textContent=
+        `Ev 1 Skoru: ${score1.toFixed(2)}\nEv 2 Skoru: ${score2.toFixed(2)}\n${better}`;
+}
+
+/* ---------- 5) Budget Simulator ---------- */
+function calcBudget(){
+    const d=parseFloat(document.getElementById('deposit').value)||0;
+    const a=parseFloat(document.getElementById('agent').value)||0;
+    const m=parseFloat(document.getElementById('move').value)||0;
+    const p=parseFloat(document.getElementById('paint').value)||0;
+    const total=d+a+m+p;
+    document.getElementById('total-budget').textContent=total.toFixed(2);
+}
+
+/* ---------- Optional MACBridge utilities ---------- */
+if(window.MACBridge?.vibrate) window.MACBridge.vibrate(25);
+if(window.MACBridge?.getLocation){
+    window.MACBridge.getLocation(pos=>console.log('Konum',pos));
+}
+</script>
+</body>
+</html>

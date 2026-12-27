@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-27T23:36:48Z",
+  "updated_at": "2026-12-27T23:37:09Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -274,6 +274,37 @@
       "sha256": "f3524514bfabdf58ce138c41def56d7d069dd448bfb010d19ccb610056470892",
       "size_bytes": 4533,
       "updated_at": "2026-12-27T23:36:48Z"
+    },
+    {
+      "id": "vesta",
+      "number": 9,
+      "name": "Vesta",
+      "mythological_meaning": "Roma mitolojisinde yuva ve mekan koruyucusu tanrıça",
+      "category": "Emlak",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "AR güneş/cephe pusulası, oda m² hesaplayıcı, ortam gürültü ölçeri ve ev karşılaştırma matrisi.",
+      "description": "Mimari çizgili emlak değerlendirme aracı: güneş açısı simülatörü, oda alanı ölçer, ses desibel kaydı, iki evi kıyaslama ve taşınma bütçesi.",
+      "features": [
+        "AR Güneş & Cephe Pusulası (Kuzey/Güney/Doğu/Batı cepheye göre yaz-kış güneşlenme saatleri)",
+        "Oda Ölçüm & Kat Planı m² Hesaplayıcısı (oda ekle, toplam net/brüt m² çıkar)",
+        "Gürültü Desibel & Çekim Gücü Keşif Kaydı (mikrofon desibel testi + ilana ekleme)",
+        "İki Evi Yan Yana Objektif Skorlama Matrisi (kira, aidat, ulaşım, güneş, yalıtım)",
+        "Taşınma & Tadilat Toplam Bütçe Simülatörü (depozito, emlakçı, nakliye, boya)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Mimari ozalit mavisi (#0f2942), ince teknik grid çizgileri, cam efektli HUD ölçüm göstergeleri.",
+      "permissions": [
+        "camera",
+        "audio"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 15L16 6L27 15V26H5V15Z' stroke='#38bdf8' stroke-width='2' stroke-linejoin='round'/><rect x='13' y='18' width='6' height='8' stroke='#eef2f8' stroke-width='1.8'/></svg>",
+      "package_path": "dist/packages/vesta.macpkg",
+      "sha256": "09a067fe74ed615514c305dd1eea14d5d4c85016fcdefa1c13dcc7aa88c0df44",
+      "size_bytes": 4869,
+      "updated_at": "2026-12-27T23:37:09Z"
     }
   ]
 }
