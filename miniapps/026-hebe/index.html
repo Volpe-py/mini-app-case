@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Hebe – Sağlık Koçu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --mint:#10b981;
+  --bg:#f7faf9;
+  --text:#111;
+  --accent:#0f9d71;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:var(--bg);color:var(--text);padding:16px 16px 48px 16px;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+h1{font-size:1.4rem;font-weight:600}
+.pill{position:fixed;top:12px;right:12px;background:var(--mint);color:#fff;padding:6px 10px;border-radius:12px;font-size:0.9rem;cursor:pointer}
+nav{display:flex;gap:8px;margin-bottom:12px}
+nav button{flex:1;padding:8px;background:var(--mint);color:#fff;border:none;border-radius:6px;font-size:0.9rem;cursor:pointer}
+section{display:none;padding:12px;background:#fff;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+section.active{display:block}
+input,select,button{width:100%;padding:8px;margin:6px 0;border:1px solid #ccc;border-radius:4px;font-size:0.9rem}
+button{background:var(--mint);color:#fff;border:none;cursor:pointer}
+button:active{background:var(--accent)}
+.list{max-height:200px;overflow-y:auto;margin-top:8px}
+.list div{display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee}
+svg{width:100%;height:auto}
+.progress{height:12px;background:#e0e0e0;border-radius:6px;overflow:hidden;margin:6px 0}
+.progress div{height:100%;background:var(--mint)}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:10}
+.modal .box{background:#fff;padding:16px;border-radius:8px;width:90%;max-width:300px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hebe</h1>
+  <div class="pill" onclick="openInfo()">← Kasa</div>
+</header>
+<nav>
+  <button onclick="showSection('porsiyon')">Porsiyon</button>
+  <button onclick="showSection('kilo')">Kilo Trend</button>
+  <button onclick="showSection('oruc')">Oruç</button>
+  <button onclick="showSection('ogun')">Öğün Öner</button>
+  <button onclick="showSection('su')">Su & Kalori</button>
+</nav>
+
+<section id="porsiyon">
+  <h2>Porsiyon Veritabanı</h2>
+  <select id="yemekSelect">
+    <option value="">Yemek seç...</option>
+    <option value="çorba">Çorba (kase)</option>
+    <option value="pilav">Pilav (kepçe)</option>
+    <option value="salata">Salata (dilim)</option>
+  </select>
+  <input id="miktarInput" type="number" placeholder="Miktar (g)">
+  <button onclick="addPortion()">Ekle</button>
+  <div class="list" id="portionList"></div>
+</section>
+
+<section id="kilo">
+  <h2>Kilo Trend Grafiği</h2>
+  <svg id="weightChart" viewBox="0 0 300 100"></svg>
+  <input id="kiloInput" type="number" placeholder="Bugünkü kilo (kg)">
+  <button onclick="addWeight()">Kaydet</button>
+</section>
+
+<section id="oruc">
+  <h2>Aralıklı Oruç</h2>
+  <select id="orucSelect">
+    <option value="16:8">16:8</option>
+    <option value="18:6">18:6</option>
+    <option value="20:4">20:4</option>
+  </select>
+  <button onclick="startFasting()">Başlat</button>
+  <div id="timerDisplay" style="margin-top:8px;font-size:1.2rem;text-align:center"></div>
+</section>
+
+<section id="ogun">
+  <h2>Kalan Makro Önerisi</h2>
+  <div style="display:flex;gap:4px">
+    <input id="proteinInput" type="number" placeholder="Protein (g)">
+    <input id="carbInput" type="number" placeholder="Karbonhidrat (g)">
+    <input id="fatInput" type="number" placeholder="Yağ (g)">
+  </div>
+  <button onclick="suggestMeal()">Öner</button>
+  <div id="mealSuggestion" style="margin-top:8px"></div>
+</section>
+
+<section id="su">
+  <h2>Haftalık Kalori & Su Takibi</h2>
+  <input id="kaloriInput" type="number" placeholder="Günlük kalori hedefi">
+  <button onclick="setCalorieGoal()">Kaydet</button>
+  <div class="progress"><div id="calorieBar" style="width:0%"></div></div>
+  <div id="calorieInfo"></div>
+  <button onclick="addWater()">+ Bir Bardak Su</button>
+  <div id="waterInfo" style="margin-top:6px"></div>
+</section>
+
+<div id="modalInfo" class="modal" style="display:none">
+  <div class="box">
+    <h3>Hebe Hakkında</h3>
+    <p>Gençlik, zindelik ve metabolik denge tanrıçası Hebe sizi beslenme, su ve kilo takibiyle destekler.</p>
+    <button onclick="closeModal()">Kapat</button>
+  </div>
+</div>
+
+<script>
+const APP_ID='hebe';
+const storage = {
+  get(k){return JSON.parse(window.MACBridge?.storageGet?.(APP_ID,k) ?? localStorage.getItem(APP_ID+'_'+k))}
+  ,set(k,v){const s=JSON.stringify(v);window.MACBridge?.storageSet?.(APP_ID,k,s);localStorage.setItem(APP_ID+'_'+k,s)}
+};
+let modalStack=[];
+function openInfo(){showModal('modalInfo');}
+function closeModal(){hideModal('modalInfo');}
+function showModal(id){document.getElementById(id).style.display='flex';modalStack.push(id);}
+function hideModal(id){document.getElementById(id).style.display='none';modalStack=modalStack.filter(i=>i!==id);}
+window.MACAppBack=function(){
+  if(modalStack.length){hideModal(modalStack.pop());return true;}
+  const active=document.querySelector('section.active');
+  if(active && active.id!=='porsiyon'){showSection('porsiyon');return true;}
+  return false;
+};
+
+/* ---------- Porsiyon ---------- */
+let portions=storage.get('portions')||[];
+function renderPortions(){
+  const list=document.getElementById('portionList');
+  list.innerHTML='';
+  portions.forEach((p,i)=>{const div=document.createElement('div');
+    div.innerHTML=`<span>${p.yemek} – ${p.miktar}g</span><button onclick="removePortion(${i})">✕</button>`;
+    list.appendChild(div);
+  });
+}
+function addPortion(){
+  const yemek=document.getElementById('yemekSelect').value;
+  const miktar=parseFloat(document.getElementById('miktarInput').value);
+  if(!yemek||!miktar) return;
+  portions.push({yemek,miktar});
+  storage.set('portions',portions);
+  renderPortions();
+}
+function removePortion(idx){
+  portions.splice(idx,1);
+  storage.set('portions',portions);
+  renderPortions();
+}
+renderPortions();
+
+/* ---------- Kilo Trend ---------- */
+let weights=storage.get('weights')||[];
+function drawWeightChart(){
+  const svg=document.getElementById('weightChart');
+  svg.innerHTML='';
+  if(weights.length<2) return;
+  const w=300,h=100;
+  const max=Math.max(...weights.map(w=>w.kilo));
+  const min=Math.min(...weights.map(w=>w.kilo));
+  const range=max-min||1;
+  const step=w/(weights.length-1);
+  const points=weights.map((p,i)=>`${i*step},${h-( (p.kilo-min)/range*h )}`).join(' ');
+  const path=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+  path.setAttribute('points',points);
+  path.setAttribute('fill','none');
+  path.setAttribute('stroke', 'var(--mint)');
+  path.setAttribute('stroke-width','2');
+  svg.appendChild(path);
+}
+function addWeight(){
+  const kilo=parseFloat(document.getElementById('kiloInput').value);
+  if(!kilo) return;
+  const today=new Date().toISOString().split('T')[0];
+  weights.push({date:today,kilo});
+  storage.set('weights',weights);
+  drawWeightChart();
+}
+drawWeightChart();
+
+/* ---------- Oruç ---------- */
+let fastingInterval=null;
+function startFasting(){
+  const protocol=document.getElementById('orucSelect').value;
+  const [eat,fast]=protocol.split(':').map(Number);
+  const total= (eat+fast)*60*1000;
+  const start=Date.now();
+  clearInterval(fastingInterval);
+  updateTimer();
+  fastingInterval=setInterval(updateTimer,1000);
+  function updateTimer(){
+    const elapsed=Date.now()-start;
+    const remaining=total-elapsed;
+    if(remaining<=0){clearInterval(fastingInterval);document.getElementById('timerDisplay').textContent='Tamamlandı!';window.MACBridge?.vibrate?.(25);return;}
+    const mins=Math.floor(remaining/60000);
+    const secs=Math.floor((remaining%60000)/1000);
+    const phase=elapsed%total<eat*60*1000?'Yeme'+' Aşaması':'Oruç Aşaması';
+    document.getElementById('timerDisplay').textContent=`${phase}: ${mins}:${secs<10?'0':''+secs}`;
+  }
+}
+
+/* ---------- Öğün Önerisi ---------- */
+function suggestMeal(){
+  const protein=parseFloat(document.getElementById('proteinInput').value)||0;
+  const carb=parseFloat(document.getElementById('carbInput').value)||0;
+  const fat=parseFloat(document.getElementById('fatInput').value)||0;
+  let suggestion='';
+  if(protein>fat && protein>carb) suggestion='Izgara tavuk + brokoli';
+  else if(carb>protein && carb>fat) suggestion='Tam buğday makarna + domates sosu';
+  else if(fat>protein && fat>carb) suggestion='Somon + avokado salatası';
+  else suggestion='Yoğurt + meyve';
+  document.getElementById('mealSuggestion').textContent=suggestion;
+}
+
+/* ---------- Su & Kalori ---------- */
+let calorieGoal=storage.get('calorieGoal')||0;
+let calorieConsumed=storage.get('calorieConsumed')||0;
+let waterGlasses=storage.get('waterGlasses')||0;
+function setCalorieGoal(){
+  const val=parseInt(document.getElementById('kaloriInput').value);
+  if(!val) return;
+  calorieGoal=val;
+  storage.set('calorieGoal',calorieGoal);
+  updateCalorieUI();
+}
+function updateCalorieUI(){
+  const percent=calorieGoal?Math.min(100, (calorieConsumed/calorieGoal)*100):0;
+  document.getElementById('calorieBar').style.width=percent+'%';
+  document.getElementById('calorieInfo').textContent=`${calorieConsumed}/${calorieGoal} kcal`;
+}
+function addWater(){
+  waterGlasses+=1;
+  storage.set('waterGlasses',waterGlasses);
+  document.getElementById('waterInfo').textContent=`${waterGlasses} bardak su`;
+}
+updateCalorieUI();
+document.getElementById('waterInfo').textContent=`${waterGlasses} bardak su`;
+
+/* ---------- Navigation ---------- */
+function showSection(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+showSection('porsiyon');
+</script>
+</body>
+</html>

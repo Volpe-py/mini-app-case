@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 26,
+  "completed_count": 30,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -238,7 +238,43 @@
       "sha256": "260ba4dbca268d66",
       "size_bytes": 4844,
       "updated_at": "2026-12-27T23:49:06Z"
+    },
+    "hebe": {
+      "number": 26,
+      "name": "Hebe",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "976963f4eb283db8",
+      "size_bytes": 4592,
+      "updated_at": "2026-12-27T23:49:50Z"
+    },
+    "chronos": {
+      "number": 27,
+      "name": "Chronos",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "470ebb161c46e440",
+      "size_bytes": 6336,
+      "updated_at": "2026-12-27T23:49:50Z"
+    },
+    "dionysos": {
+      "number": 28,
+      "name": "Dionysos",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "7a68779cd3e2fcc0",
+      "size_bytes": 6364,
+      "updated_at": "2026-12-27T23:49:50Z"
+    },
+    "asklepios": {
+      "number": 29,
+      "name": "Asklepios",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "45610c12b3329d9c",
+      "size_bytes": 6206,
+      "updated_at": "2026-12-27T23:49:50Z"
     }
   },
-  "updated_at": "2026-12-27T23:49:06Z"
+  "updated_at": "2026-12-27T23:49:50Z"
 }

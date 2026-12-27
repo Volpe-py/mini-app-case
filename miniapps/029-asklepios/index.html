@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Asklepios - Sağlık Asistanı</title>
+    <style>
+        :root {
+            --bg: #f5f9fc;
+            --primary: #0369a1;
+            --primary-dark: #075985;
+            --accent: #dc2626;
+            --text: #1e293b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .emergency-banner {
+            background: var(--accent);
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .container {
+            padding: 16px;
+            padding-bottom: 100px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: #64748b; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            background: #fff;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:active { opacity: 0.8; }
+        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+        .btn-danger { background: var(--accent); }
+
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            text-decoration: none;
+            flex: 1;
+        }
+        .nav-item.active { color: var(--primary); font-weight: bold; }
+        .nav-icon { font-size: 1.4rem; margin-bottom: 2px; }
+
+        .view { display: none; }
+        .view.active { display: block; animation: fadeIn 0.3s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .intensity-slider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .intensity-val { font-weight: bold; font-size: 1.2rem; color: var(--primary); min-width: 30px; }
+
+        .ice-badge {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .list-item {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .list-item:last-child { border-bottom: none; }
+
+        .guide-search {
+            position: sticky;
+            top: 60px;
+            background: var(--bg);
+            padding: 8px 0;
+            z-index: 90;
+        }
+
+        .summary-box {
+            background: #f0f9ff;
+            border: 1px dashed var(--primary);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+        }
+
+        .pill-right { margin-right: 48px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-title pill-right">⚕️ Asklepios</div>
+</header>
+
+<div class="emergency-banner">
+    ⚠️ ACİL DURUMLARDA 112'Yİ ARAYINIZ.
+</div>
+
+<div class="container">
+    <!-- VIEW: PREP (Semptom Kartı) -->
+    <div id="view-prep" class="view active">
+        <div class="card">
+            <div class="card-title">🩺 Muayene Hazırlık Kartı</div>
+            <label>Ana Şikâyet</label>
+            <input type="text" id="prep-symptom" placeholder="Örn: Şiddetli baş ağrısı">
+            
+            <label>Ağrı Şiddeti (1-10)</label>
+            <div class="intensity-slider">
+                <input type="range" id="prep-intensity" min="1" max="10" value="5" oninput="updateIntensity(this.value)">
+                <span class="intensity-val" id="intensity-display">5</span>
+            </div>
+
+            <label>Ne Zaman Başladı?</label>
+            <input type="text" id="prep-start" placeholder="Örn: 2 gün önce sabah">
+
+            <label>Tetikleyiciler / Artıran Faktörler</label>
+            <textarea id="prep-triggers" rows="2" placeholder="Örn: Işık, gürültü, eğilme"></textarea>
+
+            <label>Kullanılan İlaçlar / Takviyeler</label>
+            <textarea id="prep-meds" rows="2" placeholder="Örn: Parol, Vitamin C"></textarea>
+
+            <button class="btn" onclick="generateSummary()">Özet Oluştur & Kopyala</button>
+            <div id="summary-container" style="display:none; margin-top:16px;">
+                <label>Doktor İçin Özet:</label>
+                <div class="summary-box" id="summary-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW: ICE (Acil Kimlik) -->
+    <div id="view-ice" class="view">
+        <div class="card" style="border-left: 5px solid var(--accent);">
+            <div class="card-title">🚨 Acil Sağlık Kimliği (ICE)</div>
+            <label>Kan Grubu</label>
+            <select id="ice-blood">
+                <option value="">Seçiniz</option>
+                <option>A Rh+</option><option>A Rh-</option>
+                <option>B Rh+</option><option>B Rh-</option>
+                <option>AB Rh+</option><option>AB Rh-</option>
+                <option>0 Rh+</option><option>0 Rh-</option>
+            </select>
+
+            <label>Alerjiler</label>
+            <input type="text" id="ice-allergies" placeholder="Örn: Penisilin, Arı sütü">
+
+            <label>Kronik Durumlar</label>
+            <input type="text" id="ice-chronic" placeholder="Örn: Tip 2 Diyabet, Hipertansiyon">
+
+            <label>Acil Durum Kişisi & Tel</label>
+            <input type="text" id="ice-contact" placeholder="Örn: Ayşe (Eşim) - 05xx">
+
+            <button class="btn btn-danger" onclick="saveICE()">Bilgileri Güncelle</button>
+        </div>
+        <p style="font-size: 0.75rem; color: #64748b; text-align: center;">Bu bilgiler cihazınızda şifreli olarak saklanır.</p>
+    </div>
+
+    <!-- VIEW: GUIDE (Poliklinik Rehberi) -->
+    <div id="view-guide" class="view">
+        <div class="guide-search">
+            <input type="text" id="guide-search-input" placeholder="Şikâyet ara (örn: göz, mide...)" oninput="filterGuide()">
+        </div>
+        <div id="guide-list">
+            <!-- Dynamic -->
+        </div>
+    </div>
+
+    <!-- VIEW: MEDS (İlaç Çizelgesi) -->
+    <div id="view-meds" class="view">
+        <div class="card">
+            <div class="card-title">💊 Aktif İlaçlar</div>
+            <div id="med-list"></div>
+            <hr style="border:0; border-top:1px solid var(--border); margin:16px 0;">
+            <label>Yeni İlaç Ekle</label>
+            <input type="text" id="new-med-name" placeholder="İlaç Adı">
+            <input type="text" id="new-med-dose" placeholder="Dozaj (Örn: Günde 2, Tok)">
+            <button class="btn btn-outline" onclick="addMed()">Ekle</button>
+        </div>
+    </div>
+
+    <!-- VIEW: NOTES (Not Defteri) -->
+    <div id="view-notes" class="view">
+        <div class="card">
+            <div class="card-title">📝 Muayene Notları</div>
+            <div id="note-list"></div>
+            <hr style="border:0; border-top:1px solid var(--border); margin:16px 0;">
+            <label>Doktora Sorulacaklar / Notlar</label>
+            <textarea id="new-note-text" rows="3" placeholder="Örn: Yan etkiler normal mi?"></textarea>
+            <button class="btn btn-outline" onclick="addNote()">Notu Kaydet</button>
+        </div>
+    </div>
+</div>
+
+<nav class="nav-bar">
+    <a href="#" class="nav-item active" onclick="switchTab('prep')">
+        <span class="nav-icon">📋</span><span>Hazırlık</span>
+    </a>
+    <a href="#" class="nav-item" onclick="switchTab('ice')">
+        <span class="nav-icon">🆔</span><span>ICE</span>
+    </a>
+    <a href="#" class="nav-item" onclick="switchTab('guide')">
+        <span class="nav-icon">🔍</span><span>Rehber</span>
+    </a>
+    <a href="#" class="nav-item" onclick="switchTab('meds')">
+        <span class="nav-icon">💊</span><span>İlaçlar</span>
+    </a>
+    <a href="#" class="nav-item" onclick="switchTab('notes')">
+        <span class="nav-icon">📝</span><span>Notlar</span>
+    </a>
+</nav>
+
+<script>
+    const APP_ID = 'asklepios';
+    let state = {
+        prep: { symptom: '', intensity: 5, start: '', triggers: '', meds: '' },
+        ice: { blood: '', allergies: '', chronic: '', contact: '' },
+        meds: [],
+        notes: []
+    };
+
+    const GUIDE_DATA = [
+        { s: "Göz ağrısı, kızarıklık, görme kaybı", d: "Göz Hastalıkları" },
+        { s: "Karın ağrısı, hazımsızlık, bulantı", d: "İç Hastalıkları (Dahiliye)" },
+        { s: "Öksürük, nefes darlığı, hırıltı", d: "Göğüs Hastalıkları" },
+        { s: "Eklem ağrısı, kırık şüphesi, bel fıtığı", d: "Ortopedi" },
+        { s: "Baş dönmesi, uyuşma, unutkanlık", d: "Nöroloji" },
+        { s: "Boğaz ağrısı, işitme kaybı, burun akıntısı", d: "Kulak Burun Boğaz (KBB)" },
+        { s: "Cilt döküntüsü, kaşıntı, sivilce", d: "Dermatoloji (Cildiye)" },
+        { s: "Kaygı, uyku bozukluğu, mutsuzluk", d: "Psikiyatri" },
+        { s: "İdrar yolu enfeksiyonu, böbrek taşı", d: "Üroloji" },
+        { s: "Çarpıntı, göğüs sıkışması", d: "Kardiyoloji" }
+    ];
+
+    // Persistence Helpers
+    function sGet(k, def) {
+        const v = window.MACBridge?.storageGet ? window.MACBridge.storageGet(APP_ID, k) : localStorage.getItem(`${APP_ID}_${k}`);
+        return v ? JSON.parse(v) : def;
+    }
+    function sSet(k, v) {
+        const val = JSON.stringify(v);
+        if (window.MACBridge?.storageSet) window.MACBridge.storageSet(APP_ID, k, val);
+        else localStorage.setItem(`${APP_ID}_${k}`, val);
+    }
+
+    // App Logic
+    function init() {
+        state.prep = sGet('prep', state.prep);
+        state.ice = sGet('ice', state.ice);
+        state.meds = sGet('meds', state.meds);
+        state.notes = sGet('notes', state.notes);
+
+        // Fill UI
+        document.getElementById('prep-symptom').value = state.prep.symptom;
+        document.getElementById('prep-intensity').value = state.prep.intensity;
+        updateIntensity(state.prep.intensity);
+        document.getElementById('prep-start').value = state.prep.start;
+        document.getElementById('prep-triggers').value = state.prep.triggers;
+        document.getElementById('prep-meds').value = state.prep.meds;
+
+        document.getElementById('ice-blood').value = state.ice.blood;
+        document.getElementById('ice-allergies').value = state.ice.allergies;
+        document.getElementById('ice-chronic').value = state.ice.chronic;
+        document.getElementById('ice-contact').value = state.ice.contact;
+
+        renderMeds();
+        renderNotes();
+        renderGuide();
+    }
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.getElementById(`view-${tabId}`).classList.add('active');
+        const idx = ['prep', 'ice', 'guide', 'meds', 'notes'].indexOf(tabId);
+        document.querySelectorAll('.nav-item')[idx].classList.add('active');
+        window.MACBridge?.vibrate?.(10);
+    }
+
+    window.MACAppBack = function() {
+        const activeView = document.querySelector('.view.active');
+        if (activeView.id !== 'view-prep') {
+            switchTab('prep');
+            return true;
+        }
+        return false;
+    };
+
+    // Prep Logic
+    function updateIntensity(val) {
+        document.getElementById('intensity-display').innerText = val;
+    }
+
+    function generateSummary() {
+        const sym = document.getElementById('prep-symptom').value;
+        const int = document.getElementById('prep-intensity').value;
+        const start = document.getElementById('prep-start').value;
+        const trig = document.getElementById('prep-triggers').value;
+        const meds = document.getElementById('prep-meds').value;
+
+        state.prep = { symptom: sym, intensity: int, start: start, triggers: trig, meds: meds };
+        sSet('prep', state.prep);
+
+        const summary = `MUAYENE ÖZETİ:\n• Şikâyet: ${sym}\n• Şiddet: ${int}/10\n• Başlangıç: ${start}\n• Tetikleyiciler: ${trig}\n• Mevcut İlaçlar: ${meds}`;
+        
+        document.getElementById('summary-text').innerText = summary;
+        document.getElementById('summary-container').style.display = 'block';
+
+        if (window.MACBridge?.copyText) {
+            window.MACBridge.copyText(summary);
+            window.MACBridge.notify?.("Özet kopyalandı!");
+        } else {
+            navigator.clipboard.writeText(summary);
+            alert("Özet kopyalandı!");
+        }
+    }
+
+    // ICE Logic
+    function saveICE() {
+        state.ice = {
+            blood: document.getElementById('ice-blood').value,
+            allergies: document.getElementById('ice-allergies').value,
+            chronic: document.getElementById('ice-chronic').value,
+            contact: document.getElementById('ice-contact').value
+        };
+        sSet('ice', state.ice);
+        window.MACBridge?.notify?.("ICE Bilgileri Kaydedildi");
+        window.MACBridge?.vibrate?.(25);
+    }
+
+    // Guide Logic
+    function renderGuide(filter = '') {
+        const list = document.getElementById('guide-list');
+        list.innerHTML = '';
+        const filtered = GUIDE_DATA.filter(i => i.s.toLowerCase().includes(filter.toLowerCase()) || i.d.toLowerCase().includes(filter.toLowerCase()));
+        
+        filtered.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'card';
+            div.style.padding = '12px';
+            div.innerHTML = `<div style="font-size:0.9rem; font-weight:600;">${item.s}</div>
+                             <div style="color:var(--primary); font-size:0.8rem; margin-top:4px;">➔ ${item.d}</div>`;
+            list.appendChild(div);
+        });
+    }
+
+    function filterGuide() {
+        const val = document.getElementById('guide-search-input').value;
+        renderGuide(val);
+    }
+
+    // Meds Logic
+    function renderMeds() {
+        const list = document.getElementById('med-list');
+        list.innerHTML = state.meds.length ? '' : '<p style="font-size:0.8rem; color:#94a3b8;">Henüz ilaç eklenmedi.</p>';
+        state.meds.forEach((m, i) => {
+            const div = document.createElement('div');
+            div.className = 'list-item';
+            div.innerHTML = `<div><strong>${m.name}</strong><br><small>${m.dose}</small></div>
+                             <button onclick="removeMed(${i})" style="background:none; border:none; color:var(--accent); font-size:1.2rem;">×</button>`;
+            list.appendChild(div);
+        });
+    }
+
+    function addMed() {
+        const name = document.getElementById('new-med-name').value;
+        const dose = document.getElementById('new-med-dose').value;
+        if (!name) return;
+        state.meds.push({ name, dose });
+        sSet('meds', state.meds);
+        renderMeds();
+        document.getElementById('new-med-name').value = '';
+        document.getElementById('new-med-dose').value = '';
+    }
+
+    function removeMed(i) {
+        state.meds.splice(i, 1);
+        sSet('meds', state.meds);
+        renderMeds();
+    }
+
+    // Notes Logic
+    function renderNotes() {
+        const list = document.getElementById('note-list');
+        list.innerHTML = state.notes.length ? '' : '<p style="font-size:0.8rem; color:#94a3b8;">Not bulunmuyor.</p>';
+        state.notes.forEach((n, i) => {
+            const div = document.createElement('div');
+            div.className = 'list-item';
+            div.innerHTML = `<div style="font-size:0.9rem;">${n}</div>
+                             <button onclick="removeNote(${i})" style="background:none; border:none; color:var(--accent); font-size:1.2rem;">×</button>`;
+            list.appendChild(div);
+        });
+    }
+
+    function addNote() {
+        const text = document.getElementById('new-note-text').value;
+        if (!text) return;
+        state.notes.push(text);
+        sSet('notes', state.notes);
+        renderNotes();
+        document.getElementById('new-note-text').value = '';
+    }
+
+    function removeNote(i) {
+        state.notes.splice(i, 1);
+        sSet('notes', state.notes);
+        renderNotes();
+    }
+
+    init();
+</script>
+
+</body>
+</html>

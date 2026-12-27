@@ -1,0 +1,25 @@
+{
+  "id": "asklepios",
+  "number": 29,
+  "name": "Asklepios",
+  "mythological_meaning": "Antik Yunan tıp ve şifa tanrısı",
+  "category": "Sağlık",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Doktora hazırlık semptom kartı, acil sağlık kimliği (ICE), branş rehberi ve muayene soru defteri.",
+  "description": "Klinik netlikte sağlık görüşmesi hazırlık asistanı (bilgilendirme amaçlıdır, tıbbi teşhis yerine geçmez).",
+  "features": [
+    "Tek Sayfalık Doktora Hazırlık Semptom Kartı (başlangıç, 1-10 şiddet, tetikleyiciler, mevcut ilaçlar -> paylaşılabilir özet)",
+    "Acil Sağlık Kimliği (ICE): Kan grubu, alerjiler, kronik durumlar ve acil kişi hızlı kartı",
+    "Şikâyete Göre Doğru Poliklinik/Branş Yönlendirme Rehberi",
+    "Aktif İlaç & Reçete Dozaj Çizelgesi",
+    "Muayene Soruları & Doktor Tavsiyeleri Not Defteri"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Steril klinik beyaz (#f5f9fc) ve güven veren tıbbi mavi (#0369a1), net acil durum kırmızı şeridi.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='5' width='22' height='22' rx='6' stroke='#0ea5e9' stroke-width='2'/><path d='M16 10V22M10 16H22' stroke='#eef2f8' stroke-width='2.6' stroke-linecap='round'/></svg>"
+}

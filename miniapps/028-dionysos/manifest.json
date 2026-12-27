@@ -1,0 +1,25 @@
+{
+  "id": "dionysos",
+  "number": 28,
+  "name": "Dionysos",
+  "mythological_meaning": "Ziyafet, gastronomi ve misafirperverlik tanrısı",
+  "category": "Yemek",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Restoran masa rezervasyonu, interaktif masa konumu seçici, grup RSVP ve gastronomi tadım defteri.",
+  "description": "Fine-dining menü zarafetinde masa rezervasyonu, özel gün/alerji kartı, grup katılım onayı ve kişisel tadım günlüğü.",
+  "features": [
+    "İnteraktif SVG Restoran Kroki & Masa Seçici (Pencere, Bahçe, Şef Masası, Sessiz Köşe)",
+    "Özel Gün, Alerji & Masa Notu Kartı",
+    "Grup Katılım (RSVP) Listesi & Otomatik Kişi Sayısı Güncelleyici",
+    "Kişisel Gastronomi Tadım Defteri (Yemek/Servis/Ambiyans/Fiyat 4'lü puanlama)",
+    "Esnek Saat (+-30 dk) Boş Masa Alternatif Önerici"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Krem menü kâğıdı (#f8f3eb), derin şarap bordosu (#7f1d1d), ince pirinç çizgiler ve klasik serif başlıklar.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M10 6H22L20.5 14#b91c1c20 17 18.2 19 16 19#b91c1c13.8 19 12 17 11.5 14L10 6ZM16 19V26M12 26H20' stroke='#b91c1c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+}

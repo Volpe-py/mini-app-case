@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-27T23:49:06Z",
+  "updated_at": "2026-12-27T23:49:50Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -757,6 +757,118 @@
       "sha256": "260ba4dbca268d662ef53e756e118a47a5e05d13043761e38bc9802ad6c79eec",
       "size_bytes": 4844,
       "updated_at": "2026-12-27T23:49:06Z"
+    },
+    {
+      "id": "hebe",
+      "number": 26,
+      "name": "Hebe",
+      "mythological_meaning": "Yunan mitolojisinde gençlik, zindelik ve metabolik denge tanrıçası",
+      "category": "Sağlık",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Türk mutfağı kalori/makro takibi, hareketli ortalama kilo grafiği, aralıklı oruç (16:8) ve esnek bütçe.",
+      "description": "Temiz nane ve beyaz halka göstergeli beslenme koçu: porsiyon veritabanı, su/kilo trendi ve kalan makroya göre öğün önerici.",
+      "features": [
+        "Türk Mutfağı Porsiyon Veritabanı (kepçe, dilim, kase hızlı giriş + özel yemek ekleme)",
+        "Hareketli Ortalama Kilo Trend Grafiği (günlük ödem dalgalanmalarını yumuşatan SVG çizgi)",
+        "Aralıklı Oruç (16:8 / 18:6 / 20:4) Canlı Zamanlayıcısı & Metabolik Faz Göstergesi",
+        "Kalan Makroya Göre Pratik Öğün Önerici",
+        "Esnek Haftalık Kalori Bütçesi & Su Bardak Takibi"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Ferah nane (#10b981) ve klinik beyaz (#f7faf9), SVG halka makro göstergeleri ve temiz yemek kartları.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#263238' stroke-width='2.5'/><path d='M16 6A10 10 0 1 1 7.5 21' stroke='#10b981' stroke-width='2.8' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/hebe.macpkg",
+      "sha256": "976963f4eb283db8968f2a5e25c563cffeab26d29d498e92cbfca28675c97adb",
+      "size_bytes": 4592,
+      "updated_at": "2026-12-27T23:49:50Z"
+    },
+    {
+      "id": "chronos",
+      "number": 27,
+      "name": "Chronos",
+      "mythological_meaning": "Zamanın, düzenin ve tarihsel kayıtların efendisi",
+      "category": "Verimlilik",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Çok amaçlı seyir defteri, otomatik tüketim/birim maliyet hesabı, bakım eşikleri ve CSV/JSON dışa aktarma.",
+      "description": "Araç yakıt/km, iş vardiyası, mutfak reçetesi veya 3D baskı deneyleri için özelleştirilebilir teknik seyir defteri.",
+      "features": [
+        "Çoklu Defter Şablonları (Araç Yakıt/Km, Vardiya Saati, Reçete Denemesi, Özel Defter)",
+        "Otomatik Birim Maliyet & Ortalama Tüketim (L/100km, TL/km, saatlik ortalama)",
+        "Etiketli & Notlu Kronolojik Giriş + Hızlı Filtreleme",
+        "Tek Tıkla CSV / JSON / Markdown Rapor Dışa Aktarma",
+        "Sayaç Bazlı Periyodik Bakım Eşiği Uyarıları (ör. her 10.000 km yağ değişimi)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Klasik mühendislik kayıt çizelgesi (#111418 zemin, kehribar sütun başlıkları, monospaced sayısal hizalama).",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='6' y='5' width='20' height='22' rx='3' stroke='#f59e0b' stroke-width='2'/><path d='M10 11H22M10 16H22M10 21H17' stroke='#eef2f8' stroke-width='1.8' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/chronos.macpkg",
+      "sha256": "470ebb161c46e44039c5b35b993436eceab4a74c1b4168cae85003856c07b229",
+      "size_bytes": 6336,
+      "updated_at": "2026-12-27T23:49:50Z"
+    },
+    {
+      "id": "dionysos",
+      "number": 28,
+      "name": "Dionysos",
+      "mythological_meaning": "Ziyafet, gastronomi ve misafirperverlik tanrısı",
+      "category": "Yemek",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Restoran masa rezervasyonu, interaktif masa konumu seçici, grup RSVP ve gastronomi tadım defteri.",
+      "description": "Fine-dining menü zarafetinde masa rezervasyonu, özel gün/alerji kartı, grup katılım onayı ve kişisel tadım günlüğü.",
+      "features": [
+        "İnteraktif SVG Restoran Kroki & Masa Seçici (Pencere, Bahçe, Şef Masası, Sessiz Köşe)",
+        "Özel Gün, Alerji & Masa Notu Kartı",
+        "Grup Katılım (RSVP) Listesi & Otomatik Kişi Sayısı Güncelleyici",
+        "Kişisel Gastronomi Tadım Defteri (Yemek/Servis/Ambiyans/Fiyat 4'lü puanlama)",
+        "Esnek Saat (+-30 dk) Boş Masa Alternatif Önerici"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Krem menü kâğıdı (#f8f3eb), derin şarap bordosu (#7f1d1d), ince pirinç çizgiler ve klasik serif başlıklar.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M10 6H22L20.5 14#b91c1c20 17 18.2 19 16 19#b91c1c13.8 19 12 17 11.5 14L10 6ZM16 19V26M12 26H20' stroke='#b91c1c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/dionysos.macpkg",
+      "sha256": "7a68779cd3e2fcc05caadd35a30e8fba5b0deb51e135bdced2e0eec4e64ca01f",
+      "size_bytes": 6364,
+      "updated_at": "2026-12-27T23:49:50Z"
+    },
+    {
+      "id": "asklepios",
+      "number": 29,
+      "name": "Asklepios",
+      "mythological_meaning": "Antik Yunan tıp ve şifa tanrısı",
+      "category": "Sağlık",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Doktora hazırlık semptom kartı, acil sağlık kimliği (ICE), branş rehberi ve muayene soru defteri.",
+      "description": "Klinik netlikte sağlık görüşmesi hazırlık asistanı (bilgilendirme amaçlıdır, tıbbi teşhis yerine geçmez).",
+      "features": [
+        "Tek Sayfalık Doktora Hazırlık Semptom Kartı (başlangıç, 1-10 şiddet, tetikleyiciler, mevcut ilaçlar -> paylaşılabilir özet)",
+        "Acil Sağlık Kimliği (ICE): Kan grubu, alerjiler, kronik durumlar ve acil kişi hızlı kartı",
+        "Şikâyete Göre Doğru Poliklinik/Branş Yönlendirme Rehberi",
+        "Aktif İlaç & Reçete Dozaj Çizelgesi",
+        "Muayene Soruları & Doktor Tavsiyeleri Not Defteri"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Steril klinik beyaz (#f5f9fc) ve güven veren tıbbi mavi (#0369a1), net acil durum kırmızı şeridi.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='5' width='22' height='22' rx='6' stroke='#0ea5e9' stroke-width='2'/><path d='M16 10V22M10 16H22' stroke='#eef2f8' stroke-width='2.6' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/asklepios.macpkg",
+      "sha256": "45610c12b3329d9c025a15f50c9c8b6485d9cced7fe40e287bfc790ce1a2439e",
+      "size_bytes": 6206,
+      "updated_at": "2026-12-27T23:49:50Z"
     }
   ]
 }
