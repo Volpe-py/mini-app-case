@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Symposium</title>
+    <style>
+        :root {
+            --paper: #f4f2ed;
+            --ink: #18181b;
+            --accent: #4b5563;
+            --border: #d1d5db;
+            --pro: #166534;
+            --con: #991b1b;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: "Georgia", "Times New Roman", serif;
+            font-weight: 700;
+        }
+
+        #app {
+            max-width: 600px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-top: 48px; /* Space for Kasa pill */
+        }
+
+        header {
+            padding: 20px;
+            border-bottom: 2px solid var(--ink);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container { padding: 16px; flex: 1; }
+
+        /* Topic Card */
+        .topic-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 16px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--ink);
+            transition: transform 0.1s;
+        }
+        .topic-card:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--ink); }
+        .topic-tag { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); }
+
+        /* Steelman View */
+        .steelman-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .column {
+            padding: 12px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.5);
+        }
+        .column-title { font-size: 14px; font-weight: bold; margin-bottom: 8px; text-align: center; border-bottom: 1px solid var(--border); }
+        .pro { color: var(--pro); border-top: 4px solid var(--pro); }
+        .con { color: var(--con); border-top: 4px solid var(--con); }
+
+        /* TL;DR Card */
+        .tldr-card {
+            background: #fffbeb;
+            border: 1px dashed #d97706;
+            padding: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* Comment Tree */
+        .comment {
+            margin-left: 16px;
+            border-left: 1px solid var(--border);
+            padding-left: 12px;
+            margin-top: 12px;
+        }
+        .comment-header { font-size: 12px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+        .badge {
+            background: var(--ink);
+            color: white;
+            padding: 2px 6px;
+            font-size: 10px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .comment-body { margin: 4px 0; font-size: 15px; }
+        .comment-actions { font-size: 12px; display: flex; gap: 12px; color: var(--accent); }
+
+        /* Form */
+        .input-group { margin-bottom: 16px; }
+        label { display: block; font-weight: bold; margin-bottom: 4px; }
+        textarea, input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--ink);
+            background: white;
+            font-family: inherit;
+            font-size: 16px;
+        }
+        button {
+            background: var(--ink);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        button:disabled { background: #9ca3af; cursor: not-allowed; }
+
+        /* Navigation */
+        .nav-bar {
+            position: sticky;
+            bottom: 0;
+            background: var(--paper);
+            border-top: 2px solid var(--ink);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px;
+        }
+        .nav-item { cursor: pointer; font-weight: bold; font-size: 14px; }
+
+        .hidden { display: none; }
+        .archive-btn { font-size: 12px; text-decoration: underline; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <header>
+        <h1 class="serif" onclick="goHome()" style="cursor:pointer">Symposium</h1>
+        <div id="header-actions"></div>
+    </header>
+
+    <div id="main-content" class="container">
+        <!-- Dynamic Content -->
+    </div>
+
+    <nav class="nav-bar">
+        <div class="nav-item" onclick="goHome()">🏛 Kürsü</div>
+        <div class="nav-item" onclick="showCreateTopic()">✍️ Başlat</div>
+        <div class="nav-item" onclick="showArchive()">📚 Arşiv</div>
+    </nav>
+</div>
+
+<script>
+    const APP_ID = 'symposium';
+    let state = {
+        view: 'home',
+        activeTopicId: null,
+        topics: [],
+        comments: [],
+        archive: [],
+        cooldown: false
+    };
+
+    const Bridge = {
+        get: (k) => {
+            try { return window.MACBridge ? window.MACBridge.storageGet(APP_ID, k) : JSON.parse(localStorage.getItem(`${APP_ID}_${k}`)); }
+            catch(e) { return null; }
+        },
+        set: (k, v) => {
+            try {
+                if(window.MACBridge) window.MACBridge.storageSet(APP_ID, k, v);
+                else localStorage.setItem(`${APP_ID}_${k}`, JSON.stringify(v));
+            } catch(e) {}
+        },
+        vibrate: (ms) => window.MACBridge?.vibrate?.(ms),
+        notify: (msg) => window.MACBridge?.notify?.(msg) || alert(msg)
+    };
+
+    // Initial Data
+    const initialTopics = [
+        { id: 1, title: "Yapay Zeka Sanatı Öldürüyor mu?", category: "Felsefe", author: "Sokrat", date: Date.now() - 100000 },
+        { id: 2, title: "Evrensel Temel Gelir Gerekli mi?", category: "Ekonomi", author: "Platon", date: Date.now() - 500000 }
+    ];
+
+    const initialComments = [
+        { id: 101, topicId: 1, parentId: null, type: 'pro', author: 'Aristo', text: 'AI, yaratıcılığı demokratikleştiriyor. Kaynak: https://nature.com/ai-art', votes: 12, hasSource: true },
+        { id: 102, topicId: 1, parentId: null, type: 'con', author: 'Diyojen', text: 'Ruhsuz bir taklit, insan emeğini değersizleştiriyor.', votes: 8, hasSource: false },
+        { id: 103, topicId: 1, parentId: 101, type: 'pro', author: 'Epikür', text: 'Kesinlikle katılıyorum, yeni bir araç sadece.', votes: 3, hasSource: false }
+    ];
+
+    function init() {
+        state.topics = Bridge.get('topics') || initialTopics;
+        state.comments = Bridge.get('comments') || initialComments;
+        state.archive = Bridge.get('archive') || [];
+        render();
+    }
+
+    function save() {
+        Bridge.set('topics', state.topics);
+        Bridge.set('comments', state.comments);
+        Bridge.set('archive', state.archive);
+    }
+
+    window.MACAppBack = function() {
+        if (state.view !== 'home') {
+            goHome();
+            return true;
+        }
+        return false;
+    };
+
+    function goHome() {
+        state.view = 'home';
+        state.activeTopicId = null;
+        render();
+    }
+
+    function showTopic(id) {
+        state.view = 'topic';
+        state.activeTopicId = id;
+        render();
+    }
+
+    function showCreateTopic() {
+        state.view = 'create-topic';
+        render();
+    }
+
+    function showArchive() {
+        state.view = 'archive';
+        render();
+    }
+
+    function toggleArchive(id) {
+        const idx = state.archive.indexOf(id);
+        if (idx > -1) state.archive.splice(idx, 1);
+        else {
+            state.archive.push(id);
+            Bridge.vibrate(25);
+        }
+        save();
+        render();
+    }
+
+    function addComment(topicId, parentId = null, type = 'pro') {
+        if (state.cooldown) return;
+        
+        const text = document.getElementById('comment-input').value;
+        if (!text.trim()) return;
+
+        const hasSource = text.includes('http') || text.toLowerCase().includes('kaynak:') || text.toLowerCase().includes('isbn');
+        
+        const newComment = {
+            id: Date.now(),
+            topicId,
+            parentId,
+            type,
+            author: 'Anonim',
+            text,
+            votes: 0,
+            hasSource
+        };
+
+        state.comments.push(newComment);
+        save();
+        
+        // Cool-down logic
+        state.cooldown = true;
+        render();
+        setTimeout(() => {
+            state.cooldown = false;
+            render();
+        }, 5000);
+    }
+
+    function vote(commentId, val) {
+        const c = state.comments.find(x => x.id === commentId);
+        if (c) {
+            c.votes += val;
+            save();
+            render();
+        }
+    }
+
+    function render() {
+        const container = document.getElementById('main-content');
+        const headerActions = document.getElementById('header-actions');
+        headerActions.innerHTML = '';
+        container.innerHTML = '';
+
+        if (state.view === 'home') {
+            container.innerHTML = `<h2 class="serif">Aktif Tartışmalar</h2>`;
+            state.topics.forEach(t => {
+                const card = document.createElement('div');
+                card.className = 'topic-card';
+                card.onclick = () => showTopic(t.id);
+                card.innerHTML = `
+                    <div class="topic-tag">${t.category}</div>
+                    <div class="serif" style="font-size: 18px; margin: 8px 0;">${t.title}</div>
+                    <div style="font-size: 12px; color: var(--accent)">${t.author} • ${new Date(t.date).toLocaleDateString('tr-TR')}</div>
+                `;
+                container.appendChild(card);
+            });
+        } 
+        
+        else if (state.view === 'topic') {
+            const topic = state.topics.find(t => t.id === state.activeTopicId);
+            const isArchived = state.archive.includes(topic.id);
+            
+            headerActions.innerHTML = `<span class="archive-btn" onclick="toggleArchive(${topic.id})">${isArchived ? '📚 Arşivden Çıkar' : '📥 Arşive Ekle'}</span>`;
+            
+            // TL;DR Logic
+            const topicComments = state.comments.filter(c => c.topicId === topic.id);
+            const top3 = [...topicComments].sort((a, b) => b.votes - a.votes).slice(0, 3);
+            
+            let tldrHtml = '';
+            if (top3.length > 0) {
+                tldrHtml = `
+                    <div class="tldr-card">
+                        <div style="font-weight:bold; margin-bottom:4px;">✨ Otomatik TL;DR Özeti</div>
+                        <ul style="margin:0; padding-left:20px;">
+                            ${top3.map(c => `<li>${c.text.substring(0, 60)}...</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="topic-tag">${topic.category}</div>
+                <h2 class="serif" style="margin-top:4px;">${topic.title}</h2>
+                ${tldrHtml}
+                
+                <div class="steelman-container">
+                    <div class="column pro">
+                        <div class="column-title">LEHTE (PRO)</div>
+                        <div style="font-size:11px; text-align:center; opacity:0.7">En güçlü savunmalar</div>
+                    </div>
+                    <div class="column con">
+                        <div class="column-title">ALEYHTE (CON)</div>
+                        <div style="font-size:11px; text-align:center; opacity:0.7">En güçlü eleştiriler</div>
+                    </div>
+                </div>
+
+                <div id="comment-tree"></div>
+
+                <div style="margin-top:30px; border-top: 1px solid var(--ink); padding-top:16px;">
+                    <h3 class="serif">Fikrini Beyan Et</h3>
+                    <div class="input-group">
+                        <select id="comment-type">
+                            <option value="pro">Lehte (Destekliyorum)</option>
+                            <option value="con">Aleyhte (Karşıyım)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="comment-input" rows="3" placeholder="Argümanınızı girin... (Kaynak eklerseniz rozet alırsınız)"></textarea>
+                    </div>
+                    <button id="submit-btn" onclick="addComment(${topic.id}, null, document.getElementById('comment-type').value)" ${state.cooldown ? 'disabled' : ''}>
+                        ${state.cooldown ? 'Soğuma Süresi (5s)...' : 'Gönder'}
+                    </button>
+                </div>
+            `;
+
+            const tree = container.querySelector('#comment-tree');
+            renderComments(topicComments, null, tree);
+        }
+
+        else if (state.view === 'create-topic') {
+            container.innerHTML = `
+                <h2 class="serif">Yeni Sempozyum Başlat</h2>
+                <div class="input-group">
+                    <label>Başlık / Tez</label>
+                    <input type="text" id="new-topic-title" placeholder="Örn: Mars'ta koloni kurmak etik mi?">
+                </div>
+                <div class="input-group">
+                    <label>Kategori</label>
+                    <input type="text" id="new-topic-cat" placeholder="Felsefe, Bilim, Sosyal...">
+                </div>
+                <button onclick="createNewTopic()">Başlat</button>
+            `;
+        }
+
+        else if (state.view === 'archive') {
+            container.innerHTML = `<h2 class="serif">Okuma Arşivim</h2>`;
+            const archivedTopics = state.topics.filter(t => state.archive.includes(t.id));
+            if (archivedTopics.length === 0) {
+                container.innerHTML += `<p>Henüz kaydedilmiş bir tartışma yok.</p>`;
+            }
+            archivedTopics.forEach(t => {
+                const card = document.createElement('div');
+                card.className = 'topic-card';
+                card.onclick = () => showTopic(t.id);
+                card.innerHTML = `
+                    <div class="topic-tag">${t.category}</div>
+                    <div class="serif" style="font-size: 18px; margin: 8px 0;">${t.title}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+    }
+
+    function renderComments(allComments, parentId, container) {
+        const filtered = allComments.filter(c => c.parentId === parentId);
+        filtered.forEach(c => {
+            const div = document.createElement('div');
+            div.className = 'comment';
+            div.innerHTML = `
+                <div class="comment-header">
+                    <span style="font-weight:bold; color: ${c.type === 'pro' ? 'var(--pro)' : 'var(--con)'}">${c.type === 'pro' ? '▲' : '▼'} ${c.author}</span>
+                    ${c.hasSource ? '<span class="badge">✓ KANITLI</span>' : ''}
+                </div>
+                <div class="comment-body">${c.text}</div>
+                <div class="comment-actions">
+                    <span onclick="vote(${c.id}, 1)" style="cursor:pointer">👍 ${c.votes}</span>
+                    <span onclick="replyTo(${c.id})" style="cursor:pointer; text-decoration:underline">Yanıtla</span>
+                </div>
+                <div id="replies-${c.id}"></div>
+            `;
+            container.appendChild(div);
+            renderComments(allComments, c.id, div.querySelector(`#replies-${c.id}`));
+        });
+    }
+
+    function replyTo(id) {
+        const type = prompt("Yanıt türü: 'lehte' veya 'aleyhte'?", "lehte") === 'aleyhte' ? 'con' : 'pro';
+        const text = prompt("Yanıtınız:");
+        if (text) {
+            const hasSource = text.includes('http') || text.toLowerCase().includes('kaynak:') || text.toLowerCase().includes('isbn');
+            state.comments.push({
+                id: Date.now(),
+                topicId: state.activeTopicId,
+                parentId: id,
+                type,
+                author: 'Anonim',
+                text,
+                votes: 0,
+                hasSource
+            });
+            save();
+            render();
+        }
+    }
+
+    function createNewTopic() {
+        const title = document.getElementById('new-topic-title').value;
+        const category = document.getElementById('new-topic-cat').value;
+        if (!title || !category) return;
+
+        const newTopic = {
+            id: Date.now(),
+            title,
+            category,
+            author: 'Siz',
+            date: Date.now()
+        };
+
+        state.topics.unshift(newTopic);
+        save();
+        goHome();
+        Bridge.notify("Yeni sempozyum başlatıldı.");
+    }
+
+    init();
+</script>
+</body>
+</html>

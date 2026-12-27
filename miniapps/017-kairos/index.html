@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Kairos – Akıllı Hatırlatıcı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --bg:#0e1116;
+    --card:#ffffff;
+    --critical:#fb7185;
+    --text:#e5e5e5;
+    --accent:#4fd1c5;
+}
+html,body{margin:0;padding:0;height:100%;font-family:sans-serif;background:var(--bg);color:var(--text);}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(0,0,0,0.3);}
+header h1{margin:0;font-size:1.2rem;}
+#pill{position:absolute;top:12px;right:48px;background:var(--accent);color:#000;padding:4px 8px;border-radius:12px;font-size:0.9rem;}
+main{flex:1;display:flex;flex-direction:column;padding:8px;overflow-y:auto;}
+.tabs{display:flex;gap:8px;margin-bottom:8px;}
+.tab{flex:1;padding:6px;background:rgba(255,255,255,0.1);text-align:center;border-radius:6px;cursor:pointer;}
+.tab.active{background:var(--accent);color:#000;}
+#taskInput{display:flex;gap:4px;margin-bottom:8px;}
+#taskInput input{flex:1;padding:6px;border:none;border-radius:4px;}
+#taskInput button{padding:6px 12px;background:var(--accent);border:none;border-radius:4px;color:#000;cursor:pointer;}
+.card{background:var(--card);color:#000;padding:8px;margin-bottom:8px;border-radius:6px;position:relative;}
+.card .time{font-size:0.85rem;color:#555;}
+.card .critical{color:var(--critical);font-weight:bold;}
+.card .actions{display:flex;gap:4px;margin-top:4px;}
+.card button{flex:1;padding:4px;background:var(--accent);border:none;border-radius:4px;font-size:0.85rem;cursor:pointer;}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;}
+.modal.active{display:flex;}
+.modal .content{background:var(--card);padding:16px;border-radius:8px;width:90%;max-width:400px;}
+.modal input, .modal textarea{width:100%;padding:6px;margin:4px 0;border:1px solid #ccc;border-radius:4px;}
+.modal button{margin-top:8px;padding:6px 12px;background:var(--accent);border:none;border-radius:4px;cursor:pointer;}
+#analysis{margin-top:12px;}
+canvas{background:#fff;border-radius:6px;width:100%;height:150px;}
+</style>
+</head>
+<body>
+<header>
+    <h1>Kairos</h1>
+    <div id="pill">← Kasa</div>
+</header>
+<main>
+    <div class="tabs" id="tabs">
+        <div class="tab active" data-list="home">Eve Varınca</div>
+        <div class="tab" data-list="market">Markette</div>
+        <div class="tab" data-list="pc">Bilgisayarda</div>
+        <div class="tab" data-list="outside">Dışarıda</div>
+    </div>
+    <div id="taskInput">
+        <input type="text" id="newTask" placeholder="Yeni hatırlatma ekle...">
+        <button id="addBtn">Ekle</button>
+    </div>
+    <div id="listContainer"></div>
+    <div id="analysis">
+        <h3>Erteleme Alışkanlığı</h3>
+        <canvas id="chart"></canvas>
+    </div>
+</main>
+
+<div class="modal" id="editModal">
+    <div class="content">
+        <h3>Görevi Düzenle</h3>
+        <input type="text" id="editText">
+        <label><input type="checkbox" id="editCritical"> Kritik</label>
+        <button id="saveEdit">Kaydet</button>
+        <button id="cancelEdit">İptal</button>
+    </div>
+</div>
+
+<script>
+/* ---------- MACBridge fallback ---------- */
+const MAC = {
+    storageGet(app, key){
+        if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(app,key);
+        const data = localStorage.getItem(app+':'+key);
+        return data ? JSON.parse(data) : null;
+    },
+    storageSet(app,key,val){
+        if(window.MACBridge?.storageSet) return window.MACBridge.storageSet(app,key,val);
+        localStorage.setItem(app+':'+key, JSON.stringify(val));
+    },
+    vibrate(ms){ (window.MACBridge?.vibrate||navigator.vibrate?.bind(navigator))(ms); },
+    notify(msg){ (window.MACBridge?.notify||function(m){alert(m);})(msg); },
+    copyText(txt){ (window.MACBridge?.copyText||navigator.clipboard?.writeText?.bind(navigator.clipboard))(txt); },
+    shareText(txt){ (window.MACBridge?.shareText||function(m){alert('Paylaş: '+m);})(txt); }
+};
+const APP_ID='kairos';
+/* ---------- State ---------- */
+let currentList='home';
+let tasks={}; // {list:[{id,text,time,critical,postpones}]}
+let editTarget=null;
+
+/* ---------- Init ---------- */
+function loadState(){
+    const saved = MAC.storageGet(APP_ID,'tasks');
+    tasks = saved||{
+        home:[],
+        market:[],
+        pc:[],
+        outside:[]
+    };
+}
+function saveState(){ MAC.storageSet(APP_ID,'tasks',tasks); }
+loadState();
+
+/* ---------- UI Helpers ---------- */
+function renderTabs(){
+    document.querySelectorAll('.tab').forEach(t=>{
+        t.classList.toggle('active', t.dataset.list===currentList);
+    });
+}
+function renderList(){
+    const container=document.getElementById('listContainer');
+    container.innerHTML='';
+    const list=tasks[currentList]||[];
+    list.forEach(item=>{
+        const card=document.createElement('div');
+        card.className='card';
+        const timeSpan=document.createElement('div');
+        timeSpan.className='time';
+        timeSpan.textContent=item.time?new Date(item.time).toLocaleString(): 'Zaman yok';
+        const txt=document.createElement('div');
+        txt.textContent=item.text;
+        if(item.critical) txt.classList.add('critical');
+        const actions=document.createElement('div');
+        actions.className='actions';
+        const postponeBtn=document.createElement('button');
+        postponeBtn.textContent='Ertele';
+        postponeBtn.onclick=()=>showPostpone(item.id);
+        const editBtn=document.createElement('button');
+        editBtn.textContent='Düzenle';
+        editBtn.onclick=()=>openEdit(item.id);
+        const delBtn=document.createElement('button');
+        delBtn.textContent='Sil';
+        delBtn.onclick=()=>removeTask(item.id);
+        actions.append(postponeBtn,editBtn,delBtn);
+        card.append(txt,timeSpan,actions);
+        container.appendChild(card);
+    });
+    renderChart();
+}
+function renderChart(){
+    const ctx=document.getElementById('chart').getContext('2d');
+    const buckets=Array(24).fill(0);
+    Object.values(tasks).flat().forEach(t=>{
+        if(t.postpones){
+            t.postpones.forEach(p=>{ buckets[p.getHours()]++; });
+        }
+    });
+    const data=buckets.map(v=>v);
+    ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);
+    const w=ctx.canvas.width/24;
+    data.forEach((v,i)=>{
+        const h=v*5;
+        ctx.fillStyle=varOr('#fb7185');
+        ctx.fillRect(i*w,ctx.canvas.height-h,w-1,h);
+    });
+}
+function varOr(fallback){return getComputedStyle(document.documentElement).getPropertyValue('--critical')||fallback;}
+
+/* ---------- Natural Language Parser ---------- */
+function parseTurkish(text){
+    const now=new Date();
+    let target=null;
+    const lower=text.toLowerCase();
+    // "yarın"
+    if(/yarın/.test(lower)){
+        target=new Date(now);
+        target.setDate(now.getDate()+1);
+    }
+    // "saat sonra"
+    const hourMatch=lower.match(/(\d+)\s*saat\s*sonra/);
+    if(hourMatch){
+        target=new Date(now);
+        target.setHours(now.getHours()+parseInt(hourMatch[1],10));
+    }
+    // "dakika sonra"
+    const minMatch=lower.match(/(\d+)\s*dakika\s*sonra/);
+    if(minMatch){
+        target=new Date(now);
+        target.setMinutes(now.getMinutes()+parseInt(minMatch[1],10));
+    }
+    // explicit time HH:MM
+    const timeMatch=lower.match(/(\d{1,2})[:\.](\d{2})/);
+    if(timeMatch){
+        target=new Date(now);
+        target.setHours(parseInt(timeMatch[1],10),parseInt(timeMatch[2],10),0,0);
+        if(target<now) target.setDate(target.getDate()+1);
+    }
+    return target;
+}
+
+/* ---------- Task Operations ---------- */
+function addTask(){
+    const input=document.getElementById('newTask');
+    const txt=input.value.trim();
+    if(!txt) return;
+    const time=parseTurkish(txt);
+    const task={id:Date.now()+Math.random(),text:txt,time:time?time.toISOString():null,critical:false,postpones:[]};
+    tasks[currentList].push(task);
+    input.value='';
+    saveState();
+    renderList();
+}
+function removeTask(id){
+    tasks[currentList]=tasks[currentList].filter(t=>t.id!==id);
+    saveState();
+    renderList();
+}
+function openEdit(id){
+    const task=tasks[currentList].find(t=>t.id===id);
+    if(!task) return;
+    editTarget=task;
+    document.getElementById('editText').value=task.text;
+    document.getElementById('editCritical').checked=task.critical;
+    document.getElementById('editModal').classList.add('active');
+}
+function saveEdit(){
+    if(!editTarget) return;
+    editTarget.text=document.getElementById('editText').value;
+    editTarget.critical=document.getElementById('editCritical').checked;
+    editTarget.time=parseTurkish(editTarget.text)?.toISOString()||null;
+    editTarget=null;
+    document.getElementById('editModal').classList.remove('active');
+    saveState();
+    renderList();
+}
+function cancelEdit(){ editTarget=null; document.getElementById('editModal').classList.remove('active'); }
+function showPostpone(id){
+    const task=tasks[currentList].find(t=>t.id===id);
+    if(!task) return;
+    const options=[
+        {label:'+15 dk', offset:15},
+        {label:'Bu Akşam', hour:20},
+        {label:'Yarın Sabah', hour:9, dayOffset:1},
+        {label:'Hafta Sonu', hour:10, dayOffset: (6-now.getDay())%7 }
+    ];
+    const choice=prompt('Erteleme seçin:\n1) +15 dk\n2) Bu Akşam\n3) Yarın Sabah\n4) Hafta Sonu');
+    const idx=parseInt(choice,10)-1;
+    if(isNaN(idx)||idx<0||idx>3) return;
+    const opt=options[idx];
+    const now=new Date();
+    let newTime=new Date(task.time?task.time:now);
+    if(opt.offset) newTime.setMinutes(newTime.getMinutes()+opt.offset);
+    else{
+        if(opt.dayOffset!==undefined) newTime.setDate(newTime.getDate()+opt.dayOffset);
+        newTime.setHours(opt.hour,0,0,0);
+    }
+    task.time=newTime.toISOString();
+    task.postpones.push(newTime);
+    saveState();
+    renderList();
+}
+
+/* ---------- Critical Reminder Loop ---------- */
+function startCriticalLoop(){
+    setInterval(()=>{
+        Object.values(tasks).flat().forEach(t=>{
+            if(t.critical && t.time){
+                const diff= new Date(t.time)-new Date();
+                if(diff>0 && diff<60000){ // within next minute
+                    MAC.notify('⚠️ Kritik: '+t.text);
+                    MAC.vibrate(200);
+                }
+            }
+        });
+    },30000);
+}
+
+/* ---------- Event Listeners ---------- */
+document.getElementById('addBtn').onclick=addTask;
+document.getElementById('saveEdit').onclick=saveEdit;
+document.getElementById('cancelEdit').onclick=cancelEdit;
+document.getElementById('pill').onclick=()=>alert('Kasa geri dönüldü');
+document.getElementById('tabs').onclick=e=>{
+    if(e.target.classList.contains('tab')){
+        currentList=e.target.dataset.list;
+        renderTabs();
+        renderList();
+    }
+};
+window.addEventListener('load',()=>{renderTabs();renderList();startCriticalLoop();});
+
+/* ---------- Back Navigation ---------- */
+window.MACAppBack=function(){
+    const modal=document.getElementById('editModal');
+    if(modal.classList.contains('active')){
+        cancelEdit();
+        return true;
+    }
+    return false;
+};
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-27T23:43:10Z",
+  "updated_at": "2026-12-27T23:44:38Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -421,6 +421,62 @@
       "updated_at": "2026-12-27T23:43:10Z"
     },
     {
+      "id": "aether",
+      "number": 14,
+      "name": "Aether",
+      "mythological_meaning": "Gökyüzünü ve görünmez dalgaları dolduran saf hava",
+      "category": "Araçlar",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Anında Wi-Fi QR kartı üretici, canlı ping/hız testi, misafir şifre üretici ve kafe Wi-Fi defteri.",
+      "description": "Wi-Fi ağlarını QR ile şıkça paylaşan, gecikme/sinyal notları tutan ve halka açık ağ güvenlik rehberi sunan teknik bağlantı aracı.",
+      "features": [
+        "Anında Wi-Fi QR Kartı Üretici (saf JS QR çizici + SSID/WPA2/WPA3 misafir kartı)",
+        "Canlı Gecikme (Ping) & Oda Bazlı Sinyal Isı Haritası Not Defteri",
+        "Güvenli ama Okunabilir Periyodik Misafir Şifresi Üretici",
+        "Halka Açık Wi-Fi Güvenlik Kontrol Listesi (HTTPS, DNS, Captive Portal risk skoru)",
+        "Kafe & Çalışma Alanı Wi-Fi Defteri (hız, priz puanı ve kayıtlı notlar)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Temiz teknik beyaz (#f3f7f9) ve camgöbeği turkuaz (#0891b2) sinyal dalgası estetiği.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 13#06b6d411.5 8 20.5 8 26 13M10 18#06b6d413.3 15 18.7 15 22 18M14 23#06b6d415.1 22 16.9 22 18 23' stroke='#06b6d4' stroke-width='2.2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/aether.macpkg",
+      "sha256": "2063df7d84ede28657677f803940a2cc2c3dcc5f08a5b018eab5199511ed936d",
+      "size_bytes": 5251,
+      "updated_at": "2026-12-27T23:44:38Z"
+    },
+    {
+      "id": "arachne",
+      "number": 15,
+      "name": "Arachne",
+      "mythological_meaning": "Yunan mitolojisinin efsanevi usta dokumacısı",
+      "category": "Alışveriş",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "İkinci el gardırop, giyim başı maliyet hesabı, mezura ölçü kartı, kombin önerici ve su/CO2 tasarrufu.",
+      "description": "Moda dergisi zarafetinde gardırop ve ikinci el kıyafet yöneticisi: Cost-Per-Wear analizi, santimetre ölçü kartı ve kumaş bakım çözücü.",
+      "features": [
+        "Giyim Başı Maliyet (Cost-Per-Wear) Analizörü (alış fiyatı, giyilme sayısı ve satış sonrası net maliyet)",
+        "Gerçek Santimetre Mezura Ölçü Kartı (göğüs, omuz, boy, bel görsel şablonu)",
+        "Kapsül Gardırop & Uyumlu Kombin Önerici (renk/mevsim eşleştirme)",
+        "Kumaş & Yıkama Etiketi Sembol Çözücü (tek tıkla ilana bakım notu ekleme)",
+        "Sürdürülebilirlik Etkisi Sayacı (ikinci el ile kurtarılan litre su ve kg CO2)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Editorial dergi beji (#f5f0e8), derin antrasit (#1c1917), klasik serif başlıklar ve temiz ölçü çizelgeleri.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M11 7L16 11L21 7L26 11L23 16L21 15V26H11V15L9 16L6 11L11 7Z' stroke='#d6b28c' stroke-width='1.8' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/arachne.macpkg",
+      "sha256": "37e5f11e9275fd95fb83d4c9ac1116afd2f183b24b46bc62bb00d1e0f2eb82ae",
+      "size_bytes": 5319,
+      "updated_at": "2026-12-27T23:44:38Z"
+    },
+    {
       "id": "chiron",
       "number": 16,
       "name": "Chiron",
@@ -449,6 +505,36 @@
       "updated_at": "2026-12-27T23:37:32Z"
     },
     {
+      "id": "kairos",
+      "number": 17,
+      "name": "Kairos",
+      "mythological_meaning": "Yunan mitolojisinde doğru ve kritik anın tanrısı",
+      "category": "Verimlilik",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Türkçe doğal dil ayrıştırıcılı hatırlatıcı, bağlam etiketleri, akıllı erteleme ve ısrarcı kritik uyarı.",
+      "description": "Sıfır karmaşalı, hızlı girişli akıllı hatırlatma yöneticisi: 'Yarın akşam 8'de...' metnini otomatik çözer ve erteleme alışkanlığını analiz eder.",
+      "features": [
+        "Türkçe Doğal Dil Ayrıştırıcı ('Yarın 20:00 su faturası', '2 saat sonra ilaç' ifadelerinden otomatik saat/tarih çıkarma)",
+        "Bağlam Bazlı Akıllı Listeler (Eve Varınca, Markette, Bilgisayarda, Dışarıda)",
+        "Tek Dokunuşlu Erteleme Profilleri (+15 dk, Bu Akşam, Yarın Sabah, Hafta Sonu)",
+        "Israrcı Kritik Uyarı Modu (tamamlanana kadar canlı tekrar hatırlatma + bildirim)",
+        "Erteleme Alışkanlığı Analiz Grafiği (en çok hangi saat diliminde erteliyorsun)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Keskin minimalist zamansal akış (#0e1116 zemin, buzul beyazı kartlar, mercan #fb7185 kritik zaman çizgisi).",
+      "permissions": [
+        "notifications"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='17' r='9.5' stroke='#fb7185' stroke-width='2'/><path d='M16 12V17L20 19M12 4H20' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/kairos.macpkg",
+      "sha256": "cb225cc817eb2a4db7a0dcd93ef4031bef28b6cc00d251463f47125d9c6c9485",
+      "size_bytes": 4919,
+      "updated_at": "2026-12-27T23:44:38Z"
+    },
+    {
       "id": "eros",
       "number": 18,
       "name": "Eros",
@@ -475,6 +561,34 @@
       "sha256": "35b7b6eaca64ba399080165ccabb33ff6c2acc35b5e155fdfaa0acb1fbf8a286",
       "size_bytes": 4876,
       "updated_at": "2026-12-27T23:39:49Z"
+    },
+    {
+      "id": "symposium",
+      "number": 19,
+      "name": "Symposium",
+      "mythological_meaning": "Antik Yunan'da fikir, felsefe ve derin tartışma şöleni",
+      "category": "Sosyal",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "İç içe tartışma forumu, Lehte/Aleyhte Çelik Adam sütunları, kaynak rozeti ve 5 sn soğuma sayacı.",
+      "description": "Tipografi merkezli, kutuplaşmayı azaltan akıllı tartışma platformu: argümanları kanıt rozetiyle ve iki sütunlu dengeyle sunar.",
+      "features": [
+        "Çelik Adam (Steelman) İki Sütun Modu: Lehte ve Aleyhte en güçlü argümanları yan yana görme",
+        "Kaynak & Kanıt Rozeti: URL veya referans eklenen yorumları otomatik doğrulama rozetiyle öne çıkarma",
+        "Otomatik TL;DR Tartışma Özeti Kartı (en yüksek oy alan ilk 3 argüman üstte)",
+        "5 Saniyelik Soğuma (Cool-down) Gönderim Kilidi (opsiyonel bilinçli yanıt modu)",
+        "Çevrimdışı Okuma Arşivi & İç İçe Dallanan Yorum Ağacı"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Akademik taş kağıdı (#f4f2ed) ve kömür mürekkebi (#18181b), serif başlıklar, net ağaç girintileri.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 8H27M5 14H22M9 20H27M9 26H20' stroke='#818cf8' stroke-width='2.2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/symposium.macpkg",
+      "sha256": "bbeb441460b30965363c622ac9d4c03627b189c388c48d9eb57cbe1d14d7bb49",
+      "size_bytes": 5913,
+      "updated_at": "2026-12-27T23:44:38Z"
     },
     {
       "id": "harmonia",

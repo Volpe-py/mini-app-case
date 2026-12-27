@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Arachne – Gardırop ve Sürdürülebilirlik</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --bg:#f5f0e8;
+    --fg:#1c1917;
+    --accent:#6b4f4f;
+    --radius:8px;
+    --spacing:12px;
+    --font-serif:"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+    font-family:var(--font-serif);
+    background:var(--bg);
+    color:var(--fg);
+    line-height:1.5;
+    padding:var(--spacing);
+}
+header{
+    position:relative;
+    padding-bottom:var(--spacing);
+    margin-bottom:var(--spacing);
+    border-bottom:2px solid var(--accent);
+}
+header h1{
+    font-size:1.8rem;
+    margin:0;
+}
+#hostBack{
+    position:absolute;
+    top:0;
+    right:0;
+    background:var(--accent);
+    color:#fff;
+    padding:6px 10px;
+    border-radius:0 var(--radius) 0 var(--radius);
+    font-size:0.9rem;
+    cursor:pointer;
+}
+nav{
+    display:flex;
+    gap:var(--spacing);
+    margin-bottom:var(--spacing);
+}
+nav button{
+    flex:1;
+    padding:8px;
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    border-radius:var(--radius);
+    cursor:pointer;
+}
+section{display:none;}
+section.active{display:block;}
+input,select,button{
+    width:100%;
+    padding:8px;
+    margin-top:4px;
+    margin-bottom:8px;
+    border:1px solid #ccc;
+    border-radius:var(--radius);
+    font-family:inherit;
+}
+button{
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    cursor:pointer;
+}
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:10;
+}
+.modal.active{display:flex;}
+.modal .content{
+    background:#fff;
+    padding:var(--spacing);
+    border-radius:var(--radius);
+    max-width:90%;
+    max-height:90%;
+    overflow:auto;
+}
+svg.symbol{width:48px;height:48px;cursor:pointer;}
+</style>
+</head>
+<body>
+<header>
+    <h1>Arachne</h1>
+    <div id="hostBack">← Kasa</div>
+</header>
+<nav>
+    <button data-tab="cpw">Maliyet Analizi</button>
+    <button data-tab="measure">Santimetre Mezura</button>
+    <button data-tab="capsule">Kapsül & Kombin</button>
+    <button data-tab="care">Bakım Çözümleyici</button>
+    <button data-tab="sustain">Sürdürülebilirlik</button>
+</nav>
+
+<section id="cpw" class="active">
+    <h2>Giyim Başı Maliyet Analizörü</h2>
+    <label>Alış Fiyatı (₺)
+        <input type="number" id="cpwBuy" min="0" step="0.01">
+    </label>
+    <label>Giyilme Sayısı
+        <input type="number" id="cpwWear" min="1" step="1">
+    </label>
+    <label>Satış Sonrası Net Fiyat (₺)
+        <input type="number" id="cpwSell" min="0" step="0.01">
+    </label>
+    <button id="cpwCalc">Hesapla</button>
+    <div id="cpwResult" style="margin-top:8px;"></div>
+</section>
+
+<section id="measure">
+    <h2>Gerçek Santimetre Mezura Ölçü Kartı</h2>
+    <label>Göğüs (cm)
+        <input type="number" id="mChest" min="0">
+    </label>
+    <label>Omuz (cm)
+        <input type="number" id="mShoulder" min="0">
+    </label>
+    <label>Boy (cm)
+        <input type="number" id="mHeight" min="0">
+    </label>
+    <label>Bel (cm)
+        <input type="number" id="mWaist" min="0">
+    </label>
+    <button id="mSave">Kaydet</button>
+    <div id="mPreview" style="margin-top:8px;"></div>
+</section>
+
+<section id="capsule">
+    <h2>Kapsül Gardırop & Kombin Önerici</h2>
+    <h3>Yeni Parça Ekle</h3>
+    <label>İsim
+        <input type="text" id="capName">
+    </label>
+    <label>Renk (hex)
+        <input type="text" id="capColor" placeholder="#ff0000">
+    </label>
+    <label>Mevsim
+        <select id="capSeason">
+            <option value="ilkbahar">İlkbahar</option>
+            <option value="yaz">Yaz</option>
+            <option value="sonbahar">Sonbahar</option>
+            <option value="kış">Kış</option>
+        </select>
+    </label>
+    <button id="capAdd">Ekle</button>
+    <h3>Parçalar</h3>
+    <ul id="capList"></ul>
+    <button id="capSuggest">Kombin Öner</button>
+    <div id="capCombo" style="margin-top:8px;"></div>
+</section>
+
+<section id="care">
+    <h2>Kumaş & Yıkama Etiketi Sembol Çözücü</h2>
+    <div id="careSymbols" style="display:flex;gap:var(--spacing);flex-wrap:wrap;"></div>
+    <div id="careNoteModal" class="modal">
+        <div class="content">
+            <h3>Sembol Notu</h3>
+            <textarea id="careNoteText" rows="4" style="width:100%;"></textarea>
+            <button id="careSaveNote">Kaydet</button>
+            <button id="careCloseNote">Kapat</button>
+        </div>
+    </div>
+</section>
+
+<section id="sustain">
+    <h2>Sürdürülebilirlik Etkisi Sayacı</h2>
+    <label>İkinci El Kıyafet Sayısı
+        <input type="number" id="susItems" min="0" step="1">
+    </label>
+    <button id="susCalc">Güncelle</button>
+    <div id="susResult" style="margin-top:8px;"></div>
+</section>
+
+<script>
+(() => {
+    const APP_ID='arachne';
+    const storage = {
+        get(k){ 
+            if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID,k);
+            return JSON.parse(localStorage.getItem(APP_ID+'_'+k));
+        },
+        set(k,v){
+            if(window.MACBridge?.storageSet) return window.MACBridge.storageSet(APP_ID,k,JSON.stringify(v));
+            localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));
+        }
+    };
+    const vibrate = (ms)=>{ if(window.MACBridge?.vibrate) window.MACBridge.vibrate(ms); else navigator.vibrate?.(ms); };
+    const copyText = (txt)=>{ if(window.MACBridge?.copyText) window.MACBridge.copyText(txt); else navigator.clipboard?.writeText(txt); };
+    const shareText = (txt)=>{ if(window.MACBridge?.shareText) window.MACBridge.shareText(txt); else navigator.share?.({text:txt}); };
+    const notify = (msg)=>{ if(window.MACBridge?.notify) window.MACBridge.notify(msg); else alert(msg); };
+    const getLocation = async()=>{ if(window.MACBridge?.getLocation) return await window.MACBridge.getLocation(); else return new Promise((res,rej)=>{ navigator.geolocation?.getCurrentPosition(p=>res(p.coords),e=>rej(e)); }); };
+    const setTorch = (on)=>{ if(window.MACBridge?.setTorch) window.MACBridge.setTorch(on); };
+    
+    // Tab navigation
+    const tabs=document.querySelectorAll('nav button');
+    const sections=document.querySelectorAll('section');
+    tabs.forEach(b=>b.addEventListener('click',()=>{ 
+        const target=b.dataset.tab;
+        sections.forEach(s=>s.classList.toggle('active',s.id===target));
+    }));
+    
+    // Cost-per-wear
+    const cpwCalc=document.getElementById('cpwCalc');
+    cpwCalc.addEventListener('click',()=>{
+        const buy=parseFloat(document.getElementById('cpwBuy').value)||0;
+        const wear=parseInt(document.getElementById('cpwWear').value)||1;
+        const sell=parseFloat(document.getElementById('cpwSell').value)||0;
+        const net=buy-sell;
+        const cpw=(net/wear).toFixed(2);
+        const res=document.getElementById('cpwResult');
+        res.innerHTML=`<strong>Net Maliyet:</strong> ${net.toFixed(2)} ₺<br><strong>Giyim Başı Maliyet:</strong> ${cpw} ₺`;
+        storage.set('cpw',{buy,wear,sell});
+        vibrate(25);
+    });
+    // Load saved cpw
+    const cpwSaved=storage.get('cpw');
+    if(cpwSaved){
+        document.getElementById('cpwBuy').value=cpwSaved.buy;
+        document.getElementById('cpwWear').value=cpwSaved.wear;
+        document.getElementById('cpwSell').value=cpwSaved.sell;
+    }
+    
+    // Measurement card
+    const mSave=document.getElementById('mSave');
+    mSave.addEventListener('click',()=>{
+        const data={
+            chest:document.getElementById('mChest').value,
+            shoulder:document.getElementById('mShoulder').value,
+            height:document.getElementById('mHeight').value,
+            waist:document.getElementById('mWaist').value
+        };
+        storage.set('measure',data);
+        renderMeasure(data);
+        vibrate(25);
+    });
+    const renderMeasure=data=>{
+        const div=document.getElementById('mPreview');
+        div.innerHTML=`<ul>
+            <li>Göğüs: ${data.chest} cm</li>
+            <li>Omuz: ${data.shoulder} cm</li>
+            <li>Boy: ${data.height} cm</li>
+            <li>Bel: ${data.waist} cm</li>
+        </ul>`;
+    };
+    const measureSaved=storage.get('measure');
+    if(measureSaved){
+        document.getElementById('mChest').value=measureSaved.chest;
+        document.getElementById('mShoulder').value=measureSaved.shoulder;
+        document.getElementById('mHeight').value=measureSaved.height;
+        document.getElementById('mWaist').value=measureSaved.waist;
+        renderMeasure(measureSaved);
+    }
+    
+    // Capsule wardrobe
+    const capList=document.getElementById('capList');
+    const capAdd=document.getElementById('capAdd');
+    const capSuggest=document.getElementById('capSuggest');
+    const capCombo=document.getElementById('capCombo');
+    const loadCapsule=()=>storage.get('capsule')||[];
+    const saveCapsule=data=>storage.set('capsule',data);
+    const renderCapsule=()=>{
+        const items=loadCapsule();
+        capList.innerHTML='';
+        items.forEach((it,i)=>{ 
+            const li=document.createElement('li');
+            li.textContent=`${it.name} – ${it.season} – ${it.color}`;
+            li.style.color=it.color;
+            const del=document.createElement('button');
+            del.textContent='Sil';
+            del.style.marginLeft='8px';
+            del.addEventListener('click',()=>{ items.splice(i,1); saveCapsule(items); renderCapsule(); });
+            li.appendChild(del);
+            capList.appendChild(li);
+        });
+    };
+    capAdd.addEventListener('click',()=>{
+        const name=document.getElementById('capName').value.trim();
+        const color=document.getElementById('capColor').value.trim()||'#000';
+        const season=document.getElementById('capSeason').value;
+        if(!name) return;
+        const items=loadCapsule();
+        items.push({name,color,season});
+        saveCapsule(items);
+        renderCapsule();
+        vibrate(25);
+    });
+    capSuggest.addEventListener('click',()=>{
+        const items=loadCapsule();
+        if(items.length<2){ capCombo.textContent='En az iki parça ekleyin.'; return; }
+        // Simple suggestion: pick two items same season, different colors
+        const season=items[0].season;
+        const sameSeason=items.filter(i=>i.season===season);
+        if(sameSeason.length<2){ capCombo.textContent='Aynı mevsimde en az iki parça bulunmalı.'; return; }
+        const a=sameSeason[0];
+        const b=sameSeason[1];
+        capCombo.innerHTML=`<strong>Öneri:</strong> ${a.name} + ${b.name} (${season})`;
+    });
+    renderCapsule();
+    
+    // Care symbols
+    const symbolsData=[
+        {id:'wash30',svg:`<svg viewBox="0 0 64 64" class="symbol"><circle cx="32" cy="32" r="30" stroke="#000" stroke-width="4" fill="none"/><text x="32" y="38" font-size="24" text-anchor="middle" fill="#000">30</text></svg>`,note:'30°C makinede yıkayın.'},
+        {id:'handWash',svg:`<svg viewBox="0 0 64 64" class="symbol"><path d="M20 12 L44 12 L44 52 L20 52 Z" stroke="#000" stroke-width="4" fill="none"/><text x="32" y="38" font-size="20" text-anchor="middle" fill="#000">🖐️</text></svg>`,note:'Elle yıkayın.'},
+        {id:'doNotBleach',svg:`<svg viewBox="0 0 64 64" class="symbol"><line x1="12" y1="12" x2="52" y2="52" stroke="red" stroke-width="6"/><text x="32" y="38" font-size="20" text-anchor="middle" fill="#000">B</text></svg>`,note:'Ağartıcı kullanmayın.'}
+    ];
+    const careContainer=document.getElementById('careSymbols');
+    const careModal=document.getElementById('careNoteModal');
+    const careNoteText=document.getElementById('careNoteText');
+    let currentSymbolId=null;
+    symbolsData.forEach(sym=>{
+        const div=document.createElement('div');
+        div.innerHTML=sym.svg;
+        div.title='Not ekle';
+        div.addEventListener('click',()=>{ 
+            currentSymbolId=sym.id;
+            careNoteText.value=sym.note;
+            careModal.classList.add('active');
+        });
+        careContainer.appendChild(div);
+    });
+    document.getElementById('careSaveNote').addEventListener('click',()=>{
+        const notes=storage.get('careNotes')||{};
+        notes[currentSymbolId]=careNoteText.value;
+        storage.set('careNotes',notes);
+        careModal.classList.remove('active');
+        vibrate(25);
+    });
+    document.getElementById('careCloseNote').addEventListener('click',()=>{ careModal.classList.remove('active'); });
+    
+    // Sustainability counter
+    const susCalc=document.getElementById('susCalc');
+    const susResult=document.getElementById('susResult');
+    const waterPerItem=100; // litre
+    const co2PerItem=2; // kg
+    const renderSustain=()=>{
+        const count=parseInt(document.getElementById('susItems').value)||0;
+        const water=count*waterPerItem;
+        const co2=count*co2PerItem;
+        susResult.innerHTML=`<strong>Kurtarılan Su:</strong> ${water} L<br><strong>Azalan CO₂:</strong> ${co2} kg`;
+        storage.set('sustain',{count});
+    };
+    susCalc.addEventListener('click',renderSustain);
+    const susSaved=storage.get('sustain');
+    if(susSaved){ document.getElementById('susItems').value=susSaved.count; renderSustain(); }
+    
+    // Host back button & MACAppBack
+    const hostBack=document.getElementById('hostBack');
+    hostBack.addEventListener('click',()=>{ if(window.MACBridge?.appBack) window.MACBridge.appBack(); });
+    window.MACAppBack = function(){
+        const openModal=document.querySelector('.modal.active');
+        if(openModal){
+            openModal.classList.remove('active');
+            return true;
+        }
+        // No modal open, cannot go back further
+        return false;
+    };
+})();
+</script>
+</body>
+</html>

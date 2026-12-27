@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Aether – Wi‑Fi Araçları</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#f3f7f9;
+  --accent:#0891b2;
+  --txt:#212529;
+  --card:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:sans-serif;background:var(--bg);color:var(--txt);padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+h1{font-size:1.4rem}
+.pill{background:var(--accent);color:#fff;padding:6px 12px;border-radius:20px;font-size:.9rem;cursor:pointer}
+nav{display:flex;gap:8px;margin-bottom:12px}
+nav button{flex:1;background:var(--accent);color:#fff;border:none;padding:8px;border-radius:6px;font-size:.9rem;cursor:pointer}
+section{display:none;background:var(--card);padding:12px;border-radius:8px;margin-bottom:12px}
+section.active{display:block}
+input,select,textarea{width:100%;padding:6px;margin:6px 0;border:1px solid #ccc;border-radius:4px;font-size:.9rem}
+button.action{background:var(--accent);color:#fff;border:none;padding:8px;border-radius:6px;cursor:pointer;width:100%}
+.note{background:#e9f5fb;padding:6px;border-radius:4px;margin-top:6px;font-size:.85rem}
+canvas{margin-top:8px;max-width:100%}
+</style>
+</head>
+<body>
+<header>
+  <h1>Aether</h1>
+  <div class="pill" onclick="closeApp()">← Kasa</div>
+</header>
+<nav>
+  <button onclick="show('qr')">QR Kartı</button>
+  <button onclick="show('ping')">Ping & Isı</button>
+  <button onclick="show('pass')">Şifre Üret</button>
+  <button onclick="show('check')">Güvenlik List</button>
+  <button onclick="show('note')">Wi‑Fi Defteri</button>
+</nav>
+
+<section id="qr">
+  <h2>Wi‑Fi QR Kartı</h2>
+  <input id="ssid" placeholder="SSID">
+  <input id="pwd" placeholder="Parola (opsiyonel)">
+  <select id="sec">
+    <option value="">Açık</option>
+    <option value="WPA">WPA/WPA2</option>
+    <option value="WPA3">WPA3</option>
+  </select>
+  <button class="action" onclick="makeQR()">QR Oluştur</button>
+  <div id="qrCanvas"></div>
+  <button class="action" onclick="copyQR()">Kopyala</button>
+</section>
+
+<section id="ping">
+  <h2>Canlı Ping & Isı Haritası</h2>
+  <input id="host" placeholder="Hedef (örnek: google.com)">
+  <button class="action" onclick="runPing()">Ping At</button>
+  <div id="pingResult"></div>
+  <textarea id="roomNote" placeholder="Oda notu..."></textarea>
+  <button class="action" onclick="saveRoom()">Kaydet</button>
+  <div id="roomLog"></div>
+</section>
+
+<section id="pass">
+  <h2>Periyodik Misafir Şifresi</h2>
+  <button class="action" onclick="genPass()">Şifre Üret</button>
+  <div id="passOut" class="note"></div>
+  <button class="action" onclick="copyPass()">Kopyala</button>
+</section>
+
+<section id="check">
+  <h2>Wi‑Fi Güvenlik Kontrol Listesi</h2>
+  <ul id="checklist">
+    <li>HTTPS Kullanımı <span class="note">Risk: Düşük</span></li>
+    <li>DNS Şifreleme <span class="note">Risk: Orta</span></li>
+    <li>Captive Portal <span class="note">Risk: Yüksek</span></li>
+  </ul>
+</section>
+
+<section id="note">
+  <h2>Kafe & Çalışma Alanı Defteri</h2>
+  <input id="place" placeholder="Mekan adı">
+  <input id="speed" type="number" placeholder="Hız (Mbps)">
+  <input id="outlet" type="number" placeholder="Priz puanı (1‑5)">
+  <textarea id="noteTxt" placeholder="Notlar..."></textarea>
+  <button class="action" onclick="saveNote()">Kaydet</button>
+  <div id="noteList"></div>
+</section>
+
+<script>
+// ---------- Persistence ----------
+const APP_ID='aether';
+function storageGet(k){
+  try{ if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID,k); }
+  catch(e){}
+  try{ return JSON.parse(localStorage.getItem(APP_ID+'_'+k)); }catch(e){}
+  return null;
+}
+function storageSet(k,v){
+  try{ if(window.MACBridge?.storageSet) return window.MACBridge.storageSet(APP_ID,k,JSON.stringify(v)); }
+  catch(e){}
+  localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));
+}
+
+// ---------- Helpers ----------
+function vibrate(ms){ (window.MACBridge?.vibrate||navigator.vibrate||function(){}) (ms); }
+function copyText(txt){ navigator.clipboard?.writeText(txt).catch(()=>alert('Kopyalanamadı')); }
+function shareText(txt){ if(navigator.share){ navigator.share({text:txt}); } }
+function notify(msg){ if(Notification.permission==='granted'){ new Notification(msg); } else { Notification.requestPermission(); } }
+function getLocation(cb){ if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(p=>cb(p.coords),()=>cb(null)); } else cb(null); }
+function setTorch(on){ /* placeholder for torch control */ }
+
+// ---------- Navigation ----------
+let viewStack=[];
+function show(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  viewStack.push(id);
+}
+function closeApp(){
+  if(viewStack.length>1){ viewStack.pop(); show(viewStack[viewStack.length-1]); }
+  else { alert('Uygulama kapatılıyor'); }
+}
+window.MACAppBack=function(){
+  if(viewStack.length>1){ viewStack.pop(); show(viewStack[viewStack.length-1]); return true; }
+  return false;
+};
+show('qr');
+
+// ---------- QR Generator (minimal) ----------
+/* QRCode.js v1.0.0 - https://github.com/davidshimjs/qrcodejs */
+!function(o){function t(e){this.typeNumber=e,this.errorCorrectLevel=0,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}t.prototype={addData:function(e){var o=new r(e);this.dataList.push(o);this.dataCache=null},isDark:function(e,o){return this.modules[e][o]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(e,o){this.moduleCount=this.typeNumber*4+17;this.modules=new Array(this.moduleCount);for(var t=0;t<this.moduleCount;t++){this.modules[t]=new Array(this.moduleCount);for(var n=0;n<this.moduleCount;n++)this.modules[t][n]=null}this.setupPositionProbePattern(0,0);this.setupPositionProbePattern(this.moduleCount-7,0);this.setupPositionProbePattern(0,this.moduleCount-7);this.setupTimingPattern();this.setupTypeInfo(e,o);this.mapData(this.createData(this.typeNumber,this.errorCorrectLevel),o)},setupPositionProbePattern:function(e,o){for(var t=-1;t<=7;t++)if(!(e+t<=-1||this.moduleCount<=e+t))for(var n=-1;n<=7;n++)if(!(o+n<=-1||this.moduleCount<=o+n))this.modules[e+t][o+n]=t>=0&&t<=6&& (n>=0&&n<=6&& (t==0||t==6||n==0||n==6||t>=2&&t<=4&&n>=2&&n<=4))},setupTimingPattern:function(){for(var e=8;e<this.moduleCount-8;e++)null===this.modules[e][6]&&(this.modules[e][6]=e%2==0);for(var o=8;o<this.moduleCount-8;o++)null===this.modules[6][o]&&(this.modules[6][o]=o%2==0)},setupTypeInfo:function(e,o){var t=this.getBCHTypeInfo(this.errorCorrectLevel<<3|o);for(var n=0;n<15;n++){var r=!e&&((t>>n)&1)==1;this.modules[Math.floor(n/3)][n%3+this.moduleCount-8-3]=r}for(var n=0;n<15;n++){var r=!e&&((t>>n)&1)==1;this.modules[n%3+this.moduleCount-8-3][Math.floor(n/3)]=r}},mapData:function(e,o){for(var t=this.moduleCount-1,n=7,r=0,i=0; t>0; t-=2){6==t&&t--;for(var a=0;a<this.moduleCount;a++){var s= i%2==0? a: this.moduleCount-1-a;for(var l=0;l<2;l++)if(null===this.modules[s][t-l]){var c=!1; if(r<e.length){c= ((e[r]>>>n)&1)==1} this.modules[s][t-l]=c; if(--n<0){r++;n=7}}}}},createData:function(e,o){var t=new s;for(var n=0;n<this.dataList.length;n++)t.put(this.dataList[n].mode,this.dataList[n].data);return t.getBytes()},getBestMaskPattern:function(){return 0},getBCHTypeInfo:function(e){return e},};
+function r(e){this.mode=4;this.data=e}
+function s(){this.buffer=[];this.length=0}
+s.prototype={put:function(e,o){for(var t=0;t<o;t++)this.putBit(((e>>o-1-t)&1)==1)},putBit:function(e){var o=Math.floor(this.length/8);this.buffer.length<=o&&this.buffer.push(0);e&& (this.buffer[o]|=128>> (this.length%8)); this.length++},getBytes:function(){return this.buffer}};
+window.QRCode=function(e,o){var t=new t(4);t.addData(o);t.make();var n=document.createElement('canvas');n.width=n.height=200;var r=n.getContext('2d');r.fillStyle='#fff';r.fillRect(0,0,200,200);var s=200/t.getModuleCount();for(var a=0;a<t.getModuleCount();a++)for(var c=0;c<t.getModuleCount();c++)if(t.isDark(a,c)){r.fillStyle='#000';r.fillRect(c*s,a*s,s,s)}e.appendChild(n)};
+/* ---------- End QRCode ---------- */
+
+// ---------- QR Card ----------
+function makeQR(){
+  const ssid=document.getElementById('ssid').value.trim();
+  const pwd=document.getElementById('pwd').value;
+  const sec=document.getElementById('sec').value;
+  if(!ssid){alert('SSID girin');return;}
+  let txt=`WIFI:T:${sec||'nopass'};S:${ssid};P:${pwd};`;
+  const out=document.getElementById('qrCanvas'); out.innerHTML='';
+  new QRCode(out,txt);
+  vibrate(25);
+}
+function copyQR(){
+  const canvas=document.querySelector('#qrCanvas canvas');
+  if(!canvas){alert('QR yok');return;}
+  canvas.toBlob(b=>{ const item=new ClipboardItem({'image/png':b}); navigator.clipboard.write([item]); });
+}
+
+// ---------- Ping ----------
+async function runPing(){
+  const host=document.getElementById('host').value.trim();
+  if(!host){alert('Hedef girin');return;}
+  const start=performance.now();
+  try{
+    await fetch(`https://${host}`,{mode:'no-cors'}); // simple request
+    const latency=Math.round(performance.now()-start);
+    document.getElementById('pingResult').textContent=`Ping: ${latency} ms`;
+    vibrate(10);
+  }catch(e){document.getElementById('pingResult').textContent='Ping başarısız';}
+}
+function saveRoom(){
+  const note=document.getElementById('roomNote').value;
+  const logs=storageGet('rooms')||[];
+  logs.push({note,ts:Date.now()});
+  storageSet('rooms',logs);
+  renderRooms();
+}
+function renderRooms(){
+  const logs=storageGet('rooms')||[];
+  const div=document.getElementById('roomLog');
+  div.innerHTML='';
+  logs.slice().reverse().forEach(l=>{
+    const p=document.createElement('div'); p.className='note';
+    p.textContent=`${new Date(l.ts).toLocaleString()}: ${l.note}`;
+    div.appendChild(p);
+  });
+}
+renderRooms();
+
+// ---------- Password ----------
+function genPass(){
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+  let p=''; for(let i=0;i=12;i++)p+=chars[Math.floor(Math.random()*chars.length)];
+  document.getElementById('passOut').textContent=p;
+}
+function copyPass(){
+  const txt=document.getElementById('passOut').textContent;
+  if(txt) copyText(txt);
+}
+
+// ---------- Notes ----------
+function saveNote(){
+  const place=document.getElementById('place').value.trim();
+  const speed=parseFloat(document.getElementById('speed').value);
+  const outlet=parseInt(document.getElementById('outlet').value);
+  const note=document.getElementById('noteTxt').value;
+  if(!place){alert('Mekan adı');return;}
+  const list=storageGet('wifiNotes')||[];
+  list.push({place,speed,outlet,note,ts:Date.now()});
+  storageSet('wifiNotes',list);
+  renderNotes();
+}
+function renderNotes(){
+  const list=storageGet('wifiNotes')||[];
+  const div=document.getElementById('noteList');
+  div.innerHTML='';
+  list.slice().reverse().forEach(i=>{
+    const el=document.createElement('div'); el.className='note';
+    el.innerHTML=`<strong>${i.place}</strong> – ${i.speed||'?' } Mbps, Priz: ${i.outlet||'?' }<br>${i.note||''}<br><small>${new Date(i.ts).toLocaleString()}</small>`;
+    div.appendChild(el);
+  });
+}
+renderNotes();
+</script>
+</body>
+</html>

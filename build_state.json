@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 18,
+  "completed_count": 22,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -166,7 +166,43 @@
       "sha256": "d794b6b5cf6a760c",
       "size_bytes": 6935,
       "updated_at": "2026-12-27T23:43:10Z"
+    },
+    "aether": {
+      "number": 14,
+      "name": "Aether",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "2063df7d84ede286",
+      "size_bytes": 5251,
+      "updated_at": "2026-12-27T23:44:38Z"
+    },
+    "arachne": {
+      "number": 15,
+      "name": "Arachne",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "37e5f11e9275fd95",
+      "size_bytes": 5319,
+      "updated_at": "2026-12-27T23:44:38Z"
+    },
+    "symposium": {
+      "number": 19,
+      "name": "Symposium",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "bbeb441460b30965",
+      "size_bytes": 5913,
+      "updated_at": "2026-12-27T23:44:38Z"
+    },
+    "kairos": {
+      "number": 17,
+      "name": "Kairos",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "cb225cc817eb2a4d",
+      "size_bytes": 4919,
+      "updated_at": "2026-12-27T23:44:38Z"
     }
   },
-  "updated_at": "2026-12-27T23:43:10Z"
+  "updated_at": "2026-12-27T23:44:38Z"
 }
