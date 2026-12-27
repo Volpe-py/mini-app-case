@@ -1,0 +1,19 @@
+{
+  "project": "Mini App Case",
+  "phase": "FAZ_2_BATCH_1",
+  "host_apk_built": true,
+  "host_version": "1.0.0",
+  "completed_count": 1,
+  "apps": {
+    "mac-diagnostic": {
+      "number": 0,
+      "name": "Aegis Probe",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "ecd831e96f13bf8b",
+      "size_bytes": 4334,
+      "updated_at": "2026-12-27T23:24:01Z"
+    }
+  },
+  "updated_at": "2026-12-27T23:24:01Z"
+}

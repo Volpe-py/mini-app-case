@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aegis Probe — MACBridge Test</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div>
+      <h1>Aegis Probe</h1>
+      <p class="sub">MACBridge Sistem Tanı Laboratuvarı</p>
+    </div>
+    <span id="bridgeBadge" class="led">...</span>
+  </header>
+
+  <main id="pageMain" class="wrap">
+    <section class="panel">
+      <h2>Cihaz Bilgisi</h2>
+      <pre id="devInfo" class="mono">Okunuyor...</pre>
+    </section>
+
+    <section class="panel">
+      <h2>Donanım Köprü Testleri</h2>
+      <div class="grid2">
+        <button id="btnTorch" class="btn">Feneri Aç/Kapa</button>
+        <button id="btnVib" class="btn">Titreşim (80ms)</button>
+        <button id="btnNotif" class="btn">Test Bildirimi</button>
+        <button id="btnClip" class="btn">Panoya Kopyala</button>
+        <button id="btnLoc" class="btn">GPS Konum Al</button>
+        <button id="btnSubPage" class="btn accent">Alt Sayfa Testi ›</button>
+      </div>
+      <div id="testOut" class="mono out">Henüz test çalıştırılmadı.</div>
+    </section>
+
+    <section class="panel">
+      <h2>İzole Kalıcı Depolama Testi</h2>
+      <div class="row">
+        <input id="kvInput" placeholder="Kaydedilecek test metni..." />
+        <button id="btnSaveKv" class="btn accent">Kaydet</button>
+      </div>
+      <div id="kvResult" class="mono out">Kayıtlı veri yok.</div>
+    </section>
+  </main>
+
+  <main id="pageSub" class="wrap hidden">
+    <section class="panel">
+      <h2>Alt Sayfa (Geri Tuşu Hiyerarşi Testi)</h2>
+      <p class="sub">Android geri tuşuna bastığında uygulamadan atmadan önceki ekrana dönmelidir.</p>
+      <button id="btnOpenModal" class="btn accent" style="margin-top:10px;">Test Modalı Aç</button>
+      <button id="btnBackSub" class="btn" style="margin-top:8px;">← Önceki Ekrana Dön</button>
+    </section>
+  </main>
+
+  <div id="testModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Test Modalı</h3>
+      <p class="sub">Geri tuşuna basınca önce bu modal kapanmalıdır.</p>
+      <button id="btnCloseModal" class="btn accent" style="margin-top:10px;">Kapat</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

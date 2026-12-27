@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mini App Case</title>
+  <link rel="stylesheet" href="vault.css" />
+</head>
+<body>
+  <header class="vault-header">
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <rect x="3" y="3" width="26" height="26" rx="6" stroke="currentColor" stroke-width="2"/>
+            <rect x="8" y="8" width="6.5" height="6.5" rx="2" fill="currentColor"/>
+            <rect x="17.5" y="8" width="6.5" height="6.5" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="8" y="17.5" width="6.5" height="6.5" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="17.5" y="17.5" width="6.5" height="6.5" rx="2" fill="#9fb8c6"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Mini App Case</h1>
+          <div id="vaultSub" class="sub">Yükleniyor...</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnSync" class="icon-btn" title="Güncellemeleri Kontrol Et">
+          ↻<span id="updateBadge" class="badge-dot hidden">0</span>
+        </button>
+        <button id="btnImport" class="icon-btn" title="Dosyadan Kur (.macpkg)">+</button>
+        <button id="btnViewToggle" class="icon-btn" title="Görünüm Değiştir (Izgara / Detaylı Liste)">⊞</button>
+        <button id="btnSettings" class="icon-btn" title="Ayarlar">⚙</button>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="Uygulama, mitoloji veya özellik ara..." autocomplete="off" />
+      <button id="btnUpdateAll" class="pill-btn accent hidden">Tümünü Güncelle</button>
+    </div>
+
+    <div id="categoryStrip" class="category-strip"></div>
+  </header>
+
+  <main class="vault-main">
+    <div id="appContainer" class="split-list"></div>
+  </main>
+
+  <!-- Rich Report & Info Bottom Sheet -->
+  <div id="reportBackdrop" class="sheet-backdrop">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="row">
+          <div id="repIcon" class="rep-icon"></div>
+          <div>
+            <h2 id="repName">Uygulama</h2>
+            <div id="repMeta" class="sub">v1.0.0 · Kategori</div>
+          </div>
+        </div>
+        <button id="btnCloseReport" class="icon-btn sm">✕</button>
+      </div>
+
+      <div class="sheet-body">
+        <div class="info-block">
+          <div class="info-label">MİTOLOJİK / KAVRAMSAL ANLAM</div>
+          <p id="repMyth"></p>
+        </div>
+        <div class="info-block">
+          <div class="info-label">AÇIKLAMA &amp; TASARIM DNA'SI</div>
+          <p id="repDesc"></p>
+          <p id="repDna" class="sub" style="margin-top:6px;"></p>
+        </div>
+        <div class="info-block">
+          <div class="info-label">ÖZGÜN ÖZELLİKLER</div>
+          <ul id="repFeatures" class="feature-list"></ul>
+        </div>
+        <div class="info-block">
+          <div class="info-label">DEĞİŞİKLİK GÜNLÜĞÜ (CHANGELOG)</div>
+          <ul id="repChangelog" class="feature-list"></ul>
+        </div>
+      </div>
+
+      <div class="sheet-actions">
+        <button id="btnRepPrimary" class="btn-primary">Uygulamayı Başlat</button>
+        <div class="row" style="gap:8px;">
+          <button id="btnRepShare" class="btn-secondary hidden">Paketi Paylaş</button>
+          <button id="btnRepReset" class="btn-secondary hidden">Veriyi Sıfırla</button>
+          <button id="btnRepRemove" class="btn-danger hidden">Kaldır</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal (GitHub Repo / Branch / PAT + Theme) -->
+  <div id="settingsBackdrop" class="sheet-backdrop">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2>Kasa Ayarları</h2>
+        <button id="btnCloseSettings" class="icon-btn sm">✕</button>
+      </div>
+      <div class="sheet-body">
+        <form id="settingsForm" class="settings-form">
+          <div class="field">
+            <label>GitHub Güncelleme Kaynağı (owner/repo)</label>
+            <input id="setRepo" placeholder="Volpe-py/mini-app-case" required />
+          </div>
+          <div class="field">
+            <label>Dal (Branch)</label>
+            <input id="setBranch" placeholder="main" required />
+          </div>
+          <div class="field">
+            <label>GitHub Personal Access Token (Yalnızca Private Repo için)</label>
+            <input id="setPat" type="password" placeholder="Public repo için boş bırakın" />
+          </div>
+          <div class="field">
+            <label>Kasa Teması</label>
+            <select id="setTheme">
+              <option value="dark">Koyu Kasa (OLED / Gece)</option>
+              <option value="light">Aydınlık Kasa (Minimal Beyaz)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Kaydet ve Güncellemeleri Denetle</button>
+        </form>
+        <div id="deviceMeta" class="sub" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="vaultToast" class="toast hidden"></div>
+  <script src="vault.js"></script>
+</body>
+</html>
