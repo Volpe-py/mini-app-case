@@ -142,20 +142,28 @@ def run_single_batch(apps: list[dict], batch_label: str) -> tuple[list[str], lis
         jid = yek_dispatch(str(app_dir / "index.html"), build_prompt(app))
         job_map[jid] = (folder, app)
         print(f"DISPATCHED {folder} -> {jid}", flush=True)
-        time.sleep(3.5)
+        time.sleep(6.0)
 
     yek_poll_done(list(job_map.keys()), timeout_sec=210)
     touch_heartbeat()
 
-    # Validate & 1x automatic retry for any failed/truncated app
+    # Validate & automatic retry (with cooldown breather if needed) for any failed/truncated app
     passed: list[str] = []
-    retry_jobs: dict[str, tuple[str, dict]] = {}
+    retry_list: list[tuple[str, dict, list[str]]] = []
     for _jid, (folder, app) in job_map.items():
         ok, issues = verify_folder(folder)
         if ok:
             passed.append(folder)
             print(f"PASS {folder}", flush=True)
         else:
+            retry_list.append((folder, app, issues))
+
+    retry_jobs: dict[str, tuple[str, dict]] = {}
+    if retry_list:
+        print(f"Cooling down 25s before retrying {len(retry_list)} app(s)...", flush=True)
+        time.sleep(25.0)
+        touch_heartbeat()
+        for folder, app, issues in retry_list:
             print(f"RETRY {folder}: {issues}", flush=True)
             fix_hint = (
                 f"\nIMPORTANT PREVIOUS ATTEMPT ISSUES TO FIX: {'; '.join(issues)}. "
@@ -163,6 +171,7 @@ def run_single_batch(apps: list[dict], batch_label: str) -> tuple[list[str], lis
             )
             rjid = yek_dispatch(str(MINIAPPS_DIR / folder / "index.html"), build_prompt(app) + fix_hint)
             retry_jobs[rjid] = (folder, app)
+            time.sleep(6.0)
 
     failed: list[str] = []
     if retry_jobs:
@@ -205,12 +214,22 @@ def main() -> int:
     parser.add_argument("--start", type=int, required=True)
     parser.add_argument("--end", type=int, required=True)
     parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--missing-only", action="store_true", help="Skip apps already published in build_state.json")
     args = parser.parse_args()
 
-    catalog = [a for a in load_all_catalog() if args.start <= int(a["number"]) <= args.end]
+    published_ids: set[str] = set()
+    state_path = PROJECT_ROOT / "build_state.json"
+    if args.missing_only and state_path.exists():
+        st = json.loads(state_path.read_text(encoding="utf-8"))
+        published_ids = {k for k, v in (st.get("apps") or {}).items() if v.get("status") == "published"}
+
+    catalog = [
+        a for a in load_all_catalog()
+        if args.start <= int(a["number"]) <= args.end and (not args.missing_only or a["id"] not in published_ids)
+    ]
     if not catalog:
-        print("No matching apps in catalog.", file=sys.stderr)
-        return 1
+        print("All apps in range are already published!", flush=True)
+        return 0
 
     all_failed: list[str] = []
     for i in range(0, len(catalog), args.batch_size):

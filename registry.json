@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-27T23:40:08Z",
+  "updated_at": "2026-12-27T23:43:10Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -305,6 +305,120 @@
       "sha256": "09a067fe74ed615514c305dd1eea14d5d4c85016fcdefa1c13dcc7aa88c0df44",
       "size_bytes": 4869,
       "updated_at": "2026-12-27T23:37:09Z"
+    },
+    {
+      "id": "chariot",
+      "number": 10,
+      "name": "Chariot",
+      "mythological_meaning": "Auriga — Gökyüzündeki araba sürücüsü takımyıldızı",
+      "category": "Ulaşım",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Canlı paralel taksimetre doğrulayıcı, gece güvenlik kalkanı, çoklu durak sıralayıcı ve unutulan eşya kartı.",
+      "description": "Gece sürüşüne uygun yüksek okunabilirlikli taksi asistanı: canlı taksimetre, plaka/rota güvenlik kartı ve çoklu durak maliyet optimizasyonu.",
+      "features": [
+        "Gerçek Zamanlı Paralel Taksimetre (açılış + km + bekleme tarifesi, canlı kronometre ve mesafe simülasyonu/GPS)",
+        "Gece & Yalnız Yolculuk Güvenlik Kalkanı (plaka kaydı, acil rota paylaşım metni, gizli SOS uyarısı)",
+        "Çoklu Duraklı Rota & Kişi Başı Ücret Optimize Edici",
+        "Havalimanı & Sabit Hat Tarife Rehberi (kayıtlı güzergâh aralıkları)",
+        "Unutulan Eşya Hızlı Özet Kartı (son yolculuğun plaka, saat ve güzergâhını tek tıkla kopyala/paylaş)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Derin gece laciverti (#0c1324) ve taksi kehribarı (#f59e0b), büyük dijital taksimetre rakamları.",
+      "permissions": [
+        "location"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#f59e0b' stroke-width='2'/><path d='M16 6V16L22 20' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/chariot.macpkg",
+      "sha256": "19eb01d492711955e212bf26e5522aa9a9933523eafe60697f1f747dc6e04179",
+      "size_bytes": 4927,
+      "updated_at": "2026-12-27T23:43:10Z"
+    },
+    {
+      "id": "iris",
+      "number": 11,
+      "name": "Iris",
+      "mythological_meaning": "Gökkuşağı ve ışık taşıyıcı haberci tanrıça",
+      "category": "Medya",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "EXIF konum temizleyici, hedef boyuta akıllı görsel sıkıştırma, filigran damgası ve albüm paketleme.",
+      "description": "Fotoğraf ve medya paylaşımını gizlilikle birleştiren kenarlıksız stüdyo: EXIF temizleme, tam MB hedefli sıkıştırma ve filigran ekleme.",
+      "features": [
+        "EXIF & GPS Konum Temizleyici (Canvas yeniden kodlama ile tüm gizli kamera/konum verilerini silme)",
+        "Hedef Boyuta Akıllı Sıkıştırma (0.5 MB / 1 MB / 2 MB / WhatsApp HD kalite seçici + önce/sonra KB karşılaştırma)",
+        "Yarı Saydam İsim/Tarih Filigran Damgası (köşe/çapraz konum + opaklık ayarı)",
+        "Etkinlik Ortak Albüm Etiketleyici & Koleksiyon Klasörleri",
+        "Doğrudan İndirme / Paylaşım ve Medya Boyut Tasarruf Sayacı"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Nötr galeri grisi (#14161b) üzerinde kenarlıksız medya önizleme, yumuşak prizma geçişli ince çizgiler.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 22#a78bfa6 15.4 10.5 10 16 10#a78bfa21.5 10 26 15.4 26 22' stroke='#a78bfa' stroke-width='2.2' stroke-linecap='round'/><path d='M10 22#a78bfa10 17.6 12.7 14 16 14#a78bfa19.3 14 22 17.6 22 22' stroke='#38bdf8' stroke-width='2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/iris.macpkg",
+      "sha256": "f41a7d95dc780b81097bd31e008caf043d56d089d28b3a3187c6c26e56cba29e",
+      "size_bytes": 4573,
+      "updated_at": "2026-12-27T23:43:10Z"
+    },
+    {
+      "id": "agora",
+      "number": 12,
+      "name": "Agora",
+      "mythological_meaning": "Antik Yunan şehir meydanı ve serbest ticaret pazarı",
+      "category": "Alışveriş",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "İkinci el vitrin, adil fiyat analizörü, yapılandırılmış pazarlık kartı, cihaz kontrol listesi ve takas eşleştirici.",
+      "description": "Keskin fiyat etiketli modern ikinci el pazar yeri: objektif kondisyon fiyatlaması, güvenli alım kontrol listeleri ve takas eşleştirme.",
+      "features": [
+        "Adil İkinci El Fiyat Analizörü (sıfır fiyat, yaş ve A/B/C kondisyona göre önerilen piyasa bandı)",
+        "Yapılandırılmış Pazarlık & Karşı Teklif Kartı (tek tıkla teklif geçmişi yönetimi)",
+        "Güvenli Buluşma Elektronik/Telefon Kontrol Listesi (IMEI, ekran, pil, kamera, hoparlör adım adım test)",
+        "Takas Eşleştirme Panosu ('Elimde var / Arıyorum' çapraz eşleşme bulucu)",
+        "İlan Fotoğrafı & Açıklama Hazırlayıcı (kopyalanabilir profesyonel ilan metni üretici)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Temiz vitrin beyazı (#f8fafc), keskin siyah (#0f172a) fiyat etiketleri ve zümrüt (#10b981) kondisyon rozetleri.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 12H27M7 12V24M13 12V24M19 12V24M25 12V24M4 24H28M6 12L16 6L26 12' stroke='#10b981' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/agora.macpkg",
+      "sha256": "d594bea561666cdd7b8ad26cd1064e484f754592cdfc20590aad9f6c50787046",
+      "size_bytes": 5696,
+      "updated_at": "2026-12-27T23:43:10Z"
+    },
+    {
+      "id": "plutus",
+      "number": 13,
+      "name": "Plutus",
+      "mythological_meaning": "Yunan mitolojisinde zenginlik ve adil borç dengesi tanrısı",
+      "category": "Finans",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Borç/alacak defteri, enflasyon/altın endeksli değer hesabı, borç sadeleştirici ve kibar hatırlatma üretici.",
+      "description": "Arkadaşlar ve aile arası borç ilişkilerini şeffaf ve zarif biçimde yöneten, altın/döviz endeksli borç ve çoklu kişi borç sadeleştirme aracı.",
+      "features": [
+        "Kibar Ödeme Hatırlatma Mesajı Üretici (Samimi Arkadaş / İş Arkadaşı / Resmi ton seçenekleri + tek tıkla kopyala/paylaş)",
+        "Altın / Döviz / Enflasyon Endeksli Borç Hesabı (alındığı günkü gram altın veya kur üzerinden bugünkü güncel değer)",
+        "Çoklu Kişi Borç Sadeleştirici (A→B→C borç zincirini minimum transfer sayısına indirgeme algoritması)",
+        "Kısmi Ödeme & Taksit Düşüm Çizelgesi",
+        "İki Taraflı Onay Makbuzu Özeti (paylaşılabilir temiz metin/ekran makbuzu)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Sakin koyu orman yeşili (#0f241d), taş grisi (#d6d3cb) yüzeyler ve keskin monospaced bakiye sütunları.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#34d399' stroke-width='2'/><path d='M16 10V22M12.5 13.5#34d39912.5 12 14 11 16 11#34d39918 11 19.5 12 19.5 13.5#34d39919.5 15 18 15.8 16 16#34d39914 16.2 12.5 17 12.5 18.5#34d39912.5 20 14 21 16 21#34d39918 21 19.5 20 19.5 18.5' stroke='#eef2f8' stroke-width='1.8' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/plutus.macpkg",
+      "sha256": "d794b6b5cf6a760c40ce37f303324ad3bea122748ef416dd03a2a7c93f5c607e",
+      "size_bytes": 6935,
+      "updated_at": "2026-12-27T23:43:10Z"
     },
     {
       "id": "chiron",

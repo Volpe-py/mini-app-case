@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Chariot – Gece Sürüşü Taksi Asistanı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --bg:#0c1324;
+    --accent:#f59e0b;
+    --text:#f5f5f5;
+    --card:#1a2233;
+    --radius:8px;
+    --gap:12px;
+    --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--text);
+    padding:16px;
+    padding-top:48px; /* breathing room for host pill */
+}
+h1{font-size:1.8rem;margin-bottom:var(--gap);}
+h2{font-size:1.4rem;margin:var(--gap) 0;}
+button{
+    background:var(--accent);
+    color:#000;
+    border:none;
+    border-radius:var(--radius);
+    padding:10px 16px;
+    font-size:1rem;
+    cursor:pointer;
+    margin:var(--gap) 0;
+}
+button:active{opacity:0.8;}
+input,select{
+    width:100%;
+    padding:8px;
+    margin:var(--gap) 0;
+    border-radius:var(--radius);
+    border:none;
+    background:#2a3345;
+    color:var(--text);
+}
+.card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:var(--gap);
+    margin:var(--gap) 0;
+}
+.hidden{display:none;}
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+}
+.modal .content{
+    background:var(--card);
+    padding:var(--gap);
+    border-radius:var(--radius);
+    max-width:90%;
+}
+.nav{
+    position:fixed;
+    top:8px;
+    right:8px;
+    z-index:100;
+}
+.nav button{
+    background:var(--card);
+    color:var(--accent);
+    font-weight:bold;
+}
+.tab{
+    display:none;
+}
+.tab.active{display:block;}
+</style>
+</head>
+<body>
+<div class="nav"><button id="backBtn">← Kasa</button></div>
+
+<h1>Chariot</h1>
+
+<div class="tabs">
+    <button class="tabBtn" data-tab="taxi">Taksimetre</button>
+    <button class="tabBtn" data-tab="safety">Güvenlik Kalkanı</button>
+    <button class="tabBtn" data-tab="route">Durak & Kişi</button>
+    <button class="tabBtn" data-tab="guide">Tarife Rehberi</button>
+    <button class="tabBtn" data-tab="summary">Son Yolculuk</button>
+</div>
+
+<!-- 1) Gerçek Zamanlı Paralel Taksimetre -->
+<div id="taxi" class="tab card">
+    <h2>Taksimetre</h2>
+    <div>Başlangıç Ücreti: <span id="baseFee">5.00₺</span></div>
+    <div>Km Başına: <span id="kmRate">2.50₺</span></div>
+    <div>Bekleme Ücreti: <span id="waitRate">0.30₺/dk</span></div>
+    <div class="gap"></div>
+    <div>Geçen Süre: <span id="timer">00:00</span></div>
+    <div>Kat edilen km: <span id="distance">0.00</span> km</div>
+    <div>Toplam Ücret: <span id="total">5.00₺</span></div>
+    <button id="startBtn">Başlat</button>
+    <button id="stopBtn" class="hidden">Dur</button>
+</div>
+
+<!-- 2) Gece & Yalnız Yolculuk Güvenlik Kalkanı -->
+<div id="safety" class="tab card">
+    <h2>Güvenlik Kalkanı</h2>
+    <label>Plaka (Araç):<input type="text" id="plateInput" placeholder="34ABC123"></label>
+    <button id="savePlateBtn">Kaydet</button>
+    <div class="gap"></div>
+    <button id="shareRouteBtn">Rota Paylaş (SOS)</button>
+    <div class="gap"></div>
+    <button id="sosBtn">Gizli SOS (Uzun Bas)</button>
+</div>
+
+<!-- 3) Çoklu Duraklı Rota & Kişi Başı Ücret Optimize Edici -->
+<div id="route" class="tab card">
+    <h2>Durak & Kişi Optimizasyonu</h2>
+    <label>Duraklar (virgül):<input type="text" id="stopsInput" placeholder="İstanbul,Ankara,İzmir"></label>
+    <label>Yolcu Sayısı:<input type="number" id="passengerInput" min="1" value="1"></label>
+    <button id="calcRouteBtn">Hesapla</button>
+    <div id="routeResult" class="gap"></div>
+</div>
+
+<!-- 4) Havalimanı & Sabit Hat Tarife Rehberi -->
+<div id="guide" class="tab card">
+    <h2>Tarife Rehberi</h2>
+    <ul id="fareList">
+        <li>İstanbul Havalimanı → Şehir Merkezi: 150₺</li>
+        <li>İstanbul → Ankara (Sabah 08:00): 350₺</li>
+        <li>İstanbul → İzmir (Gece 22:00): 300₺</li>
+    </ul>
+</div>
+
+<!-- 5) Unutulan Eşya Hızlı Özet Kartı -->
+<div id="summary" class="tab card">
+    <h2>Son Yolculuk</h2>
+    <div id="lastRideInfo">Henüz bir yolculuk kaydedilmedi.</div>
+    <button id="copyRideBtn" class="hidden">Kopyala</button>
+    <button id="shareRideBtn" class="hidden">Paylaş</button>
+</div>
+
+<!-- Modal for SOS -->
+<div id="sosModal" class="modal hidden">
+    <div class="content">
+        <h3>SOS Gönderildi!</h3>
+        <p>Acil durum mesajınız gönderildi.</p>
+        <button id="closeSosBtn">Kapat</button>
+    </div>
+</div>
+
+<script>
+/* ---------- Storage Helper ---------- */
+const APP_ID = 'chariot';
+const storage = {
+    get(k){ 
+        if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID,k);
+        return JSON.parse(localStorage.getItem(APP_ID+'_'+k));
+    },
+    set(k,v){
+        if(window.MACBridge?.storageSet) return window.MACBridge.storageSet(APP_ID,k,v);
+        localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));
+    }
+};
+
+/* ---------- UI Helpers ---------- */
+function $(id){return document.getElementById(id);}
+function notify(msg){ if(window.MACBridge?.notify) MACBridge.notify(msg); else alert(msg);}
+function vibrate(ms){ if(window.MACBridge?.vibrate) MACBridge.vibrate(ms); else navigator.vibrate?.(ms); }
+function copyText(txt){ if(window.MACBridge?.copyText) MACBridge.copyText(txt); else navigator.clipboard.writeText(txt); }
+function shareText(txt){ if(window.MACBridge?.shareText) MACBridge.shareText(txt); else navigator.share?.({text:txt}); }
+
+/* ---------- Tab Navigation ---------- */
+document.querySelectorAll('.tabBtn').forEach(btn=>{
+    btn.addEventListener('click',()=>{ 
+        document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+        $(btn.dataset.tab).classList.add('active');
+    });
+});
+/* default tab */
+$('.tabBtn').click();
+
+/* ---------- 1) Taksimetre Logic ---------- */
+let timerInterval, distanceInterval;
+let seconds=0, distance=0;
+const baseFee=5.00, kmRate=2.50, waitRate=0.30;
+function formatTime(s){
+    const m=Math.floor(s/60).toString().padStart(2,'0');
+    const sec=(s%60).toString().padStart(2,'0');
+    return `${m}:${sec}`;
+}
+function updateDisplay(){
+    $('#timer').textContent=formatTime(seconds);
+    $('#distance').textContent=distance.toFixed(2);
+    const total=baseFee + distance*kmRate + (seconds/60)*waitRate;
+    $('#total').textContent=total.toFixed(2)+'₺';
+}
+$('#startBtn').addEventListener('click',()=>{
+    $('#startBtn').classList.add('hidden');
+    $('#stopBtn').classList.remove('hidden');
+    seconds=0; distance=0;
+    updateDisplay();
+    timerInterval=setInterval(()=>{seconds++; updateDisplay();},1000);
+    distanceInterval=setInterval(()=>{distance+=0.02; updateDisplay();},2000);
+    vibrate(25);
+});
+$('#stopBtn').addEventListener('click',()=>{
+    clearInterval(timerInterval);
+    clearInterval(distanceInterval);
+    $('#stopBtn').classList.add('hidden');
+    $('#startBtn').classList.remove('hidden');
+    const ride={date:new Date().toISOString(),plate:storage.get('plate')||'Bilinmiyor',duration:seconds,km:distance,total:$('#total').textContent};
+    storage.set('lastRide',ride);
+    loadLastRide();
+    notify('Yolculuk kaydedildi.');
+    vibrate(50);
+});
+
+/* ---------- 2) Güvenlik Kalkanı ---------- */
+$('#savePlateBtn').addEventListener('click',()=>{
+    const plate=$('#plateInput').value.trim().toUpperCase();
+    if(!plate){notify('Plaka giriniz.');return;}
+    storage.set('plate',plate);
+    notify('Plaka kaydedildi.');
+});
+$('#shareRouteBtn').addEventListener('click',()=>{
+    const plate=storage.get('plate')||'Bilinmiyor';
+    const msg=`SOS! Plakam ${plate}. Şu an konum: ${navigator.geolocation ? 'bulunuyor' : 'bilinmiyor'}.`;
+    shareText(msg);
+    notify('SOS mesajı paylaşıldı.');
+});
+let sosPressTimer;
+$('#sosBtn').addEventListener('mousedown',()=>{ sosPressTimer=setTimeout(triggerSOS,1500); });
+$('#sosBtn').addEventListener('touchstart',()=>{ sosPressTimer=setTimeout(triggerSOS,1500); });
+['mouseup','mouseleave','touchend','touchcancel'].forEach(ev=>$('#sosBtn').addEventListener(ev,()=>clearTimeout(sosPressTimer)));
+function triggerSOS(){
+    $('#sosModal').classList.remove('hidden');
+    vibrate(200);
+    notify('Gizli SOS tetiklendi.');
+}
+
+/* ---------- 3) Rota & Kişi Optimizasyonu ---------- */
+$('#calcRouteBtn').addEventListener('click',()=>{
+    const stops=$('#stopsInput').value.split(',').map(s=>s.trim()).filter(Boolean);
+    const pax=parseInt($('#passengerInput').value)||1;
+    if(stops.length<2){notify('En az iki durak girin.');return;}
+    const approxKm=stops.length*10; // basit tahmin: 10km per segment
+    const total=baseFee + approxKm*kmRate;
+    const perPerson=(total/pax).toFixed(2);
+    $('#routeResult').innerHTML=`
+        <div>Durak sayısı: ${stops.length}</div>
+        <div>Tahmini km: ${approxKm} km</div>
+        <div>Toplam ücret: ${total.toFixed(2)}₺</div>
+        <div>Kişi başı: ${perPerson}₺</div>
+    `;
+});
+
+/* ---------- 4) Tarife Rehberi ---------- */
+/* static list already in HTML */
+
+/* ---------- 5) Son Yolculuk ---------- */
+function loadLastRide(){
+    const ride=storage.get('lastRide');
+    if(!ride){$('#lastRideInfo').textContent='Henüz bir yolculuk kaydedilmedi.';$('#copyRideBtn').classList.add('hidden');$('#shareRideBtn').classList.add('hidden');return;}
+    const d=new Date(ride.date);
+    $('#lastRideInfo').innerHTML=`
+        <div>Plaka: ${ride.plate}</div>
+        <div>Tarih: ${d.toLocaleString()}</div>
+        <div>Süre: ${formatTime(ride.duration)}</div>
+        <div>Kat edilen: ${ride.km.toFixed(2)} km</div>
+        <div>Ücret: ${ride.total}</div>
+    `;
+    $('#copyRideBtn').classList.remove('hidden');
+    $('#shareRideBtn').classList.remove('hidden');
+}
+$('#copyRideBtn').addEventListener('click',()=>{
+    const ride=storage.get('lastRide');
+    if(!ride) return;
+    const txt=`Chariot Yolculuk\nPlaka: ${ride.plate}\nTarih: ${new Date(ride.date).toLocaleString()}\nSüre: ${formatTime(ride.duration)}\nKm: ${ride.km.toFixed(2)}\nÜcret: ${ride.total}`;
+    copyText(txt);
+    notify('Bilgiler kopyalandı.');
+});
+$('#shareRideBtn').addEventListener('click',()=>{
+    const ride=storage.get('lastRide');
+    if(!ride) return;
+    const txt=`Chariot Yolculuk\nPlaka: ${ride.plate}\nTarih: ${new Date(ride.date).toLocaleString()}\nSüre: ${formatTime(ride.duration)}\nKm: ${ride.km.toFixed(2)}\nÜcret: ${ride.total}`;
+    shareText(txt);
+    notify('Bilgiler paylaşıldı.');
+});
+loadLastRide();
+
+/* ---------- Modal & Back Handling ---------- */
+$('#closeSosBtn').addEventListener('click',()=>{$('#sosModal').classList.add('hidden');});
+window.MACAppBack = function(){
+    if(!$('#sosModal').classList.contains('hidden')){
+        $('#sosModal').classList.add('hidden');
+        return true;
+    }
+    const activeTab=document.querySelector('.tab.active');
+    if(activeTab && activeTab.id!=='taxi'){
+        document.querySelector('.tabBtn[data-tab="taxi"]').click();
+        return true;
+    }
+    return false;
+};
+document.getElementById('backBtn').addEventListener('click',()=>{ if(!window.MACAppBack()) notify('Uygulama kapatılıyor...'); });
+</script>
+</body>
+</html>

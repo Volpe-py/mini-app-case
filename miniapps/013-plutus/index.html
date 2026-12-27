@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Plutus - Borç Dengesi</title>
+    <style>
+        :root {
+            --bg: #0f241d;
+            --surface: #d6d3cb;
+            --surface-dark: #c2bfb6;
+            --text-on-bg: #d6d3cb;
+            --text-on-surface: #0f241d;
+            --accent: #2a5c4d;
+            --mono: 'Courier New', Courier, monospace;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text-on-bg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+        #app { display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 70px; }
+        header { padding: 20px; padding-right: 60px; border-bottom: 1px solid var(--accent); }
+        header h1 { margin: 0; font-size: 24px; letter-spacing: 1px; text-transform: uppercase; }
+        header p { margin: 5px 0 0; font-size: 12px; opacity: 0.7; }
+
+        .container { padding: 15px; }
+        .card {
+            background: var(--surface);
+            color: var(--text-on-surface);
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 4px 4px 0px var(--accent);
+        }
+        .mono { font-family: var(--mono); font-weight: bold; }
+        
+        .tabs {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--bg);
+            display: flex; border-top: 1px solid var(--accent);
+            z-index: 100;
+        }
+        .tab {
+            flex: 1; padding: 15px 5px; text-align: center;
+            font-size: 11px; text-transform: uppercase; opacity: 0.6;
+            transition: 0.3s; cursor: pointer;
+        }
+        .tab.active { opacity: 1; border-top: 3px solid var(--surface); color: var(--surface); }
+
+        button {
+            background: var(--bg); color: var(--text-on-bg);
+            border: 1px solid var(--surface); padding: 10px 15px;
+            border-radius: 4px; cursor: pointer; font-size: 14px;
+            text-transform: uppercase; width: 100%; margin-top: 10px;
+        }
+        button.secondary { background: var(--surface-dark); color: var(--text-on-surface); border: none; }
+        
+        input, select, textarea {
+            width: 100%; padding: 10px; margin: 8px 0;
+            background: #fff; border: 1px solid var(--surface-dark);
+            border-radius: 4px; font-size: 16px;
+        }
+
+        .debt-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--surface-dark); padding: 10px 0; }
+        .debt-item:last-child { border-bottom: none; }
+        .debt-info h4 { margin: 0; font-size: 16px; }
+        .debt-info span { font-size: 12px; opacity: 0.8; }
+        .debt-amount { text-align: right; }
+
+        .modal {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--bg); z-index: 200; padding: 20px;
+            display: none; overflow-y: auto;
+        }
+        .modal.active { display: block; }
+        .close-modal { position: absolute; top: 20px; right: 20px; font-size: 24px; cursor: pointer; }
+
+        .badge { font-size: 10px; padding: 2px 6px; border-radius: 10px; background: var(--accent); color: white; margin-left: 5px; }
+        .tag-gold { background: #d4af37; color: #000; }
+        .tag-usd { background: #2e7d32; color: #fff; }
+
+        .simplification-step { padding: 10px; border-left: 3px solid var(--accent); margin-bottom: 10px; background: rgba(255,255,255,0.05); }
+        
+        .reminder-box { background: #1a3a30; padding: 15px; border-radius: 4px; margin-top: 10px; white-space: pre-wrap; font-size: 14px; border: 1px dashed var(--surface); }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <header>
+        <h1>PLUTUS</h1>
+        <p>Adil Borç ve Varlık Dengesi</p>
+    </header>
+
+    <div id="view-home" class="view container">
+        <div id="summary-card" class="card">
+            <div style="font-size: 12px; opacity: 0.8;">Toplam Net Bakiye</div>
+            <div class="mono" id="total-balance" style="font-size: 28px;">0.00 TRY</div>
+        </div>
+        <h3 style="margin-top: 25px;">Aktif Borç İlişkileri</h3>
+        <div id="debt-list">
+            <!-- Debts will be rendered here -->
+        </div>
+    </div>
+
+    <div id="view-add" class="view container" style="display:none;">
+        <div class="card">
+            <h3>Yeni Kayıt Ekle</h3>
+            <label>Borçlu Kişi</label>
+            <input type="text" id="add-from" placeholder="Örn: Ahmet">
+            <label>Alacaklı Kişi</label>
+            <input type="text" id="add-to" placeholder="Örn: Ben">
+            <label>Miktar (TRY)</label>
+            <input type="number" id="add-amount" placeholder="0.00">
+            
+            <label>Endeksleme Türü</label>
+            <select id="add-index-type" onchange="toggleIndexFields()">
+                <option value="none">Yok (Sabit TRY)</option>
+                <option value="gold">Gram Altın</option>
+                <option value="usd">Amerikan Doları (USD)</option>
+            </select>
+
+            <div id="index-fields" style="display:none;">
+                <label id="index-label">Vade Başındaki Kur</label>
+                <input type="number" id="add-index-rate" placeholder="Kur giriniz">
+            </div>
+
+            <button onclick="saveNewDebt()">KAYDET</button>
+        </div>
+    </div>
+
+    <div id="view-simplify" class="view container" style="display:none;">
+        <div class="card">
+            <h3>Borç Sadeleştirici</h3>
+            <p style="font-size: 12px;">A→B ve B→C borçlarını analiz ederek minimum transfer sayısını hesaplar.</p>
+            <button onclick="runSimplification()">ANALİZ ET VE HESAPLA</button>
+            <div id="simplification-results" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <div id="view-tools" class="view container" style="display:none;">
+        <div class="card">
+            <h3>Hatırlatma Üretici</h3>
+            <label>Kime?</label>
+            <input type="text" id="remind-name" placeholder="İsim">
+            <label>Miktar</label>
+            <input type="text" id="remind-amount" placeholder="Miktar">
+            <label>Tonlama</label>
+            <select id="remind-tone">
+                <option value="friendly">Samimi Arkadaş</option>
+                <option value="colleague">İş Arkadaşı</option>
+                <option value="formal">Resmi / Ciddi</option>
+            </select>
+            <button onclick="generateReminder()">MESAJ OLUŞTUR</button>
+            <div id="reminder-output" style="display:none;">
+                <div class="reminder-box" id="reminder-text"></div>
+                <button class="secondary" onclick="copyReminder()">KOPYALA</button>
+                <button class="secondary" onclick="shareReminder()">PAYLAŞ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-detail" class="modal">
+        <span class="close-modal" onclick="closeModal()">×</span>
+        <h2 id="detail-title">Borç Detayı</h2>
+        <div id="detail-content"></div>
+        <hr style="border: 0; border-top: 1px solid var(--accent); margin: 20px 0;">
+        <h3>Taksit / Kısmi Ödeme Ekle</h3>
+        <input type="number" id="payment-amount" placeholder="Ödenen miktar">
+        <button onclick="addPayment()">ÖDEMEYİ İŞLE</button>
+        <button class="secondary" onclick="generateReceipt()">ONAY MAKBUZU OLUŞTUR</button>
+        <button style="border-color: #ff4444; color: #ff4444;" onclick="deleteDebt()">KAYDI SİL</button>
+    </div>
+
+    <nav class="tabs">
+        <div class="tab active" onclick="switchTab('home', this)">Borçlar</div>
+        <div class="tab" onclick="switchTab('add', this)">Ekle</div>
+        <div class="tab" onclick="switchTab('simplify', this)">Sadeleştir</div>
+        <div class="tab" onclick="switchTab('tools', this)">Araçlar</div>
+    </nav>
+</div>
+
+<script>
+    const APP_ID = 'plutus';
+    let state = {
+        debts: [],
+        activeDebtId: null,
+        currentRates: { gold: 2450, usd: 32.40 } // Mock current rates
+    };
+
+    // Persistence
+    function save() {
+        const data = JSON.stringify(state.debts);
+        if (window.MACBridge) {
+            window.MACBridge.storageSet(APP_ID, 'debts', data);
+        } else {
+            localStorage.setItem(APP_ID + '_debts', data);
+        }
+    }
+
+    function load() {
+        let data;
+        if (window.MACBridge) {
+            data = window.MACBridge.storageGet(APP_ID, 'debts');
+        } else {
+            data = localStorage.getItem(APP_ID + '_debts');
+        }
+        if (data) state.debts = JSON.parse(data);
+        renderHome();
+    }
+
+    // Navigation
+    function switchTab(tab, el) {
+        document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+        document.getElementById('view-' + tab).style.display = 'block';
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        if (el) el.classList.add('active');
+        if (tab === 'home') renderHome();
+        if (window.MACBridge?.vibrate) window.MACBridge.vibrate(10);
+    }
+
+    window.MACAppBack = function() {
+        if (document.getElementById('modal-detail').classList.contains('active')) {
+            closeModal();
+            return true;
+        }
+        const homeView = document.getElementById('view-home');
+        if (homeView.style.display === 'none') {
+            switchTab('home', document.querySelector('.tab'));
+            return true;
+        }
+        return false;
+    };
+
+    // Logic: Indexed Debt
+    function toggleIndexFields() {
+        const type = document.getElementById('add-index-type').value;
+        const fields = document.getElementById('index-fields');
+        const label = document.getElementById('index-label');
+        fields.style.display = type === 'none' ? 'none' : 'block';
+        if (type === 'gold') label.innerText = 'Vade Başındaki Gram Altın Kuru (TRY)';
+        if (type === 'usd') label.innerText = 'Vade Başındaki USD Kuru (TRY)';
+    }
+
+    function calculateCurrentValue(debt) {
+        if (debt.indexType === 'none') return debt.amount;
+        const currentRate = state.currentRates[debt.indexType];
+        const initialRate = debt.indexRate || 1;
+        return (debt.amount / initialRate) * currentRate;
+    }
+
+    // Logic: CRUD
+    function saveNewDebt() {
+        const from = document.getElementById('add-from').value.trim();
+        const to = document.getElementById('add-to').value.trim();
+        const amount = parseFloat(document.getElementById('add-amount').value);
+        const indexType = document.getElementById('add-index-type').value;
+        const indexRate = parseFloat(document.getElementById('add-index-rate').value) || 0;
+
+        if (!from || !to || isNaN(amount)) {
+            alert('Lütfen tüm alanları doldurun.');
+            return;
+        }
+
+        const newDebt = {
+            id: Date.now(),
+            from, to, amount, indexType, indexRate,
+            payments: [],
+            date: new Date().toLocaleDateString('tr-TR')
+        };
+
+        state.debts.push(newDebt);
+        save();
+        switchTab('home', document.querySelector('.tab'));
+        document.getElementById('add-from').value = '';
+        document.getElementById('add-to').value = '';
+        document.getElementById('add-amount').value = '';
+    }
+
+    function renderHome() {
+        const list = document.getElementById('debt-list');
+        list.innerHTML = '';
+        let totalNet = 0;
+
+        state.debts.forEach(d => {
+            const currentVal = calculateCurrentValue(d);
+            const paid = d.payments.reduce((sum, p) => sum + p.amount, 0);
+            const remaining = currentVal - paid;
+            
+            // For summary: assume "Ben" is the user. If "to" is "Ben", it's a receivable (+).
+            if (d.to.toLowerCase() === 'ben') totalNet += remaining;
+            else if (d.from.toLowerCase() === 'ben') totalNet -= remaining;
+
+            const item = document.createElement('div');
+            item.className = 'card debt-item';
+            item.onclick = () => openDetail(d.id);
+            
+            let indexBadge = '';
+            if (d.indexType === 'gold') indexBadge = '<span class="badge tag-gold">ALTIN</span>';
+            if (d.indexType === 'usd') indexBadge = '<span class="badge tag-usd">USD</span>';
+
+            item.innerHTML = `
+                <div class="debt-info">
+                    <h4>${d.from} → ${d.to}</h4>
+                    <span>${d.date} ${indexBadge}</span>
+                </div>
+                <div class="debt-amount">
+                    <div class="mono">${remaining.toFixed(2)} TRY</div>
+                    <div style="font-size:10px; opacity:0.6;">${paid > 0 ? 'Kısmi Ödendi' : 'Bekliyor'}</div>
+                </div>
+            `;
+            list.appendChild(item);
+        });
+
+        document.getElementById('total-balance').innerText = totalNet.toFixed(2) + ' TRY';
+    }
+
+    function openDetail(id) {
+        state.activeDebtId = id;
+        const d = state.debts.find(x => x.id === id);
+        const currentVal = calculateCurrentValue(d);
+        const paid = d.payments.reduce((sum, p) => sum + p.amount, 0);
+        
+        document.getElementById('detail-title').innerText = `${d.from} → ${d.to}`;
+        let html = `
+            <div class="card" style="background: var(--bg); color: var(--text-on-bg); box-shadow: none;">
+                <p>Orijinal Tutar: <span class="mono">${d.amount.toFixed(2)} TRY</span></p>
+                ${d.indexType !== 'none' ? `<p>Endeksli Güncel Değer: <span class="mono">${currentVal.toFixed(2)} TRY</span></p>` : ''}
+                <p>Toplam Ödenen: <span class="mono">${paid.toFixed(2)} TRY</span></p>
+                <p style="font-size: 20px; border-top: 1px solid var(--accent); padding-top: 10px;">
+                    Kalan Borç: <span class="mono">${(currentVal - paid).toFixed(2)} TRY</span>
+                </p>
+            </div>
+            <h4>Ödeme Geçmişi</h4>
+            ${d.payments.length === 0 ? '<p style="font-size:12px; opacity:0.6;">Henüz ödeme yapılmadı.</p>' : 
+                d.payments.map(p => `<div style="font-size:14px; margin-bottom:5px;">• ${p.date}: <span class="mono">${p.amount.toFixed(2)} TRY</span></div>`).join('')}
+        `;
+        document.getElementById('detail-content').innerHTML = html;
+        document.getElementById('modal-detail').classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('modal-detail').classList.remove('active');
+        renderHome();
+    }
+
+    function addPayment() {
+        const amt = parseFloat(document.getElementById('payment-amount').value);
+        if (isNaN(amt) || amt <= 0) return;
+        
+        const d = state.debts.find(x => x.id === state.activeDebtId);
+        d.payments.push({
+            date: new Date().toLocaleDateString('tr-TR'),
+            amount: amt
+        });
+        save();
+        document.getElementById('payment-amount').value = '';
+        openDetail(state.activeDebtId);
+        if (window.MACBridge?.notify) window.MACBridge.notify("Ödeme kaydedildi.");
+    }
+
+    function deleteDebt() {
+        if (confirm('Bu kaydı silmek istediğinize emin misiniz?')) {
+            state.debts = state.debts.filter(x => x.id !== state.activeDebtId);
+            save();
+            closeModal();
+        }
+    }
+
+    // Logic: Simplification Algorithm
+    function runSimplification() {
+        const balances = {};
+        state.debts.forEach(d => {
+            const val = calculateCurrentValue(d) - d.payments.reduce((s, p) => s + p.amount, 0);
+            balances[d.from] = (balances[d.from] || 0) - val;
+            balances[d.to] = (balances[d.to] || 0) + val;
+        });
+
+        const debtors = [];
+        const creditors = [];
+        for (let person in balances) {
+            if (balances[person] < -0.01) debtors.push({ name: person, amount: -balances[person] });
+            else if (balances[person] > 0.01) creditors.push({ name: person, amount: balances[person] });
+        }
+
+        const results = document.getElementById('simplification-results');
+        results.innerHTML = '<h4>Önerilen Sadeleştirme</h4>';
+        
+        if (debtors.length === 0) {
+            results.innerHTML += '<p>Aktif borç bulunamadı.</p>';
+            return;
+        }
+
+        let i = 0, j = 0;
+        while (i < debtors.length && j < creditors.length) {
+            const pay = Math.min(debtors[i].amount, creditors[j].amount);
+            results.innerHTML += `
+                <div class="simplification-step">
+                    <strong>${debtors[i].name}</strong> → <strong>${creditors[j].name}</strong><br>
+                    Miktar: <span class="mono">${pay.toFixed(2)} TRY</span>
+                </div>
+            `;
+            debtors[i].amount -= pay;
+            creditors[j].amount -= pay;
+            if (debtors[i].amount < 0.01) i++;
+            if (creditors[j].amount < 0.01) j++;
+        }
+    }
+
+    // Logic: Tools
+    function generateReminder() {
+        const name = document.getElementById('remind-name').value || '[İsim]';
+        const amount = document.getElementById('remind-amount').value || '[Miktar]';
+        const tone = document.getElementById('remind-tone').value;
+        let text = "";
+
+        if (tone === 'friendly') {
+            text = `Selam ${name}, şu bizim ${amount} TL'lik hesabı müsait olduğunda halledebilir miyiz? Teşekkürler!`;
+        } else if (tone === 'colleague') {
+            text = `Merhaba ${name}, aramızdaki ${amount} TL tutarındaki bakiye için hatırlatma yapmak istedim. Uygun bir zamanda transfer edebilirsen sevinirim.`;
+        } else {
+            text = `Sayın ${name}, ${new Date().toLocaleDateString('tr-TR')} tarihi itibarıyla bekleyen ${amount} TL tutarındaki ödemenizi hatırlatmak isterim. Gereğinin yapılmasını rica ederim.`;
+        }
+
+        document.getElementById('reminder-text').innerText = text;
+        document.getElementById('reminder-output').style.display = 'block';
+    }
+
+    function copyReminder() {
+        const txt = document.getElementById('reminder-text').innerText;
+        if (window.MACBridge?.copyText) {
+            window.MACBridge.copyText(txt);
+        } else {
+            navigator.clipboard.writeText(txt);
+            alert('Kopyalandı!');
+        }
+    }
+
+    function shareReminder() {
+        const txt = document.getElementById('reminder-text').innerText;
+        if (window.MACBridge?.shareText) {
+            window.MACBridge.shareText(txt);
+        } else {
+            alert('Paylaşım özelliği bu cihazda desteklenmiyor, metni kopyalayabilirsiniz.');
+        }
+    }
+
+    function generateReceipt() {
+        const d = state.debts.find(x => x.id === state.activeDebtId);
+        const currentVal = calculateCurrentValue(d);
+        const paid = d.payments.reduce((sum, p) => sum + p.amount, 0);
+        const remaining = currentVal - paid;
+        
+        const receipt = `--- PLUTUS ONAY MAKBUZU ---\n` +
+                        `Tarih: ${new Date().toLocaleDateString('tr-TR')}\n` +
+                        `Borçlu: ${d.from}\n` +
+                        `Alacaklı: ${d.to}\n` +
+                        `Toplam Tutar: ${currentVal.toFixed(2)} TRY\n` +
+                        `Ödenen: ${paid.toFixed(2)} TRY\n` +
+                        `Kalan: ${remaining.toFixed(2)} TRY\n` +
+                        `--------------------------\n` +
+                        `Bu bir Plutus dijital makbuzudur.`;
+        
+        if (window.MACBridge?.shareText) {
+            window.MACBridge.shareText(receipt);
+        } else {
+            console.log(receipt);
+            alert('Makbuz oluşturuldu ve konsola yazdırıldı (Mobil cihazda paylaşılır).');
+        }
+    }
+
+    // Init
+    load();
+</script>
+
+</body>
+</html>

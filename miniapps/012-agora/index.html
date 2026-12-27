@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Agora - İkinci El Pazarı</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --accent: #10b981;
+            --border: #e2e8f0;
+            --card: #ffffff;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.5; }
+        
+        .header { padding: 20px; background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; }
+        .header h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; text-transform: uppercase; }
+        .header-spacer { width: 48px; } /* Breathing room for host UI */
+
+        .container { padding: 16px; max-width: 600px; margin: 0 auto; padding-bottom: 80px; }
+        
+        .card { background: var(--card); border: 1px solid var(--border); padding: 16px; margin-bottom: 16px; position: relative; }
+        .badge { display: inline-block; padding: 2px 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; background: var(--accent); color: white; margin-bottom: 8px; }
+        
+        .btn { background: var(--text); color: white; border: none; padding: 12px 16px; font-weight: 600; width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: opacity 0.2s; }
+        .btn:active { opacity: 0.8; }
+        .btn-outline { background: transparent; border: 1px solid var(--text); color: var(--text); }
+        .btn-accent { background: var(--accent); }
+
+        .input-group { margin-bottom: 12px; }
+        .input-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #64748b; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid var(--border); font-size: 14px; outline: none; background: #fff; }
+        input:focus { border-color: var(--text); }
+
+        .grid-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+        .nav-item { background: var(--card); border: 1px solid var(--border); padding: 16px; text-align: center; cursor: pointer; }
+        .nav-item i { font-size: 24px; display: block; margin-bottom: 8px; }
+        .nav-item span { font-size: 13px; font-weight: 600; }
+
+        .view { display: none; }
+        .view.active { display: block; }
+
+        .price-tag { font-size: 24px; font-weight: 900; color: var(--text); }
+        .condition-a { color: var(--accent); }
+        .condition-b { color: #f59e0b; }
+        .condition-c { color: #ef4444; }
+
+        .checklist-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+        .checklist-item input[type="checkbox"] { width: 20px; height: 20px; }
+
+        .swap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .swap-col { background: #f1f5f9; padding: 8px; min-height: 100px; }
+        .swap-tag { background: white; border: 1px solid var(--border); padding: 4px 8px; font-size: 12px; margin-bottom: 4px; display: block; }
+
+        .offer-card { border-left: 4px solid var(--text); padding-left: 12px; margin-bottom: 12px; }
+        .offer-history { font-size: 12px; color: #64748b; margin-top: 4px; }
+
+        .copy-area { background: #f1f5f9; padding: 12px; font-family: monospace; font-size: 12px; white-space: pre-wrap; margin-top: 12px; border: 1px dashed #cbd5e1; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>AGORA</h1>
+    <div class="header-spacer"></div>
+</div>
+
+<div class="container">
+    <!-- HOME VIEW -->
+    <div id="view-home" class="view active">
+        <div class="grid-nav">
+            <div class="nav-item" onclick="changeView('analyzer')"><i>⚖️</i><span>Fiyat Analizi</span></div>
+            <div class="nav-item" onclick="changeView('bargain')"><i>🤝</i><span>Pazarlık Masası</span></div>
+            <div class="nav-item" onclick="changeView('checklist')"><i>✅</i><span>Güvenli Kontrol</span></div>
+            <div class="nav-item" onclick="changeView('swap')"><i>🔄</i><span>Takas Panosu</span></div>
+            <div class="nav-item" onclick="changeView('ad-maker')"><i>📝</i><span>İlan Hazırla</span></div>
+        </div>
+        
+        <div class="card">
+            <div class="badge">Aktif Pazar</div>
+            <div id="stats-summary">Yükleniyor...</div>
+        </div>
+    </div>
+
+    <!-- ANALYZER VIEW -->
+    <div id="view-analyzer" class="view">
+        <div class="card">
+            <div class="badge">Adil Fiyat Analizörü</div>
+            <div class="input-group">
+                <label>Sıfır Piyasa Fiyatı (TL)</label>
+                <input type="number" id="ana-zero-price" placeholder="Örn: 25000" oninput="calculatePrice()">
+            </div>
+            <div class="input-group">
+                <label>Cihaz Yaşı (Ay)</label>
+                <input type="number" id="ana-age" placeholder="Örn: 12" oninput="calculatePrice()">
+            </div>
+            <div class="input-group">
+                <label>Kondisyon</label>
+                <select id="ana-cond" onchange="calculatePrice()">
+                    <option value="1.0">A - Kusursuz / Sıfır Ayarında</option>
+                    <option value="0.85">B - Temiz / Hafif Kullanım</option>
+                    <option value="0.7">C - Yorgun / Kozmetik Kusurlu</option>
+                </select>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <div style="font-size: 12px; color: #64748b;">Önerilen Satış Aralığı</div>
+                <div class="price-tag" id="ana-result">0 TL</div>
+            </div>
+        </div>
+        <button class="btn btn-outline" onclick="changeView('home')">Geri Dön</button>
+    </div>
+
+    <!-- BARGAIN VIEW -->
+    <div id="view-bargain" class="view">
+        <div class="card">
+            <div class="badge">Yeni Teklif Kaydet</div>
+            <input type="text" id="bar-item" placeholder="Ürün Adı" style="margin-bottom: 8px;">
+            <input type="number" id="bar-price" placeholder="Teklif Tutarı (TL)" style="margin-bottom: 8px;">
+            <button class="btn btn-accent" onclick="addOffer()">Teklifi Ekle</button>
+        </div>
+        <div id="offer-list"></div>
+        <button class="btn btn-outline" onclick="changeView('home')">Geri Dön</button>
+    </div>
+
+    <!-- CHECKLIST VIEW -->
+    <div id="view-checklist" class="view">
+        <div class="card">
+            <div class="badge">Elektronik Kontrol Listesi</div>
+            <div id="checklist-items">
+                <div class="checklist-item"><input type="checkbox"> <span>IMEI / Kayıt Kontrolü</span></div>
+                <div class="checklist-item"><input type="checkbox"> <span>Ekran Ölü Piksel & Ghosting</span></div>
+                <div class="checklist-item"><input type="checkbox"> <span>Pil Sağlığı (%80+ önerilir)</span></div>
+                <div class="checklist-item"><input type="checkbox"> <span>Kamera Odaklama & Toz Kontrolü</span></div>
+                <div class="checklist-item"><input type="checkbox"> <span>Hoparlör & Mikrofon Testi</span></div>
+                <div class="checklist-item"><input type="checkbox"> <span>Şarj Soketi & Temassızlık</span></div>
+                <div class="checklist-item"><input type="checkbox"> <span>FaceID / TouchID Çalışıyor mu?</span></div>
+            </div>
+            <button class="btn btn-accent" style="margin-top: 16px;" onclick="toggleTorch()">Feneri Aç (Toz Kontrolü)</button>
+        </div>
+        <button class="btn btn-outline" onclick="changeView('home')">Geri Dön</button>
+    </div>
+
+    <!-- SWAP VIEW -->
+    <div id="view-swap" class="view">
+        <div class="card">
+            <div class="badge">Takas Eşleştirme</div>
+            <div class="input-group">
+                <label>Elimde Ne Var?</label>
+                <input type="text" id="swap-have" placeholder="Örn: iPhone 13">
+            </div>
+            <div class="input-group">
+                <label>Ne Arıyorum?</label>
+                <input type="text" id="swap-want" placeholder="Örn: MacBook Air">
+            </div>
+            <button class="btn btn-accent" onclick="addSwap()">Panoya Ekle</button>
+        </div>
+        <div class="swap-grid">
+            <div>
+                <div style="font-size: 12px; font-weight: 800; margin-bottom: 4px;">ELİMDE VAR</div>
+                <div id="swap-have-list" class="swap-col"></div>
+            </div>
+            <div>
+                <div style="font-size: 12px; font-weight: 800; margin-bottom: 4px;">ARIYORUM</div>
+                <div id="swap-want-list" class="swap-col"></div>
+            </div>
+        </div>
+        <button class="btn btn-outline" style="margin-top: 16px;" onclick="changeView('home')">Geri Dön</button>
+    </div>
+
+    <!-- AD MAKER VIEW -->
+    <div id="view-ad-maker" class="view">
+        <div class="card">
+            <div class="badge">Profesyonel İlan Hazırlayıcı</div>
+            <input type="text" id="ad-title" placeholder="Ürün Başlığı" style="margin-bottom: 8px;">
+            <textarea id="ad-details" placeholder="Özellikler, Garanti Durumu, Kusurlar..." rows="4" style="margin-bottom: 8px;"></textarea>
+            <button class="btn btn-accent" onclick="generateAd()">Metni Oluştur</button>
+            <div id="ad-output" class="copy-area" style="display:none;"></div>
+            <button id="ad-copy-btn" class="btn btn-outline" style="display:none; margin-top: 8px;" onclick="copyAd()">Kopyala & Paylaş</button>
+        </div>
+        <button class="btn btn-outline" onclick="changeView('home')">Geri Dön</button>
+    </div>
+</div>
+
+<script>
+    const APP_ID = 'agora';
+    let state = {
+        offers: [],
+        swaps: [],
+        currentView: 'home'
+    };
+
+    // Persistence
+    function saveState() {
+        if (window.MACBridge) {
+            window.MACBridge.storageSet(APP_ID, 'state', JSON.stringify(state));
+        } else {
+            localStorage.setItem(APP_ID + '_state', JSON.stringify(state));
+        }
+        updateStats();
+    }
+
+    function loadState() {
+        let saved;
+        if (window.MACBridge) {
+            saved = window.MACBridge.storageGet(APP_ID, 'state');
+        } else {
+            saved = localStorage.getItem(APP_ID + '_state');
+        }
+        if (saved) {
+            state = JSON.parse(saved);
+            renderOffers();
+            renderSwaps();
+        }
+        updateStats();
+    }
+
+    // Navigation
+    function changeView(viewId) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById('view-' + viewId).classList.add('active');
+        state.currentView = viewId;
+        window.MACBridge?.vibrate?.(10);
+    }
+
+    window.MACAppBack = function() {
+        if (state.currentView !== 'home') {
+            changeView('home');
+            return true;
+        }
+        return false;
+    };
+
+    // Feature 1: Price Analyzer
+    function calculatePrice() {
+        const zero = parseFloat(document.getElementById('ana-zero-price').value) || 0;
+        const age = parseFloat(document.getElementById('ana-age').value) || 0;
+        const cond = parseFloat(document.getElementById('ana-cond').value) || 1;
+        
+        if (zero === 0) return;
+
+        // Depreciation: 2% per month, max 60%
+        const ageDep = Math.min(age * 0.02, 0.6);
+        const base = zero * (1 - ageDep) * cond;
+        
+        const min = Math.floor(base * 0.9);
+        const max = Math.floor(base * 1.1);
+        
+        document.getElementById('ana-result').innerText = `${min.toLocaleString()} - ${max.toLocaleString()} TL`;
+    }
+
+    // Feature 2: Bargain Card
+    function addOffer() {
+        const item = document.getElementById('bar-item').value;
+        const price = document.getElementById('bar-price').value;
+        if (!item || !price) return;
+
+        state.offers.unshift({
+            id: Date.now(),
+            item,
+            price,
+            history: [`Başlangıç: ${price} TL`],
+            status: 'active'
+        });
+        
+        document.getElementById('bar-item').value = '';
+        document.getElementById('bar-price').value = '';
+        renderOffers();
+        saveState();
+        window.MACBridge?.vibrate?.(25);
+    }
+
+    function counterOffer(id) {
+        const newPrice = prompt("Karşı teklifiniz nedir?");
+        if (!newPrice) return;
+        const offer = state.offers.find(o => o.id === id);
+        offer.history.push(`Karşı: ${newPrice} TL`);
+        renderOffers();
+        saveState();
+    }
+
+    function renderOffers() {
+        const list = document.getElementById('offer-list');
+        list.innerHTML = state.offers.map(o => `
+            <div class="card offer-card">
+                <div style="font-weight:800">${o.item}</div>
+                <div style="font-size:18px; font-weight:900">${o.price} TL</div>
+                <div class="offer-history">${o.history.join(' → ')}</div>
+                <div style="display:flex; gap:8px; margin-top:10px;">
+                    <button class="btn btn-accent" style="padding:6px; font-size:12px;" onclick="counterOffer(${o.id})">Karşı Teklif</button>
+                    <button class="btn btn-outline" style="padding:6px; font-size:12px;" onclick="removeOffer(${o.id})">Sil</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function removeOffer(id) {
+        state.offers = state.offers.filter(o => o.id !== id);
+        renderOffers();
+        saveState();
+    }
+
+    // Feature 3: Checklist
+    let torchOn = false;
+    function toggleTorch() {
+        torchOn = !torchOn;
+        window.MACBridge?.setTorch?.(torchOn);
+        if (!window.MACBridge) alert(torchOn ? "Fener Açıldı" : "Fener Kapatıldı");
+    }
+
+    // Feature 4: Swap Board
+    function addSwap() {
+        const have = document.getElementById('swap-have').value;
+        const want = document.getElementById('swap-want').value;
+        if (!have || !want) return;
+
+        state.swaps.push({ have, want });
+        document.getElementById('swap-have').value = '';
+        document.getElementById('swap-want').value = '';
+        renderSwaps();
+        saveState();
+        window.MACBridge?.notify?.("Takas ilanı eklendi!");
+    }
+
+    function renderSwaps() {
+        const haveList = document.getElementById('swap-have-list');
+        const wantList = document.getElementById('swap-want-list');
+        haveList.innerHTML = state.swaps.map(s => `<span class="swap-tag">${s.have}</span>`).join('');
+        wantList.innerHTML = state.swaps.map(s => `<span class="swap-tag">${s.want}</span>`).join('');
+    }
+
+    // Feature 5: Ad Maker
+    function generateAd() {
+        const title = document.getElementById('ad-title').value;
+        const details = document.getElementById('ad-details').value;
+        if (!title) return;
+
+        const text = `🛒 AGORA İLAN\n\n📌 Ürün: ${title}\n\n📝 Detaylar:\n${details}\n\n✅ Tüm kontrolleri yapılmıştır.\n🤝 Pazarlığa açıktır.\n📍 Konum için iletişime geçiniz.`;
+        
+        const out = document.getElementById('ad-output');
+        out.innerText = text;
+        out.style.display = 'block';
+        document.getElementById('ad-copy-btn').style.display = 'block';
+    }
+
+    function copyAd() {
+        const text = document.getElementById('ad-output').innerText;
+        if (window.MACBridge) {
+            window.MACBridge.copyText(text);
+            window.MACBridge.shareText(text);
+        } else {
+            navigator.clipboard.writeText(text);
+            alert("Kopyalandı!");
+        }
+    }
+
+    function updateStats() {
+        const summary = document.getElementById('stats-summary');
+        summary.innerHTML = `
+            <div style="font-size:14px;">
+                <b>${state.offers.length}</b> Aktif Pazarlık<br>
+                <b>${state.swaps.length}</b> Takas İlanı
+            </div>
+        `;
+    }
+
+    // Init
+    loadState();
+</script>
+
+</body>
+</html>

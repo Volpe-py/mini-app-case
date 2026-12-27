@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 14,
+  "completed_count": 18,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -130,7 +130,43 @@
       "sha256": "c4f75fc23f2f96cf",
       "size_bytes": 4677,
       "updated_at": "2026-12-27T23:40:08Z"
+    },
+    "chariot": {
+      "number": 10,
+      "name": "Chariot",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "19eb01d492711955",
+      "size_bytes": 4927,
+      "updated_at": "2026-12-27T23:43:10Z"
+    },
+    "iris": {
+      "number": 11,
+      "name": "Iris",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "f41a7d95dc780b81",
+      "size_bytes": 4573,
+      "updated_at": "2026-12-27T23:43:10Z"
+    },
+    "agora": {
+      "number": 12,
+      "name": "Agora",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "d594bea561666cdd",
+      "size_bytes": 5696,
+      "updated_at": "2026-12-27T23:43:10Z"
+    },
+    "plutus": {
+      "number": 13,
+      "name": "Plutus",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "d794b6b5cf6a760c",
+      "size_bytes": 6935,
+      "updated_at": "2026-12-27T23:43:10Z"
     }
   },
-  "updated_at": "2026-12-27T23:40:08Z"
+  "updated_at": "2026-12-27T23:43:10Z"
 }
