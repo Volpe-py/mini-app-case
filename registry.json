@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-27T23:37:09Z",
+  "updated_at": "2026-12-27T23:37:32Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -305,6 +305,34 @@
       "sha256": "09a067fe74ed615514c305dd1eea14d5d4c85016fcdefa1c13dcc7aa88c0df44",
       "size_bytes": 4869,
       "updated_at": "2026-12-27T23:37:09Z"
+    },
+    {
+      "id": "chiron",
+      "number": 16,
+      "name": "Chiron",
+      "mythological_meaning": "Kahramanları yetiştiren bilge öğretmen",
+      "category": "Eğitim",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Özel ders yönetimi, vektörel beyaz tahta, öğrenci ders paketi defteri, Pomodoro ve konu hakimiyet matrisi.",
+      "description": "Öğretmenler ve öğrenciler için dikkat dağıtmayan çalışma odası: çizilebilir beyaz tahta, ders paketi/ücret takibi ve müfredat ilerleme haritası.",
+      "features": [
+        "Dahili Vektörel Beyaz Tahta (kalem, fosforlu kalem, silgi, kareli/çizgili arka plan, PNG indirme)",
+        "Öğrenci Ders Saati, Kalan Paket Hakkı & Ücret Defteri",
+        "Tek Tıkla Ders Özeti & Ödev Mesajı Üretici (kopyala/paylaş)",
+        "Ders İçi 40+10 / 25+5 Senkron Odak Kronometresi",
+        "Renkli Konu Hakimiyet Matrisi (Anlaşıldı / Tekrar Gerekli / İşlenmedi)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Kırık çalışma kağıdı (#fbfaf6), ince kareli defter kılavuzu, lacivert mürekkep (#1e3a5f) ve fosforlu sarı vurgular.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='6' width='24' height='16' rx='2.5' stroke='#3b82f6' stroke-width='2'/><path d='M10 26L14 22H18L22 26M9 12H18M9 16H15' stroke='#eef2f8' stroke-width='1.8' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/chiron.macpkg",
+      "sha256": "4acad559b12ac549ca6e489da2c7f74b79b6cc91011389ae8a74e887c36198e1",
+      "size_bytes": 5291,
+      "updated_at": "2026-12-27T23:37:32Z"
     }
   ]
 }

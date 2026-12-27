@@ -1,0 +1,25 @@
+{
+  "id": "aether",
+  "number": 14,
+  "name": "Aether",
+  "mythological_meaning": "Gökyüzünü ve görünmez dalgaları dolduran saf hava",
+  "category": "Araçlar",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Anında Wi-Fi QR kartı üretici, canlı ping/hız testi, misafir şifre üretici ve kafe Wi-Fi defteri.",
+  "description": "Wi-Fi ağlarını QR ile şıkça paylaşan, gecikme/sinyal notları tutan ve halka açık ağ güvenlik rehberi sunan teknik bağlantı aracı.",
+  "features": [
+    "Anında Wi-Fi QR Kartı Üretici (saf JS QR çizici + SSID/WPA2/WPA3 misafir kartı)",
+    "Canlı Gecikme (Ping) & Oda Bazlı Sinyal Isı Haritası Not Defteri",
+    "Güvenli ama Okunabilir Periyodik Misafir Şifresi Üretici",
+    "Halka Açık Wi-Fi Güvenlik Kontrol Listesi (HTTPS, DNS, Captive Portal risk skoru)",
+    "Kafe & Çalışma Alanı Wi-Fi Defteri (hız, priz puanı ve kayıtlı notlar)"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Temiz teknik beyaz (#f3f7f9) ve camgöbeği turkuaz (#0891b2) sinyal dalgası estetiği.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 13#06b6d411.5 8 20.5 8 26 13M10 18#06b6d413.3 15 18.7 15 22 18M14 23#06b6d415.1 22 16.9 22 18 23' stroke='#06b6d4' stroke-width='2.2' stroke-linecap='round'/></svg>"
+}

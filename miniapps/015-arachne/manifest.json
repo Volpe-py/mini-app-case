@@ -1,0 +1,25 @@
+{
+  "id": "arachne",
+  "number": 15,
+  "name": "Arachne",
+  "mythological_meaning": "Yunan mitolojisinin efsanevi usta dokumacısı",
+  "category": "Alışveriş",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "İkinci el gardırop, giyim başı maliyet hesabı, mezura ölçü kartı, kombin önerici ve su/CO2 tasarrufu.",
+  "description": "Moda dergisi zarafetinde gardırop ve ikinci el kıyafet yöneticisi: Cost-Per-Wear analizi, santimetre ölçü kartı ve kumaş bakım çözücü.",
+  "features": [
+    "Giyim Başı Maliyet (Cost-Per-Wear) Analizörü (alış fiyatı, giyilme sayısı ve satış sonrası net maliyet)",
+    "Gerçek Santimetre Mezura Ölçü Kartı (göğüs, omuz, boy, bel görsel şablonu)",
+    "Kapsül Gardırop & Uyumlu Kombin Önerici (renk/mevsim eşleştirme)",
+    "Kumaş & Yıkama Etiketi Sembol Çözücü (tek tıkla ilana bakım notu ekleme)",
+    "Sürdürülebilirlik Etkisi Sayacı (ikinci el ile kurtarılan litre su ve kg CO2)"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Editorial dergi beji (#f5f0e8), derin antrasit (#1c1917), klasik serif başlıklar ve temiz ölçü çizelgeleri.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M11 7L16 11L21 7L26 11L23 16L21 15V26H11V15L9 16L6 11L11 7Z' stroke='#d6b28c' stroke-width='1.8' stroke-linejoin='round'/></svg>"
+}
