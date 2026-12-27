@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Nirvana – Sağlık</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --sag: #3d5a4c;
+  --kum: #f3efe8;
+  --lavanta:#c8a2c8;
+  --beyaz:#fff;
+  --gri:#555;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:var(--kum);color:#222;overflow-x:hidden}
+header{
+  position:fixed;top:0;left:0;right:0;height:48px;
+  background:var(--sag);color:var(--beyaz);
+  display:flex;align-items:center;justify-content:space-between;padding:0 12px;
+  z-index:10;
+}
+header .back{background:var(--lavanta);color:#000;padding:4px 8px;border-radius:12px;cursor:pointer}
+nav{margin-top:48px;background:var(--sag);display:flex}
+nav button{
+  flex:1;padding:12px;color:var(--beyaz);background:none;border:none;
+  font-size:14px;cursor:pointer;transition:background .2s
+}
+nav button.active,nav button:hover{background:var(--lavanta);color:#000}
+section{display:none;padding:12px;min-height:calc(100vh - 96px)}
+section.active{display:block}
+button{background:var(--sag);color:var(--beyaz);border:none;padding:8px 12px;border-radius:6px;cursor:pointer}
+button:active{background:var(--lavanta);color:#000}
+input,select{padding:6px;border:1px solid var(--gri);border-radius:4px;width:100%;margin-top:4px}
+.timer{font-size:2em;margin:12px 0}
+canvas{width:100%;height:150px;background:#fff;border:1px solid var(--gri);border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="back" onclick="if(!window.MACAppBack()){}">← Kasa</div>
+  <div>Nirvana</div>
+  <div></div>
+</header>
+<nav>
+  <button class="tab active" data-target="breath">Nefes</button>
+  <button class="tab" data-target="audio">Ses Mikseri</button>
+  <button class="tab" data-target="brain">Zihin Boşaltma</button>
+  <button class="tab" data-target="stretch">Esneme</button>
+  <button class="tab" data-target="stats">Analiz</button>
+</nav>
+
+<section id="breath" class="active">
+  <h2>Çoklu Nefes Teknikleri</h2>
+  <select id="techSelect">
+    <option value="box">Box (4‑4‑4‑4)</option>
+    <option value="sleep">4‑7‑8 Uyku</option>
+    <option value="wimhof">Wim Hof</option>
+  </select>
+  <div class="timer" id="breathTimer">00:00</div>
+  <button id="startBreath">Başlat</button>
+</section>
+
+<section id="audio">
+  <h2>Web Audio Katmanlı Ortam Sesi</h2>
+  <label><input type="checkbox" data-sound="rain"> Yağmur</label><br>
+  <label><input type="checkbox" data-sound="brown"> Kahverengi Gürültü</label><br>
+  <label><input type="checkbox" data-sound="pink"> Pembe Gürültü</label><br>
+  <label><input type="checkbox" data-sound="wind"> Rüzgâr</label><br>
+  <label><input type="checkbox" data-sound="tibetan"> Tibet Çanağı</label><br>
+  <button id="stopAll">Hepsini Durdur</button>
+</section>
+
+<section id="brain">
+  <h2>Zihin Boşaltma</h2>
+  <p>Üç düşüncenizi yazın, ardından bırakın.</p>
+  <input id="thought1" placeholder="Düşünce 1">
+  <input id="thought2" placeholder="Düşünce 2">
+  <input id="thought3" placeholder="Düşünce 3">
+  <button id="dumpBtn">Bırak</button>
+  <div id="thoughtsContainer"></div>
+</section>
+
+<section id="stretch">
+  <h2>Esneme Akış Kartları</h2>
+  <div id="cards"></div>
+  <div class="timer" id="stretchTimer">00:00</div>
+</section>
+
+<section id="stats">
+  <h2>Stres Nabzı & Haftalık Dinginlik</h2>
+  <label>Öncesi: <input type="range" id="preStress" min="0" max="100"></label><br>
+  <label>Sonrası: <input type="range" id="postStress" min="0" max="100"></label><br>
+  <button id="saveStress">Kaydet</button>
+  <canvas id="trendChart"></canvas>
+</section>
+
+<script>
+/* ---------- MACBridge Persistence ---------- */
+const APP_ID='nirvana';
+const storage = {
+  get(k){return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? localStorage.getItem(k)},
+  set(k,v){(window.MACBridge?.storageSet?.(APP_ID,k,v)) ?? localStorage.setItem(k,v)}
+};
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.onclick=()=>{ 
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.target).classList.add('active');
+  };
+});
+
+/* ---------- Back Handling ---------- */
+window.MACAppBack = function(){
+  const open = document.querySelector('.modal');
+  if(open){open.remove();return true;}
+  const active = document.querySelector('section.active');
+  if(active && active.id!=='breath'){
+    document.querySelector('.tab[data-target="breath"]').click();
+    return true;
+  }
+  return false;
+};
+
+/* ---------- Breath Module ---------- */
+let breathInterval, breathPhase=0, breathSeq=[];
+const breathTimer=document.getElementById('breathTimer');
+document.getElementById('startBreath').onclick=()=>{
+  clearInterval(breathInterval);
+  const tech=document.getElementById('techSelect').value;
+  if(tech==='box') breathSeq=[4,4,4,4];
+  else if(tech==='sleep') breathSeq=[4,7,8];
+  else breathSeq=[30,30]; // Wim Hof: 30s inhale, 30s exhale
+  breathPhase=0;
+  runBreathCycle();
+};
+function runBreathCycle(){
+  const phaseDur=breathSeq[breathPhase%breathSeq.length];
+  let remaining=phaseDur;
+  breathTimer.textContent=`${String(remaining).padStart(2,'0')}:00`;
+  breathInterval=setInterval(()=>{
+    remaining--;
+    breathTimer.textContent=`${String(remaining).padStart(2,'0')}:00`;
+    if(remaining<=0){
+      clearInterval(breathInterval);
+      window.MACBridge?.vibrate?.(25);
+      breathPhase++;
+      if(breathPhase<breathSeq.length) runBreathCycle();
+      else breathTimer.textContent='Tamam';
+    }
+  },1000);
+}
+
+/* ---------- Audio Mixer ---------- */
+const audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+const sources={};
+function createNoise(type){
+  const buffer=audioCtx.createBuffer(1, audioCtx.sampleRate*2, audioCtx.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
+  const src=audioCtx.createBufferSource();
+  src.buffer=buffer;
+  src.loop=true;
+  const filter=audioCtx.createBiquadFilter();
+  if(type==='brown'){
+    filter.type='lowpass';filter.frequency.value=200;
+  }else if(type==='pink'){
+    filter.type='bandpass';filter.frequency.value=500;
+  }else if(type==='rain'){
+    filter.type='highpass';filter.frequency.value=1000;
+  }else if(type==='wind'){
+    filter.type='highpass';filter.frequency.value=300;
+  }else if(type==='tibetan'){
+    filter.type='bandpass';filter.frequency.value=800;
+  }
+  src.connect(filter).connect(audioCtx.destination);
+  return src;
+}
+document.querySelectorAll('#audio input[type=checkbox]').forEach(cb=>{
+  cb.onchange=()=>{ 
+    const name=cb.dataset.sound;
+    if(cb.checked){
+      const src=createNoise(name);
+      src.start();
+      sources[name]=src;
+    }else{
+      sources[name]?.stop();
+      delete sources[name];
+    }
+  };
+});
+document.getElementById('stopAll').onclick=()=>{
+  Object.values(sources).forEach(s=>s.stop());
+  for(let k in sources) delete sources[k];
+  document.querySelectorAll('#audio input[type=checkbox]').forEach(c=>c.checked=false);
+};
+
+/* ---------- Brain Dump ---------- */
+document.getElementById('dumpBtn').onclick=()=>{
+  const container=document.getElementById('thoughtsContainer');
+  container.innerHTML='';
+  ['thought1','thought2','thought3'].forEach(id=>{
+    const txt=document.getElementById(id).value.trim();
+    if(txt){
+      const el=document.createElement('div');
+      el.textContent=txt;
+      el.style.position='relative';
+      el.style.transition='transform 2s, opacity 2s';
+      container.appendChild(el);
+      requestAnimationFrame(()=>{el.style.transform='translateY(-200px)';el.style.opacity='0';});
+    }
+    document.getElementById(id).value='';
+  });
+};
+
+/* ---------- Stretch Cards ---------- */
+const stretchData=[
+  {title:'Masa Başı Esneme',duration:5},
+  {title:'Boyun Esnetme',duration:7},
+  {title:'Bel Esnetme',duration:10}
+];
+const cardsDiv=document.getElementById('cards');
+stretchData.forEach((c,i)=>{
+  const card=document.createElement('div');
+  card.style.border='1px solid var(--gri)';card.style.borderRadius='6px';
+  card.style.padding='8px';card.style.margin='6px 0';
+  card.innerHTML=`<strong>${c.title}</strong> – ${c.duration} dk
+    <button data-index="${i}">Başlat</button>`;
+  cardsDiv.appendChild(card);
+});
+let stretchInterval;
+document.getElementById('stretchTimer').textContent='00:00';
+cardsDiv.onclick=e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  const idx=e.target.dataset.index;
+  const dur=stretchData[idx].duration*60;
+  clearInterval(stretchInterval);
+  let remaining=dur;
+  document.getElementById('stretchTimer').textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;
+  stretchInterval=setInterval(()=>{
+    remaining--;
+    document.getElementById('stretchTimer').textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;
+    if(remaining<=0){
+      clearInterval(stretchInterval);
+      window.MACBridge?.notify?.('Esneme tamamlandı');
+    }
+  },1000);
+};
+
+/* ---------- Stress & Trend ---------- */
+const pre=document.getElementById('preStress');
+const post=document.getElementById('postStress');
+document.getElementById('saveStress').onclick=()=>{
+  const entry={date:new Date().toISOString().slice(0,10),pre:pre.value,post:post.value};
+  let log=JSON.parse(storage.get('stressLog')||'[]');
+  log.push(entry);
+  storage.set('stressLog',JSON.stringify(log));
+  drawChart();
+};
+function drawChart(){
+  const ctx=document.getElementById('trendChart').getContext('2d');
+  const log=JSON.parse(storage.get('stressLog')||'[]');
+  ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);
+  if(log.length===0)return;
+  const max=100;
+  const stepX=ctx.canvas.width/(log.length-1||1);
+  ctx.beginPath();
+  ctx.moveTo(0,ctx.canvas.height-(log[0].pre/max)*ctx.canvas.height);
+  log.forEach((p,i)=>{
+    const x=i*stepX;
+    const y=ctx.canvas.height-(p.pre/max)*ctx.canvas.height;
+    ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle='var(--sag)';ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0,ctx.canvas.height-(log[0].post/max)*ctx.canvas.height);
+  log.forEach((p,i)=>{
+    const x=i*stepX;
+    const y=ctx.canvas.height-(p.post/max)*ctx.canvas.height;
+    ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle='var(--lavanta)';ctx.stroke();
+}
+drawChart();
+
+/* ---------- Fallbacks ---------- */
+if(!window.MACBridge?.vibrate) window.MACBridge={vibrate:(ms)=>navigator.vibrate?.(ms)};
+if(!window.MACBridge?.notify) window.MACBridge={notify:(msg)=>alert(msg)};
+</script>
+</body>
+</html>

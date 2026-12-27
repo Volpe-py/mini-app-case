@@ -1,0 +1,25 @@
+{
+  "id": "nirvana",
+  "number": 25,
+  "name": "Nirvana",
+  "mythological_meaning": "Shanti / Nirvana — Derin dinginlik, nefes ve iç huzur",
+  "category": "Sağlık",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Çoklu nefes ritmi çemberi, gerçek Web Audio ortam sesi mikseri, zihin boşaltma ve esneme akışları.",
+  "description": "Organik formlar ve nefesle genişleyen çember eşliğinde haptik nefes rehberi, katmanlı doğa/gürültü ses mikseri ve yoga esneme akışları.",
+  "features": [
+    "Çoklu Nefes Teknikleri (Box 4-4-4-4, 4-7-8 Uyku, Wim Hof) + göz kapalı haptik titreşim sinyali",
+    "Gerçek Web Audio Katmanlı Ortam Sesi Mikseri (Yağmur, Kahverengi/Pembe Gürültü, Rüzgâr, Tibet Çanağı)",
+    "Zihin Boşaltma (Brain Dump): 3 düşünceyi yazıp süzülerek bırakma animasyonu",
+    "Masa Başı / Boyun / Bel Esneme (Asana) 5-10-15 dk Zamanlı Akış Kartları",
+    "Öncesi/Sonrası Stres Nabzı & Haftalık Dinginlik Eğrisi"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Organik adaçayı (#3d5a4c), sıcak kum (#f3efe8) ve yumuşak lavanta geçişleri, dingin nefes çemberi.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#6ee7b7' stroke-width='1.8' stroke-dasharray='4 3'/><circle cx='16' cy='16' r='5' fill='#6ee7b7' opacity='0.35'/><circle cx='16' cy='16' r='2.5' fill='#eef2f8'/></svg>"
+}

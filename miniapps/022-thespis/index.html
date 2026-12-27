@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Thespis - Sahne Ruhu</title>
+    <style>
+        :root {
+            --velvet: #141118;
+            --ivory: #fdfaf0;
+            --brass: #d4a359;
+            --brass-dark: #a67c3d;
+            --text-dim: #8e8e93;
+            --perforation: radial-gradient(circle at 0 50%, transparent 10px, var(--ivory) 11px);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--velvet);
+            color: var(--ivory);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", serif;
+            overflow-x: hidden;
+            line-height: 1.4;
+        }
+
+        .app-container {
+            max-width: 500px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        header {
+            padding: 24px 20px;
+            padding-right: 60px;
+            border-bottom: 1px solid rgba(212, 163, 89, 0.2);
+        }
+
+        h1 {
+            font-family: "Times New Roman", serif;
+            font-size: 28px;
+            margin: 0;
+            color: var(--brass);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Tabs */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(20, 17, 24, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid var(--brass);
+            z-index: 100;
+        }
+
+        .nav-item {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .nav-item.active { color: var(--brass); }
+        .nav-item svg { width: 24px; height: 24px; fill: currentColor; }
+
+        /* Ticket Card */
+        .ticket {
+            background: var(--ivory);
+            color: #1a1a1a;
+            margin: 20px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ticket::before, .ticket::after {
+            content: '';
+            position: absolute;
+            top: 70%;
+            width: 20px;
+            height: 20px;
+            background: var(--velvet);
+            border-radius: 50%;
+            z-index: 2;
+        }
+        .ticket::before { left: -10px; }
+        .ticket::after { right: -10px; }
+
+        .ticket-header {
+            padding: 16px;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .ticket-body {
+            padding: 16px;
+            flex-grow: 1;
+        }
+
+        .ticket-footer {
+            padding: 16px;
+            background: #f0ede4;
+            text-align: center;
+            border-top: 1px dashed #ccc;
+        }
+
+        .btn-brass {
+            background: var(--brass);
+            color: var(--velvet);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* Seat Map */
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 6px;
+            margin: 20px 0;
+            perspective: 500px;
+        }
+
+        .seat {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #333;
+            border-radius: 4px 4px 0 0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .seat.selected { background: var(--brass); transform: scale(1.1); }
+        .seat.occupied { background: #1a1a1a; cursor: not-allowed; opacity: 0.3; }
+        .seat.best-value { border: 2px solid #4caf50; }
+
+        .stage {
+            width: 80%;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--brass), transparent);
+            margin: 0 auto 30px;
+            border-radius: 50% / 100% 100% 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: var(--velvet);
+            font-weight: bold;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--velvet);
+            z-index: 200;
+            display: none;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .modal.active { display: flex; }
+
+        .qr-container {
+            background: white;
+            padding: 20px;
+            margin: 40px auto;
+            width: 200px;
+            height: 200px;
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+        }
+
+        .qr-pixel { background: black; }
+        .qr-pixel.white { background: white; }
+
+        .view-score {
+            background: rgba(212, 163, 89, 0.1);
+            border: 1px solid var(--brass);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .archive-item {
+            background: rgba(255,255,255,0.05);
+            margin: 10px 20px;
+            padding: 15px;
+            border-left: 3px solid var(--brass);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .rating-stars { color: var(--brass); font-size: 18px; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <div class="subtitle">Antik Sahne Ruhu</div>
+        <h1>THESPIS</h1>
+    </header>
+
+    <!-- Discover View -->
+    <div id="view-discover">
+        <div style="padding: 20px; font-style: italic; color: var(--brass);">Yaklaşan Temsiller</div>
+        
+        <div class="ticket" onclick="openSeatPicker('Antigone', '12 Haz, 20:30', 120)">
+            <div class="ticket-header">
+                <div style="font-size: 12px; color: var(--brass-dark)">TRAJEDİ</div>
+                <div style="font-size: 20px; font-weight: bold;">Antigone</div>
+            </div>
+            <div class="ticket-body">
+                <div style="font-size: 14px;">🎭 Devlet Tiyatrosu</div>
+                <div style="font-size: 14px;">📅 12 Haziran, 20:30</div>
+                <div style="margin-top: 10px; font-size: 12px; color: #666;">Sofokles'in ölümsüz eseri modern bir yorumla sahnede.</div>
+            </div>
+            <div class="ticket-footer">
+                <button class="btn-brass">Koltuk Seç & Satın Al</button>
+            </div>
+        </div>
+
+        <div class="ticket" onclick="openSeatPicker('Bir Delinin Hatıra Defteri', '15 Haz, 19:00', 150)">
+            <div class="ticket-header">
+                <div style="font-size: 12px; color: var(--brass-dark)">DRAM</div>
+                <div style="font-size: 20px; font-weight: bold;">Bir Delinin Hatıra Defteri</div>
+            </div>
+            <div class="ticket-body">
+                <div style="font-size: 14px;">🎭 Şehir Tiyatroları</div>
+                <div style="font-size: 14px;">📅 15 Haziran, 19:00</div>
+            </div>
+            <div class="ticket-footer">
+                <button class="btn-brass">Koltuk Seç & Satın Al</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vault View -->
+    <div id="view-vault" class="hidden">
+        <div style="padding: 20px; font-style: italic; color: var(--brass);">Bilet Kasası</div>
+        <div id="vault-list"></div>
+    </div>
+
+    <!-- Archive View -->
+    <div id="view-archive" class="hidden">
+        <div style="padding: 20px; font-style: italic; color: var(--brass);">Anı Koçanı Arşivi</div>
+        <div id="archive-list"></div>
+    </div>
+
+    <!-- Seat Picker Modal -->
+    <div id="modal-seats" class="modal">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 id="picker-title" style="color: var(--brass); margin: 0;">Koltuk Seçimi</h2>
+            <button onclick="closeModals()" style="background: none; border: none; color: var(--ivory); font-size: 24px;">&times;</button>
+        </div>
+        <div class="stage">SAHNE</div>
+        <div class="seat-grid" id="seat-grid"></div>
+        
+        <div id="seat-info" class="view-score hidden">
+            <div style="font-weight: bold; color: var(--brass);" id="selected-seat-name">-</div>
+            <div id="selected-seat-stats" style="font-size: 13px; margin: 5px 0;"></div>
+            <div id="fp-score" style="font-size: 12px; color: #4caf50;"></div>
+        </div>
+
+        <div style="margin-top: auto; padding: 20px 0;">
+            <div style="margin-bottom: 15px;">
+                <label style="font-size: 12px; color: var(--text-dim);">Evden Çıkış Planlayıcı (Dakika):</label>
+                <input type="number" id="travel-time" value="45" style="width: 100%; background: #222; border: 1px solid var(--brass); color: white; padding: 8px; border-radius: 4px;">
+            </div>
+            <button class="btn-brass" style="width: 100%;" onclick="confirmPurchase()">Bileti Onayla</button>
+        </div>
+    </div>
+
+    <!-- QR Modal -->
+    <div id="modal-qr" class="modal" style="background: white; color: black;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px;">
+            <h2 style="margin: 0; font-size: 18px;">DİJİTAL KOÇAN</h2>
+            <button onclick="closeModals()" style="background: none; border: none; color: black; font-size: 30px;">&times;</button>
+        </div>
+        <div style="text-align: center; padding: 20px;">
+            <div id="qr-event-name" style="font-weight: bold; font-size: 22px;"></div>
+            <div id="qr-seat-info" style="font-size: 16px; margin-bottom: 20px;"></div>
+            <div class="qr-container" id="qr-code"></div>
+            <div style="font-family: monospace; letter-spacing: 4px; margin-top: 10px;" id="qr-serial"></div>
+        </div>
+        <div style="margin-top: auto; padding: 20px; font-size: 12px; text-align: center; border-top: 2px dashed #000;">
+            LÜTFEN GİRİŞTE OKUTUNUZ - PARLAKLIĞI ARTIRIN
+        </div>
+    </div>
+
+    <!-- Archive Form Modal -->
+    <div id="modal-archive" class="modal">
+        <h2 style="color: var(--brass);">Anı Ekle</h2>
+        <div id="archive-event-info" style="margin-bottom: 20px;"></div>
+        <label>Puanın:</label>
+        <div style="display: flex; gap: 10px; margin: 10px 0;">
+            <span onclick="setRating(1)" class="star-btn">★</span>
+            <span onclick="setRating(2)" class="star-btn">★</span>
+            <span onclick="setRating(3)" class="star-btn">★</span>
+            <span onclick="setRating(4)" class="star-btn">★</span>
+            <span onclick="setRating(5)" class="star-btn">★</span>
+        </div>
+        <textarea id="archive-note" placeholder="Oyun hakkındaki hislerin..." style="width: 100%; height: 100px; background: #222; border: 1px solid var(--brass); color: white; padding: 10px; border-radius: 4px;"></textarea>
+        <button class="btn-brass" style="margin-top: 20px;" onclick="saveArchive()">Arşive Kaydet</button>
+    </div>
+
+    <nav class="nav-bar">
+        <div class="nav-item active" onclick="showView('discover')">
+            <svg viewBox="0 0 24 24"><path d="M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.86L12 5.84zM4 12v8h16v-8H4zm14 6H6v-4h12v4z"/></svg>
+            Keşfet
+        </div>
+        <div class="nav-item" onclick="showView('vault')">
+            <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H6V4h12v16zM9 13h6v2H9v-2zm0-4h6v2H9V9z"/></svg>
+            Kasa
+        </div>
+        <div class="nav-item" onclick="showView('archive')">
+            <svg viewBox="0 0 24 24"><path d="M13 3H6v18h12V8l-5-5zM9 17H7v-2h2v2zm0-4H7v-2h2v2zm0-4H7V7h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2zm5 0h-5V3l5 5z"/></svg>
+            Arşiv
+        </div>
+    </nav>
+</div>
+
+<script>
+    const APP_ID = 'thespis';
+    let state = {
+        tickets: [],
+        archive: [],
+        currentView: 'discover',
+        selectedEvent: null,
+        selectedSeat: null,
+        tempRating: 0
+    };
+
+    const MAC = {
+        storageGet: (k) => {
+            try { return window.MACBridge ? window.MACBridge.storageGet(APP_ID, k) : localStorage.getItem(`${APP_ID}_${k}`); }
+            catch(e) { return localStorage.getItem(`${APP_ID}_${k}`); }
+        },
+        storageSet: (k, v) => {
+            try { if(window.MACBridge) window.MACBridge.storageSet(APP_ID, k, v); } catch(e) {}
+            localStorage.setItem(`${APP_ID}_${k}`, v);
+        },
+        vibrate: (ms) => { if(window.MACBridge?.vibrate) window.MACBridge.vibrate(ms); },
+        notify: (t, m) => { if(window.MACBridge?.notify) window.MACBridge.notify(t, m); else alert(m); }
+    };
+
+    function init() {
+        const savedTickets = MAC.storageGet('tickets');
+        const savedArchive = MAC.storageGet('archive');
+        if(savedTickets) state.tickets = JSON.parse(savedTickets);
+        if(savedArchive) state.archive = JSON.parse(savedArchive);
+        renderVault();
+        renderArchive();
+    }
+
+    function showView(viewId) {
+        state.currentView = viewId;
+        document.querySelectorAll('.app-container > div').forEach(div => {
+            if(div.id.startsWith('view-')) div.classList.add('hidden');
+        });
+        document.getElementById(`view-${viewId}`).classList.remove('hidden');
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        const activeIdx = viewId === 'discover' ? 0 : viewId === 'vault' ? 1 : 2;
+        document.querySelectorAll('.nav-item')[activeIdx].classList.add('active');
+    }
+
+    function openSeatPicker(name, time, price) {
+        state.selectedEvent = { name, time, price };
+        document.getElementById('picker-title').innerText = name;
+        const grid = document.getElementById('seat-grid');
+        grid.innerHTML = '';
+        
+        for(let i=0; i<40; i++) {
+            const seat = document.createElement('div');
+            const row = String.fromCharCode(65 + Math.floor(i/8));
+            const num = (i % 8) + 1;
+            const seatId = `${row}${num}`;
+            
+            seat.className = 'seat';
+            if(Math.random() < 0.2) seat.classList.add('occupied');
+            
+            // F/P Logic: Middle seats in rows B, C are best
+            if((row === 'B' || row === 'C') && (num >= 3 && num <= 6)) {
+                seat.dataset.fp = "Yüksek";
+                seat.classList.add('best-value');
+            }
+
+            seat.onclick = () => selectSeat(seat, seatId, row);
+            grid.appendChild(seat);
+        }
+        
+        document.getElementById('modal-seats').classList.add('active');
+    }
+
+    function selectSeat(el, id, row) {
+        if(el.classList.contains('occupied')) return;
+        MAC.vibrate(20);
+        document.querySelectorAll('.seat').forEach(s => s.classList.remove('selected'));
+        el.classList.add('selected');
+        state.selectedSeat = id;
+
+        const info = document.getElementById('seat-info');
+        info.classList.remove('hidden');
+        document.getElementById('selected-seat-name').innerText = `Koltuk: ${id}`;
+        
+        let viewScore = 100 - (row.charCodeAt(0) - 65) * 15;
+        let fp = el.dataset.fp === "Yüksek" ? "Fiyat/Performans: Mükemmel (5/5)" : "Fiyat/Performans: Standart (3/5)";
+        
+        document.getElementById('selected-seat-stats').innerText = `Görüş Açısı: %${viewScore}`;
+        document.getElementById('fp-score').innerText = fp;
+    }
+
+    function confirmPurchase() {
+        if(!state.selectedSeat) {
+            MAC.notify("Hata", "Lütfen bir koltuk seçin.");
+            return;
+        }
+        
+        const travelTime = document.getElementById('travel-time').value;
+        const ticket = {
+            id: Date.now(),
+            event: state.selectedEvent.name,
+            time: state.selectedEvent.time,
+            seat: state.selectedSeat,
+            serial: 'THS-' + Math.random().toString(36).substr(2, 9).toUpperCase(),
+            travelTime: travelTime
+        };
+
+        state.tickets.push(ticket);
+        MAC.storageSet('tickets', JSON.stringify(state.tickets));
+        MAC.notify("Başarılı", "Biletiniz kasaya eklendi!");
+        closeModals();
+        renderVault();
+        showView('vault');
+    }
+
+    function renderVault() {
+        const list = document.getElementById('vault-list');
+        list.innerHTML = state.tickets.length ? '' : '<div style="padding:20px; text-align:center; opacity:0.5;">Henüz biletiniz yok.</div>';
+        
+        state.tickets.forEach(t => {
+            const div = document.createElement('div');
+            div.className = 'ticket';
+            div.innerHTML = `
+                <div class="ticket-header">
+                    <div style="font-size: 18px; font-weight: bold;">${t.event}</div>
+                    <div style="font-size: 12px; color: #666;">Koltuk: ${t.seat}</div>
+                </div>
+                <div class="ticket-body">
+                    <div style="font-size: 14px;">📅 ${t.time}</div>
+                    <div style="font-size: 12px; color: var(--brass-dark); margin-top: 5px;">
+                        🚗 Plan: Etkinlikten ${t.travelTime} dk önce yola çıkın.
+                    </div>
+                </div>
+                <div class="ticket-footer">
+                    <button class="btn-brass" onclick="openQR('${t.id}')">Bileti Göster</button>
+                    <button class="btn-brass" style="background:#eee; margin-left:5px;" onclick="moveToArchive('${t.id}')">Arşivle</button>
+                </div>
+            `;
+            list.appendChild(div);
+        });
+    }
+
+    function openQR(id) {
+        const t = state.tickets.find(x => x.id == id);
+        document.getElementById('qr-event-name').innerText = t.event;
+        document.getElementById('qr-seat-info').innerText = `Koltuk: ${t.seat} | ${t.time}`;
+        document.getElementById('qr-serial').innerText = t.serial;
+        
+        const qr = document.getElementById('qr-code');
+        qr.innerHTML = '';
+        for(let i=0; i<100; i++) {
+            const p = document.createElement('div');
+            p.className = 'qr-pixel' + (Math.random() > 0.5 ? ' white' : '');
+            qr.appendChild(p);
+        }
+        
+        document.getElementById('modal-qr').classList.add('active');
+    }
+
+    function moveToArchive(id) {
+        const idx = state.tickets.findIndex(x => x.id == id);
+        const t = state.tickets[idx];
+        state.selectedEvent = t;
+        state.tickets.splice(idx, 1);
+        MAC.storageSet('tickets', JSON.stringify(state.tickets));
+        renderVault();
+        
+        document.getElementById('archive-event-info').innerText = `${t.event} - ${t.time}`;
+        document.getElementById('modal-archive').classList.add('active');
+    }
+
+    function setRating(r) {
+        state.tempRating = r;
+        document.querySelectorAll('.star-btn').forEach((s, i) => {
+            s.style.color = i < r ? 'var(--brass)' : '#555';
+        });
+    }
+
+    function saveArchive() {
+        const note = document.getElementById('archive-note').value;
+        const entry = {
+            event: state.selectedEvent.event,
+            date: state.selectedEvent.time,
+            rating: state.tempRating,
+            note: note
+        };
+        state.archive.push(entry);
+        MAC.storageSet('archive', JSON.stringify(state.archive));
+        renderArchive();
+        closeModals();
+        showView('archive');
+    }
+
+    function renderArchive() {
+        const list = document.getElementById('archive-list');
+        list.innerHTML = state.archive.length ? '' : '<div style="padding:20px; text-align:center; opacity:0.5;">Anı defteriniz boş.</div>';
+        
+        state.archive.forEach(a => {
+            const div = document.createElement('div');
+            div.className = 'archive-item';
+            div.innerHTML = `
+                <div style="font-weight: bold; color: var(--brass);">${a.event}</div>
+                <div style="font-size: 11px; color: var(--text-dim);">${a.date}</div>
+                <div class="rating-stars">${'★'.repeat(a.rating)}${'☆'.repeat(5-a.rating)}</div>
+                <div style="font-size: 13px; margin-top: 5px; font-style: italic;">"${a.note}"</div>
+            `;
+            list.appendChild(div);
+        });
+    }
+
+    function closeModals() {
+        document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+    }
+
+    window.MACAppBack = function() {
+        const activeModal = document.querySelector('.modal.active');
+        if(activeModal) {
+            closeModals();
+            return true;
+        }
+        if(state.currentView !== 'discover') {
+            showView('discover');
+            return true;
+        }
+        return false;
+    };
+
+    init();
+</script>
+
+</body>
+</html>

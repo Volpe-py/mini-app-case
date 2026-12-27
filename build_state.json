@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 22,
+  "completed_count": 26,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -202,7 +202,43 @@
       "sha256": "cb225cc817eb2a4d",
       "size_bytes": 4919,
       "updated_at": "2026-12-27T23:44:38Z"
+    },
+    "thespis": {
+      "number": 22,
+      "name": "Thespis",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "c16ee6012b628bda",
+      "size_bytes": 6741,
+      "updated_at": "2026-12-27T23:49:06Z"
+    },
+    "odysseus": {
+      "number": 23,
+      "name": "Odysseus",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "ced1c60f6f44d9b0",
+      "size_bytes": 4891,
+      "updated_at": "2026-12-27T23:49:06Z"
+    },
+    "herakles": {
+      "number": 24,
+      "name": "Herakles",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "2348b6c54b7c3545",
+      "size_bytes": 5886,
+      "updated_at": "2026-12-27T23:49:06Z"
+    },
+    "nirvana": {
+      "number": 25,
+      "name": "Nirvana",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "260ba4dbca268d66",
+      "size_bytes": 4844,
+      "updated_at": "2026-12-27T23:49:06Z"
     }
   },
-  "updated_at": "2026-12-27T23:44:38Z"
+  "updated_at": "2026-12-27T23:49:06Z"
 }
