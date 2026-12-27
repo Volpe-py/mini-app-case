@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Harmonia</title>
+<style>
+:root{--bg:#f6f5f2;--ink:#2b2a33;--muted:#8a8794;--acc:#6d28d9;--sage:#7c9082;--card:#ffffff;--line:#e7e4de}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px;padding:14px 14px 90px}
+header{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;padding-right:56px}
+header h1{font-size:22px;letter-spacing:-.5px}
+header .tag{font-size:11px;color:var(--acc);background:#efe9fb;padding:3px 9px;border-radius:20px;font-weight:600}
+.sub{font-size:12px;color:var(--muted);margin-bottom:14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:8px 14px;border-radius:22px;font-size:13px;font-weight:600;cursor:pointer}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(43,42,51,.04)}
+.card:nth-child(odd){border-top-left-radius:6px}
+.card:nth-child(3n){border-bottom-right-radius:6px}
+h3{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--sage)}
+h3 .dot.p{background:var(--acc)}
+input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;background:#fbfaf8;margin-bottom:8px;font-family:inherit}
+input:focus,select:focus{outline:2px solid #d9c9f7;border-color:var(--acc)}
+.row{display:flex;gap:8px}.row input{flex:1}
+.btn{border:none;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;background:var(--acc);color:#fff}
+.btn.ghost{background:#efe9fb;color:var(--acc)}
+.btn.sage{background:var(--sage);color:#fff}
+.btn.mini{padding:6px 10px;font-size:12px;border-radius:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:600;font-size:14px}
+.item .m{font-size:12px;color:var(--muted);margin-top:2px}
+.badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:#efe9fb;color:var(--acc);white-space:nowrap}
+.badge.sg{background:#e8efe9;color:#4d6656}
+.badge.rd{background:#fbe9e9;color:#b0413e}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vside{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fbfaf8}
+.vside.win{border-color:var(--acc);background:#f6f0ff}
+.vside .nm{font-weight:700;font-size:14px;margin-bottom:2px}
+.vside .pr{font-size:12px;color:var(--muted);margin-bottom:8px}
+.vside .sc{font-size:26px;font-weight:800;color:var(--acc);margin-bottom:8px}
+.vbtns{display:flex;gap:6px}
+.vbtns button{flex:1;border:none;border-radius:10px;padding:8px 0;font-size:15px;font-weight:800;cursor:pointer}
+.vbtns .plus{background:#e8efe9;color:#4d6656}.vbtns .minus{background:#fbe9e9;color:#b0413e}
+.stat{display:flex;gap:10px;margin-bottom:12px}
+.stat .box{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.stat .box b{display:block;font-size:18px;color:var(--acc)}
+.stat .box span{font-size:11px;color:var(--muted)}
+.paid{color:#4d6656;font-weight:700;font-size:12px}
+.cd{font-variant-numeric:tabular-nums;font-weight:800;color:var(--acc)}
+.cd.hot{color:#b0413e}
+.empty{font-size:13px;color:var(--muted);text-align:center;padding:14px 0}
+#overlay{position:fixed;inset:0;background:rgba(43,42,51,.4);display:none;z-index:50}
+#sheet{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 16px 30px;z-index:60;display:none;max-height:80vh;overflow-y:auto}
+#sheet h2{font-size:17px;margin-bottom:12px}
+.close{float:right;border:none;background:#efe9fb;color:var(--acc);border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer}
+.pano{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pano .pcard{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--card);cursor:pointer}
+.pano .pcard:first-child{grid-column:1/-1;border-top-left-radius:6px}
+.pano .pcard b{font-size:14px}
+.pano .pcard span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.chip{display:inline-block;font-size:11px;background:#e8efe9;color:#4d6656;border-radius:14px;padding:3px 9px;margin:3px 4px 0 0}
+</style>
+</head>
+<body>
+<header><h1>Harmonia</h1><span class="tag">Uyum & Denge</span></header>
+<div class="sub">Ortak kararlar, hediye kumbarası ve 48 saatlik soğuk raf.</div>
+<nav id="nav"></nav>
+<div id="views"></div>
+<div id="overlay" onclick="closeSheet()"></div>
+<div id="sheet"></div>
+<script>
+const APP_ID='harmonia';
+const store={
+ get(k,d){try{const v=window.MACBridge?.storageGet(APP_ID,k);if(v!=null)return JSON.parse(v)}catch(e){}
+  try{const v=localStorage.getItem(APP_ID+':'+k);return v!=null?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{window.MACBridge?.storageSet(APP_ID,k,JSON.stringify(v))}catch(e){}
+  try{localStorage.setItem(APP_ID+':'+k,JSON.stringify(v))}catch(e){}}
+};
+const vib=()=>{try{window.MACBridge?.vibrate?.(25)}catch(e){}};
+const tl=n=>(n||0).toLocaleString('tr-TR',{maximumFractionDigits:0});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let S={
+ tab:0,
+ votes:store.get('votes',[]),
+ jar:store.get('jar',[]),
+ targets:store.get('targets',[]),
+ panos:store.get('panos',[{id:1,name:'Salon Uyum',items:['Beyaz koltuk örtüsü','Adaçayı yastık']},{id:2,name:'Mutfak Denge',items:['Tahta kesme tahtası']}]),
+ shelf:store.get('shelf',[])
+};
+const save=()=>{store.set('votes',S.votes);store.set('jar',S.jar);store.set('targets',S.targets);store.set('panos',S.panos);store.set('shelf',S.shelf)};
+
+const TABS=['⚖️ A mı B mi?','🫙 Kumbara','🎯 Hedef Fiyat','🏛️ Koleksiyon','🧊 48s Raf'];
+const nav=$('nav'),views=$('views');
+TABS.forEach((t,i)=>{
+ const b=document.createElement('button');b.textContent=t;b.onclick=()=>{S.tab=i;render();vib()};nav.appendChild(b);
+ const v=document.createElement('div');v.className='view';v.id='v'+i;views.appendChild(v);
+});
+
+function render(){
+ [...nav.children].forEach((b,i)=>b.classList.toggle('on',i===S.tab));
+ [...views.children].forEach((v,i)=>v.classList.toggle('on',i===S.tab));
+ renderVotes();renderJar();renderTargets();renderPanos();renderShelf();
+}
+
+/* 1) Oylama */
+function renderVotes(){
+ let h=`<div class="card"><h3><span class="dot p"></span>Yeni Karar Müsabakası</h3>
+ <input id="va" placeholder="A ürünü (ad + fiyat örn: Kahve makinesi 2400)">
+ <input id="vb" placeholder="B ürünü (ad + fiyat)">
+ <button class="btn" onclick="addVote()">Müsabakayı Başlat</button></div>`;
+ if(!S.votes.length)h+=`<div class="card"><div class="empty">Henüz oylama yok. İki ürünü yan yana koyun, grup karar versin.</div></div>`;
+ S.votes.forEach(v=>{
+  const win=v.a.v>v.b.v?'a':v.b.v>v.a.v?'b':'';
+  h+=`<div class="card"><h3><span class="dot"></span>${esc(v.name)}</h3><div class="vs">
+   <div class="vside ${win==='a'?'win':''}"><div class="nm">${esc(v.a.n)}</div><div class="pr">${tl(v.a.p)} ₺</div><div class="sc">${v.a.v}</div>
+    <div class="vbtns"><button class="plus" onclick="vote(${v.id},'a',1)">▲</button><button class="minus" onclick="vote(${v.id},'a',-1)">▼</button></div></div>
+   <div class="vside ${win==='b'?'win':''}"><div class="nm">${esc(v.b.n)}</div><div class="pr">${tl(v.b.p)} ₺</div><div class="sc">${v.b.v}</div>
+    <div class="vbtns"><button class="plus" onclick="vote(${v.id},'b',1)">▲</button><button class="minus" onclick="vote(${v.id},'b',-1)">▼</button></div></div>
+  </div><div style="margin-top:10px;display:flex;gap:8px">
+   <button class="btn ghost mini" onclick="shareVote(${v.id})">Sonucu Paylaş</button>
+   <button class="btn mini" style="background:#fbe9e9;color:#b0413e" onclick="delVote(${v.id})">Kaldır</button></div>
+   ${win?`<div style="margin-top:8px"><span class="badge">Kazanan: ${esc(win==='a'?v.a.n:v.b.n)}</span></div>`:''}</div>`;
+ });
+ $('v0').innerHTML=h;
+}
+function addVote(){
+ const pa=$('va').value.trim(),pb=$('vb').value.trim();
+ if(!pa||!pb)return;
+ const parse=s=>{const m=s.match(/^(.*?)(\d[\d.,]*)\s*₨?\s*$/);if(m)return{n:m[1].trim(),p:parseFloat(m[2].replace(/[^\d]/g,''))||0};return{n:s,p:0}};
+ S.votes.push({id:Date.now(),name:pa.split(' ')[0]+' vs '+pb.split(' ')[0],a:parse(pa),b:parse(pb)});
+ save();render();vib();
+}
+function vote(id,side,d){const v=S.votes.find(x=>x.id===id);if(!v)return;v[side].v=Math.max(0,v[side].v+d);save();render();vib()}
+function delVote(id){S.votes=S.votes.filter(x=>x.id!==id);save();render()}
+function shareVote(id){const v=S.votes.find(x=>x.id===id);if(!v)return;
+ const txt=`Harmonia oylaması — ${v.name}: ${v.a.n} ${v.a.v} oy / ${v.b.n} ${v.b.v} oy`;
+ try{window.MACBridge?.shareText?.(txt)}catch(e){}
+ try{navigator.clipboard?.writeText(txt)}catch(e){}
+ openSheet('Sonuç Paylaşıldı','<p style="font-size:14px;line-height:1.5">'+esc(txt)+'</p>');vib();
+}
+
+/* 2) Kumbara */
+function renderJar(){
+ const total=S.jar.reduce((s,x)=>s+x.amt,0);
+ const people=[...new Set(S.jar.map(x=>x.who))];
+ const share=people.length?total/people.length:0;
+ let h=`<div class="stat"><div class="box"><b>${tl(total)} ₺</b><span>Toplam</span></div>
+ <div class="box"><b>${tl(share)} ₺</b><span>Kişi Başı</span></div>
+ <div class="box"><b>${people.length}</b><span>Kişi</span></div></div>
+ <div class="card"><h3><span class="dot p"></span>Yeni Katkı</h3>
+ <div class="row"><input id="jw" placeholder="Kim?"><input id="ja" type="number" inputmode="numeric" placeholder="Tutar ₺"></div>
+ <input id="jd" placeholder="Ne için? (örn: Elif'in doğum günü hediyesi)">
+ <button class="btn sage" onclick="addJar()">Kumbaraya Bırak</button></div>`;
+ if(!S.jar.length)h+=`<div class="card"><div class="empty">Kumbara boş. Ortak hediye için ilk katkıyı bırakın.</div></div>`;
+ S.jar.forEach(x=>{
+  h+=`<div class="card"><div class="item"><div><div class="t">${esc(x.who)} · ${tl(x.amt)} ₺</div><div class="m">${esc(x.desc||'—')} · ${x.date}</div></div>
+  ${x.paid?`<span class="paid">✓ Ödendi</span>`:`<button class="btn ghost mini" onclick="payJar(${x.id})">Ödendi</button>`}</div></div>`;
+ });
+ $('v1').innerHTML=h;
+}
+function addJar(){
+ const w=$('jw').value.trim(),a=parseFloat($('ja').value);
+ if(!w||!a)return;
+ S.jar.push({id:Date.now(),who:w,amt:a,desc:$('jd').value.trim(),paid:false,date:new Date().toLocaleDateString('tr-TR')});
+ save();render();vib();
+}
+function payJar(id){const x=S.jar.find(y=>y.id===id);if(x){x.paid=true;save();render();vib();try{window.MACBridge?.notify?.('Kumbara: '+x.who+' ödemesi kapatıldı')}catch(e){}}}
+
+/* 3) Hedef fiyat */
+function renderTargets(){
+ let h=`<div class="card"><h3><span class="dot"></span>Hedef Fiyat Alarmı Kur</h3>
+ <input id="tn" placeholder="Ürün adı"><div class="row">
+ <input id="tc" type="number" inputmode="decimal" placeholder="Güncel ₺"><input id="tt" type="number" inputmode="decimal" placeholder="Hedef ₺"></div>
+ <button class="btn" onclick="addTarget()">Takibe Al</button></div>`;
+ if(!S.targets.length)h+=`<div class="card"><div class="empty">Takip edilen ürün yok. İndirim alarmı için hedef belirleyin.</div></div>`;
+ S.targets.forEach(t=>{
+  const ok=t.cur<=t.target;
+  h+=`<div class="card"><div class="item"><div><div class="t">${esc(t.n)}</div>
+  <div class="m">Güncel ${tl(t.cur)} ₺ · Hedef ${tl(t.target)} ₺</div></div>
+  <span class="badge ${ok?'sg':'rd'}">${ok?'ALARAK!':'Bekliyor'}</span></div>
+  <div style="margin-top:8px;display:flex;gap:8px">
+  <button class="btn ghost mini" onclick="updPrice(${t.id})">Fiyat Güncelle</button>
+  <button class="btn mini" style="background:#fbe9e9;color:#b0413e" onclick="delTarget(${t.id})">Bırak</button></div></div>`;
+ });
+ $('v2').innerHTML=h;
+}
+function addTarget(){
+ const n=$('tn').value.trim(),c=parseFloat($('tc').value),t=parseFloat($('tt').value);
+ if(!n||!c||!t)return;
+ S.targets.push({id:Date.now(),n,cur:c,target:t});save();render();vib();
+}
+function updPrice(id){
+ const t=S.targets.find(x=>x.id===id);if(!t)return;
+ openSheet('Fiyat Güncelle','<input id="up" type="number" inputmode="decimal" value="'+t.cur+'" placeholder="Yeni fiyat ₺"><button class="btn" onclick="savePrice('+id+')">Kaydet</button>');
+}
+function savePrice(id){
+ const t=S.targets.find(x=>x.id===id);const v=parseFloat($('up').value);
+ if(!t||!v)return;const was=t.cur;t.cur=v;save();closeSheet();render();vib();
+ if(v<=t.target){try{window.MACBridge?.notify?.('🎉 '+t.n+' hedef fiyata düştü: '+tl(v)+' ₺')}catch(e){}
+  openSheet('İndirim Alarmı!','<p style="font-size:14px;line-height:1.6"><b>'+esc(t.n)+'</b> hedef fiyatın altına indi.<br>Eski: '+tl(was)+' ₺ → Yeni: <b style="color:var(--acc)">'+tl(v)+' ₺</b></p><button class="btn" style="margin-top:12px" onclick="closeSheet()">Harika!</button>');}
+}
+function delTarget(id){S.targets=S.targets.filter(x=>x.id!==id);save();render()}
+
+/* 4) Koleksiyon panoları */
+function renderPanos(){
+ let h=`<div class="card"><h3><span class="dot p"></span>Yeni Pano</h3>
+ <input id="pn" placeholder="Pano adı (örn: Balkan Denge)"><input id="pi" placeholder="İlk parça (opsiyonel)">
+ <button class="btn sage" onclick="addPano()">Pano Oluştur</button></div><div class="pano">`;
+ S.panos.forEach(p=>{
+  h+=`<div class="pcard" onclick="openPano(${p.id})"><b>${esc(p.name)}</b><span>${p.items.length} parça · dokun ve aç</span></div>`;
+ });
+ h+=`</div>`;
+ $('v3').innerHTML=h;
+}
+function addPano(){
+ const n=$('pn').value.trim();if(!n)return;
+ const items=$('pi').value.trim()?[ $('pi').value.trim()]:[];
+ S.panos.push({id:Date.now(),name:n,items});save();render();vib();
+}
+function openPano(id){
+ const p=S.panos.find(x=>x.id===id);if(!p)return;
+ openSheet(p.name,'<div id="pitems">'+p.items.map(i=>'<span class="chip">'+esc(i)+'</span>').join('')+'</div>'
+  +'<div class="row" style="margin-top:12px"><input id="padd" placeholder="Yeni parça ekle"><button class="btn mini" onclick="addPItem('+id+')">Ekle</button></div>'
+  +'<button class="btn ghost mini" style="margin-top:10px" onclick="delPano('+id+')">Panoyu Sil</button>');
+}
+function addPItem(id){
+ const p=S.panos.find(x=>x.id===id);const v=$('padd').value.trim();if(!p||!v)return;
+ p.items.push(v);save();render();openPano(id);vib();
+}
+function delPano(id){S.panos=S.panos.filter(x=>x.id!==id);save();closeSheet();render()}
+
+/* 5) 48 saat rafı */
+function renderShelf(){
+ let h=`<div class="card"><h3><span class="dot"></span>Dürtüsel Harcamayı Rafına Koy</h3>
+ <input id="sn" placeholder="Ürün adı"><div class="row">
+ <input id="sp" type="number" inputmode="decimal" placeholder="Fiyat ₺"><input id="sw" placeholder="Kim istiyor?"></div>
+ <button class="btn" onclick="addShelf()">48 Saate Al</button></div>`;
+ if(!S.shelf.length)h+=`<div class="card"><div class="empty">Raf boş. Uyum, acele etmeyenle olur.</div></div>`;
+ S.shelf.forEach(x=>{
+  const left=x.until-Date.now();
+  const ready=left<=0;
+  const hh=Math.max(0,Math.floor(left/3600000)),mm=Math.max(0,Math.floor(left%3600000/60000)),ss=Math.max(0,Math.floor(left%60000/1000));
+  h+=`<div class="card"><div class="item"><div><div class="t">${esc(x.n)} · ${tl(x.p)} ₺</div>
+  <div class="m">${esc(x.who||'grup')} · ${x.date}</div></div>
+  ${ready?`<span class="badge sg">Süre Doldu</span>`:`<span class="cd ${left<6*3600000?'hot':''}">${hh}s ${mm}d ${String(ss).padStart(2,'0')}an</span>`}</div>
+  <div style="margin-top:8px;display:flex;gap:8px">
+  ${ready?`<button class="btn mini" onclick="buyShelf(${x.id})">Hâlâ İstiyorum — Al</button>`:''}
+  <button class="btn ghost mini" onclick="dropShelf(${x.id})">Vazgeçtim, Rafı Bırak</button></div></div>`;
+ });
+ $('v4').innerHTML=h;
+}
+function addShelf(){
+ const n=$('sn').value.trim(),p=parseFloat($('sp').value);
+ if(!n||!p)return;
+ S.shelf.push({id:Date.now(),n,p,who:$('sw').value.trim(),date:new Date().toLocaleDateString('tr-TR'),until:Date.now()+48*3600000});
+ save();render();vib();
+}
+function dropShelf(id){S.shelf=S.shelf.filter(x=>x.id!==id);save();render();vib();
+ openSheet('Büyükar!','<p style="font-size:14px;line-height:1.6">Bir eşyadan vazgeçmek, iki eşyaya yer açmaktır. Cebinde <b>+₺</b> kaldı.</p><button class="btn" style="margin-top:12px" onclick="closeSheet()">Denge Korundu</button>');}
+function buyShelf(id){const x=S.shelf.find(y=>y.id===id);if(!x)return;
+ S.shelf=S.shelf.filter(y=>y.id!==id);save();render();vib();
+ try{window.MACBridge?.notify?.('48 saat geçti: '+x.n+' için karar verildi')}catch(e){}
+}
+setInterval(()=>{if(S.tab===4)renderShelf()},1000);
+
+/* Sheet & back */
+function openSheet(title,body){
+ $('sheet').innerHTML='<button class="close" onclick="closeSheet()">Kapat</button><h2>'+esc(title)+'</h2>'+body;
+ $('sheet').style.display='block';$('overlay').style.display='block';
+}
+function closeSheet(){
+ if($('sheet').style.display==='block'){$('sheet').style.display='none';$('overlay').style.display='none';return true}
+ return false;
+}
+window.MACAppBack=function(){
+ if(closeSheet())return true;
+ if(S.tab!==0){S.tab=0;render();return true}
+ return false;
+};
+render();
+</script>
+</body>
+</html>

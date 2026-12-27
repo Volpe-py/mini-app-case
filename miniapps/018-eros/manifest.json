@@ -1,0 +1,25 @@
+{
+  "id": "eros",
+  "number": 18,
+  "name": "Eros",
+  "mythological_meaning": "Çekim, sevgi ve anlamlı bağ tanrısı",
+  "category": "Sosyal",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Yavaş tanışma (Slow-Reveal), buz kırıcı ikilem kartları, değer uyumu pusulası ve ilk buluşma güvenlik çek-ini.",
+  "description": "Yüzeysel kaydırma yerine ortak değerlere ve derin sohbete odaklanan, güvenli buluşma çek-ini ve 3 aktif sohbet kuralı içeren tanışma uygulaması.",
+  "features": [
+    "Yavaş Tanışma (Slow-Reveal) Profilleri: Sohbet mesaj sayısı arttıkça profil detaylarının kademeli açılması",
+    "Buz Kırıcı Mikro Oyunlar (2 Soru / 1 İkilem — 'Hangisini Seçersin?' etkileşimli kartları)",
+    "İlk Buluşma Güvenlik Çek-İn Sayacı (konum/saat + acil kişi paylaşım kartı)",
+    "Kırmızı/Yeşil Bayrak Değer Uyumu Radar Grafiği (SVG görsel karşılaştırma)",
+    "Ghosting Önleyici Bilinçli 3 Aktif Sohbet Limiti"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Sıcak şampanya/gül kurusu (#be185d / #f9f3f0) zarif kartlar, sakin tipografi ve radar uyum grafiği.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 26#f472b616 26 6 19.8 6 12.5#f472b66 9 8.7 6.5 11.8 6.5#f472b613.7 6.5 15.2 7.5 16 9#f472b616.8 7.5 18.3 6.5 20.2 6.5#f472b623.3 6.5 26 9 26 12.5#f472b626 19.8 16 26 16 26Z' stroke='#f472b6' stroke-width='2' stroke-linejoin='round'/></svg>"
+}

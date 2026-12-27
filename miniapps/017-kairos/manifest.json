@@ -1,0 +1,27 @@
+{
+  "id": "kairos",
+  "number": 17,
+  "name": "Kairos",
+  "mythological_meaning": "Yunan mitolojisinde doğru ve kritik anın tanrısı",
+  "category": "Verimlilik",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Türkçe doğal dil ayrıştırıcılı hatırlatıcı, bağlam etiketleri, akıllı erteleme ve ısrarcı kritik uyarı.",
+  "description": "Sıfır karmaşalı, hızlı girişli akıllı hatırlatma yöneticisi: 'Yarın akşam 8'de...' metnini otomatik çözer ve erteleme alışkanlığını analiz eder.",
+  "features": [
+    "Türkçe Doğal Dil Ayrıştırıcı ('Yarın 20:00 su faturası', '2 saat sonra ilaç' ifadelerinden otomatik saat/tarih çıkarma)",
+    "Bağlam Bazlı Akıllı Listeler (Eve Varınca, Markette, Bilgisayarda, Dışarıda)",
+    "Tek Dokunuşlu Erteleme Profilleri (+15 dk, Bu Akşam, Yarın Sabah, Hafta Sonu)",
+    "Israrcı Kritik Uyarı Modu (tamamlanana kadar canlı tekrar hatırlatma + bildirim)",
+    "Erteleme Alışkanlığı Analiz Grafiği (en çok hangi saat diliminde erteliyorsun)"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Keskin minimalist zamansal akış (#0e1116 zemin, buzul beyazı kartlar, mercan #fb7185 kritik zaman çizgisi).",
+  "permissions": [
+    "notifications"
+  ],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='17' r='9.5' stroke='#fb7185' stroke-width='2'/><path d='M16 12V17L20 19M12 4H20' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "symposium",
+  "number": 19,
+  "name": "Symposium",
+  "mythological_meaning": "Antik Yunan'da fikir, felsefe ve derin tartışma şöleni",
+  "category": "Sosyal",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "İç içe tartışma forumu, Lehte/Aleyhte Çelik Adam sütunları, kaynak rozeti ve 5 sn soğuma sayacı.",
+  "description": "Tipografi merkezli, kutuplaşmayı azaltan akıllı tartışma platformu: argümanları kanıt rozetiyle ve iki sütunlu dengeyle sunar.",
+  "features": [
+    "Çelik Adam (Steelman) İki Sütun Modu: Lehte ve Aleyhte en güçlü argümanları yan yana görme",
+    "Kaynak & Kanıt Rozeti: URL veya referans eklenen yorumları otomatik doğrulama rozetiyle öne çıkarma",
+    "Otomatik TL;DR Tartışma Özeti Kartı (en yüksek oy alan ilk 3 argüman üstte)",
+    "5 Saniyelik Soğuma (Cool-down) Gönderim Kilidi (opsiyonel bilinçli yanıt modu)",
+    "Çevrimdışı Okuma Arşivi & İç İçe Dallanan Yorum Ağacı"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Akademik taş kağıdı (#f4f2ed) ve kömür mürekkebi (#18181b), serif başlıklar, net ağaç girintileri.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 8H27M5 14H22M9 20H27M9 26H20' stroke='#818cf8' stroke-width='2.2' stroke-linecap='round'/></svg>"
+}

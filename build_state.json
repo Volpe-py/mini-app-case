@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 11,
+  "completed_count": 13,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -103,7 +103,25 @@
       "sha256": "4acad559b12ac549",
       "size_bytes": 5291,
       "updated_at": "2026-12-27T23:37:32Z"
+    },
+    "harmonia": {
+      "number": 20,
+      "name": "Harmonia",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "aa5cbaa441948cb3",
+      "size_bytes": 6902,
+      "updated_at": "2026-12-27T23:39:49Z"
+    },
+    "eros": {
+      "number": 18,
+      "name": "Eros",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "35b7b6eaca64ba39",
+      "size_bytes": 4876,
+      "updated_at": "2026-12-27T23:39:49Z"
     }
   },
-  "updated_at": "2026-12-27T23:37:32Z"
+  "updated_at": "2026-12-27T23:39:49Z"
 }
