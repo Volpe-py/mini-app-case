@@ -1,0 +1,25 @@
+{
+  "id": "aegis-vault",
+  "number": 42,
+  "name": "Aegis Vault",
+  "mythological_meaning": "Koruyucu kalkan ve güvenli görsel arşivi",
+  "category": "Medya",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "PIN korumalı gizli fotoğraf kasası, WebP boyut küçültücü, belge/fiş etiketleyici ve depolama analizi.",
+  "description": "Minimalist koyu fotoğraf kasası: görselleri cihazda sıkıştırır, PIN arkasında izole saklar ve belge/anı olarak ayırır.",
+  "features": [
+    "PIN Korumalı Yerel Gizli Fotoğraf & Belge Kasası (izole depolama)",
+    "Canvas WebP/JPEG Akıllı Boyut Küçültücü (%60-80 yer tasarrufu + KB kıyaslama)",
+    "Belge / Fiş / Ekran Görüntüsü / Anı Hızlı Kategori Ayrıştırıcı",
+    "Büyük Boyutlu & Benzer Görsel Temizlik Analizi",
+    "Seçili Anıları Tarihli JSON/Görsel Paket Olarak Dışa Aktarma"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Derin galeri siyahı (#090b0f), ince gümüş kasa çizgileri ve net MB tasarruf çubuğu.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='7' width='22' height='18' rx='3' stroke='#a855f7' stroke-width='2'/><circle cx='12' cy='13' r='2' fill='#eef2f8'/><path d='M7 22L13 17L17 20L21 15L25 22' stroke='#a855f7' stroke-width='1.8' stroke-linejoin='round'/></svg>"
+}

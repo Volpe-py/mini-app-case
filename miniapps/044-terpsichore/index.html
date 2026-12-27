@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Terpsichore – Mikro‑Bilgi Video Oyuncusu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+    :root{
+        --bg:#060709;
+        --ctrl:#fff;
+        --accent:#fff;
+        --capsule:#ffffff1a;
+    }
+    html,body{
+        margin:0;
+        padding:0;
+        height:100%;
+        background:var(--bg);
+        color:var(--ctrl);
+        font-family:system-ui,sans-serif;
+        overflow:hidden;
+        -webkit-tap-highlight-color:transparent;
+    }
+    #app{
+        position:relative;
+        width:100%;
+        height:100%;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+    }
+    video{
+        max-width:100%;
+        max-height:100%;
+        background:#000;
+    }
+    .controls{
+        position:absolute;
+        bottom:0;
+        left:0;
+        right:0;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        gap:8px;
+        padding:8px;
+        background:rgba(0,0,0,0.6);
+    }
+    .controls button,.controls select{
+        background:none;
+        border:1px solid var(--accent);
+        color:var(--accent);
+        padding:4px 8px;
+        border-radius:4px;
+        font-size:14px;
+    }
+    .capsule{
+        position:fixed;
+        top:0;
+        bottom:0;
+        width:48px;
+        background:var(--capsule);
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        gap:12px;
+        padding:12px 0;
+        user-select:none;
+    }
+    .capsule.left{left:0;}
+    .capsule.right{right:0;}
+    .capsule button{
+        background:none;
+        border:none;
+        color:var(--accent);
+        font-size:18px;
+    }
+    .modal{
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,0.8);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:12px;
+        visibility:hidden;
+        opacity:0;
+        transition:opacity .2s;
+    }
+    .modal.show{
+        visibility:visible;
+        opacity:1;
+    }
+    .modal .panel{
+        background:#111;
+        border:1px solid var(--accent);
+        border-radius:8px;
+        max-width:90%;
+        max-height:90%;
+        overflow:auto;
+        padding:12px;
+    }
+    .modal textarea{
+        width:100%;
+        height:80px;
+        background:#222;
+        border:1px solid var(--accent);
+        color:var(--ctrl);
+        resize:none;
+        margin-top:8px;
+    }
+    .modal button{
+        margin-top:8px;
+        background:none;
+        border:1px solid var(--accent);
+        color:var(--accent);
+        padding:4px 8px;
+        border-radius:4px;
+    }
+    .note-list{
+        margin-top:8px;
+        max-height:120px;
+        overflow:auto;
+        border-top:1px solid var(--accent);
+        padding-top:4px;
+    }
+    .note-item{
+        font-size:13px;
+        margin-bottom:4px;
+        cursor:pointer;
+    }
+    .note-item:hover{
+        text-decoration:underline;
+    }
+    .collection-list{
+        margin-top:8px;
+        max-height:150px;
+        overflow:auto;
+        border-top:1px solid var(--accent);
+        padding-top:4px;
+    }
+    .collection-item{
+        font-size:13px;
+        margin-bottom:4px;
+    }
+</style>
+</head>
+<body>
+<div id="app">
+    <video id="video" playsinline></video>
+    <div class="controls">
+        <input type="file" id="fileInput" accept="video/*" style="display:none">
+        <button id="loadBtn">📂 Video Yükle</button>
+        <button id="playPauseBtn">▶️</button>
+        <button id="loopBtn">🔁 A‑B</button>
+        <button id="setABBtn">⏱️ A‑B Ayarla</button>
+        <select id="speedSelect">
+            <option value="0.25">0.25x</option>
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.5">1.5x</option>
+        </select>
+        <button id="noteBtn">🗒️ Not Ekle</button>
+        <button id="coverBtn">📸 Kapak Yakala</button>
+        <button id="collectionBtn">📁 Koleksiyon</button>
+    </div>
+    <div class="capsule left">
+        <button id="vibrateBtn">🔔</button>
+        <button id="shareBtn">🔗</button>
+    </div>
+    <div class="capsule right">
+        <button id="torchBtn">💡</button>
+        <button id="locBtn">📍</button>
+    </div>
+</div>
+
+<div id="noteModal" class="modal">
+    <div class="panel">
+        <h3>Not Ekle</h3>
+        <div id="noteTime"></div>
+        <textarea id="noteText" placeholder="Notunuzu yazın..."></textarea>
+        <button id="saveNoteBtn">Kaydet</button>
+        <button id="closeNoteBtn">Kapat</button>
+        <div class="note-list" id="noteList"></div>
+    </div>
+</div>
+
+<div id="collectionModal" class="modal">
+    <div class="panel">
+        <h3>Koleksiyon</h3>
+        <input type="text" id="tagInput" placeholder="Etiket (örn. Dans)">
+        <button id="addTagBtn">Etiket Ekle</button>
+        <div class="collection-list" id="collectionList"></div>
+        <button id="closeCollBtn">Kapat</button>
+    </div>
+</div>
+
+<div id="limitModal" class="modal">
+    <div class="panel">
+        <h2>İzleme Sınırı Aşıldı</h2>
+        <p>Belirlediğiniz izleme sayısına ulaştınız. Bir mola verin.</p>
+        <button id="closeLimitBtn">Tamam</button>
+    </div>
+</div>
+
+<script>
+(() => {
+    const APP_ID = 'terpsichore';
+    const storage = {
+        get(k){ return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? JSON.parse(localStorage.getItem(APP_ID+'_'+k)); },
+        set(k,v){ (window.MACBridge?.storageSet?.(APP_ID,k,v)) ?? localStorage.setItem(APP_ID+'_'+k, JSON.stringify(v)); }
+    };
+    const state = {
+        src:null,
+        loop:{a:null,b:null,enabled:false},
+        speed:1,
+        watchCount:0,
+        watchLimit:3,
+        notes:[],
+        collections:{}
+    };
+    const video = document.getElementById('video');
+    const loadBtn=document.getElementById('loadBtn');
+    const fileInput=document.getElementById('fileInput');
+    const playPauseBtn=document.getElementById('playPauseBtn');
+    const loopBtn=document.getElementById('loopBtn');
+    const setABBtn=document.getElementById('setABBtn');
+    const speedSelect=document.getElementById('speedSelect');
+    const noteBtn=document.getElementById('noteBtn');
+    const coverBtn=document.getElementById('coverBtn');
+    const collectionBtn=document.getElementById('collectionBtn');
+    const vibrateBtn=document.getElementById('vibrateBtn');
+    const shareBtn=document.getElementById('shareBtn');
+    const torchBtn=document.getElementById('torchBtn');
+    const locBtn=document.getElementById('locBtn');
+
+    const noteModal=document.getElementById('noteModal');
+    const noteTime=document.getElementById('noteTime');
+    const noteText=document.getElementById('noteText');
+    const saveNoteBtn=document.getElementById('saveNoteBtn');
+    const closeNoteBtn=document.getElementById('closeNoteBtn');
+    const noteList=document.getElementById('noteList');
+
+    const collectionModal=document.getElementById('collectionModal');
+    const tagInput=document.getElementById('tagInput');
+    const addTagBtn=document.getElementById('addTagBtn');
+    const collectionList=document.getElementById('collectionList');
+    const closeCollBtn=document.getElementById('closeCollBtn');
+
+    const limitModal=document.getElementById('limitModal');
+    const closeLimitBtn=document.getElementById('closeLimitBtn');
+
+    // ---------- Persistence ----------
+    function loadState(){
+        const saved = storage.get('state');
+        if(saved){
+            Object.assign(state,saved);
+            if(state.src) video.src = state.src;
+            video.playbackRate = state.speed;
+            speedSelect.value = state.speed;
+        }
+        renderNotes();
+        renderCollections();
+    }
+    function saveState(){ storage.set('state',state); }
+
+    // ---------- Video ----------
+    loadBtn.onclick=()=>fileInput.click();
+    fileInput.onchange=e=>{
+        const file=e.target.files[0];
+        if(file){
+            const url=URL.createObjectURL(file);
+            state.src=url;
+            video.src=url;
+            state.watchCount=0;
+            saveState();
+        }
+    };
+    video.onplay=()=>playPauseBtn.textContent='⏸️';
+    video.onpause=()=>playPauseBtn.textContent='▶️';
+    playPauseBtn.onclick=()=> video.paused? video.play():video.pause();
+
+    // Loop logic
+    setABBtn.onclick=()=>{
+        const t=video.currentTime;
+        if(state.loop.a===null || (state.loop.a!==null && state.loop.b!==null)){
+            state.loop.a=t;
+            state.loop.b=null;
+        }else{
+            state.loop.b=t;
+            if(state.loop.b<state.loop.a) [state.loop.a,state.loop.b]=[state.loop.b,state.loop.a];
+        }
+        saveState();
+        updateLoopBtn();
+    };
+    loopBtn.onclick=()=>{
+        if(state.loop.a!==null && state.loop.b!==null){
+            state.loop.enabled=!state.loop.enabled;
+            saveState();
+            updateLoopBtn();
+        }
+    };
+    function updateLoopBtn(){
+        loopBtn.textContent = state.loop.enabled ? '🔁 A‑B (Açık)' : '🔁 A‑B (Kapalı)';
+    }
+    video.ontimeupdate=()=>{
+        if(state.loop.enabled && state.loop.a!==null && state.loop.b!==null){
+            if(video.currentTime>state.loop.b) video.currentTime=state.loop.a;
+        }
+    };
+    // Speed
+    speedSelect.onchange=e=>{
+        const v=parseFloat(e.target.value);
+        state.speed=v;
+        video.playbackRate=v;
+        saveState();
+    };
+    // Watch limit
+    video.onended=()=>{
+        state.watchCount++;
+        if(state.watchCount>=state.watchLimit){
+            limitModal.classList.add('show');
+        }
+        saveState();
+    };
+    closeLimitBtn.onclick=()=>limitModal.classList.remove('show');
+
+    // ---------- Notlar ----------
+    noteBtn.onclick=()=>{
+        noteTime.textContent=`Zaman: ${formatTime(video.currentTime)}`;
+        noteText.value='';
+        noteModal.classList.add('show');
+    };
+    closeNoteBtn.onclick=()=>noteModal.classList.remove('show');
+    saveNoteBtn.onclick=()=>{
+        const txt=noteText.value.trim();
+        if(txt){
+            state.notes.push({time:video.currentTime, text:txt});
+            saveState();
+            renderNotes();
+            noteModal.classList.remove('show');
+        }
+    };
+    function renderNotes(){
+        noteList.innerHTML='';
+        state.notes.sort((a,b)=>a.time-b.time).forEach((n,i)=>{
+            const div=document.createElement('div');
+            div.className='note-item';
+            div.textContent=`[${formatTime(n.time)}] ${n.text}`;
+            div.onclick=()=>{ video.currentTime=n.time; video.play(); };
+            noteList.appendChild(div);
+        });
+    }
+
+    // ---------- Kapak Yakala ----------
+    coverBtn.onclick=()=>{
+        if(!state.src) return;
+        const canvas=document.createElement('canvas');
+        canvas.width=video.videoWidth;
+        canvas.height=video.videoHeight;
+        const ctx=canvas.getContext('2d');
+        ctx.drawImage(video,0,0,canvas.width,canvas.height);
+        const dataURL=canvas.toDataURL('image/png');
+        const tag=prompt('Kapak için etiket (örnek: Dans)');
+        if(tag){
+            if(!state.collections[tag]) state.collections[tag]=[];
+            state.collections[tag].push({src:state.src, cover:dataURL});
+            saveState();
+            renderCollections();
+        }
+    };
+
+    // ---------- Koleksiyon ----------
+    collectionBtn.onclick()=>collectionModal.classList.add('show');
+    closeCollBtn.onclick()=>collectionModal.classList.remove('show');
+    addTagBtn.onclick(()=>{
+        const tag=tagInput.value.trim();
+        if(tag && !state.collections[tag]){
+            state.collections[tag]=[];
+            tagInput.value='';
+            saveState();
+            renderCollections();
+        }
+    });
+    function renderCollections(){
+        collectionList.innerHTML='';
+        Object.keys(state.collections).forEach(tag=>{
+            const div=document.createElement('div');
+            div.className='collection-item';
+            div.textContent=`${tag} (${state.collections[tag].length})`;
+            collectionList.appendChild(div);
+        });
+    }
+
+    // ---------- Extras ----------
+    vibrateBtn.onclick=()=>{ (window.MACBridge?.vibrate?.(25)) ?? navigator.vibrate?.(25); };
+    shareBtn.onclick=()=>{
+        const txt=`Şu an izlediğim video: ${state.src || 'yok'}`;
+        (window.MACBridge?.shareText?.(txt)) ?? navigator.share?.({text:txt});
+    };
+    torchBtn.onclick=()=>{
+        (window.MACBridge?.setTorch?.(true)) ?? console.warn('Torch not supported');
+    };
+    locBtn.onclick=()=>{
+        (window.MACBridge?.getLocation?.()) ?? navigator.geolocation?.getCurrentPosition(pos=>alert(`Enlem: ${pos.coords.latitude}`));
+    };
+
+    // ---------- Back Handler ----------
+    window.MACAppBack = function(){
+        if(noteModal.classList.contains('show')){ noteModal.classList.remove('show'); return true; }
+        if(collectionModal.classList.contains('show')){ collectionModal.classList.remove('show'); return true; }
+        if(limitModal.classList.contains('show')){ limitModal.classList.remove('show'); return true; }
+        return false;
+    };
+
+    // ---------- Utilities ----------
+    function formatTime(t){
+        const m=Math.floor(t/60).toString().padStart(2,'0');
+        const s=Math.floor(t%60).toString().padStart(2,'0');
+        return `${m}:${s}`;
+    }
+
+    // Init
+    loadState();
+    updateLoopBtn();
+})();
+</script>
+</body>
+</html>

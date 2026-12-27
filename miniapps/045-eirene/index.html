@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Eirene – Sosyal Dayanışma Mini‑App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --primary:#15803d;
+    --bg:#f5f5f5;
+    --card:#ffffff;
+    --text:#212121;
+    --muted:#777;
+    --radius:8px;
+    --spacing:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+    font-family:system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    padding:var(--spacing);
+    padding-top:calc(var(--spacing)+48px); /* top‑right breathing room */
+}
+header{
+    position:fixed;
+    top:0;right:0;
+    margin:12px;
+    z-index:10;
+}
+header .pill{
+    background:var(--primary);
+    color:#fff;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:14px;
+    cursor:pointer;
+}
+section{
+    margin-bottom:var(--spacing);
+}
+.card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:0 2px 4px rgba(0,0,0,0.1);
+    padding:var(--spacing);
+    margin-bottom:var(--spacing);
+}
+h2{
+    font-size:1.2rem;
+    margin-bottom:var(--spacing);
+    color:var(--primary);
+}
+button{
+    background:var(--primary);
+    color:#fff;
+    border:none;
+    border-radius:4px;
+    padding:6px 12px;
+    cursor:pointer;
+    font-size:0.9rem;
+}
+button:active{opacity:0.8;}
+input, textarea, select{
+    width:100%;
+    padding:6px;
+    margin-top:4px;
+    margin-bottom:8px;
+    border:1px solid #ccc;
+    border-radius:4px;
+    font-size:0.9rem;
+}
+.progress{
+    height:8px;
+    background:#e0e0e0;
+    border-radius:4px;
+    overflow:hidden;
+    margin-top:4px;
+}
+.progress div{
+    height:100%;
+    background:var(--primary);
+    width:0%;
+}
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    visibility:hidden;
+}
+.modal.active{visibility:visible;}
+.modal .content{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:var(--spacing);
+    width:90%;
+    max-width:400px;
+}
+.close{
+    float:right;
+    font-size:1.2rem;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="pill" onclick="window.MACAppBack()">← Kasa</div>
+</header>
+
+<section id="tasks-section" class="card">
+    <h2>🕒 15‑30 Dakikalık Mikro‑Gönüllülük Görev Panosu</h2>
+    <ul id="task-list"></ul>
+    <button onclick="openModal('task')">Yeni Görev Ekle</button>
+</section>
+
+<section id="needs-section" class="card">
+    <h2>📦 Şeffaf Somut İhtiyaç & Malzeme Eşleştirici</h2>
+    <ul id="need-list"></ul>
+    <button onclick="openModal('need')">İhtiyaç/Eşleşme Ekle</button>
+</section>
+
+<section id="cert-section" class="card">
+    <h2>📜 Kişisel Gönüllülük Saati & CV Sertifika Günlüğü</h2>
+    <ul id="cert-list"></ul>
+    <button onclick="openModal('cert')">Saat Ekle</button>
+    <div style="margin-top:8px;">
+        <strong>Toplam Gönüllülük Saati:</strong> <span id="total-hours">0</span> saat
+    </div>
+</section>
+
+<section id="checklist-section" class="card">
+    <h2>🛠️ Çevrimdışı Afet & Acil Dayanışma Kontrol Listesi</h2>
+    <ul id="checklist"></ul>
+</section>
+
+<section id="impact-section" class="card">
+    <h2>📈 Topluluk Etki & Ulaşılan Kişi Sayacı</h2>
+    <div>
+        <strong>Toplam Etki:</strong> <span id="total-impact">0</span>
+    </div>
+    <div class="progress"><div id="impact-bar"></div></div>
+</section>
+
+<!-- Modals -->
+<div id="modal-task" class="modal">
+    <div class="content">
+        <span class="close" onclick="closeModal('task')">&times;</span>
+        <h3>Yeni Görev</h3>
+        <input id="task-title" placeholder="Görev Başlığı">
+        <textarea id="task-desc" rows="3" placeholder="Kısa Açıklama"></textarea>
+        <button onclick="addTask()">Ekle</button>
+    </div>
+</div>
+
+<div id="modal-need" class="modal">
+    <div class="content">
+        <span class="close" onclick="closeModal('need')">&times;</span>
+        <h3>İhtiyaç/Eşleşme</h3>
+        <input id="need-item" placeholder="İhtiyaç (kitap, koli, kıyafet…)">
+        <input id="need-quantity" type="number" placeholder="Miktar">
+        <button onclick="addNeed()">Ekle</button>
+    </div>
+</div>
+
+<div id="modal-cert" class="modal">
+    <div class="content">
+        <span class="close" onclick="closeModal('cert')">&times;</span>
+        <h3>Gönüllülük Saati</h3>
+        <input id="cert-hours" type="number" placeholder="Saat">
+        <input id="cert-desc" placeholder="Faaliyet Açıklaması">
+        <button onclick="addCert()">Ekle</button>
+    </div>
+</div>
+
+<script>
+/* ---------- Persistence Helper ---------- */
+const APP_ID = 'eirene';
+const storage = {
+    get(k){
+        if(window.MACBridge?.storageGet){
+            return JSON.parse(window.MACBridge.storageGet(APP_ID,k)||'null');
+        }
+        return JSON.parse(localStorage.getItem(APP_ID+'_'+k)||'null');
+    },
+    set(k,v){
+        const s = JSON.stringify(v);
+        if(window.MACBridge?.storageSet){
+            window.MACBridge.storageSet(APP_ID,k,s);
+        }else{
+            localStorage.setItem(APP_ID+'_'+k,s);
+        }
+    }
+};
+
+/* ---------- State ---------- */
+let state = {
+    tasks: storage.get('tasks')||[],
+    needs: storage.get('needs')||[],
+    certs: storage.get('certs')||[],
+    checklist: storage.get('checklist')||[
+        {id:1,text:'Acil durum çantası hazır',done:false},
+        {id:2,text:'İletişim listesi güncel',done:false},
+        {id:3,text:'Yerel sığınak konumları kaydedildi',done:false}
+    ],
+    impact: storage.get('impact')||0
+};
+
+/* ---------- UI Rendering ---------- */
+function render(){
+    renderTasks();
+    renderNeeds();
+    renderCerts();
+    renderChecklist();
+    renderImpact();
+}
+function renderTasks(){
+    const ul=document.getElementById('task-list');
+    ul.innerHTML='';
+    state.tasks.forEach((t,i)=>{
+        const li=document.createElement('li');
+        li.style.marginBottom='6px';
+        li.innerHTML=`<strong>${t.title}</strong> – ${t.desc}
+            <button style="margin-left:8px;" onclick="completeTask(${i})">Tamamla</button>`;
+        ul.appendChild(li);
+    });
+}
+function renderNeeds(){
+    const ul=document.getElementById('need-list');
+    ul.innerHTML='';
+    state.needs.forEach((n,i)=>{
+        const li=document.createElement('li');
+        li.style.marginBottom='6px';
+        li.innerHTML=`${n.item} (${n.qty}) 
+            <button style="margin-left:8px;" onclick="fulfillNeed(${i})">Tamamla</button>`;
+        ul.appendChild(li);
+    });
+}
+function renderCerts(){
+    const ul=document.getElementById('cert-list');
+    ul.innerHTML='';
+    let total=0;
+    state.certs.forEach(c=>{
+        const li=document.createElement('li');
+        li.style.marginBottom='6px';
+        li.textContent=`${c.hours} saat – ${c.desc}`;
+        ul.appendChild(li);
+        total+=Number(c.hours);
+    });
+    document.getElementById('total-hours').textContent=total;
+}
+function renderChecklist(){
+    const ul=document.getElementById('checklist');
+    ul.innerHTML='';
+    state.checklist.forEach(item=>{
+        const li=document.createElement('li');
+        li.style.display='flex';
+        li.style.alignItems='center';
+        li.style.marginBottom='6px';
+        const cb=document.createElement('input');
+        cb.type='checkbox';
+        cb.checked=item.done;
+        cb.onchange=()=>toggleChecklist(item.id);
+        const span=document.createElement('span');
+        span.textContent=' '+item.text;
+        li.appendChild(cb);
+        li.appendChild(span);
+        ul.appendChild(li);
+    });
+}
+function renderImpact(){
+    document.getElementById('total-impact').textContent=state.impact;
+    const bar=document.getElementById('impact-bar');
+    const percent=Math.min(state.impact,100);
+    bar.style.width=percent+'%';
+}
+
+/* ---------- Actions ---------- */
+function openModal(type){
+    document.getElementById('modal-'+type).classList.add('active');
+}
+function closeModal(type){
+    document.getElementById('modal-'+type).classList.remove('active');
+}
+function addTask(){
+    const title=document.getElementById('task-title').value.trim();
+    const desc=document.getElementById('task-desc').value.trim();
+    if(!title) return;
+    state.tasks.push({title,desc,created:Date.now()});
+    storage.set('tasks',state.tasks);
+    renderTasks();
+    closeModal('task');
+    vibrate();
+}
+function completeTask(idx){
+    state.tasks.splice(idx,1);
+    storage.set('tasks',state.tasks);
+    renderTasks();
+    notify('Görev tamamlandı!');
+    vibrate();
+    // increase impact
+    state.impact+=5;
+    storage.set('impact',state.impact);
+    renderImpact();
+}
+function addNeed(){
+    const item=document.getElementById('need-item').value.trim();
+    const qty=Number(document.getElementById('need-quantity').value);
+    if(!item||!qty) return;
+    state.needs.push({item,qty});
+    storage.set('needs',state.needs);
+    renderNeeds();
+    closeModal('need');
+    vibrate();
+}
+function fulfillNeed(idx){
+    state.needs.splice(idx,1);
+    storage.set('needs',state.needs);
+    renderNeeds();
+    notify('İhtiyaç karşılandı!');
+    vibrate();
+    state.impact+=3;
+    storage.set('impact',state.impact);
+    renderImpact();
+}
+function addCert(){
+    const hrs=Number(document.getElementById('cert-hours').value);
+    const desc=document.getElementById('cert-desc').value.trim();
+    if(!hrs||!desc) return;
+    state.certs.push({hours:hrs,desc});
+    storage.set('certs',state.certs);
+    renderCerts();
+    closeModal('cert');
+    vibrate();
+}
+function toggleChecklist(id){
+    const item=state.checklist.find(i=>i.id===id);
+    if(item){
+        item.done=!item.done;
+        storage.set('checklist',state.checklist);
+        renderChecklist();
+        vibrate();
+        if(item.done){
+            state.impact+=1;
+            storage.set('impact',state.impact);
+            renderImpact();
+        }
+    }
+}
+
+/* ---------- Helper APIs ---------- */
+function vibrate(){
+    if(window.MACBridge?.vibrate){
+        window.MACBridge.vibrate(25);
+    }else if(navigator.vibrate){
+        navigator.vibrate(25);
+    }
+}
+function notify(msg){
+    if(window.MACBridge?.notify){
+        window.MACBridge.notify(msg);
+    }else if('Notification' in window && Notification.permission==="granted"){
+        new Notification(msg);
+    }else if('Notification' in window && Notification.permission!=="denied"){
+        Notification.requestPermission().then(p=>{if(p==="granted")new Notification(msg);});
+    }
+}
+
+/* ---------- Back Navigation ---------- */
+window.MACAppBack = function(){
+    const modals=document.querySelectorAll('.modal.active');
+    if(modals.length){
+        modals.forEach(m=>m.classList.remove('active'));
+        return true;
+    }
+    return false;
+};
+
+/* ---------- Init ---------- */
+render();
+</script>
+</body>
+</html>

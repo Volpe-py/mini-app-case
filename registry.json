@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-27T23:52:16Z",
+  "updated_at": "2026-12-27T23:55:49Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1212,6 +1212,118 @@
       "sha256": "8092bac9b72f1f88a0ea89cf5b112fe385ab83bfd068cd54ecf1201bcec746bb",
       "size_bytes": 6124,
       "updated_at": "2026-12-27T23:52:16Z"
+    },
+    {
+      "id": "aegis-vault",
+      "number": 42,
+      "name": "Aegis Vault",
+      "mythological_meaning": "Koruyucu kalkan ve güvenli görsel arşivi",
+      "category": "Medya",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "PIN korumalı gizli fotoğraf kasası, WebP boyut küçültücü, belge/fiş etiketleyici ve depolama analizi.",
+      "description": "Minimalist koyu fotoğraf kasası: görselleri cihazda sıkıştırır, PIN arkasında izole saklar ve belge/anı olarak ayırır.",
+      "features": [
+        "PIN Korumalı Yerel Gizli Fotoğraf & Belge Kasası (izole depolama)",
+        "Canvas WebP/JPEG Akıllı Boyut Küçültücü (%60-80 yer tasarrufu + KB kıyaslama)",
+        "Belge / Fiş / Ekran Görüntüsü / Anı Hızlı Kategori Ayrıştırıcı",
+        "Büyük Boyutlu & Benzer Görsel Temizlik Analizi",
+        "Seçili Anıları Tarihli JSON/Görsel Paket Olarak Dışa Aktarma"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Derin galeri siyahı (#090b0f), ince gümüş kasa çizgileri ve net MB tasarruf çubuğu.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='7' width='22' height='18' rx='3' stroke='#a855f7' stroke-width='2'/><circle cx='12' cy='13' r='2' fill='#eef2f8'/><path d='M7 22L13 17L17 20L21 15L25 22' stroke='#a855f7' stroke-width='1.8' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/aegis-vault.macpkg",
+      "sha256": "0b4064c8c2ac0a21314b954b83d102984fe15dd0e4fd7a620f3810581befe5a0",
+      "size_bytes": 4581,
+      "updated_at": "2026-12-27T23:55:49Z"
+    },
+    {
+      "id": "calliope",
+      "number": 43,
+      "name": "Calliope",
+      "mythological_meaning": "Destansı edebiyat ve söz sanatının baş ilham perisi",
+      "category": "Eğitim",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "E-mürekkep okuyucu, Bionic Reading odak modu, sesli okuyucu (TTS), alıntı kartı ve karakter rehberi.",
+      "description": "Sıcak sepya kağıt estetiğinde dikkat dağıtmayan metin/Markdown/kitap okuyucu, okuma hızı hesaplayıcı ve alıntı defteri.",
+      "features": [
+        "Bionic Reading (Kalın İlk Harf Odak) & Ayarlanabilir Punto/Satır Aralığı/Sepya-Gece Temaları",
+        "Doğal Sesli Okuyucu (SpeechSynthesis TTS) + Hız Ayarı & Uyku Zamanlayıcısı",
+        "Alıntı Defteri & Paylaşılabilir Şık Alıntı Kartı (Canvas PNG indir)",
+        "Okuma Hızı (WPM) Ölçer & Kalan Okuma Dakikası Tahmini",
+        "Kitap Bazlı Karakter & Terim Sözlüğü + Yerel TXT/MD Dosya Yükleme"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Göz yormayan sıcak e-mürekkep sepyası (#f5efe2) + gece mürekkebi modu, kusursuz serif satır aralığı.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 7#d9770610 7 14 8.5 16 11#d9770618 8.5 22 7 26 7V24#d9770622 24 18 25 16 27#d9770614 25 10 24 6 24V7Z' stroke='#d97706' stroke-width='2' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/calliope.macpkg",
+      "sha256": "e89b8bbebbbbf8b8dc9ccb994e73d911cafe60d17f8c19c2c0c5087849176735",
+      "size_bytes": 6748,
+      "updated_at": "2026-12-27T23:55:49Z"
+    },
+    {
+      "id": "terpsichore",
+      "number": 44,
+      "name": "Terpsichore",
+      "mythological_meaning": "Ritim, dans ve hareketli sahnenin ilham perisi",
+      "category": "Medya",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "9:16 dikey klip oynatıcı, A-B döngü & 0.5x inceleme, bilinçli izleme sayacı ve zaman damgalı notlar.",
+      "description": "Eğitim ve mikro-bilgi odaklı tam ekran dikey video oynatıcı: belirli 5 saniyeyi A-B döngüsüne alma ve saniye bazlı not düşme.",
+      "features": [
+        "Mikro-Bilgi 9:16 Dikey Akış + Cihazdan Yerel Video Yükleyip Oynatma",
+        "A-B Döngü (Loop) & 0.25x / 0.5x / 1x / 1.5x Kare İnceleme Kontrolü",
+        "Bilinçli İzleme Sınırı (X video sonra mola hatırlatma kilidi)",
+        "Videonun Belirli Saniyesine Zaman Damgalı Kişisel Not Ekleme",
+        "Konu Etiketli Koleksiyon Klasörleri & 9:16 Kapak Karesi Yakalama"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Tam ekran sinematik siyah (#060709), yarı saydam ince yan aksiyon kapsülleri ve parlak beyaz kontroller.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='9' y='4' width='14' height='24' rx='3' stroke='#ec4899' stroke-width='2'/><polygon points='14,12 20,16 14,20' fill='#eef2f8'/></svg>",
+      "package_path": "dist/packages/terpsichore.macpkg",
+      "sha256": "c033c011714bb2ab912f5d35d0479dd38a65bb6c48ca5829243082ce903d8bdd",
+      "size_bytes": 4724,
+      "updated_at": "2026-12-27T23:55:49Z"
+    },
+    {
+      "id": "eirene",
+      "number": 45,
+      "name": "Eirene",
+      "mythological_meaning": "Barış, toplumsal dayanışma ve ortak fayda tanrıçası",
+      "category": "Sosyal",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Mikro-gönüllülük panosu, somut ihtiyaç eşleştirici, gönüllülük saat günlüğü ve çevrimdışı afet rehberi.",
+      "description": "Sivil toplum ve dayanışma projeleri için şeffaf görev, malzeme koordinasyonu ve gönüllülük sertifika günlüğü.",
+      "features": [
+        "15-30 Dakikalık Mikro-Gönüllülük Görev Panosu (çeviri, tasarım, veri, yerel destek)",
+        "Şeffaf Somut İhtiyaç & Malzeme Eşleştirici (kitap, koli, kıyafet canlı ilerleme)",
+        "Kişisel Gönüllülük Saati & CV İçin Özet Sertifika Günlüğü",
+        "Çevrimdışı Afet & Acil Dayanışma Kontrol Listesi",
+        "Topluluk Etki & Ulaşılan Kişi Sayacı Panosu"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Umut veren sıcak yeşil (#15803d), temiz beyaz kartlar ve şeffaf etki metrik çubukları.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 27#22c55e16 27 7 22 7 14#22c55e7 9.5 11 6 16 6#22c55e21 6 25 9.5 25 14#22c55e25 22 16 27 16 27Z' stroke='#22c55e' stroke-width='2'/><path d='M12 15L15 18L21 12' stroke='#eef2f8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/eirene.macpkg",
+      "sha256": "7db860f113a2e3e425e264f5ae03d5e7671e956e8dc1ed4b42d42b5375065a0b",
+      "size_bytes": 4377,
+      "updated_at": "2026-12-27T23:55:49Z"
     }
   ]
 }

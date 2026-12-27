@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Aegis Vault</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#090b0f;
+  --accent:#c0c0c0;
+  --text:#e0e0e0;
+  --primary:#4a90e2;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+header{
+  position:relative;
+  padding:12px 48px 12px 12px;
+  background:rgba(0,0,0,0.6);
+  border-bottom:1px solid var(--accent);
+}
+header h1{font-size:1.2rem;letter-spacing:0.5px}
+header .back{
+  position:absolute;right:12px;top:12px;
+  background:var(--primary);color:#fff;padding:6px 10px;
+  border-radius:4px;cursor:pointer;user-select:none;
+}
+#gallery{flex:1;overflow:auto;padding:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.item{
+  background:#111;border:1px solid var(--accent);border-radius:4px;
+  overflow:hidden;position:relative;cursor:pointer
+}
+.item img{width:100%;height:auto;display:block}
+.item .info{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(0,0,0,0.6);color:#fff;padding:2px 4px;
+  font-size:0.7rem;display:flex;justify-content:space-between
+}
+#toolbar{
+  display:flex;gap:4px;padding:4px;background:#111;border-top:1px solid var(--accent);
+}
+#toolbar button{
+  flex:1;background:var(--primary);color:#fff;border:none;padding:6px;
+  border-radius:4px;cursor:pointer;font-size:0.9rem
+}
+.modal{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;
+  visibility:hidden;opacity:0;transition:opacity .2s
+}
+.modal.active{visibility:visible;opacity:1}
+.modal .panel{
+  background:#222;padding:16px;border-radius:6px;max-width:90%;width:300px;
+  border:1px solid var(--accent)
+}
+.modal input[type="password"], .modal input[type="file"]{
+  width:100%;padding:6px;margin:8px 0;border:1px solid var(--accent);
+  background:#111;color:#fff;border-radius:4px
+}
+.modal button{
+  background:var(--primary);color:#fff;border:none;padding:6px 12px;
+  border-radius:4px;cursor:pointer;margin-top:8px;width:100%
+}
+.progress{
+  height:4px;background:var(--primary);width:0;transition:width .3s
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Aegis Vault</h1>
+  <div class="back" onclick="window.MACAppBack()">← Kasa</div>
+</header>
+<div id="gallery"></div>
+<div id="toolbar">
+  <button id="addBtn">Ekle</button>
+  <button id="filterBtn">Filtrele</button>
+  <button id="cleanBtn">Temizle</button>
+  <button id="exportBtn">Dışa Aktar</button>
+</div>
+
+<div id="pinModal" class="modal">
+  <div class="panel">
+    <h3>PIN Kodu</h3>
+    <input type="password" id="pinInput" placeholder="4 haneli PIN">
+    <button id="pinConfirm">Tamam</button>
+  </div>
+</div>
+
+<div id="addModal" class="modal">
+  <div class="panel">
+    <h3>Fotoğraf Ekle</h3>
+    <input type="file" id="fileInput" accept="image/*">
+    <button id="addConfirm">Kaydet</button>
+  </div>
+</div>
+
+<div id="filterModal" class="modal">
+  <div class="panel">
+    <h3>Kategori</h3>
+    <select id="categorySelect">
+      <option value="">Tümü</option>
+      <option value="photo">Fotoğraf</option>
+      <option value="doc">Belge</option>
+      <option value="screenshot">Ekran Görüntüsü</option>
+      <option value="memo">Anı</option>
+    </select>
+    <button id="filterApply">Uygula</button>
+  </div>
+</div>
+
+<div id="exportModal" class="modal">
+  <div class="panel">
+    <h3>Dışa Aktar</h3>
+    <label><input type="checkbox" id="selectAll"> Tümünü Seç</label>
+    <div id="exportList" style="max-height:120px;overflow:auto;margin:8px 0;"></div>
+    <button id="exportDownload">İndir</button>
+  </div>
+</div>
+
+<script>
+const APP_ID='aegis-vault';
+const storage = {
+  get(k){return (window.MACBridge?.storageGet?.(APP_ID,k))||localStorage.getItem(k)},
+  set(k,v){if(window.MACBridge?.storageSet)window.MACBridge.storageSet(APP_ID,k,v);else localStorage.setItem(k,v)}
+};
+let state={pin:null, unlocked:false, items:[]};
+
+function loadState(){
+  const s=storage.get('state');
+  if(s){state=JSON.parse(s);}
+}
+function saveState(){storage.set('state',JSON.stringify(state));}
+function vibrate(){window.MACBridge?.vibrate?.(25);}
+function showModal(id){document.getElementById(id).classList.add('active');}
+function hideModal(id){document.getElementById(id).classList.remove('active');}
+function formatSize(b){if(b<1024)return b+' B';if(b<1024*1024)return (b/1024).toFixed(1)+' KB';return (b/1024/1024).toFixed(2)+' MB';}
+function renderGallery(filter=''){
+  const g=document.getElementById('gallery');
+  g.innerHTML='';
+  const items=filter?state.items.filter(i=>i.type===filter):state.items;
+  items.forEach(it=>{
+    const div=document.createElement('div');
+    div.className='item';
+    div.dataset.id=it.id;
+    const img=document.createElement('img');
+    img.src=it.dataURL;
+    const info=document.createElement('div');
+    info.className='info';
+    const saved=it.originalSize-it.compressedSize;
+    info.innerHTML=`<span>${it.type}</span><span>${formatSize(saved)} tasarruf</span>`;
+    div.appendChild(img);
+    div.appendChild(info);
+    div.onclick=()=>viewItem(it);
+    g.appendChild(div);
+  });
+}
+function viewItem(it){
+  const txt=`Tip: ${it.type}\nTarih: ${new Date(it.date).toLocaleString()}\nOrijinal: ${formatSize(it.originalSize)}\nSıkıştırılmış: ${formatSize(it.compressedSize)}\nTasarruf: ${formatSize(it.originalSize-it.compressedSize)}`;
+  if(window.MACBridge?.shareText)window.MACBridge.shareText(txt);
+  else alert(txt);
+}
+function initPin(){
+  if(state.pin){showModal('pinModal');}
+  else{state.pin=prompt('Yeni 4 haneli PIN belirleyin'); if(state.pin){saveState();}}
+}
+document.getElementById('pinConfirm').onclick=()=>{
+  const p=document.getElementById('pinInput').value;
+  if(p===state.pin){state.unlocked=true;saveState();hideModal('pinModal');renderGallery();}else{alert('Yanlış PIN');}
+  vibrate();
+};
+document.getElementById('addBtn').onclick=()=>{if(state.unlocked)showModal('addModal');else alert('Kasa kilitli');};
+document.getElementById('addConfirm').onclick=async()=>{
+  const file=document.getElementById('fileInput').files[0];
+  if(!file)return;
+  const img=new Image();
+  img.onload=()=>compressAndSave(img,file);
+  img.src=URL.createObjectURL(file);
+  vibrate();
+};
+async function compressAndSave(img,file){
+  const canvas=document.createElement('canvas');
+  const ctx=canvas.getContext('2d');
+  const maxW=800; const scale=Math.min(1,maxW/img.width);
+  canvas.width=img.width*scale; canvas.height=img.height*scale;
+  ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  const blob=await new Promise(r=>canvas.toBlob(r,'image/webp',0.7));
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const dataURL=reader.result;
+    const id=Date.now().toString();
+    const item={id,type:detectType(file.name),dataURL,originalSize:file.size,compressedSize:blob.size,date:Date.now()};
+    state.items.push(item);
+    saveState();
+    renderGallery();
+    hideModal('addModal');
+  };
+  reader.readAsDataURL(blob);
+}
+function detectType(name){
+  const ext=name.split('.').pop().toLowerCase();
+  if(['png','jpg','jpeg','webp'].includes(ext))return 'photo';
+  if(['pdf','doc','docx'].includes(ext))return 'doc';
+  if(['txt','md'].includes(ext))return 'memo';
+  return 'screenshot';
+}
+document.getElementById('filterBtn').onclick=()=>showModal('filterModal');
+document.getElementById('filterApply').onclick=()=>{
+  const cat=document.getElementById('categorySelect').value;
+  renderGallery(cat);
+  hideModal('filterModal');
+};
+document.getElementById('cleanBtn').onclick()=>{cleanDuplicates();};
+function cleanDuplicates(){
+  const map={}; const dup=[];
+  state.items.forEach(it=>{
+    const key=it.dataURL.slice(0,30);
+    if(map[key])dup.push(it.id);
+    else map[key]=it.id;
+  });
+  if(dup.length===0){alert('Tekrar yok');return;}
+  state.items=state.items.filter(it=>!dup.includes(it.id));
+  saveState();renderGallery();alert(`${dup.length} tekrar silindi`);
+}
+document.getElementById('exportBtn').onclick=>{showExportModal();};
+function showExportModal(){
+  const list=document.getElementById('exportList');
+  list.innerHTML='';
+  state.items.forEach(it=>{
+    const lbl=document.createElement('label');
+    lbl.style.display='block';
+    lbl.innerHTML=`<input type="checkbox" data-id="${it.id}"> ${it.type} - ${new Date(it.date).toLocaleDateString()}`;
+    list.appendChild(lbl);
+  });
+  document.getElementById('selectAll').onchange=e=>{
+    const chk=document.querySelectorAll('#exportList input');
+    chk.forEach(c=>c.checked=e.target.checked);
+  };
+  showModal('exportModal');
+}
+document.getElementById('exportDownload').onclick=()=>{
+  const sel=document.querySelectorAll('#exportList input:checked');
+  const exportItems=[];
+  sel.forEach(cb=>{
+    const it=state.items.find(i=>i.id===cb.dataset.id);
+    if(it)exportItems.push(it);
+  });
+  const payload={exportedAt:Date.now(),items:exportItems};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='aegis-export.json';a.click();
+  URL.revokeObjectURL(url);
+  hideModal('exportModal');
+};
+window.MACAppBack=function(){
+  const modals=document.querySelectorAll('.modal.active');
+  if(modals.length){
+    modals[modals.length-1].classList.remove('active');
+    return true;
+  }
+  return false;
+};
+loadState();
+if(state.pin)showModal('pinModal');
+else renderGallery();
+</script>
+</body>
+</html>
