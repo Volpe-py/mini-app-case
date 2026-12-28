@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Iris Atelier</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#18181b;
+  --txt:#fff;
+  --accent:#fff;
+  --panel:#242428;
+}
+body{
+  margin:0;background:#18181b;color:#fff;font-family:sans-serif;overflow-x:hidden;
+}
+#top{
+  position:fixed;top:0;right:0;left:0;height:48px;background:var(--panel);display:flex;align-items:center;padding:0 12px;z-index:10;
+}
+#backBtn{
+  background:#333;border:none;color:#fff;padding:6px 12px;border-radius:4px;cursor:pointer;
+}
+#main{
+  padding-top:56px;display:flex;flex-direction:column;align-items:center;
+}
+canvas{
+  max-width:100%;background:#000;cursor:pointer;
+}
+#controls{
+  width:100%;max-width:480px;background:var(--panel);padding:12px;margin:12px 0;border-radius:8px;
+}
+.control{
+  display:flex;align-items:center;margin:6px 0;
+}
+.control label{
+  flex:1;font-size:14px;
+}
+.control input[type=range]{
+  flex:2;
+}
+button{
+  background:#333;color:#fff;border:none;padding:8px 12px;border-radius:4px;margin:4px;cursor:pointer;
+}
+#presets,#saved{
+  display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;
+}
+.preset{
+  background:#333;padding:4px 8px;border-radius:4px;cursor:pointer;
+}
+#gallery{
+  width:100%;max-width:480px;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;
+}
+.polaroid{
+  position:relative;background:#fff;padding:8px 8px 24px;box-shadow:0 2px 6px rgba(0,0,0,.5);width:120px;height:150px;overflow:hidden;
+}
+.polaroid img{width:100%;height:100%;object-fit:cover;}
+.polaroid .date{
+  position:absolute;bottom:4px;right:4px;font-size:10px;color:#555;
+}
+.modal{
+  position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:20;
+}
+.modal.active{display:flex;}
+.modal .content{
+  background:var(--panel);padding:12px;border-radius:8px;max-width:90%;max-height:80%;overflow:auto;
+}
+</style>
+</head>
+<body>
+<div id="top">
+  <button id="backBtn">← Kasa</button>
+  <span style="margin-left:auto;">Iris Atelier</span>
+</div>
+<div id="main">
+  <input type="file" id="fileInput" accept="image/*">
+  <canvas id="canvas" width="300" height="300"></canvas>
+  <div id="controls">
+    <div class="control"><label>Pozlama</label><input type="range" id="exposure" min="-100" max="100" value="0"></div>
+    <div class="control"><label>Kontrast</label><input type="range" id="contrast" min="-100" max="100" value="0"></div>
+    <div class="control"><label>Sıcaklık</label><input type="range" id="temperature" min="-100" max="100" value="0"></div>
+    <div class="control"><label>Doygunluk</label><input type="range" id="saturation" min="-100" max="100" value="0"></div>
+    <div class="control"><label>Vinyet</label><input type="range" id="vignette" min="0" max="100" value="0"></div>
+    <div class="control"><label>Sepya</label><input type="range" id="sepia" min="0" max="100" value="0"></div>
+    <div class="control"><label>Siyah‑Beyaz</label><input type="range" id="bw" min="0" max="100" value="0"></div>
+    <div class="control"><label>Kırpma</label>
+      <select id="cropRatio">
+        <option value="0">Özgür</option>
+        <option value="1">1:1</option>
+        <option value="0.8">4:5</option>
+        <option value="1.777">16:9</option>
+      </select>
+    </div>
+    <div style="margin-top:8px;">
+      <button id="resetBtn">Sıfırla</button>
+      <button id="downloadBtn">PNG İndir</button>
+      <button id="addGalleryBtn">Galeride Ekle</button>
+    </div>
+    <div id="presets"></div>
+    <div id="saved"></div>
+  </div>
+  <div id="gallery"></div>
+</div>
+
+<div id="presetModal" class="modal">
+  <div class="content">
+    <h3>Özel Reçete Kaydet</h3>
+    <input type="text" id="presetName" placeholder="İsim">
+    <button id="savePresetBtn">Kaydet</button>
+    <button id="closePresetModal">Kapat</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const APP_ID='iris-atelier';
+  const storage = {
+    get(k){ return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? localStorage.getItem(k); },
+    set(k,v){ if(window.MACBridge?.storageSet) window.MACBridge.storageSet(APP_ID,k,v); else localStorage.setItem(k,v); }
+  };
+  const canvas=document.getElementById('canvas'), ctx=canvas.getContext('2d');
+  let originalImg=null, currentImg=null, beforeImg=null;
+  const sliders={exposure:0,contrast:0,temperature:0,saturation:0,vignette:0,sepia:0,bw:0};
+  const fileInput=document.getElementById('fileInput');
+  const cropSelect=document.getElementById('cropRatio');
+  const presetContainer=document.getElementById('presets');
+  const savedContainer=document.getElementById('saved');
+  const gallery=document.getElementById('gallery');
+  const presetModal=document.getElementById('presetModal');
+  const backBtn=document.getElementById('backBtn');
+
+  const presetList=[
+    {name:'Portra Sıcak',settings:{temperature:30, saturation:20, contrast:10}},
+    {name:'Velvia Canlı',settings:{saturation:40, contrast:20, exposure:10}},
+    {name:'Ilford Mono',settings:{bw:80, contrast:15, exposure:-10}},
+    {name:'Sinematik Teal‑Orange',settings:{temperature:-30, sepia:20, vignette:30}}
+  ];
+
+  function loadImage(file){
+    const img=new Image();
+    img.onload=()=>{originalImg=img;applyAll();};
+    img.src=URL.createObjectURL(file);
+  }
+
+  function applyAll(){
+    if(!originalImg) return;
+    const w=originalImg.width, h=originalImg.height;
+    canvas.width=w;canvas.height=h;
+    ctx.drawImage(originalImg,0,0);
+    let imgData=ctx.getImageData(0,0,w*h);
+    const d=imgData.data;
+    const exp=sliders.exposure/100;
+    const con=sliders.contrast/100;
+    const temp=sliders.temperature/100;
+    const sat=sliders.saturation/100;
+    const vign=sliders.vignette/100;
+    const sep=sliders.sepia/100;
+    const bw=sliders.bw/100;
+    const cx=w/2, cy=h/2, maxDist=Math.hypot(cx,cy);
+    for(let i=0;i<d.length;i+=4){
+      let r=d[i],g=d[i+1],b=d[i+2];
+      // exposure
+      r+=255*exp;g+=255*exp;b+=255*exp;
+      // contrast
+      r= ((r-128)* (1+con)) +128;
+      g= ((g-128)* (1+con)) +128;
+      b= ((b-128)* (1+con)) +128;
+      // temperature
+      r+=255*temp; b-=255*temp;
+      // saturation (simple)
+      const avg=(r+g+b)/3;
+      r= avg + (r-avg)*(1+sat);
+      g= avg + (g-avg)*(1+sat);
+      b= avg + (b-avg)*(1+sat);
+      // sepia
+      const sr=0.393*r+0.769*g+0.189*b;
+      const sg=0.349*r+0.686*g+0.168*b;
+      const sb=0.272*r+0.534*g+0.131*b;
+      r= r*(1-sep)+sr*sep;
+      g= g*(1-sep)+sg*sep;
+      b= b*(1-sep)+sb*sep;
+      // black‑white
+      const gray=(r+g+b)/3;
+      r= r*(1-bw)+gray*bw;
+      g= g*(1-bw)+gray*bw;
+      b= b*(1-bw)+gray*bw;
+      // vignette
+      const dx=i/4%w - cx, dy=Math.floor(i/4/w)-cy;
+      const dist=Math.hypot(dx,dy);
+      const vignFactor=1 - (dist/maxDist)*vign;
+      r*=vignFactor;g*=vignFactor;b*=vignFactor;
+      d[i]=Math.min(255,Math.max(0,r));
+      d[i+1]=Math.min(255,Math.max(0,g));
+      d[i+2]=Math.min(255,Math.max(0,b));
+    }
+    ctx.putImageData(imgData,0,0);
+    currentImg=canvas.toDataURL();
+    applyCrop();
+  }
+
+  function applyCrop(){
+    const ratio=parseFloat(cropSelect.value);
+    if(!ratio||!originalImg) return;
+    const w=canvas.width, h=canvas.height;
+    let newW=w, newH=h;
+    if(w/h>ratio){newW=h*ratio; }else{newH=w/ratio;}
+    const sx=(w-newW)/2, sy=(h-newH)/2;
+    const temp=ctx.getImageData(0,0,w*h);
+    canvas.width=newW;canvas.height=newH;
+    ctx.putImageData(temp, -sx, -sy);
+    currentImg=canvas.toDataURL();
+  }
+
+  function resetAll(){
+    for(let k in sliders) sliders[k]=0;
+    document.querySelectorAll('#controls input[type=range]').forEach(s=>s.value=0);
+    cropSelect.value='0';
+    applyAll();
+  }
+
+  function downloadPNG(){
+    if(!originalImg) return;
+    const link=document.createElement('a');
+    const d=new Date();
+    const dateStr=d.toLocaleDateString('tr-TR');
+    // draw date stamp
+    ctx.font='24px sans-serif';
+    ctx.fillStyle='rgba(255,255,255,0.7)';
+    ctx.fillRect(0,canvas.height-30,canvas.width,30);
+    ctx.fillStyle='#000';
+    ctx.fillText(dateStr,10,canvas.height-8);
+    link.href=canvas.toDataURL('image/png');
+    link.download=`iris-${Date.now()}.png`;
+    link.click();
+  }
+
+  function addToGallery(){
+    if(!currentImg) return;
+    const item=document.createElement('div');
+    item.className='polaroid';
+    const img=document.createElement('img');
+    img.src=currentImg;
+    const date=document.createElement('div');
+    date.className='date';
+    date.textContent=new Date().toLocaleDateString('tr-TR');
+    item.appendChild(img);
+    item.appendChild(date);
+    gallery.appendChild(item);
+    const saved=JSON.parse(storage.get('gallery')||'[]');
+    saved.push({src:currentImg, date:date.textContent});
+    storage.set('gallery',JSON.stringify(saved));
+  }
+
+  function loadGallery(){
+    const saved=JSON.parse(storage.get('gallery')||'[]');
+    saved.forEach(o=>{
+      const item=document.createElement('div');
+      item.className='polaroid';
+      const img=document.createElement('img');
+      img.src=o.src;
+      const date=document.createElement('div');
+      date.className='date';
+      date.textContent=o.date;
+      item.appendChild(img);
+      item.appendChild(date);
+      gallery.appendChild(item);
+    });
+  }
+
+  function renderPresets(){
+    presetContainer.innerHTML='';
+    presetList.forEach(p=>{
+      const btn=document.createElement('div');
+      btn.className='preset';
+      btn.textContent=p.name;
+      btn.onclick=()=>{applyPreset(p.settings);};
+      presetContainer.appendChild(btn);
+    });
+  }
+
+  function applyPreset(settings){
+    for(let k in settings){
+      if(sliders.hasOwnProperty(k)){
+        sliders[k]=settings[k];
+        document.getElementById(k).value=settings[k];
+      }
+    }
+    applyAll();
+  }
+
+  function loadSavedPresets(){
+    const saved=JSON.parse(storage.get('presets')||'[]');
+    savedContainer.innerHTML='';
+    saved.forEach(p=>{
+      const btn=document.createElement('div');
+      btn.className='preset';
+      btn.textContent=p.name;
+      btn.onclick=()=>applyPreset(p.settings);
+      savedContainer.appendChild(btn);
+    });
+  }
+
+  function saveCurrentPreset(name){
+    const saved=JSON.parse(storage.get('presets')||'[]');
+    saved.push({name,settings:{...sliders}});
+    storage.set('presets',JSON.stringify(saved));
+    loadSavedPresets();
+  }
+
+  // long press before/after
+  let pressTimer=null, showingBefore=false;
+  canvas.addEventListener('pointerdown',e=>{
+    pressTimer=setTimeout(()=>{
+      if(beforeImg){ctx.drawImage(beforeImg,0,0);showingBefore=true;}
+    },500);
+  });
+  canvas.addEventListener('pointerup',e=>{
+    clearTimeout(pressTimer);
+    if(showingBefore){applyAll();showingBefore=false;}
+  });
+  canvas.addEventListener('pointerleave',e=>{clearTimeout(pressTimer);if(showingBefore){applyAll();showingBefore=false;}});
+
+  // UI bindings
+  fileInput.onchange=e=>{if(e.target.files[0]) loadImage(e.target.files[0]);};
+  document.querySelectorAll('#controls input[type=range]').forEach(s=>{
+    s.oninput=()=>{sliders[s.id]=parseInt(s.value);applyAll();};
+  });
+  cropSelect.onchange=applyAll;
+  document.getElementById('resetBtn').onclick=resetAll;
+  document.getElementById('downloadBtn').onclick=downloadPNG;
+  document.getElementById('addGalleryBtn').onclick=addToGallery;
+  document.getElementById('savePresetBtn').onclick=()=>{
+    const name=document.getElementById('presetName').value.trim();
+    if(name){saveCurrentPreset(name);presetModal.classList.remove('active');}
+  };
+  document.getElementById('closePresetModal').onclick=()=>presetModal.classList.remove('active');
+  document.getElementById('backBtn').onclick=()=>{if(window.MACAppBack()){}};
+
+  // MACAppBack implementation
+  window.MACAppBack=function(){
+    if(presetModal.classList.contains('active')){
+      presetModal.classList.remove('active');
+      return true;
+    }
+    return false;
+  };
+
+  // init
+  renderPresets();
+  loadSavedPresets();
+  loadGallery();
+})();
+</script>
+</body>
+</html>

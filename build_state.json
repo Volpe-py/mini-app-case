@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 57,
+  "completed_count": 59,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -517,7 +517,25 @@
       "sha256": "be5a2bffb29c0a8c",
       "size_bytes": 5103,
       "updated_at": "2026-12-28T00:12:16Z"
+    },
+    "kino": {
+      "number": 58,
+      "name": "Kino",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "fe16ca3723744ec7",
+      "size_bytes": 3985,
+      "updated_at": "2026-12-28T00:15:16Z"
+    },
+    "iris-atelier": {
+      "number": 57,
+      "name": "Iris Atelier",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "f436fbef44a32853",
+      "size_bytes": 4918,
+      "updated_at": "2026-12-28T00:15:16Z"
     }
   },
-  "updated_at": "2026-12-28T00:12:16Z"
+  "updated_at": "2026-12-28T00:15:16Z"
 }
