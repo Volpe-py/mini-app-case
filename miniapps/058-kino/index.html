@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Kino - Medya Düzenleyici</title>
+<style>
+:root{--bg:#0d0f14;--accent-y:#e8bc38;--accent-t:#00d4ff;--fg:#e8e8e8;--muted:#6a6a6a}.kino{font-family:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;margin:0;padding:0}.top-bar{position:relative;height:56px;display:flex;align-items:center;padding:0 16px}.pill-spacer{position:absolute;top:0;right:0;width:48px;height:48px}.pill-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.main{padding:16px}.section{margin:12px 0}.control{display:flex;align-items:center;gap:8;margin:4px 0}.btn{background:var(--accent-y);color:var(--bg);border:none;padding:8 12px;border-radius:4;font-size:13px;cursor:pointer;transition:background .2s}.btn:hover{background:#d4a92b}.btn:disabled{opacity:.4;cursor:not-allowed}.video-wrapper{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;margin:8px 0}.video-wrapper video{width:100%;height:100%;object-fit:cover}.canvas-preview{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5)}.slider{width:100%;height:6}.input{flex:1;padding:4;border:none;border-radius:2;background:#1a1e2a;color:var(--fg);font-size:12}.label{font-size:12;color:var(--muted);margin-right:8}.ratio-btn{background:transparent;border:1px solid var(--muted);color:var(--muted);padding:6 10px;border-radius:4;margin:2px;font-size:12;cursor:pointer}.ratio-btn.active{border-color:var(--accent-y);color:var(--accent-y)}.status{font-size:12;color:var(--accent-y);margin-top:4}.file-input{display:none}.modal{position:fixed;inset:0;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center}.modal.active{display:flex}.modal .content{background:var(--bg);padding:24;border-radius:8;max-width:90%;max-height:90%;overflow:auto}.close{position:absolute;top:8;right:8;background:transparent;border:none;color:var(--muted);font-size:20;cursor:pointer}.
+</style>
+</head>
+<body class="kino">
+<div class="top-bar"><span class="pill-label">Kino</span><div class="pill-spacer"></div></div>
+<div class="main">
+  <div class="section">
+    <div class="control"><input type="file" class="file-input" id="fileInp" accept="video/*"><button class="btn" onclick="document.getElementById('fileInp').click()">Cihazdan Video Yükle</button></div>
+    <div class="video-wrapper"><video id="vidPlayer" autoplay muted></video><canvas id="cvsPreview" class="canvas-preview"></canvas></div>
+  </div>
+  <div class="section">
+    <h3 style="font-size:13;color:var(--muted);margin:0 0 8">Trim & Oynatma</h3>
+    <div class="control"><input type="range" min="0" max="100" value="0" step="1" class="slider" id="trimStart"> <span id="sStart">0s</span></div>
+    <div class="control"><input type="range" min="0" max="100" value="100" step="1" class="slider" id="trimEnd"> <span id="sEnd">100s</span></div>
+    <div class="control"><button class="btn" onclick="playVid()">▶ Oynat</button><button class="btn" onclick="muteToggle()">🔇 Ses</button><span id="spdLbl">1x</span></div>
+  </div>
+  <div class="section">
+    <h3 style="font-size:13;color:var(--muted);margin:0 0 8">Renk Derecelendirme</h3>
+    <div class="control"><button class="btn" onclick="applyFilter('contrast')">Kontrast</button><button class="btn" onclick="applyFilter('temp')">Sıcaklık</button><button class="btn" onclick="applyFilter('mono')">Mono</button><button class="btn" onclick="applyFilter('cin')">Sinematik</button></div>
+    <div class="control"><input type="range" min="-100" max="100" value="0" class="input" id="filterVal"> <span id="filterNum">0</span></div>
+  </div>
+  <div class="section">
+    <h3 style="font-size:13;color:var(--muted);margin:0 0 8">Kadraj Oranı</h3>
+    <button class="ratio-btn active" onclick="setRatio(16,9)">16:9</button><button class="ratio-btn" onclick="setRatio(9,16)">9:16</button><button class="ratio-btn" onclick="setRatio(1,1)">1:1</button>
+    <div class="video-wrapper" id="ratioWrapper"><video id="vidRatio" autoplay muted></video></div>
+  </div>
+  <div class="section">
+    <button class="btn" onclick="grabFrame()">Milisaniye Hassas Kare Yakala (PNG)</button><div class="status" id="grabStatus">Bekleniyor...</div>
+  </div>
+</div>
+<div id="modal" class="modal"><div class="content"><button class="close" onclick="closeModal()">×</button><p id="modalText">Bilgi</p></div></div>
+<script>
+window.MACBridge={};(function(){const ls=(k)=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};window.MACBridge.storageGet=(a,k)=>{if(a==='kino')return ls(k)};window.MACBridge.storageSet=(a,k,v)=>{if(a==='kino'){set(k,v)}}})()
+window.MACAppBack=function(){const m=document.getElementById('modal');if(m.classList.contains('active')){closeModal();return true}return false}
+window.MACBridge.vibrate=(d)=>{try{navigator.vibrate&&navigator.vibrate(d)}catch(e){}};window.MACBridge.copyText=(t)=>{navigator.clipboard&&navigator.clipboard.writeText(t)};window.MACBridge.shareText=(t)=>{if(navigator.share)navigator.share({title:'Kino',text:t})};window.MACBridge.notify=(t)=>{new Notification('Kino',{body:t})};window.MACBridge.getLocation=()=>{return new Promise(r=>r({lat:0,lng:0}))};window.MACBridge.setTorch=(on)=>{try{camera&&(camera.torch=on)}catch(e){}}}
+})()
+function$(s){return document.querySelector(s)}
+function playVid(){$('vidPlayer').play().catch(()=>{})}$('vidPlayer').onloadeddata=()=>{$('sEnd').textContent=Math.round($('vidPlayer').duration)+'s'}()
+function muteToggle(){const b=$('vidPlayer');b.muted=!b.muted}$('vidPlayer').onvolumechange=()=>{$('vidPlayer').muted?document.querySelector('.btn[onclick*="mute"]').textContent='🔇':document.querySelector('.btn[onclick*="mute"]').textContent='🔊'}()
+let curFilter='';function applyFilter(f){curFilter=f;const v=parseInt($('filterVal').value);const style={contrast:`contrast(${1+v/50}%)`,temp:`sepia(${v/50}%) hue-rotate(${v*3}deg)`,mono:`brightness(1) contrast(${1+v/50}) saturate(${1-Math.abs(v)/100})`,cinematic:`brightness(0.8) contrast(1.2) sepia(0.3) hue-rotate(50deg)`}[f];$('vidPlayer').style.filter=style!==undefined?style:'';window.MACBridge.notify(`Filtre uygulandı: ${f}`)};$('filterVal').oninput=()=>{$('filterNum').textContent=$('filterVal').value;applyFilter(curFilter)}()
+function setRatio(w,h){document.querySelectorAll('.ratio-btn').forEach(b=>b.classList.active=b===event.target?true:false);$('ratioWrapper').innerHTML='';const v=$('vidPlayer').src;if(v){const nv=new Video(v.split('?')[0]+'?width='+w+'&height='+h);$('ratioWrapper').appendChild(nv)}}
+function grabFrame(){const v=$('vidPlayer');const cvs=$('cvsPreview');cvs.width=v.videoWidth;cvs.height=v.videoHeight;const ctx=cvs.getContext('2d');ctx.drawImage(v,v.videoWidth*$('trimStart').value/100,v.videoHeight*$('trimEnd').value/100,1,1);const png=cvs.toDataURL('image/png');window.MACBridge.copyText(png);window.MACBridge.notify('Kare kopyalandı PNG');$('grabStatus').textContent='Kare PNG olarak kopyalandı';setTimeout(()=>{$('grabStatus').textContent=''},2000)}()
+function closeModal(){document.getElementById('modal').classList.remove('active')}
+$('fileInp').onchange=e=>{const f=e.target.files[0];if(!f){window.MACBridge.vibrate(25);return}$('vidPlayer').src=URL.createObjectURL(f);$('vidPlayer').onloadeddata=()=>{$('sEnd').textContent=Math.round($('vidPlayer').duration)+'s';window.MACBridge.storageSet('kino','lastVideo',f.name)}}()
+</script>
+</body>
+</html>

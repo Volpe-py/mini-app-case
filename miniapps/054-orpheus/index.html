@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Orpheus – Müzik Çalar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --bg:#111114;
+    --accent:#ff6600;
+    --text:#e0e0e0;
+    --vu:#ff8800;
+    --panel:#1a1a1f;
+}
+html,body{margin:0;padding:0;height:100%;font-family:sans-serif;background:var(--bg);color:var(--text);}
+header{padding:12px 16px;background:var(--panel);display:flex;justify-content:space-between;align-items:center;}
+h1{margin:0;font-size:1.2rem;}
+#pill{position:absolute;top:12px;right:48px;background:var(--accent);color:#fff;padding:4px 8px;border-radius:4px;font-size:0.9rem;}
+main{display:flex;flex-direction:column;height:calc(100% - 48px);overflow:hidden;}
+section{margin:8px;padding:8px;background:var(--panel);border-radius:6px;}
+button{background:var(--accent);border:none;color:#fff;padding:6px 12px;margin:2px;border-radius:4px;cursor:pointer;}
+button:active{opacity:0.8;}
+input,select,textarea{background:#222;border:none;color:#fff;padding:4px;margin:2px;border-radius:4px;width:100%;}
+#playlist{max-height:120px;overflow-y:auto;}
+.track{padding:4px;cursor:pointer;}
+.track.active{background:var(--accent);}
+#vuMeter{height:8px;background:#444;margin-top:4px;position:relative;}
+#vuBar{height:100%;width:0;background:var(--vu);transition:width .1s;}
+#timer{font-size:0.9rem;margin-top:4px;}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);display:none;justify-content:center;align-items:center;}
+.modal textarea{width:90%;height:70%;background:#222;color:#fff;padding:8px;border:none;border-radius:6px;}
+</style>
+</head>
+<body>
+<header>
+    <h1>Orpheus</h1>
+    <div id="pill">← Kasa</div>
+</header>
+<main>
+    <section>
+        <input type="file" id="fileInput" accept=".mp3,.wav,.ogg,.flac" multiple>
+        <div id="playlist"></div>
+    </section>
+
+    <section>
+        <button id="playBtn">▶️ Çal</button>
+        <button id="pauseBtn">⏸️ Durdur</button>
+        <button id="stopBtn">⏹️ Stop</button>
+        <label>Hız: <input type="range" id="speedCtrl" min="0.5" max="1.5" step="0.05" value="1"></label>
+        <div id="vuMeter"><div id="vuBar"></div></div>
+    </section>
+
+    <section>
+        <h3>Ekolayzır (10 Bant)</h3>
+        <div id="eqPresets">
+            <button data-preset="flat">Düz</button>
+            <button data-preset="rock">Rock</button>
+            <button data-preset="metal">Metal</button>
+            <button data-preset="acoustic">Akustik</button>
+            <button data-preset="bass">Bas</button>
+        </div>
+        <div id="eqSliders"></div>
+    </section>
+
+    <section>
+        <h3>A‑B Döngüsü</h3>
+        <label>A: <input type="number" id="loopA" min="0" step="0.1"></label>
+        <label>B: <input type="number" id="loopB" min="0" step="0.1"></label>
+        <button id="loopToggle">Döngüyü Aç/Kapat</button>
+    </section>
+
+    <section>
+        <h3>Söz (.lrc)</h3>
+        <input type="file" id="lrcInput" accept=".lrc">
+        <div id="lyrics"></div>
+    </section>
+
+    <section>
+        <h3>Gitar Akorları</h3>
+        <textarea id="chordBox" placeholder="Akorları buraya yaz..."></textarea>
+    </section>
+
+    <section>
+        <h3>Uyku Zamanlayıcı</h3>
+        <label>Dakika: <input type="number" id="sleepMin" min="1" value="10"></label>
+        <button id="sleepStart">Başlat</button>
+        <div id="timer"></div>
+        <div>Dinleme Sayısı: <span id="playCount">0</span></div>
+    </section>
+</main>
+
+<div class="modal" id="modalLyrics">
+    <textarea id="modalLrc"></textarea>
+</div>
+
+<script>
+(() => {
+    const APP_ID='orpheus';
+    const storage = {
+        get(k){ return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? localStorage.getItem(k); },
+        set(k,v){ (window.MACBridge?.storageSet?.(APP_ID,k,v)) ?? localStorage.setItem(k,v); }
+    };
+    const audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    let sourceNode=null, gainNode=audioCtx.createGain();
+    gainNode.connect(audioCtx.destination);
+    const eqBands = [32,64,125,250,500,1000,2000,4000,8000,16000];
+    const eqFilters = eqBands.map(f=>audioCtx.createBiquadFilter());
+    eqFilters.forEach((f,i)=>{f.type='peaking';f.frequency.value=eqBands[i];f.Q.value=1;f.gain.value=0;});
+    eqFilters.reduce((prev,cur)=>{prev.connect(cur);return cur;},gainNode);
+    const vuMeter=document.getElementById('vuBar');
+    let analyser=audioCtx.createAnalyser(); analyser.fftSize=256;
+    gainNode.connect(analyser);
+    const playlistEl=document.getElementById('playlist');
+    const playCountEl=document.getElementById('playCount');
+    let tracks=[],current=0,looping=false,loopA=0,loopB=0;
+    let playCount=Number(storage.get('playCount')||0);
+    playCountEl.textContent=playCount;
+    const updatePlayCount=()=>{playCount++; storage.set('playCount',playCount); playCountEl.textContent=playCount;};
+
+    // ---------- UI ----------
+    document.getElementById('fileInput').addEventListener('change',e=>{
+        const files=Array.from(e.target.files);
+        files.forEach(f=>{ const url=URL.createObjectURL(f); tracks.push({name:f.name,url}); });
+        renderPlaylist();
+    });
+
+    function renderPlaylist(){
+        playlistEl.innerHTML='';
+        tracks.forEach((t,i)=>{
+            const div=document.createElement('div');
+            div.className='track'+(i===current?' active':'');
+            div.textContent=t.name;
+            div.onclick=()=>{ loadTrack(i); };
+            playlistEl.appendChild(div);
+        });
+    }
+
+    function loadTrack(idx){
+        current=idx;
+        if(sourceNode){ sourceNode.disconnect(); }
+        fetch(tracks[idx].url).then(r=>r.arrayBuffer()).then(buf=>audioCtx.decodeAudioData(buf)).then(buf=>{
+            sourceNode=audioCtx.createBufferSource();
+            sourceNode.buffer=buf;
+            sourceNode.playbackRate.value=document.getElementById('speedCtrl').value;
+            sourceNode.connect(eqFilters[0]);
+            sourceNode.onended=()=>{ if(looping) startLoop(); else stop(); };
+            sourceNode.start(0);
+            updatePlayCount();
+            renderPlaylist();
+        });
+    }
+
+    document.getElementById('playBtn').onclick=()=>{ if(!sourceNode){ loadTrack(current); } else { audioCtx.resume(); } };
+    document.getElementById('pauseBtn').onclick=()=>{ audioCtx.suspend(); };
+    document.getElementById('stopBtn').onclick=()=>{ stop(); };
+    function stop(){ if(sourceNode){ sourceNode.disconnect(); sourceNode=null; } gainNode.gain.setValueAtTime(0,audioCtx.currentTime); }
+
+    // Speed
+    document.getElementById('speedCtrl').oninput=e=>{ if(sourceNode){ sourceNode.playbackRate.value=e.target.value; } };
+
+    // VU Meter
+    function drawVU(){
+        const data=new Uint8Array(analyser.frequencyBinCount);
+        analyser.getByteFrequencyData(data);
+        const avg=data.reduce((a,b)=>a+b)/data.length;
+        vuMeter.style.width=Math.min(100,avg)+'%';
+        requestAnimationFrame(drawVU);
+    }
+    drawVU();
+
+    // Equalizer UI
+    const eqSliders=document.getElementById('eqSliders');
+    eqFilters.forEach((f,i)=>{
+        const label=document.createElement('label');
+        label.textContent=eqBands[i]+'Hz';
+        const input=document.createElement('input');
+        input.type='range'; input.min='-12'; input.max='12'; input.step='0.5'; input.value='0';
+        input.oninput=()=>{ f.gain.value=Number(input.value); };
+        label.appendChild(input);
+        eqSliders.appendChild(label);
+    });
+    const presets={flat:[0,0,0,0,0,0,0,0,0,0],
+        rock:[4,3,2,1,0,-1,-2,-3,-4,-5],
+        metal:[5,4,3,2,1,0,-1,-2,-3,-4],
+        acoustic:[-2,-1,0,1,2,3,2,1,0,-1],
+        bass:[5,4,3,2,1,0,-1,-2,-3,-4]};
+    document.getElementById('eqPresets').addEventListener('click',e=>{
+        if(e.target.dataset.preset){
+            const vals=presets[e.target.dataset.preset];
+            eqFilters.forEach((f,i)=>{ f.gain.value=vals[i]; eqSliders.children[i].firstChild.value=vals[i]; });
+        }
+    });
+
+    // Loop
+    document.getElementById('loopToggle').onclick=()=>{
+        looping=!looping;
+        if(looping){ startLoop(); } else { if(sourceNode) sourceNode.stop(); }
+    };
+    function startLoop(){
+        const a=Number(document.getElementById('loopA').value)||0;
+        const b=Number(document.getElementById('loopB').value)||0;
+        if(b>a && sourceNode){
+            sourceNode.stop();
+            sourceNode.disconnect();
+            sourceNode=audioCtx.createBufferSource();
+            sourceNode.buffer=sourceNode.buffer; // reuse same buffer
+            sourceNode.playbackRate.value=document.getElementById('speedCtrl').value;
+            sourceNode.connect(eqFilters[0]);
+            sourceNode.start(0,a);
+            sourceNode.stop(audioCtx.currentTime+(b-a));
+            sourceNode.onended=()=>{ if(looping) startLoop(); };
+        }
+    };
+
+    // Lyrics
+    const lyricsDiv=document.getElementById('lyrics');
+    document.getElementById('lrcInput').addEventListener('change',e=>{
+        const file=e.target.files[0];
+        if(!file) return;
+        const reader=new FileReader();
+        reader.onload=ev=>{ parseLRC(ev.target.result); };
+        reader.readAsText(file);
+    });
+    function parseLRC(text){
+        const lines=text.split('\n');
+        const cues=[];
+        lines.forEach(l=>{
+            const match=l.match(/\[(\d+):(\d+\.?\d*)\](.*)/);
+            if(match){
+                const sec=Number(match[1])*60+Number(match[2]);
+                cues.push({time:sec,txt:match[3]});
+            }
+        });
+        cues.sort((a,b)=>a.time-b.time);
+        lyricsDiv.innerHTML='';
+        cues.forEach(c=>{ const p=document.createElement('p'); p.textContent=c.txt; lyricsDiv.appendChild(p); });
+        // Simple sync
+        let idx=0;
+        function sync(){
+            if(!sourceNode) return;
+            const cur=audioCtx.currentTime;
+            while(idx<cues.length && cur>=cues[idx].time){ lyricsDiv.children[idx].style.color=var(--accent); idx++; }
+            requestAnimationFrame(sync);
+        }
+        sync();
+    }
+
+    // Chords
+    const chordBox=document.getElementById('chordBox');
+    chordBox.addEventListener('input',()=>{ storage.set('chords',chordBox.value); });
+    chordBox.value=storage.get('chords')||'';
+
+    // Sleep timer
+    let sleepTimeout=null;
+    document.getElementById('sleepStart').onclick=()=>{
+        const mins=Number(document.getElementById('sleepMin').value)||10;
+        clearTimeout(sleepTimeout);
+        const end=Date.now()+mins*60000;
+        document.getElementById('timer').textContent='Kalan: '+mins+' dk';
+        function tick(){
+            const left=Math.max(0,Math.round((end-Date.now())/60000));
+            document.getElementById('timer').textContent='Kalan: '+left+' dk';
+            if(left<=0){
+                fadeOutAndStop();
+            }else{
+                sleepTimeout=setTimeout(tick,30000);
+            }
+        }
+        tick();
+    };
+    function fadeOutAndStop(){
+        const step=0.05;
+        let vol=gainNode.gain.value;
+        const fade=setInterval(()=>{
+            vol=Math.max(0,vol-step);
+            gainNode.gain.setValueAtTime(vol,audioCtx.currentTime);
+            if(vol===0){ clearInterval(fade); stop(); }
+        },200);
+    }
+
+    // MACAppBack
+    window.MACAppBack=function(){
+        const modal=document.getElementById('modalLyrics');
+        if(modal.style.display==='flex'){
+            modal.style.display='none';
+            return true;
+        }
+        return false;
+    };
+
+    // Fallback vibrate on button press
+    document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ window.MACBridge?.vibrate?.(25); }));
+})();
+</script>
+</body>
+</html>

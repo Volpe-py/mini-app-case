@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Janus Tempo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#fcfcfd;
+  --text:#000;
+  --accent:#dc2626;
+  --grid:#e0e0e0;
+}
+body{
+  margin:0;
+  font-family:system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  position:fixed;
+  top:0;right:0;left:0;
+  height:48px;
+  background:var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 12px;
+  box-shadow:0 1px 2px rgba(0,0,0,0.1);
+  z-index:10;
+}
+header .pill{
+  background:var(--accent);
+  color:#fff;
+  padding:4px 8px;
+  border-radius:12px;
+  font-size:14px;
+  cursor:pointer;
+}
+main{
+  padding-top:56px;
+  padding:12px;
+}
+h2{
+  margin:12px 0 8px;
+  font-size:18px;
+}
+.calendar{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:4px;
+}
+.day{
+  border:1px solid var(--grid);
+  min-height:80px;
+  padding:4px;
+  position:relative;
+  cursor:pointer;
+}
+.day.today{
+  border-color:var(--accent);
+}
+.day .date{
+  font-weight:bold;
+}
+.day .blocks{
+  margin-top:4px;
+  font-size:12px;
+}
+.modal{
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:20;
+}
+.modal.active{
+  display:flex;
+}
+.modal .content{
+  background:#fff;
+  padding:12px;
+  border-radius:8px;
+  width:90%;
+  max-width:400px;
+}
+button{
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  padding:6px 12px;
+  border-radius:4px;
+  cursor:pointer;
+  margin-top:8px;
+}
+button:active{
+  background:#b91c1c;
+}
+input,select,textarea{
+  width:100%;
+  padding:4px;
+  margin:4px 0;
+  border:1px solid var(--grid);
+  border-radius:4px;
+  box-sizing:border-box;
+}
+#energy-section{
+  margin-top:24px;
+}
+.energy-bar{
+  height:12px;
+  background:var(--grid);
+  border-radius:4px;
+  margin:4px 0;
+  position:relative;
+}
+.energy-bar .fill{
+  height:100%;
+  background:var(--accent);
+  border-radius:4px;
+}
+#heatmap{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:4px;
+  margin-top:12px;
+}
+.heat{
+  background:var(--grid);
+  height:30px;
+  border-radius:4px;
+  position:relative;
+}
+.heat .label{
+  position:absolute;
+  bottom:2px;
+  right:2px;
+  font-size:10px;
+  color:#555;
+}
+</style>
+</head>
+<body>
+<header>
+<div id="milestones"></div>
+<div class="pill" onclick="closeApp()">← Kasa</div>
+</header>
+<main>
+<section id="calendar-section">
+<h2>Aylık Takvim</h2>
+<div id="calendar" class="calendar"></div>
+</section>
+
+<section id="energy-section">
+<h2>Doğal Enerji Haritası</h2>
+<div id="energy-stats"></div>
+</section>
+
+<section id="heatmap-section">
+<h2>12 Aylık Yoğunluk Isı Haritası</h2>
+<div id="heatmap"></div>
+</section>
+</main>
+
+<div id="modal" class="modal">
+<div class="content">
+<h3 id="modal-title"></h3>
+<div id="modal-body"></div>
+<button onclick="closeModal()">Kapat</button>
+</div>
+</div>
+
+<script>
+const APP_ID='janus-tempo';
+const storage={
+  get(k){return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? localStorage.getItem(k);}
+ ,set(k,v){(window.MACBridge?.storageSet?.(APP_ID,k,v)) ?? localStorage.setItem(k,v);}
+};
+function vibrate(){window.MACBridge?.vibrate?.(25);}
+function closeApp(){/* host navigation */}
+
+/* ---------- Modal ---------- */
+function openModal(title,html){
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-body').innerHTML=html;
+  document.getElementById('modal').classList.add('active');
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('active');
+}
+
+/* ---------- Calendar ---------- */
+let current=new Date();
+function renderCalendar(){
+  const cal=document.getElementById('calendar');
+  cal.innerHTML='';
+  const year=current.getFullYear();
+  const month=current.getMonth();
+  const first=new Date(year,month,1);
+  const startDay=first.getDay(); // 0=Sun
+  const daysInMonth=new Date(year,month+1,0).getDate();
+
+  for(let i=0;i<startDay;i++){
+    const empty=document.createElement('div');
+    cal.appendChild(empty);
+  }
+  for(let d=1;d<=daysInMonth;d++){
+    const dayDiv=document.createElement('div');
+    dayDiv.className='day';
+    const today=new Date();
+    if(d===today.getDate() && month===today.getMonth() && year===today.getFullYear()){
+      dayDiv.classList.add('today');
+    }
+    dayDiv.innerHTML=`<div class="date">${d}</div><div class="blocks" id="blocks-${d}"></div>`;
+    dayDiv.onclick=()=>openDay(d);
+    cal.appendChild(dayDiv);
+    renderBlocks(d);
+  }
+}
+function blockKey(d){
+  return `blocks-${current.getFullYear()}-${current.getMonth()+1}-${d}`;
+}
+function renderBlocks(d){
+  const container=document.getElementById(`blocks-${d}`);
+  if(!container) return;
+  const data=JSON.parse(storage.get(blockKey(d))||'[]');
+  container.innerHTML=data.map(b=>`<div>${b.time} ${b.type}</div>`).join('');
+}
+function openDay(d){
+  const html=`
+    <label>Başlangıç (HH:MM)</label><input type="time" id="start">
+    <label>Bitiş (HH:MM)</label><input type="time" id="end">
+    <label>Tür</label>
+    <select id="type">
+      <option>Derin Çalışma</option>
+      <option>Rutin</option>
+      <option>Dinlenme</option>
+    </select>
+    <button onclick="saveBlock(${d})">Kaydet</button>
+    <button onclick="exportICS(${d})">.ics Dışa Aktar</button>
+    <input type="file" id="icsFile" accept=".ics" onchange="importICS(event,${d})">
+  `;
+  openModal(`${d} ${current.toLocaleString('tr-TR',{month:'long',year:'numeric'})}`,html);
+}
+function saveBlock(d){
+  const start=document.getElementById('start').value;
+  const end=document.getElementById('end').value;
+  const type=document.getElementById('type').value;
+  if(!start||!end) return;
+  const block={time:`${start}-${end}`,type};
+  const key=blockKey(d);
+  const arr=JSON.parse(storage.get(key)||'[]');
+  arr.push(block);
+  storage.set(key,JSON.stringify(arr));
+  renderBlocks(d);
+  renderEnergyStats();
+  closeModal();
+  vibrate();
+}
+function exportICS(d){
+  const key=blockKey(d);
+  const arr=JSON.parse(storage.get(key)||'[]');
+  if(arr.length===0){alert('Kaydedilmiş blok yok');return;}
+  let ics='BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Janus Tempo//EN\n';
+  arr.forEach((b,i)=>{
+    const uid=`${APP_ID}-${d}-${i}@janus`;
+    const dtstart=formatDateTime(current.getFullYear(),current.getMonth()+1,d,b.time.split('-')[0]);
+    const dtend=formatDateTime(current.getFullYear(),current.getMonth()+1,d,b.time.split('-')[1]);
+    ics+=`BEGIN:VEVENT\nUID:${uid}\nDTSTART:${dtstart}\nDTEND:${dtend}\nSUMMARY:${b.type}\nEND:VEVENT\n`;
+  });
+  ics+='END:VCALENDAR';
+  const blob=new Blob([ics],{type:'text/calendar'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`${d}-${current.getMonth()+1}-${current.getFullYear()}.ics`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+function formatDateTime(y,m,d,time){
+  const [h,mi]=time.split(':');
+  return `${y}${pad(m)}${pad(d)}T${pad(h)}${pad(mi)}00`;
+}
+function pad(n){return n.toString().padStart(2,'0');}
+function importICS(e,d){
+  const file=e.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const txt=ev.target.result;
+    const events=txt.split(/END:VEVENT\r?\n/).filter(s=>s.includes('BEGIN:VEVENT'));
+    const key=blockKey(d);
+    const arr=JSON.parse(storage.get(key)||'[]');
+    events.forEach(ev=>{
+      const summary=ev.match(/SUMMARY:(.*)/)?.[1]||'Derin Çalışma';
+      const dtstart=ev.match(/DTSTART:(\d{8}T\d{6})/ )?.[1];
+      const dtend=ev.match(/DTEND:(\d{8}T\d{6})/ )?.[1];
+      if(dtstart && dtend){
+        const time=`${dtstart.slice(9,11)}:${dtstart.slice(11,13)}-${dtend.slice(9,11)}:${dtend.slice(11,13)}`;
+        arr.push({time,type:summary});
+      }
+    });
+    storage.set(key,JSON.stringify(arr));
+    renderBlocks(d);
+    renderEnergyStats();
+    closeModal();
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- Milestones ---------- */
+const milestones=[
+  {name:'Sınav',date:'2024-06-15'},
+  {name:'Teslim',date:'2024-07-01'},
+  {name:'Tatil',date:'2024-08-20'}
+];
+function renderMilestones(){
+  const container=document.getElementById('milestones');
+  container.innerHTML='';
+  const now=new Date();
+  milestones.forEach(m=>{
+    const target=new Date(m.date);
+    const diff=Math.max(0,Math.floor((target-now)/86400000));
+    const span=document.createElement('span');
+    span.textContent=`${m.name}: ${diff}g`;
+    span.style.marginRight='12px';
+    container.appendChild(span);
+  });
+}
+
+/* ---------- Energy Map ---------- */
+function renderEnergyStats(){
+  const stats=document.getElementById('energy-stats');
+  stats.innerHTML='';
+  const types={'Derin Çalışma':0,'Rutin':0,'Dinlenme':0};
+  for(let d=1;d<=31;d++){
+    const key=blockKey(d);
+    const arr=JSON.parse(storage.get(key)||'[]');
+    arr.forEach(b=>{if(types[b.type]!=null) types[b.type]++;});
+  }
+  Object.entries(types).forEach(([type,count])=>{
+    const bar=document.createElement('div');
+    bar.className='energy-bar';
+    const fill=document.createElement('div');
+    fill.className='fill';
+    fill.style.width=`${Math.min(100,count*10)}%`;
+    bar.appendChild(fill);
+    const label=document.createElement('div');
+    label.textContent=`${type}: ${count}`;
+    label.style.position='absolute';
+    label.style.left='4px';
+    label.style.top='-2px';
+    bar.appendChild(label);
+    stats.appendChild(bar);
+  });
+}
+
+/* ---------- Heatmap ---------- */
+function renderHeatmap(){
+  const hm=document.getElementById('heatmap');
+  hm.innerHTML='';
+  const year=current.getFullYear();
+  const colors=['#e5e7eb','#cbd5e1','#93c5fd','#3b82f6','#2563eb',var(--accent)];
+  for(let m=0;m<12;m++){
+    const days=new Date(year,m+1,0).getDate();
+    let total=0;
+    for(let d=1;d<=days;d++){
+      const key=blockKey(d);
+      const arr=JSON.parse(storage.get(key)||'[]');
+      total+=arr.length;
+    }
+    const intensity=Math.min(5,total);
+    const div=document.createElement('div');
+    div.className='heat';
+    div.style.background=colors[intensity];
+    div.innerHTML=`<div class="label">${new Date(year,m,1).toLocaleString('tr-TR',{month:'short'})}</div>`;
+    hm.appendChild(div);
+  }
+}
+
+/* ---------- Back Handling ---------- */
+window.MACAppBack=function(){
+  const modal=document.getElementById('modal');
+  if(modal.classList.contains('active')){
+    closeModal();
+    return true;
+  }
+  return false;
+};
+
+/* ---------- Init ---------- */
+renderCalendar();
+renderMilestones();
+renderEnergyStats();
+renderHeatmap();
+</script>
+</body>
+</html>

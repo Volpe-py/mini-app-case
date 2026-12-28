@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 53,
+  "completed_count": 57,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -481,7 +481,43 @@
       "sha256": "7ac6a419b9df98e6",
       "size_bytes": 5328,
       "updated_at": "2026-12-28T00:08:05Z"
+    },
+    "janus-tempo": {
+      "number": 55,
+      "name": "Janus Tempo",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "950c69f2e945b7e5",
+      "size_bytes": 4792,
+      "updated_at": "2026-12-28T00:12:16Z"
+    },
+    "midas": {
+      "number": 56,
+      "name": "Midas",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "f3390fd11a949f24",
+      "size_bytes": 4732,
+      "updated_at": "2026-12-28T00:12:16Z"
+    },
+    "apollo": {
+      "number": 53,
+      "name": "Apollo",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "a377e2506f152235",
+      "size_bytes": 4673,
+      "updated_at": "2026-12-28T00:12:16Z"
+    },
+    "orpheus": {
+      "number": 54,
+      "name": "Orpheus",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "be5a2bffb29c0a8c",
+      "size_bytes": 5103,
+      "updated_at": "2026-12-28T00:12:16Z"
     }
   },
-  "updated_at": "2026-12-28T00:08:05Z"
+  "updated_at": "2026-12-28T00:12:16Z"
 }

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Apollo – Kültür Arşivi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#101116;
+  --accent:#eab308;
+  --text:#f5f5f5;
+  --card:#1e1e2a;
+  --radius:8px;
+  --gap:12px;
+  --header-h:56px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;}
+body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+header{
+  height:var(--header-h);
+  line-height:var(--header-h);
+  padding:0 var(--gap);
+  background:var(--card);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+}
+header h1{font-size:1.2rem;}
+header button{
+  background:none;border:none;color:var(--accent);font-size:1rem;cursor:pointer;
+}
+#pill{position:absolute;top:8px;right:48px;background:var(--accent);color:#000;padding:4px 8px;border-radius:12px;font-size:0.8rem;}
+nav{
+  display:flex;gap:var(--gap);padding:var(--gap);
+  background:var(--card);
+}
+nav button{
+  flex:1;background:none;border:1px solid var(--accent);color:var(--accent);
+  padding:8px;border-radius:var(--radius);cursor:pointer;
+}
+nav button.active{background:var(--accent);color:#000;}
+.view{flex:1;padding:var(--gap);display:none;overflow-y:auto;}
+.view.active{display:block;}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:var(--gap);
+  margin-bottom:var(--gap);
+}
+input,select,textarea{
+  width:100%;padding:8px;margin-top:4px;margin-bottom:8px;border:none;border-radius:var(--radius);
+  background:#2a2a3a;color:var(--text);
+}
+button.action{
+  background:var(--accent);color:#000;border:none;padding:8px;border-radius:var(--radius);
+  cursor:pointer;width:100%;
+}
+.rating{display:flex;gap:4px;align-items:center;}
+.rating span{font-size:0.9rem;}
+</style>
+</head>
+<body>
+<header>
+  <button id="backBtn">←</button>
+  <h1>Apollo</h1>
+  <div id="pill">← Kasa</div>
+</header>
+<nav>
+  <button data-target="queue" class="active">Raf</button>
+  <button data-target="progress">İlerleme</button>
+  <button data-target="rating">Puan</button>
+  <button data-target="summary">Özet</button>
+  <button data-target="compare">Kesişim</button>
+</nav>
+
+<div id="queue" class="view active">
+  <div class="card">
+    <h2>Yeni Ekle</h2>
+    <select id="newType">
+      <option value="film">Film</option>
+      <option value="dizi">Dizi</option>
+      <option value="kitap">Kitap</option>
+      <option value="oyun">Oyun</option>
+    </select>
+    <input id="newTitle" placeholder="Başlık">
+    <button class="action" id="addItem">Ekle</button>
+  </div>
+  <div class="card">
+    <h2>Sırada Ne Var?</h2>
+    <ul id="queueList"></ul>
+  </div>
+</div>
+
+<div id="progress" class="view">
+  <div class="card">
+    <h2>İlerleme Güncelle</h2>
+    <select id="progType">
+      <option value="dizi">Dizi</option>
+      <option value="kitap">Kitap</option>
+    </select>
+    <input id="progTitle" placeholder="Başlık">
+    <div id="progExtra"></div>
+    <textarea id="progNote" placeholder="Spoiler içeren not (gizli)"></textarea>
+    <button class="action" id="saveProgress">Kaydet</button>
+  </div>
+  <div class="card">
+    <h2>Takip Edilenler</h2>
+    <ul id="progressList"></ul>
+  </div>
+</div>
+
+<div id="rating" class="view">
+  <div class="card">
+    <h2>Eleştirmen Puanı</h2>
+    <input id="rateTitle" placeholder="Başlık">
+    <div class="rating"><span>Senaryo:</span><input type="range" min="0" max="10" step="0.5" id="rateStory"></div>
+    <div class="rating"><span>Atmosfer:</span><input type="range" min="0" max="10" step="0.5" id="rateAtmos"></div>
+    <div class="rating"><span>Oyunculuk/Oynanış:</span><input type="range" min="0" max="10" step="0.5" id="ratePlay"></div>
+    <div class="rating"><span>Tekrar Değeri:</span><input type="range" min="0" max="10" step="0.5" id="rateReplay"></div>
+    <button class="action" id="saveRating">Kaydet</button>
+  </div>
+  <div class="card">
+    <h2>Puan Kartları</h2>
+    <ul id="ratingList"></ul>
+  </div>
+</div>
+
+<div id="summary" class="view">
+  <div class="card">
+    <h2>Yıllık Kültür Özeti</h2>
+    <button class="action" id="calcSummary">Hesapla</button>
+    <pre id="summaryText"></pre>
+  </div>
+</div>
+
+<div id="compare" class="view">
+  <div class="card">
+    <h2>Ortak İzleme Kesişimi</h2>
+    <input id="userA" placeholder="Kullanıcı A (virgül ile)"/>
+    <input id="userB" placeholder="Kullanıcı B (virgül ile)"/>
+    <button class="action" id="calcCompare">Karşılaştır</button>
+    <pre id="compareResult"></pre>
+  </div>
+</div>
+
+<script>
+/* ---------- Persistence ---------- */
+const APP_ID='apollo';
+const storage = {
+  get(k){ 
+    try{
+      return window.MACBridge?.storageGet?.(APP_ID,k) ?? JSON.parse(localStorage.getItem(APP_ID+'_'+k));
+    }catch(e){return null;}
+  },
+  set(k,v){
+    try{
+      window.MACBridge?.storageSet?.(APP_ID,k,JSON.stringify(v));
+    }catch(e){
+      localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));
+    }
+  }
+};
+
+/* ---------- Helpers ---------- */
+function vibrate(ms){ (window.MACBridge?.vibrate?.(ms)) || navigator.vibrate?.(ms); }
+function notify(msg){ (window.MACBridge?.notify?.(msg)) || alert(msg); }
+function copyText(txt){ (window.MACBridge?.copyText?.(txt)) || navigator.clipboard?.writeText(txt); }
+function shareText(txt){ (window.MACBridge?.shareText?.(txt)) || console.log('share:',txt); }
+
+/* ---------- View Management ---------- */
+let viewStack=[];
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.target===id));
+  viewStack.push(id);
+}
+function goBack(){
+  if(viewStack.length>1){
+    viewStack.pop();
+    showView(viewStack[viewStack.length-1]);
+    return true;
+  }
+  return false;
+}
+document.getElementById('backBtn').onclick=()=>{ if(goBack()) vibrate(25); };
+window.MACAppBack = function(){ return goBack(); };
+
+/* ---------- Data Models ---------- */
+let queue = storage.get('queue')||[];
+let progress = storage.get('progress')||[];
+let ratings = storage.get('ratings')||[];
+
+/* ---------- Queue ---------- */
+function renderQueue(){
+  const ul=document.getElementById('queueList');
+  ul.innerHTML='';
+  queue.forEach((it,i)=>{
+    const li=document.createElement('li');
+    li.textContent=`[${it.type}] ${it.title}`;
+    const del=document.createElement('button');
+    del.textContent='✕';
+    del.style.marginLeft='8px';
+    del.onclick=()=>{ queue.splice(i,1); storage.set('queue',queue); renderQueue(); };
+    li.appendChild(del);
+    ul.appendChild(li);
+  });
+}
+document.getElementById('addItem').onclick=()=>{
+  const type=document.getElementById('newType').value;
+  const title=document.getElementById('newTitle').value.trim();
+  if(title){
+    queue.push({type,title});
+    storage.set('queue',queue);
+    renderQueue();
+    document.getElementById('newTitle').value='';
+    vibrate(25);
+  }else notify('Başlık girin');
+};
+renderQueue();
+
+/* ---------- Progress ---------- */
+function updateProgExtra(){
+  const type=document.getElementById('progType').value;
+  const container=document.getElementById('progExtra');
+  container.innerHTML='';
+  if(type==='dizi'){
+    container.innerHTML=`<input id="progSeason" placeholder="Sezon"><input id="progEpisode" placeholder="Bölüm">`;
+  }else if(type==='kitap'){
+    container.innerHTML=`<input id="progPage" placeholder="Sayfa">`;
+  }
+}
+document.getElementById('progType').onchange=updateProgExtra;
+updateProgExtra();
+
+function renderProgress(){
+  const ul=document.getElementById('progressList');
+  ul.innerHTML='';
+  progress.forEach((p,i)=>{
+    const li=document.createElement('li');
+    let txt=`[${p.type}] ${p.title}`;
+    if(p.type==='dizi') txt+=` S${p.season||''} B${p.episode||''}`;
+    if(p.type==='kitap') txt+=` Sayfa ${p.page||''}`;
+    li.textContent=txt;
+    const note=document.createElement('span');
+    note.textContent=' 📄';
+    note.style.cursor='pointer';
+    note.title='Notu göster';
+    note.onclick=()=>{ alert(p.note||'Not yok'); };
+    li.appendChild(note);
+    const del=document.createElement('button');
+    del.textContent='✕';
+    del.style.marginLeft='8px';
+    del.onclick=()=>{ progress.splice(i,1); storage.set('progress',progress); renderProgress(); };
+    li.appendChild(del);
+    ul.appendChild(li);
+  });
+}
+document.getElementById('saveProgress').onclick=()=>{
+  const type=document.getElementById('progType').value;
+  const title=document.getElementById('progTitle').value.trim();
+  if(!title){ notify('Başlık girin'); return; }
+  const entry={type,title,note:document.getElementById('progNote').value.trim()};
+  if(type==='dizi'){
+    entry.season=document.getElementById('progSeason').value.trim();
+    entry.episode=document.getElementById('progEpisode').value.trim();
+  }else{
+    entry.page=document.getElementById('progPage').value.trim();
+  }
+  progress.push(entry);
+  storage.set('progress',progress);
+  renderProgress();
+  document.getElementById('progTitle').value='';
+  document.getElementById('progNote').value='';
+  vibrate(25);
+};
+renderProgress();
+
+/* ---------- Ratings ---------- */
+function renderRatings(){
+  const ul=document.getElementById('ratingList');
+  ul.innerHTML='';
+  ratings.forEach((r,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<strong>${r.title}</strong> – Senaryo ${r.story}, Atmosfer ${r.atmos}, Oynanış ${r.play}, Tekrar ${r.replay}`;
+    const del=document.createElement('button');
+    del.textContent='✕';
+    del.style.marginLeft='8px';
+    del.onclick=()=>{ ratings.splice(i,1); storage.set('ratings',ratings); renderRatings(); };
+    li.appendChild(del);
+    ul.appendChild(li);
+  });
+}
+document.getElementById('saveRating').onclick=()=>{
+  const title=document.getElementById('rateTitle').value.trim();
+  if(!title){ notify('Başlık girin'); return; }
+  const entry={
+    title,
+    story:parseFloat(document.getElementById('rateStory').value)||0,
+    atmos:parseFloat(document.getElementById('rateAtmos').value)||0,
+    play:parseFloat(document.getElementById('ratePlay').value)||0,
+    replay:parseFloat(document.getElementById('rateReplay').value)||0
+  };
+  ratings.push(entry);
+  storage.set('ratings',ratings);
+  renderRatings();
+  document.getElementById('rateTitle').value='';
+  vibrate(25);
+};
+renderRatings();
+
+/* ---------- Summary ---------- */
+function calcSummary(){
+  const totalHours=progress.reduce((sum,p)=>sum+ (p.type==='dizi'?1:0.5),0);
+  const genreDist={film:0,dizi:0,kitap:0,oyun:0};
+  queue.forEach(it=>{ genreDist[it.type]++; });
+  const txt=`Toplam İzleme Süresi: ${totalHours.toFixed(1)} saat\nRaf Dağılımı:\n${Object.entries(genreDist).map(([k,v])=>`  ${k}: ${v}`).join('\n')}`;
+  document.getElementById('summaryText').textContent=txt;
+}
+document.getElementById('calcSummary').onclick=calcSummary;
+
+/* ---------- Compare ---------- */
+function calcCompare(){
+  const a=document.getElementById('userA').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const b=document.getElementById('userB').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const setA=new Set(a), setB=new Set(b);
+  const common=[...setA].filter(x=>setB.has(x));
+  const txt=`Ortak (${common.length}): ${common.join(', ') || 'Yok'}`;
+  document.getElementById('compareResult').textContent=txt;
+}
+document.getElementById('calcCompare').onclick=calcCompare;
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.onclick=()=>{ showView(btn.dataset.target); };
+});
+
+/* ---------- Initial Vibrate ---------- */
+vibrate(25);
+</script>
+</body>
+</html>

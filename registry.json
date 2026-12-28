@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-28T00:08:05Z",
+  "updated_at": "2026-12-28T00:12:16Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1524,6 +1524,120 @@
       "sha256": "7ac6a419b9df98e634ebe81e0530a1464c1385b23fc6c6d71a310a2738715119",
       "size_bytes": 5328,
       "updated_at": "2026-12-28T00:08:05Z"
+    },
+    {
+      "id": "apollo",
+      "number": 53,
+      "name": "Apollo",
+      "mythological_meaning": "Sanat, kültür, müzik ve ışığın tanrısı",
+      "category": "Eğlence",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Birleşik film/dizi/kitap/oyun kuyruğu, bölüm takibi, 4 kriterli eleştirmen puanı ve yıllık Wrapped özeti.",
+      "description": "Tüm kültür-sanat tüketimini tek sinematik rafta toplayan kişisel arşiv, ortak izleme kesişimi ve yıllık özet panosu.",
+      "features": [
+        "Birleşik 'Sırada Ne Var?' Rafı (Film, Dizi, Kitap, Oyun tek yerde)",
+        "Dizi Sezon/Bölüm & Kitap Sayfa İlerleme Takibi (+ Spoiler Gizli Not)",
+        "4 Kriterli Eleştirmen Puan Kartı (Senaryo, Atmosfer, Oyunculuk/Oynanış, Tekrar Değeri)",
+        "Kişisel Yıllık Kültür Özeti (Wrapped — toplam saat, tür dağılımı)",
+        "İki Kişilik Ortak İzleme Kesişimi Karşılaştırıcı"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Sinematik antrasit (#101116), sıcak altın (#eab308) puan yıldızları ve rafine poster kartları.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='5.5' stroke='#eab308' stroke-width='2'/><path d='M16 4V8M16 24V28M4 16H8M24 16H28M7.5 7.5L10.5 10.5M21.5 21.5L24.5 24.5M24.5 7.5L21.5 10.5M10.5 21.5L7.5 24.5' stroke='#eab308' stroke-width='1.8' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/apollo.macpkg",
+      "sha256": "a377e2506f152235ecc3d261e355299ac14451b5b41c4c5c22e954dc48129e2b",
+      "size_bytes": 4673,
+      "updated_at": "2026-12-28T00:12:16Z"
+    },
+    {
+      "id": "orpheus",
+      "number": 54,
+      "name": "Orpheus",
+      "mythological_meaning": "Liriyle tüm doğayı büyüleyen efsanevi müzisyen",
+      "category": "Müzik",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Yerel ses oynatıcı, gerçek 10-bant Web Audio ekolayzır, A-B döngü/hız kontrolü, akor/söz notu ve uyku sayacı.",
+      "description": "Plak/kaset sadeliğinde çalışan, gerçek 10-bant ekolayzırlı ve müzisyenler için A-B döngü destekli yerel müzik oynatıcısı.",
+      "features": [
+        "Cihazdan Yerel MP3/WAV/OGG/FLAC Dosyaları Yükleyip Çalma + Çalma Listesi & Demo Sentez Parça",
+        "Gerçek 10-Bant Web Audio BiquadFilter Ekolayzır (Rock, Metal, Akustik, Bas, Düz profiller)",
+        "Müzisyen A-B Döngü (Loop) & 0.5x–1.5x Hız Kontrolü",
+        "Şarkıya Özel Söz (.lrc) & Gitar Akor Notu Alanı",
+        "Yumuşak Fade-Out Uyku Zamanlayıcısı & Dinleme Sayacı"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Sıcak analog vinil siyahı (#111114), turuncu/bakır VU çizgileri ve temiz kaydırmalı ekolayzır.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M12 22V9L24 6V19' stroke='#f59e0b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='9.5' cy='22' r='2.8' stroke='#eef2f8' stroke-width='2'/><circle cx='21.5' cy='19' r='2.8' stroke='#eef2f8' stroke-width='2'/></svg>",
+      "package_path": "dist/packages/orpheus.macpkg",
+      "sha256": "be5a2bffb29c0a8c21ecea03f8ae8da644ee3c483f35f7af7d45bba3a1340feb",
+      "size_bytes": 5103,
+      "updated_at": "2026-12-28T00:12:16Z"
+    },
+    {
+      "id": "janus-tempo",
+      "number": 55,
+      "name": "Janus Tempo",
+      "mythological_meaning": "Zaman geçitleri, takvim ve düzenli yaşam döngüleri",
+      "category": "Verimlilik",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Zaman bloklamalı takvim, enerji haritası, sınav/hedef geri sayımı, .ics içe/dışa aktarma ve yıllık ısı haritası.",
+      "description": "İsviçre tipografisi netliğinde günlük/aylık takvim, 30 dakikalık zaman bloklama ve yıllık yoğunluk ısı haritası.",
+      "features": [
+        "Aylık Takvim + Günlük Zaman Bloklama (Time-Blocking) Renkli Programı",
+        "Doğal Enerji Haritası (Derin Çalışma / Rutin / Dinlenme saat blokları)",
+        "Üst Şeritte Sabit Geri Sayım Kilometre Taşları (sınav, teslim, tatil)",
+        "Gerçek .ics (iCalendar) Dosyası İçe & Dışa Aktarma",
+        "12 Aylık Kuşbakışı Yoğunluk Isı Haritası"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "İsviçre ızgara beyazı (#fcfcfd), keskin siyah rakamlar ve tek kırmızı (#dc2626) güncel gün çizgisi.",
+      "permissions": [
+        "notifications"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='7' width='22' height='20' rx='3' stroke='#ef4444' stroke-width='2'/><path d='M5 13H27M11 4V9M21 4V9' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/janus-tempo.macpkg",
+      "sha256": "950c69f2e945b7e5afd7e73631862b2e992154118b423a4b2d028a0df169d6c8",
+      "size_bytes": 4792,
+      "updated_at": "2026-12-28T00:12:16Z"
+    },
+    {
+      "id": "midas",
+      "number": 56,
+      "name": "Midas",
+      "mythological_meaning": "Değeri dönüştüren ve finansal disiplini simgeleyen dokunuş",
+      "category": "Finans",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "50/30/20 denge çubuğu, 'Kaç saatime mal oluyor?' dönüştürücü, acil fon (Runway) ve sıfır harcama zinciri.",
+      "description": "Keskin siyah-beyaz + zümrüt estetiğinde kişisel nakit akışı, emek-saat dönüştürücü ve kredi kartı vade zekâsı.",
+      "features": [
+        "50/30/20 (İhtiyaç/İstek/Birikim) Canlı Denge Çubuğu & Harcama Kaydı",
+        "'Bu Bana Kaç Saatime Mal Oluyor?' Saatlik Emek Maliyeti Dönüştürücüsü",
+        "Acil Durum Fonu (Runway) Hesaplayıcısı (gelirsiz kaç ay yaşanır)",
+        "Kredi Kartı Kesim Günü Zekâsı (bugün hangi kartla alırsan en uzun vade kazanırsın)",
+        "Sıfır Harcama (No-Spend) Gün Zinciri Takvimi"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Yüksek kontrastlı finans siyahı (#0b0f13), zümrüt yeşili (#10b981) ve keskin monospaced rakamlar.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 23L12 15L17 19L26 9M21 9H26V14' stroke='#10b981' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/midas.macpkg",
+      "sha256": "f3390fd11a949f240dc8fb8a94a1dae1b9a3a4cab2781bb56f8d60fae9d8d1bc",
+      "size_bytes": 4732,
+      "updated_at": "2026-12-28T00:12:16Z"
     }
   ]
 }

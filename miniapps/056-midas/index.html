@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Midas – Finans Mini‑App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --bg:#0b0f13;
+    --accent:#10b981;
+    --text:#e5e7eb;
+    --card:#1a202c;
+    --mono:#f4f4f4;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;color:var(--text);}
+body{background:var(--bg);padding:16px;overflow-x:hidden;}
+header{position:relative;padding:8px 0;}
+#back-pill{
+    position:absolute;top:0;right:0;
+    background:var(--accent);color:#fff;
+    padding:4px 12px;border-radius:12px;
+    font-size:14px;cursor:pointer;
+}
+nav{display:flex;gap:8px;margin:12px 0;}
+nav button{
+    flex:1;background:var(--card);border:none;padding:8px;
+    border-radius:6px;cursor:pointer;transition:0.2s;
+}
+nav button.active{background:var(--accent);}
+section{display:none;padding:8px;background:var(--card);border-radius:6px;}
+section.active{display:block;}
+input,select,button{
+    width:100%;padding:6px;margin:4px 0;border:none;
+    border-radius:4px;background:#2d3748;color:var(--mono);
+}
+button{background:var(--accent);cursor:pointer;}
+.bar{height:24px;background:#2d3748;border-radius:12px;overflow:hidden;display:flex;margin:8px 0;}
+.segment{height:100%;}
+h2{font-size:18px;margin:8px 0;color:var(--accent);}
+small{color:#a0aec0;}
+.modal{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background:rgba(0,0,0,0.6);display:flex;align-items:center;
+    justify-content:center;visibility:hidden;opacity:0;
+    transition:0.2s;
+}
+.modal.active{visibility:visible;opacity:1;}
+.modal .content{
+    background:var(--card);padding:16px;border-radius:8px;
+    max-width:90%;width:320px;
+}
+</style>
+</head>
+<body>
+<header>
+    <div id="back-pill" onclick="if(MACAppBack()){}">← Kasa</div>
+    <h1 style="color:var(--accent);font-size:24px;">Midas</h1>
+</header>
+<nav>
+    <button class="tab active" data-target="tab1">50/30/20</button>
+    <button class="tab" data-target="tab2">Saatlik Maliyet</button>
+    <button class="tab" data-target="tab3">Acil Fon</button>
+    <button class="tab" data-target="tab4">Kredi Kartı</button>
+    <button class="tab" data-target="tab5">No‑Spend</button>
+</nav>
+
+<section id="tab1" class="active">
+    <h2>50/30/20 Canlı Denge Çubuğu</h2>
+    <input type="number" id="inc-total" placeholder="Aylık Toplam Gelir (₺)">
+    <input type="number" id="exp-need" placeholder="İhtiyaç Harcaması (₺)">
+    <input type="number" id="exp-want" placeholder="İstek Harcaması (₺)">
+    <div class="bar" id="balance-bar">
+        <div class="segment" id="seg-need" style="background:#e53e3e;width:0%"></div>
+        <div class="segment" id="seg-want" style="background:#d69e2e;width:0%"></div>
+        <div class="segment" id="seg-save" style="background:#38a169;width:0%"></div>
+    </div>
+    <small id="balance-info"></small>
+    <button onclick="saveBalance()">Kaydet</button>
+</section>
+
+<section id="tab2">
+    <h2>Bu Bana Kaç Saatime Mal Oluyor?</h2>
+    <input type="number" id="item-cost" placeholder="Ürün/Hizmet Maliyeti (₺)">
+    <input type="number" id="time-spent" placeholder="Harcanan Süre (saat)">
+    <button onclick="calcHourlyCost()">Hesapla</button>
+    <div id="hourly-result" style="margin-top:8px;"></div>
+</section>
+
+<section id="tab3">
+    <h2>Acil Durum Fonu (Runway) Hesaplayıcı</h2>
+    <input type="number" id="monthly-exp" placeholder="Aylık Ortalama Harcama (₺)">
+    <input type="number" id="current-savings" placeholder="Mevcut Birikim (₺)">
+    <button onclick="calcRunway()">Hesapla</button>
+    <div id="runway-result" style="margin-top:8px;"></div>
+</section>
+
+<section id="tab4">
+    <h2>Kredi Kartı Kesim Günü Zekâsı</h2>
+    <div id="cards-list"></div>
+    <button onclick="addCard()">Kart Ekle</button>
+    <button onclick="bestCard()">En Uzun Vade</button>
+    <div id="best-card-result" style="margin-top:8px;"></div>
+</section>
+
+<section id="tab5">
+    <h2>No‑Spend Gün Zinciri</h2>
+    <div id="nospend-streak">Zincir: <span id="streak-count">0</span> gün</div>
+    <button onclick="toggleNoSpend()">Bugün No‑Spend</button>
+</section>
+
+<div class="modal" id="modal">
+    <div class="content" id="modal-content"></div>
+</div>
+
+<script>
+/* ---------- MACBridge fallback ---------- */
+const MAC = {
+    storageGet: (app, key) => {
+        if (window.MACBridge?.storageGet) return window.MACBridge.storageGet(app, key);
+        return localStorage.getItem(app + ':' + key);
+    },
+    storageSet: (app, key, val) => {
+        if (window.MACBridge?.storageSet) return window.MACBridge.storageSet(app, key, val);
+        localStorage.setItem(app + ':' + key, val);
+    },
+    vibrate: (ms) => {
+        if (window.MACBridge?.vibrate) window.MACBridge.vibrate(ms);
+        else if (navigator.vibrate) navigator.vibrate(ms);
+    }
+};
+const APP_ID = 'midas';
+
+/* ---------- Tab navigation ---------- */
+document.querySelectorAll('.tab').forEach(btn=>{
+    btn.addEventListener('click',()=> {
+        document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+        document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+    });
+});
+
+/* ---------- 1) 50/30/20 ---------- */
+function updateBalanceBar(){
+    const inc = +document.getElementById('inc-total').value||0;
+    const need = +document.getElementById('exp-need').value||0;
+    const want = +document.getElementById('exp-want').value||0;
+    const save = Math.max(inc - need - want,0);
+    const total = need+want+save;
+    const perc = total? (v)=> (v/total*100).toFixed(1) : ()=>0;
+    document.getElementById('seg-need').style.width = perc(need)+'%';
+    document.getElementById('seg-want').style.width = perc(want)+'%';
+    document.getElementById('seg-save').style.width = perc(save)+'%';
+    document.getElementById('balance-info').textContent = `İhtiyaç %${perc(need)} – İstek %${perc(want)} – Birikim %${perc(save)}`;
+}
+['inc-total','exp-need','exp-want'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{MAC.vibrate(25);updateBalanceBar();}));
+function saveBalance(){
+    const data = {
+        inc:+document.getElementById('inc-total').value||0,
+        need:+document.getElementById('exp-need').value||0,
+        want:+document.getElementById('exp-want').value||0
+    };
+    MAC.storageSet(APP_ID,'balance',JSON.stringify(data));
+    alert('Kaydedildi');
+}
+function loadBalance(){
+    const raw = MAC.storageGet(APP_ID,'balance');
+    if(!raw) return;
+    try{
+        const d = JSON.parse(raw);
+        document.getElementById('inc-total').value = d.inc;
+        document.getElementById('exp-need').value = d.need;
+        document.getElementById('exp-want').value = d.want;
+        updateBalanceBar();
+    }catch(e){}
+}
+loadBalance();
+
+/* ---------- 2) Saatlik Maliyet ---------- */
+function calcHourlyCost(){
+    MAC.vibrate(25);
+    const cost = +document.getElementById('item-cost').value||0;
+    const hrs = +document.getElementById('time-spent').value||0;
+    if(hrs===0){document.getElementById('hourly-result').textContent='Süre 0 olamaz.';return;}
+    const perHour = (cost/hrs).toFixed(2);
+    document.getElementById('hourly-result').textContent=`Saatlik Maliyet: ₺${perHour}`;
+}
+
+/* ---------- 3) Acil Fon ---------- */
+function calcRunway(){
+    MAC.vibrate(25);
+    const exp = +document.getElementById('monthly-exp').value||0;
+    const sav = +document.getElementById('current-savings').value||0;
+    if(exp===0){document.getElementById('runway-result').textContent='Aylık harcama 0 olamaz.';return;}
+    const months = (sav/exp).toFixed(1);
+    document.getElementById('runway-result').textContent=`Hayatta kalınabilecek ay: ${months}`;
+}
+
+/* ---------- 4) Kredi Kartı ---------- */
+function loadCards(){
+    const raw = MAC.storageGet(APP_ID,'cards');
+    if(!raw) return [];
+    try{ return JSON.parse(raw); }catch(e){return [];}
+}
+function saveCards(arr){
+    MAC.storageSet(APP_ID,'cards',JSON.stringify(arr));
+}
+function renderCards(){
+    const list = document.getElementById('cards-list');
+    list.innerHTML='';
+    const cards = loadCards();
+    cards.forEach((c,i)=>{
+        const div=document.createElement('div');
+        div.style.border='1px solid #2d3748';
+        div.style.padding='6px';
+        div.style.margin='4px 0';
+        div.innerHTML=`
+            <strong>${c.name}</strong><br>
+            Kesim: ${c.cut} Gün, Vade: ${c.due} Gün
+            <button data-idx="${i}" style="margin-top:4px;">Sil</button>
+        `;
+        div.querySelector('button').onclick=()=>{cards.splice(i,1);saveCards(cards);renderCards();};
+        list.appendChild(div);
+    });
+}
+function addCard(){
+    MAC.vibrate(25);
+    const name=prompt('Kart adı:');
+    if(!name) return;
+    const cut=prompt('Kesim günü (1‑31):');
+    const due=prompt('Vade günü (1‑31):');
+    if(!cut||!due) return;
+    const cards=loadCards();
+    cards.push({name,cut:+cut,due:+due});
+    saveCards(cards);
+    renderCards();
+}
+function bestCard(){
+    MAC.vibrate(25);
+    const today=new Date().getDate();
+    const cards=loadCards();
+    if(cards.length===0){document.getElementById('best-card-result').textContent='Kart yok.';return;}
+    let best=null, maxDays=-1;
+    cards.forEach(c=>{
+        let days;
+        if(today<=c.cut) days=c.cut-today;
+        else days= (c.cut+30)-today; // approximate month length
+        const dueIn = (c.due>=c.cut)? c.due-c.cut : c.due+30-c.cut;
+        const total = days + dueIn;
+        if(total>maxDays){maxDays=total;best=c;}
+    });
+    document.getElementById('best-card-result').textContent=`En uzun vade: ${best.name} (${maxDays} gün)`;
+}
+renderCards();
+
+/* ---------- 5) No‑Spend ---------- */
+function loadNoSpend(){
+    const raw=MAC.storageGet(APP_ID,'nospend');
+    if(!raw) return {streak:0,last:''};
+    try{ return JSON.parse(raw);}catch(e){return {streak:0,last:''};}
+}
+function saveNoSpend(obj){
+    MAC.storageSet(APP_ID,'nospend',JSON.stringify(obj));
+}
+function updateStreakUI(){
+    const data=loadNoSpend();
+    document.getElementById('streak-count').textContent=data.streak;
+}
+function toggleNoSpend(){
+    MAC.vibrate(25);
+    const today=new Date().toISOString().split('T')[0];
+    const data=loadNoSpend();
+    if(data.last===today){
+        alert('Bugün zaten işaretlendi.');
+        return;
+    }
+    const yesterday=new Date(Date.now()-86400000).toISOString().split('T')[0];
+    if(data.last===yesterday) data.streak+=1;
+    else data.streak=1;
+    data.last=today;
+    saveNoSpend(data);
+    updateStreakUI();
+}
+updateStreakUI();
+
+/* ---------- Modal helper ---------- */
+function showModal(content){
+    const m=document.getElementById('modal');
+    document.getElementById('modal-content').innerHTML=content;
+    m.classList.add('active');
+}
+function hideModal(){
+    document.getElementById('modal').classList.remove('active');
+}
+
+/* ---------- Back handling ---------- */
+window.MACAppBack = function(){
+    const m=document.getElementById('modal');
+    if(m.classList.contains('active')){
+        hideModal();
+        return true;
+    }
+    // no deeper navigation, stay on root
+    return false;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "id": "midas",
+  "number": 56,
+  "name": "Midas",
+  "mythological_meaning": "Değeri dönüştüren ve finansal disiplini simgeleyen dokunuş",
+  "category": "Finans",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "50/30/20 denge çubuğu, 'Kaç saatime mal oluyor?' dönüştürücü, acil fon (Runway) ve sıfır harcama zinciri.",
+  "description": "Keskin siyah-beyaz + zümrüt estetiğinde kişisel nakit akışı, emek-saat dönüştürücü ve kredi kartı vade zekâsı.",
+  "features": [
+    "50/30/20 (İhtiyaç/İstek/Birikim) Canlı Denge Çubuğu & Harcama Kaydı",
+    "'Bu Bana Kaç Saatime Mal Oluyor?' Saatlik Emek Maliyeti Dönüştürücüsü",
+    "Acil Durum Fonu (Runway) Hesaplayıcısı (gelirsiz kaç ay yaşanır)",
+    "Kredi Kartı Kesim Günü Zekâsı (bugün hangi kartla alırsan en uzun vade kazanırsın)",
+    "Sıfır Harcama (No-Spend) Gün Zinciri Takvimi"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Yüksek kontrastlı finans siyahı (#0b0f13), zümrüt yeşili (#10b981) ve keskin monospaced rakamlar.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 23L12 15L17 19L26 9M21 9H26V14' stroke='#10b981' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+}
