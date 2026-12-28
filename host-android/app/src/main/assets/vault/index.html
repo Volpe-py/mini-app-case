@@ -37,6 +37,7 @@
 
     <div class="search-row">
       <input id="searchInput" type="search" placeholder="Uygulama, mitoloji veya özellik ara..." autocomplete="off" />
+      <button id="btnSendDraftNotes" class="pill-btn warn hidden">Notları İlet</button>
       <button id="btnUpdateAll" class="pill-btn accent hidden">Tümünü Güncelle</button>
     </div>
 
@@ -63,6 +64,28 @@
       </div>
 
       <div class="sheet-body">
+        <div class="info-block note-block">
+          <div class="note-block-head">
+            <div class="info-label" style="margin-bottom:0;">AJANA NOT &amp; DÜZENLEME İSTEĞİ</div>
+            <span id="repNoteCount" class="note-count-pill hidden">0</span>
+          </div>
+          <div id="repNoteTags" class="note-tag-row">
+            <button type="button" class="note-tag" data-tag="Hata">Hata</button>
+            <button type="button" class="note-tag" data-tag="Tasarım">Tasarım</button>
+            <button type="button" class="note-tag" data-tag="Özellik">Özellik</button>
+            <button type="button" class="note-tag" data-tag="Metin">Metin</button>
+            <button type="button" class="note-tag" data-tag="Performans">Performans</button>
+          </div>
+          <textarea id="repNoteInput" class="note-input" rows="3" placeholder="Bu uygulama için düzeltme, değişiklik veya yeni özellik notu yaz..."></textarea>
+          <div class="note-btn-row">
+            <button type="button" id="btnNoteTelegram" class="btn-note-primary">✈ Ajana İlet</button>
+            <button type="button" id="btnNoteDraft" class="btn-note-secondary">Taslak Kaydet</button>
+            <button type="button" id="btnNoteGitHub" class="btn-note-secondary hidden">GitHub Issue</button>
+            <button type="button" id="btnNoteWebhook" class="btn-note-secondary hidden">Webhook</button>
+          </div>
+          <div id="repNotesList" class="notes-list"></div>
+        </div>
+
         <div class="info-block">
           <div class="info-label">MİTOLOJİK / KAVRAMSAL ANLAM</div>
           <p id="repMyth"></p>
@@ -112,7 +135,7 @@
             <input id="setBranch" placeholder="main" required />
           </div>
           <div class="field">
-            <label>GitHub Personal Access Token (Yalnızca Private Repo için)</label>
+            <label>GitHub Personal Access Token (Private Repo &amp; Issue İletimi)</label>
             <input id="setPat" type="password" placeholder="Public repo için boş bırakın" />
           </div>
           <div class="field">
@@ -121,6 +144,19 @@
               <option value="dark">Koyu Kasa (OLED / Gece)</option>
               <option value="light">Aydınlık Kasa (Minimal Beyaz)</option>
             </select>
+          </div>
+          <div class="settings-sep">AJAN NOT İLETİM AYARLARI</div>
+          <div class="field">
+            <label>Telegram Ajan Botu (@kullanıcı_adı)</label>
+            <input id="setTelegramBot" placeholder="antigravitmesagesprivate_bot" />
+          </div>
+          <div class="field">
+            <label>Özel Webhook URL (İsteğe bağlı · Sessiz İletim)</label>
+            <input id="setWebhookUrl" type="url" placeholder="https://... (boş bırakılabilir)" />
+          </div>
+          <div class="field">
+            <label>Webhook Bearer Token (İsteğe bağlı)</label>
+            <input id="setWebhookToken" type="password" placeholder="İsteğe bağlı güvenlik anahtarı" />
           </div>
           <button type="submit" class="btn-primary">Kaydet ve Güncellemeleri Denetle</button>
         </form>

@@ -4,6 +4,7 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -53,9 +54,11 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Map;
@@ -68,6 +71,8 @@ public class MainActivity extends AppCompatActivity {
     private static final String VAULT_URL = "https://appassets.androidplatform.net/vault/index.html";
     private static final String MINIAPP_BASE = "https://appassets.androidplatform.net/miniapps/";
     private static final String PREFS_SETTINGS = "mac_host_settings";
+    private static final String PREFS_NOTES = "mac_agent_notes";
+    private static final String DEFAULT_TG_BOT = "antigravitmesagesprivate_bot";
     private static final String NOTIF_CHANNEL = "mac_notifications";
     private static final int REQ_JIT_PERM = 2042;
 
@@ -468,6 +473,9 @@ public class MainActivity extends AppCompatActivity {
                 o.put("hasPat", !settingsPrefs.getString("pat", "").isEmpty());
                 o.put("theme", settingsPrefs.getString("theme", "dark"));
                 o.put("viewMode", settingsPrefs.getString("viewMode", "split"));
+                o.put("telegramBot", settingsPrefs.getString("telegramBot", DEFAULT_TG_BOT));
+                o.put("webhookUrl", settingsPrefs.getString("webhookUrl", ""));
+                o.put("hasWebhookToken", !settingsPrefs.getString("webhookToken", "").isEmpty());
             } catch (Exception ignored) {
             }
             return o.toString();
@@ -486,6 +494,17 @@ public class MainActivity extends AppCompatActivity {
                 }
                 if (o.has("theme")) ed.putString("theme", o.optString("theme", "dark"));
                 if (o.has("viewMode")) ed.putString("viewMode", o.optString("viewMode", "split"));
+                if (o.has("telegramBot")) {
+                    String bot = o.optString("telegramBot", DEFAULT_TG_BOT).trim().replaceFirst("^@+", "");
+                    ed.putString("telegramBot", bot.isEmpty() ? DEFAULT_TG_BOT : bot);
+                }
+                if (o.has("webhookUrl")) {
+                    ed.putString("webhookUrl", o.optString("webhookUrl", "").trim());
+                }
+                if (o.has("webhookToken")) {
+                    String wt = o.optString("webhookToken", "").trim();
+                    if (!"__KEEP__".equals(wt)) ed.putString("webhookToken", wt);
+                }
                 ed.apply();
             } catch (Exception ignored) {
             }
@@ -788,11 +807,237 @@ public class MainActivity extends AppCompatActivity {
                 o.put("sdk", Build.VERSION.SDK_INT);
                 o.put("model", Build.MODEL);
                 o.put("batteryPct", pct);
-                o.put("hostVersion", "1.0.0");
+                o.put("hostVersion", "1.1.0");
                 o.put("torchAvailable", getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH));
             } catch (Exception ignored) {
             }
             return o.toString();
+        }
+
+        // --- Agent Notes (Per-App Report Notes & Delivery to Antigravity) ---
+        private SharedPreferences notesPrefs() {
+            return getSharedPreferences(PREFS_NOTES, MODE_PRIVATE);
+        }
+
+        @JavascriptInterface
+        public String getAgentNotes(String appId) {
+            if (appId == null || appId.trim().isEmpty()) return "[]";
+            return notesPrefs().getString(appId.trim(), "[]");
+        }
+
+        @JavascriptInterface
+        public void saveAgentNotes(String appId, String jsonArrayStr) {
+            if (appId == null || appId.trim().isEmpty()) return;
+            notesPrefs().edit().putString(appId.trim(), jsonArrayStr != null ? jsonArrayStr : "[]").apply();
+        }
+
+        @JavascriptInterface
+        public String getAllAgentNotes() {
+            JSONObject all = new JSONObject();
+            try {
+                Map<String, ?> map = notesPrefs().getAll();
+                for (Map.Entry<String, ?> entry : map.entrySet()) {
+                    Object val = entry.getValue();
+                    if (val instanceof String) {
+                        try {
+                            all.put(entry.getKey(), new JSONArray((String) val));
+                        } catch (Exception ignored) {
+                        }
+                    }
+                }
+            } catch (Exception ignored) {
+            }
+            return all.toString();
+        }
+
+        @JavascriptInterface
+        public boolean sendNoteToTelegram(String botUsername, String formattedText) {
+            try {
+                copyText(formattedText);
+                String rawBot = (botUsername != null && !botUsername.trim().isEmpty())
+                        ? botUsername.trim()
+                        : settingsPrefs.getString("telegramBot", DEFAULT_TG_BOT);
+                String cleanBot = rawBot.replaceFirst("^@+", "").trim();
+                if (cleanBot.isEmpty()) cleanBot = DEFAULT_TG_BOT;
+
+                String encoded = URLEncoder.encode(formattedText != null ? formattedText : "", "UTF-8")
+                        .replace("+", "%20");
+                final String tgUri = "tg://resolve?domain=" + cleanBot + "&text=" + encoded;
+                final String webUri = "https://t.me/" + cleanBot + "?text=" + encoded;
+                final String fallbackText = formattedText != null ? formattedText : "";
+
+                runOnUiThread(() -> {
+                    try {
+                        Intent tgIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(tgUri));
+                        startActivity(tgIntent);
+                    } catch (ActivityNotFoundException e1) {
+                        try {
+                            Intent webIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(webUri));
+                            startActivity(webIntent);
+                        } catch (Exception e2) {
+                            shareText("MACase Ajana Not", fallbackText);
+                        }
+                    } catch (Exception e) {
+                        shareText("MACase Ajana Not", fallbackText);
+                    }
+                });
+                return true;
+            } catch (Exception ignored) {
+                return false;
+            }
+        }
+
+        private void notifyJsNoteSubmitted(JSONObject res) {
+            String payload = JSONObject.quote(res.toString());
+            runOnUiThread(() -> webView.evaluateJavascript(
+                    "window.onMacNoteSubmitted && window.onMacNoteSubmitted(JSON.parse(" + payload + "))",
+                    null
+            ));
+        }
+
+        private JSONObject postGitHubIssue(String repo, String pat, String title, String body, @Nullable JSONArray labels) throws Exception {
+            URL url = new URL("https://api.github.com/repos/" + repo + "/issues");
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("POST");
+            conn.setConnectTimeout(15000);
+            conn.setReadTimeout(25000);
+            conn.setDoOutput(true);
+            conn.setRequestProperty("User-Agent", "MiniAppCase/1.1");
+            conn.setRequestProperty("Authorization", "Bearer " + pat.trim());
+            conn.setRequestProperty("Accept", "application/vnd.github+json");
+            conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+
+            JSONObject req = new JSONObject();
+            req.put("title", title);
+            req.put("body", body);
+            if (labels != null && labels.length() > 0) {
+                req.put("labels", labels);
+            }
+
+            byte[] bytes = req.toString().getBytes(StandardCharsets.UTF_8);
+            try (OutputStream os = conn.getOutputStream()) {
+                os.write(bytes);
+            }
+
+            int code = conn.getResponseCode();
+            InputStream is = (code >= 200 && code < 300) ? conn.getInputStream() : conn.getErrorStream();
+            StringBuilder sb = new StringBuilder();
+            if (is != null) {
+                try (BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = br.readLine()) != null) sb.append(line);
+                }
+            }
+            JSONObject out = new JSONObject();
+            out.put("code", code);
+            out.put("raw", sb.toString());
+            return out;
+        }
+
+        @JavascriptInterface
+        public void submitNoteToGitHubAsync(String noteId, String appId, String title, String body, String labelsJson) {
+            ioPool.execute(() -> {
+                JSONObject res = new JSONObject();
+                try {
+                    res.put("channel", "github");
+                    res.put("noteId", noteId);
+                    res.put("appId", appId);
+
+                    String repo = settingsPrefs.getString("repo", "Volpe-py/mini-app-case").trim();
+                    String pat = settingsPrefs.getString("pat", "").trim();
+                    if (pat.isEmpty()) {
+                        res.put("ok", false);
+                        res.put("error", "GitHub PAT ayarlı değil (Kasa Ayarları'ndan ekleyin)");
+                        notifyJsNoteSubmitted(res);
+                        return;
+                    }
+
+                    JSONArray labels = null;
+                    try {
+                        if (labelsJson != null && !labelsJson.trim().isEmpty()) {
+                            labels = new JSONArray(labelsJson);
+                        }
+                    } catch (Exception ignored) {
+                    }
+
+                    JSONObject resp = postGitHubIssue(repo, pat, title, body, labels);
+                    int code = resp.optInt("code", 0);
+                    if (code == 422 && labels != null) {
+                        resp = postGitHubIssue(repo, pat, title, body, null);
+                        code = resp.optInt("code", 0);
+                    }
+
+                    if (code >= 200 && code < 300) {
+                        JSONObject data = new JSONObject(resp.optString("raw", "{}"));
+                        res.put("ok", true);
+                        res.put("issueNumber", data.optInt("number", 0));
+                        res.put("issueUrl", data.optString("html_url", ""));
+                    } else {
+                        res.put("ok", false);
+                        res.put("error", "GitHub HTTP " + code);
+                    }
+                } catch (Exception e) {
+                    try {
+                        res.put("ok", false);
+                        res.put("error", e.getMessage() != null ? e.getMessage() : "GitHub gönderim hatası");
+                    } catch (Exception ignored) {
+                    }
+                }
+                notifyJsNoteSubmitted(res);
+            });
+        }
+
+        @JavascriptInterface
+        public void submitNoteToWebhookAsync(String noteId, String appId, String payloadJson) {
+            ioPool.execute(() -> {
+                JSONObject res = new JSONObject();
+                try {
+                    res.put("channel", "webhook");
+                    res.put("noteId", noteId);
+                    res.put("appId", appId);
+
+                    String webhookUrl = settingsPrefs.getString("webhookUrl", "").trim();
+                    String webhookToken = settingsPrefs.getString("webhookToken", "").trim();
+                    if (webhookUrl.isEmpty()) {
+                        res.put("ok", false);
+                        res.put("error", "Webhook URL ayarlı değil");
+                        notifyJsNoteSubmitted(res);
+                        return;
+                    }
+
+                    HttpURLConnection conn = (HttpURLConnection) new URL(webhookUrl).openConnection();
+                    conn.setRequestMethod("POST");
+                    conn.setConnectTimeout(15000);
+                    conn.setReadTimeout(25000);
+                    conn.setDoOutput(true);
+                    conn.setRequestProperty("User-Agent", "MiniAppCase/1.1");
+                    conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                    if (!webhookToken.isEmpty()) {
+                        conn.setRequestProperty("Authorization", "Bearer " + webhookToken);
+                    }
+
+                    byte[] bytes = (payloadJson != null ? payloadJson : "{}").getBytes(StandardCharsets.UTF_8);
+                    try (OutputStream os = conn.getOutputStream()) {
+                        os.write(bytes);
+                    }
+
+                    int code = conn.getResponseCode();
+                    if (code >= 200 && code < 300) {
+                        res.put("ok", true);
+                        res.put("httpCode", code);
+                    } else {
+                        res.put("ok", false);
+                        res.put("error", "Webhook HTTP " + code);
+                    }
+                } catch (Exception e) {
+                    try {
+                        res.put("ok", false);
+                        res.put("error", e.getMessage() != null ? e.getMessage() : "Webhook bağlantı hatası");
+                    } catch (Exception ignored) {
+                    }
+                }
+                notifyJsNoteSubmitted(res);
+            });
         }
 
         @JavascriptInterface

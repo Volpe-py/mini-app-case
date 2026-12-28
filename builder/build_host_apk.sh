@@ -12,7 +12,7 @@ cd "$ROOT/host-android"
 gradle assembleRelease --no-daemon
 
 APK_SRC="$ROOT/host-android/app/build/outputs/apk/release/app-release.apk"
-APK_OUT="$ROOT/dist/MiniAppCase-v1.0.0.apk"
+APK_OUT="$ROOT/dist/MiniAppCase-v1.1.0.apk"
 mkdir -p "$ROOT/dist"
 cp "$APK_SRC" "$APK_OUT"
 
