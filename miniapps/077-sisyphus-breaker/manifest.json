@@ -1,0 +1,27 @@
+{
+  "id": "sisyphus-breaker",
+  "number": 77,
+  "name": "Sisyphus Breaker",
+  "mythological_meaning": "Boş döngüyü kıran, somut iş bitirici odak gücü",
+  "category": "Verimlilik",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Eisenhower 4'lü matris, günün en önemli 3 işi (MIT), 'Kurbağayı Ye', alt görevler ve entegre Pomodoro.",
+  "description": "Kâğıt defter sadeliğinde görev yöneticisi: 50 madde arasında boğulmadan günün 3 kritik işine kilitlen ve bitir.",
+  "features": [
+    "Eisenhower Acil/Önemli 4 Kadran Görünümü (Hemen Yap / Planla / Devret / Ele)",
+    "'Günün En Önemli 3 İşi' (MIT) Odak Kilidi",
+    "2 Dakika Kuralı Hızlı Temizleyici & 'Kurbağayı Ye' (En Zor İlk İş) Sabitleyici",
+    "Alt Görev İlerleme Çubuğu & Görev İçi 25 dk Pomodoro Sayacı",
+    "Gece Kapanışı: Bitmeyen İşleri Yarına Devret veya Bilinçli Sil"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Kâğıt defter beyazı (#faf9f5), mürekkep siyahı (#18181b), tatmin edici haptik tik ve ince kırmızı MIT şeridi.",
+  "permissions": [
+    "notifications"
+  ],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='5' width='22' height='22' rx='5' stroke='#ef4444' stroke-width='2'/><path d='M10 16L14 20L22 11' stroke='#eef2f8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+}

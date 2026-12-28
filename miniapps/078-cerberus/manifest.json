@@ -1,0 +1,27 @@
+{
+  "id": "cerberus",
+  "number": 78,
+  "name": "Cerberus",
+  "mythological_meaning": "Gizli harcama sızıntılarını ve kapıyı bekleyen üç başlı bekçi",
+  "category": "Finans",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Abonelik takipçisi, deneme süresi 48s alarmı, 5 yıllık maliyet şoku, kullanım başı maliyet ve döviz hesabı.",
+  "description": "Küçük aylık aboneliklerin yarattığı büyük yıllık sızıntıyı yakalayan, marka renkli şeritli abonelik bekçisi.",
+  "features": [
+    "Ücretsiz Deneme (Free Trial) 48 Saat Kala Kırmızı İptal Radarı",
+    "Aylık, Yıllık ve 5 Yıllık Gizli Toplam Maliyet Şoku Hesaplayıcısı",
+    "'Değer mi?' Kullanım Başı Maliyet Puanlayıcı (aylık tutar / kullanım adedi)",
+    "USD/EUR Döviz Bazlı Aboneliklerin Otomatik TL Karşılığı",
+    "Ortak Aile Planı Kişi Payı & Ödeme İşaretleyici"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Keskin finansal koyu tema (#0e1015), her abonelik için marka renkli sol şerit ve kırmızı 48s deneme alarmı.",
+  "permissions": [
+    "notifications"
+  ],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 4L26 9V16#f43f5e26 22 21.5 26.5 16 28#f43f5e10.5 26.5 6 22 6 16V9L16 4Z' stroke='#f43f5e' stroke-width='2'/><path d='M16 11V17M16 21V21.5' stroke='#eef2f8' stroke-width='2.4' stroke-linecap='round'/></svg>"
+}

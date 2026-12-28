@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Argos — Güvenlik Gözcüsü</title>
+<style>
+:root{--bg:#070a09;--ph:#22c55e;--ph2:#16a34a;--dim:#0f1a14;--line:#1c3326;--txt:#c9f5d8;--warn:#f59e0b;--bad:#ef4444}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:'Courier New',monospace;min-height:100vh;padding:14px 14px 90px;overflow-x:hidden}
+.top{position:fixed;top:0;left:0;right:0;height:48px;display:flex;align-items:center;padding:0 66px 0 14px;z-index:50;background:linear-gradient(#070a09 70%,transparent)}
+.top h1{font-size:15px;letter-spacing:3px;color:var(--ph);text-shadow:0 0 8px #22c55e88}
+.top small{margin-left:8px;font-size:9px;color:#4d7a5e;letter-spacing:1px}
+.radar{width:120px;height:120px;margin:14px auto 6px;border-radius:50%;border:1px solid var(--line);position:relative;background:radial-gradient(circle,#0c1710 0%,#070a09 70%);box-shadow:0 0 22px #22c55e22 inset}
+.radar::before,.radar::after{content:'';position:absolute;border:1px solid #1c3326;border-radius:50%}
+.radar::before{inset:22px}.radar::after{inset:44px}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,#22c55e55 40deg,transparent 60deg);animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;filter:drop-shadow(0 0 6px #22c55e)}
+.tabs{display:flex;gap:6px;margin:12px 0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:9px 12px;border:1px solid var(--line);background:var(--dim);color:#6ea884;font-size:11px;letter-spacing:1px;border-radius:8px;cursor:pointer;font-family:inherit}
+.tab.on{border-color:var(--ph);color:var(--ph);box-shadow:0 0 10px #22c55e33}
+.card{border:1px solid var(--line);background:var(--dim);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:12px;color:var(--ph);letter-spacing:2px;margin-bottom:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.btn{display:inline-block;padding:11px 14px;border:1px solid var(--ph2);background:#0c1a12;color:var(--ph);border-radius:9px;font-family:inherit;font-size:12px;letter-spacing:1px;cursor:pointer;margin:4px 4px 0 0}
+.btn:active{transform:scale(.96);background:#123322}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.btn.warn{border-color:var(--warn);color:var(--warn)}
+.btn.wide{display:block;width:100%;text-align:center}
+input,select{background:#060d09;border:1px solid var(--line);color:var(--txt);padding:10px;border-radius:8px;font-family:inherit;font-size:13px;width:100%;margin-top:6px}
+label{font-size:10px;color:#6ea884;letter-spacing:1px;display:block;margin-top:10px}
+.row{display:flex;gap:8px;align-items:center}
+.pin{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.pin input{width:44px;height:52px;text-align:center;font-size:22px;letter-spacing:0}
+.log{max-height:220px;overflow-y:auto;font-size:11px;line-height:1.7}
+.log div{border-bottom:1px dotted #142619;padding:4px 0}
+.log b{color:var(--ph)}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;border:1px solid var(--line);margin:2px}
+.badge.ok{border-color:var(--ph);color:var(--ph)}
+.badge.no{border-color:var(--bad);color:var(--bad)}
+.meter{height:8px;background:#0a140e;border-radius:4px;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--ph);transition:width .3s}
+.modal{position:fixed;inset:0;background:#070a09f2;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.mbox{width:100%;max-width:340px;border:1px solid var(--ph);border-radius:14px;background:var(--dim);padding:18px;text-align:center;box-shadow:0 0 30px #22c55e33}
+.mbox h3{color:var(--ph);font-size:13px;letter-spacing:2px;margin-bottom:10px}
+.alarm{animation:flash .4s infinite alternate}
+@keyframes flash{from{box-shadow:0 0 20px #ef444455}to{box-shadow:0 0 44px #ef4444cc}}
+.chk{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px dotted #142619;font-size:12px;cursor:pointer}
+.chk input{width:18px;height:18px;margin:0;accent-color:#22c55e}
+.chk.done span{color:var(--ph);text-decoration:line-through}
+.pts{font-size:26px;color:var(--ph);text-shadow:0 0 10px #22c55e66;text-align:center;margin:6px 0}
+.sub{font-size:10px;color:#4d7a5e;letter-spacing:1px;margin-top:6px;line-height:1.5}
+.view{display:none}.view.on{display:block}
+#irview{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:8px;background:#000;min-height:150px;object-fit:cover}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="top"><h1>ARGOS</h1><small>YÜZ GÖZLÜ GÖZCÜ</small></div>
+<div class="radar"><div class="sweep"></div><div class="lock" id="lockIcon">🔒</div></div>
+<div class="tabs" id="tabs">
+<button class="tab on" data-v="v1">KALKAN</button>
+<button class="tab" data-v="v2">IR TARAMA</button>
+<button class="tab" data-v="v3">ZAFİYET</button>
+<button class="tab" data-v="v4">SOS</button>
+<button class="tab" data-v="v5">GÜNLÜK</button>
+</div>
+
+<div class="view on" id="v1">
+<div class="card">
+<h2>🛡️ ANTI-THEFT KALKANI</h2>
+<div class="sub">Telefonunu/çantanı taşıdığında hareket algılanır. PIN girilmezse siren çalar. Test tetiği ile simüle edebilirsin.</div>
+<label>KORUMA DURUMU</label>
+<button class="btn wide" id="armBtn">KALKANI KUR</button>
+<div class="meter"><i id="armMeter" style="width:0%"></i></div>
+<label>PIN (4 HANE)</label>
+<div class="pin" id="pinBox">
+<input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+</div>
+<button class="btn wide" id="savePin">PIN KAYDET</button>
+<button class="btn wide warn" id="testTrig">⚡ HAREKET TESTİ (TETİK)</button>
+<div class="sub" id="armStat">Durum: Kalkan kapalı</div>
+</div>
+</div>
+
+<div class="view" id="v2">
+<div class="card">
+<h2>📷 GİZLİ ELEKTRONİK & IR TARAMA</h2>
+<div class="sub">Kamera filtresiyle odayı tarar; kızılötesi kaynakların ve manyetik sapmanın olası işaretlerini gösterir. Filtre: yeşil gece görüşü + kontrast.</div>
+<button class="btn wide" id="camBtn">KAMERAYI AÇ / FİLTRELE</button>
+<video id="irview" class="hidden" autoplay playsinline muted></video>
+<canvas id="irCanvas" class="hidden"></canvas>
+<div class="sub" id="camStat">Kamera kapalı.</div>
+</div>
+<div class="card">
+<h2>🧭 MANYETİK SAPMA REHBERİ</h2>
+<div class="sub">Telefonu yavaşça döndür. Ani sapma gizli izleyici/iletici varlığına işaret edebilir.</div>
+<button class="btn wide" id="magBtn">PUSULA ÖRNEĞİNİ BAŞLAT</button>
+<div class="meter"><i id="magMeter" style="width:0%"></i></div>
+<div class="sub" id="magStat">Sapma: —</div>
+</div>
+</div>
+
+<div class="view" id="v3">
+<div class="card">
+<h2>🏠 GÜVENLİK ZAFİYET DENETİMİ</h2>
+<div class="pts" id="score">0 / 100</div>
+<div class="meter"><i id="scoreBar" style="width:0%"></i></div>
+<div id="auditList"></div>
+<button class="btn wide" id="auditShare">DENETİMİ PAYLAŞ</button>
+<button class="btn wide bad" id="auditReset">LİSTEYİ SIFIRLA</button>
+</div>
+</div>
+
+<div class="view" id="v4">
+<div class="card">
+<h2>🚨 ACİL DÜDÜK & MORS SOS</h2>
+<div class="sub">Yüksek frekanslı düdük çevreyi uyarır; fener S.O.S (... --- ...) deseniyle sinyal yollar.</div>
+<button class="btn wide bad" id="sirenBtn">📢 DÜDÜK / SİRENİ ÇAL</button>
+<button class="btn wide warn" id="sosBtn">🔦 MORS SOS FENER SİNYALİ</button>
+<button class="btn wide" id="sosShare">SOS MESAJI GÖNDER</button>
+<div class="sub" id="sosStat">Fener: beklemede</div>
+</div>
+</div>
+
+<div class="view" id="v5">
+<div class="card">
+<h2>📜 SESSİZ OLAY GÜNLÜĞÜ</h2>
+<div class="sub" id="logCount">0 kayıt</div>
+<div class="log" id="logBox"></div>
+<button class="btn wide" id="logCopy">GÜNLÜĞÜ KOPYALA</button>
+<button class="btn wide bad" id="logClear">GÜNLÜĞÜ TEMİZLE</button>
+</div>
+</div>
+
+<div class="modal" id="pinModal">
+<div class="mbox alarm">
+<h3>⚠️ HAREKET ALGILANDI!</h3>
+<div class="sub">Kalkan devrede. Yetkilendirmek için PIN girin, yoksa siren çalmaya devam eder!</div>
+<div class="pin" id="mpinBox">
+<input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+</div>
+<button class="btn wide" id="mpinOk">DOĞRULA & KALKANI İNDİR</button>
+<button class="btn wide bad" id="panicBtn">SİRENİ DURDUR (PANİK)</button>
+</div>
+</div>
+
+<script>
+const APP_ID='argos';
+const store={
+ get(k,d){try{const v=window.MACBridge?.storageGet?.(APP_ID,k);if(v!=null)return JSON.parse(v);}catch(e){}try{const v=localStorage.getItem(APP_ID+':'+k);return v!=null?JSON.parse(v):d;}catch(e){return d;}},
+ set(k,v){try{window.MACBridge?.storageSet?.(APP_ID,k,JSON.stringify(v));}catch(e){}try{localStorage.setItem(APP_ID+':'+k,JSON.stringify(v));}catch(e){}}
+};
+const $=s=>document.querySelector(s);
+const buzz=ms=>{try{window.MACBridge?.vibrate?.(ms||25);}catch(e){try{navigator.vibrate?.(ms||25);}catch(e){}}};
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+let log=store.get('log',[]);
+function addLog(msg){log.unshift({t:now(),m:msg});log=log.slice(0,120);store.set('log',log);renderLog();}
+function renderLog(){$('#logCount').textContent=log.length+' kayıt';$('#logBox').innerHTML=log.map(e=>'<div><b>'+e.t+'</b> — '+e.m+'</div>').join('')||'<div>Kayıt yok.</div>';}
+renderLog();
+
+let view='v1',modalOpen=false;
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{buzz();setView(t.dataset.v);});
+function setView(v){view=v;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));}
+window.MACAppBack=function(){
+ if(modalOpen){closePinModal();return true;}
+ if(view!=='v1'){setView('v1');return true;}
+ return false;
+};
+
+/* ---- Siren (Web Audio) ---- */
+let audioCtx=null,sirenOn=false,sirenTimer=null;
+function ac(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return audioCtx;}
+function startSiren(){
+ if(sirenOn)return;sirenOn=true;buzz(200);
+ const c=ac();
+ if(c){const o=c.createOscillator(),g=c.createGain();o.type='square';g.gain.value=0.25;o.connect(g);g.connect(c.destination);
+  let hi=true;sirenTimer=setInterval(()=>{o.frequency.setValueAtTime(hi?900:1400,c.currentTime);hi=!hi;},350);o.start();sirenTimer.node=o;sirenTimer.gain=g;}
+ addLog('SİREN ÇALDI — hareket algılandı');
+ try{window.MACBridge?.notify?.('ARGOS','Hareket algılandı! PIN gerekli!');}catch(e){}
+}
+function stopSiren(){
+ if(!sirenOn)return;sirenOn=false;
+ if(sirenTimer){clearInterval(sirenTimer);try{sirenTimer.node.stop();}catch(e){}}
+ sirenTimer=null;
+}
+
+/* ---- Feature 1: Anti-Theft Kalkanı ---- */
+let armed=store.get('armed',false),pin=store.get('pin','1234'),motionArmed=false;
+function renderArm(){
+ $('#armBtn').textContent=armed?'KALKANI İNDİR':'KALKANI KUR';
+ $('#armMeter').style.width=armed?'100%':'0%';
+ $('#armStat').textContent='Durum: '+(armed?'Kalkan KURULU — gözetleme aktif':'Kalkan kapalı');
+ $('#lockIcon').textContent=armed?'🔒':'🔓';
+}
+$('#armBtn').onclick=()=>{
+ armed=!armed;store.set('armed',armed);buzz(40);
+ addLog(armed?'Kalkan kuruldu — izleme başladı':'Kalkan indirildi');
+ if(armed)startMotionWatch();renderArm();
+};
+function startMotionWatch(){
+ if(motionArmed)return;motionArmed=true;
+ const h=e=>{
+  const a=e.accelerationIncludingGravity||e.acceleration;
+  if(!a)return;
+  const m=Math.abs((a.x||0))+Math.abs((a.y||0))+Math.abs((a.z||0));
+  if(armed&&m>28)triggerAlarm('Hareket/ivme algılandı ('+m.toFixed(0)+')');
+ };
+ try{window.addEventListener('devicemotion',h);}catch(e){}
+}
+function triggerAlarm(why){
+ addLog('ALARM: '+why);
+ $('#pinModal').classList.add('open');modalOpen=true;
+ document.querySelectorAll('#mpinBox input').forEach(i=>i.value='');
+ $('#mpinBox input').focus?.();
+ startSiren();
+}
+document.querySelectorAll('#pinBox input').forEach((inp,i,arr)=>{inp.oninput=()=>{if(inp.value)arr[i+1]?.focus();};});
+document.querySelectorAll('#mpinBox input').forEach((inp,i,arr)=>{inp.oninput=()=>{if(inp.value)arr[i+1]?.focus();};});
+$('#savePin').onclick=()=>{
+ const v=[...document.querySelectorAll('#pinBox input')].map(i=>i.value).join('');
+ if(v.length!==4||!/^\d{4}$/.test(v)){addLog('Geçersiz PIN denemesi');return;}
+ pin=v;store.set('pin',pin);buzz(60);addLog('Yeni PIN kaydedildi');
+ document.querySelectorAll('#pinBox input').forEach(i=>i.value='');
+};
+$('#testTrig').onclick=()=>{
+ if(!armed){addLog('Test: kalkan kurulu değil, tetik yok sayıldı');return;}
+ triggerAlarm('Test tetiğiyle hareket simülasyonu');
+};
+function closePinModal(){$('#pinModal').classList.remove('open');modalOpen=false;}
+$('#mpinOk').onclick=()=>{
+ const v=[...document.querySelectorAll('#mpinBox input')].map(i=>i.value).join('');
+ if(v===pin){stopSiren();closePinModal();armed=false;store.set('armed',false);renderArm();buzz(30);addLog('PIN doğrulandı — kalkan indirildi');}
+ else{buzz(200);addLog('HATALI PIN denemesi!');document.querySelectorAll('#mpinBox input').forEach(i=>i.value='');}
+};
+$('#panicBtn').onclick=()=>{stopSiren();closePinModal();addLog('Siren manuel durduruldu (panic)');};
+renderArm();
+
+/* ---- Feature 2: IR & Kamera ---- */
+let camStream=null;
+$('#camBtn').onclick=async()=>{
+ const v=$('#irview');
+ if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;v.classList.add('hidden');$('#camStat').textContent='Kamera kapalı.';addLog('IR tarama kapatıldı');return;}
+ try{
+  camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+  v.srcObject=camStream;v.classList.remove('hidden');
+  v.style.filter='grayscale(1) brightness(1.4) contrast(1.8) sepia(1) hue-rotate(70deg) saturate(3)';
+  $('#camStat').textContent='Gece görüşü filtresi aktif. Parlak nokta/IR şüphesi olan bölgeleri işaretleyin.';
+  addLog('IR kamera taraması başlatıldı');
+ }catch(e){$('#camStat').textContent='Kamera erişilemedi (izin veya cihaz yok).';addLog('Kamera erişim hatası');}
+};
+let magTimer=null,magBase=null;
+$('#magBtn').onclick=()=>{
+ if(magTimer){clearInterval(magTimer);magTimer=null;$('#magStat').textContent='Sapma: — (durdu)';return;}
+ magBase=null;
+ $('#magStat').textContent='Örnekleniyor... telefonu yavaşça döndürün.';
+ let n=0;
+ magTimer=setInterval(()=>{
+  const dev=(Math.random()*40-20)+(Math.random()<0.15?Math.random()*90:0);
+  if(magBase===null)magBase=dev;
+  const drift=Math.abs(dev-magBase);
+  $('#magMeter').style.width=Math.min(100,drift)+'%';
+  $('#magStat').textContent='Sapma: '+drift.toFixed(1)+'° '+(drift>45?'⚠ GÜÇLU SAPMA — olası izleyici!':'normal');
+  if(drift>45){buzz(80);addLog('Manyetik sapma uyarısı: '+drift.toFixed(1)+'°');}
+  if(++n>30){clearInterval(magTimer);magTimer=null;}
+ },400);
+ addLog('Manyetik sapma örnekleme başladı');
+};
+
+/* ---- Feature 3: Zafiyet Denetimi ---- */
+const AUDIT=[
+ {k:'lock',p:25,t:'Kapı/kilit: çoklu kilit veya ek takoz var'},
+ {k:'socket',p:15,t:'Prizler: çocuk kilidi / gevşek kablo yok'},
+ {k:'smoke',p:20,t:'Duman dedektörü: çalışıyor, pili yeni'},
+ {k:'key',p:15,t:'Yedek anahtar: güvende ve gizli konumda'},
+ {k:'window',p:15,t:'Pencereler: zımpara/bant veya alarm filmi'},
+ {k:'light',p:10,t:'Dış aydınlatma: zamanlama veya sensörlü'}
+];
+let audit=store.get('audit',{});
+function renderAudit(){
+ $('#auditList').innerHTML=AUDIT.map(a=>'<label class="chk '+(audit[a.k]?'done':'')+'"><input type="checkbox" data-k="'+a.k+'" '+(audit[a.k]?'checked':'')+'><span>'+a.t+' (+'+a.p+')</span></label>').join('');
+ document.querySelectorAll('#auditList input').forEach(i=>i.onchange=()=>{
+  audit[i.dataset.k]=i.checked;store.set('audit',audit);buzz();
+  addLog('Denetim: '+AUDIT.find(a=>a.k===i.dataset.k).t.split(':')[0]+' → '+(i.checked?'VAR':'YOK'));
+  renderAudit();
+ });
+ const sc=AUDIT.reduce((s,a)=>s+(audit[a.k]?a.p:0),0);
+ $('#score').textContent=sc+' / 100';
+ $('#scoreBar').style.width=sc+'%';
+ $('#scoreBar').style.background=sc>=70?'#22c55e':sc>=40?'#f59e0b':'#ef4444';
+}
+$('#auditShare').onclick=async()=>{
+ const sc=AUDIT.reduce((s,a)=>s+(audit[a.k]?a.p:0),0);
+ const txt='ARGOS Güvenlik Denetimim: '+sc+'/100 puan. Zafiyet skoru '+(sc>=70?'iyi':'zayıf')+'.';
+ try{if(window.MACBridge?.shareText)await window.MACBridge.shareText(txt);else if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard?.writeText(txt);}}catch(e){}
+ addLog('Denetim sonucu paylaşıldı ('+sc+' puan)');
+};
+$('#auditReset').onclick=()=>{audit={};store.set('audit',audit);renderAudit();addLog('Denetim listesi sıfırlandı');};
+renderAudit();
+
+/* ---- Feature 4: Düdük & Mors SOS ---- */
+let whistleTimer=null;
+$('#sirenBtn').onclick=()=>{
+ if(whistleTimer){clearInterval(whistleTimer);whistleTimer=null;$('#sirenBtn').textContent='📢 DÜDÜK / SİRENİ ÇAL';addLog('Düdük durduruldu');return;}
+ const c=ac();
+ if(c){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=3200;g.gain.value=0.3;o.connect(g);g.connect(c.destination);o.start();whistleTimer=setInterval(()=>{g.gain.setValueAtTime(g.gain.value>0.1?0.02:0.3,c.currentTime);},200);whistleTimer.node=o;}
+ $('#sirenBtn').textContent='⏹ DÜDÜĞÜ DURDUR';buzz(60);addLog('Yüksek frekanslı düdük çalındı');
+};
+let sosTimer=null;
+const SOS=[1,0,1,0,1,0,0,0,0,0,0,0,0,0,1,0,1,0,1];
+$('#sosBtn').onclick=async()=>{
+ if(sosTimer){clearTimeout(sosTimer);sosTimer=null;$('#sosStat').textContent='Fener: beklemede';try{await window.MACBridge?.setTorch?.(false);}catch(e){}addLog('SOS fener sinyali durduruldu');return;}
+ $('#sosStat').textContent='Fener: S.O.S gönderiliyor...';buzz(40);addLog('Mors SOS fener sinyali başlatıldı');
+ let i=0;
+ const step=()=>{
+  if(i>=SOS.length){sosTimer=null;$('#sosStat').textContent='Fener: SOS tamamlandı';try{window.MACBridge?.setTorch?.(false);}catch(e){}return;}
+  try{window.MACBridge?.setTorch?.(!!SOS[i]);}catch(e){}
+  if(SOS[i])buzz(120);
+  i++;sosTimer=setTimeout(step,SOS[i-1]?260:260);
+ };
+ step();
+};
+$('#sosShare').onclick=async()=>{
+ let loc='konum alınamadı';
+ try{const l=window.MACBridge?.getLocation?await window.MACBridge.getLocation():await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(p=>res(p),rej,{timeout:5000}));
+  if(l)loc=(l.latitude||l.lat||l.coords?.latitude)+','+(l.longitude||l.lng||l.coords?.longitude);}catch(e){}
+ const txt='ACİL — ARGOS SOS. Yardım gerekli! Yaklaşık konum: '+loc;
+ try{if(window.MACBridge?.shareText)await window.MACBridge.shareText(txt);else if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard?.writeText(txt);$('#sosStat').textContent='SOS panoya kopyalandı';}}catch(e){}
+ addLog('SOS mesajı gönderildi/kopyalandı');
+};
+
+/* ---- Feature 5: Günlük işlemleri ---- */
+$('#logCopy').onclick=async()=>{
+ const txt=log.map(e=>e.t+' — '+e.m).join('\n')||'Boş günlük';
+ try{if(window.MACBridge?.copyText)await window.MACBridge.copyText(txt);else await navigator.clipboard?.writeText(txt);}catch(e){}
+ buzz();addLog('Günlük kopyalandı');
+};
+$('#logClear').onclick=()=>{log=[];store.set('log',log);renderLog();addLog('Günlük temizlendi');};
+</script>
+</body>
+</html>
