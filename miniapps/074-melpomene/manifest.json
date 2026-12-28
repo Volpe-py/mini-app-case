@@ -1,0 +1,25 @@
+{
+  "id": "melpomene",
+  "number": 74,
+  "name": "Melpomene",
+  "mythological_meaning": "Tiyatro, sinema ve dram sanatının ilham perisi",
+  "category": "Eğlence",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "'90 Dakikam Var' ruh hali motoru, iki kişilik ortak film seçici (Swipe Match), kült arşiv ve Top 10 listesi.",
+  "description": "Ne izleyeceğine 10 saniyede karar verdiren çevrimdışı küratör sinema rehberi ve iki kişilik ortak eşleştirme modu.",
+  "features": [
+    "'90 Dakikam Var' Süre + Mikro-Vibe Filtresi (Ters Köşe, Beynimi Yormasın, Yağmurlu Gece, Bilimkurgu, Psikolojik)",
+    "İki Kişilik Ortak Film Seçici (Sırayla Kişi 1 & Kişi 2 beğen/geç -> ortak eşleşen ilk filmi bul!)",
+    "Zengin Gömülü 40+ Kült & Gizli Cevher Film Veritabanı (tam çevrimdışı)",
+    "'Bunu Sevdim, Buna Benzer Ne Var?' Tema DNA Eşleştiricisi",
+    "Kişisel İzleme Günlüğü & Paylaşılabilir Top 10 Listesi"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Gece sineması kadife grisi (#121016), sıcak kırmızı sinema perdesi (#e11d48) ve şık afiş kartları.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='7' width='24' height='18' rx='3' stroke='#e11d48' stroke-width='2'/><path d='M8 7V25M24 7V25M4 13H8M4 19H8M24 13H28M24 19H28' stroke='#eef2f8' stroke-width='1.6'/></svg>"
+}

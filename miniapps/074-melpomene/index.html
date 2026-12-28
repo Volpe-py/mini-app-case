@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Melpomene</title>
+<style>
+:root{--bg:#121016;--card:#1d1a24;--card2:#26222f;--red:#e11d48;--red2:#f43f5e;--gold:#d4a24e;--txt:#efe9e3;--mut:#9a92a6}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:Georgia,'Times New Roman',serif;min-height:100vh;padding:14px 14px 90px}
+.host-pill{position:fixed;top:10px;right:12px;z-index:50;background:var(--card2);border:1px solid #3a3446;color:var(--mut);font-size:11px;padding:6px 12px;border-radius:20px;font-family:system-ui,sans-serif}
+header{padding:6px 0 14px;max-width:520px;margin:0 auto}
+h1{font-size:26px;letter-spacing:1px}
+h1 span{color:var(--red2)}
+.sub{color:var(--mut);font-size:12px;font-style:italic;margin-top:2px}
+.wrap{max-width:520px;margin:0 auto}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:var(--card);border:1px solid #322c3e;color:var(--mut);padding:8px 14px;border-radius:22px;font-size:12px;font-family:system-ui,sans-serif;cursor:pointer}
+.tab.on{background:var(--red);border-color:var(--red);color:#fff}
+.view{display:none;animation:fade .25s}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid #322c3e;border-radius:14px;padding:14px;margin-bottom:12px}
+.card h3{font-size:15px;margin-bottom:8px;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:var(--card2);border:1px solid #3a3446;color:var(--txt);padding:7px 12px;border-radius:20px;font-size:12px;font-family:system-ui,sans-serif;cursor:pointer}
+.chip.on{background:var(--red);border-color:var(--red2);color:#fff}
+.btn{display:inline-block;background:var(--red);color:#fff;border:none;padding:11px 18px;border-radius:10px;font-size:14px;font-family:Georgia,serif;cursor:pointer;margin-top:10px}
+.btn.ghost{background:var(--card2);border:1px solid #3a3446;color:var(--txt)}
+.btn:active{transform:scale(.97)}
+.poster{background:linear-gradient(160deg,var(--card2),#17141d);border:1px solid #3a3446;border-left:4px solid var(--red);border-radius:12px;padding:13px;margin-bottom:10px}
+.poster .t{font-size:16px;font-weight:bold}
+.poster .m{color:var(--mut);font-size:11px;font-family:system-ui,sans-serif;margin:4px 0}
+.poster .d{font-size:12.5px;color:#cfc7d6;font-style:italic;line-height:1.45}
+.poster .tags{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:10px;background:#2e2839;color:var(--gold);padding:3px 8px;border-radius:10px;font-family:system-ui,sans-serif}
+.row{display:flex;gap:8px;align-items:center}
+.row .btn{margin-top:0}
+select,input{background:var(--card2);border:1px solid #3a3446;color:var(--txt);padding:9px 11px;border-radius:9px;font-size:13px;font-family:system-ui,sans-serif;width:100%}
+.mut{color:var(--mut);font-size:12px;font-family:system-ui,sans-serif;line-height:1.5}
+.big{font-size:34px;text-align:center;padding:18px 0;color:var(--red2)}
+.turn{background:var(--card2);border:1px dashed var(--gold);border-radius:12px;padding:12px;text-align:center;margin-bottom:12px;font-size:14px}
+.turn b{color:var(--gold)}
+.logrow{display:flex;justify-content:space-between;align-items:center;background:var(--card2);border-radius:10px;padding:10px 12px;margin-bottom:7px;font-size:13px}
+.logrow small{color:var(--mut);font-family:system-ui,sans-serif}
+.top10 li{margin:6px 0 6px 20px;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(10,8,14,.85);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{background:var(--card);border-top:2px solid var(--red);border-radius:18px 18px 0 0;padding:18px 16px 26px;width:100%;max-width:520px;max-height:80vh;overflow-y:auto;animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{color:var(--gold);margin-bottom:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;padding:10px 18px;border-radius:22px;font-size:13px;font-family:system-ui,sans-serif;z-index:200;display:none}
+</style>
+</head>
+<body>
+<div class="host-pill">← Kasa</div>
+<header>
+<h1>Melpomene <span>🎭</span></h1>
+<div class="sub">Tiyatro, sinema ve dramın ilham perisi — 10 saniyede karar ver.</div>
+</header>
+<div class="wrap">
+<div class="tabs" id="tabs"></div>
+<div class="view on" id="v-süre"></div>
+<div class="view" id="v-ortak"></div>
+<div class="view" id="v-dna"></div>
+<div class="view" id="v-günlük"></div>
+</div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const APP_ID='melpomene';
+const store={get:(k,d)=>{try{const r=window.MACBridge?.storageGet(APP_ID,k);if(r!=null)return JSON.parse(r)}catch(e){}try{const l=localStorage.getItem(APP_ID+':'+k);return l?JSON.parse(l):d}catch(e){return d}},set:(k,v)=>{try{window.MACBridge?.storageSet(APP_ID,k,JSON.stringify(v))}catch(e){}try{localStorage.setItem(APP_ID+':'+k,JSON.stringify(v))}catch(e){}}};
+const buzz=()=>{try{window.MACBridge?.vibrate?.(25)}catch(e){}};
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._x);t._x=setTimeout(()=>t.style.display='none',1800)};
+const F=[
+["Beyaz Zambaklar Ulusunda",1958,88,"Dram","Beynimi Yormasın","Sıcak bir köyde öğretmenlik; sade, iyileştirici bir klasi̇k."],
+["Amélie",2001,122,"Komedi","Beynimi Yormasın","Paris'te küçük iyiliklerin şenlikli poezi̇yi̇."],
+["Chef",2014,114,"Komedi","Beynimi Yormasın","Bir şefin food-truck'ta yeniden doğuşu."],
+["Little Miss Sunshine",2006,101,"Komedi","Beynimi Yormasın","Ailesi̇yle yolda; tuhaf, sıcak, güldüren."],
+["The Grand Budapest Hotel",2014,99,"Komedi","Beynimi Yormasın","Kadife mor bir dünyada konakçı efsanesi̇."],
+["Paterson",2016,118,"Dram","Beynimi Yormasın","Otobüs şoförü şairin sakin重复 günlükleri̇."],
+["Before Sunrise",1995,101,"Dram","Yağmurlu Gece","Viyana'da bir gecelik yürüyüş ve sohbet."],
+["In the Mood for Love",2000,98,"Dram","Yağmurlu Gece","Şanghay'da kaçırılmış aşkın kadife hüznü̇."],
+["Blade Runner 2049",2017,164,"Bilimkurgu","Yağmurlu Gece","Neon yağmurda kimlik arayışı̇."],
+["Her",2013,126,"Bilimkurgu","Yağmurlu Gece","Yazılı̇m sevgi̇si̇; yumuşak, melankolik."],
+["Lost in Translation",2003,102,"Dram","Yağmurlu Gece","Tokyo'da iki yalnız ruhun gecesi̇."],
+["Arrival",2016,116,"Bilimkurgu","Bilimkurgu","Dil, zaman ve kader üzerine zeki̇ temas."],
+["Ex Machina",2015,108,"Bilimkurgu","Bilimkurgu","Yapay zekâyla aynalasma testi̇."],
+["Moon",2009,97,"Bilimkurgu","Bilimkurgu","Yalnız astronaut ve klon sorunu."],
+["The Matrix",1999,136,"Bilimkurgu","Bilimkurgu","Gerçekli̇ğin kodu̇; kült aksiyon."],
+["Interstellar",2014,169,"Bilimkurgu","Bilimkurgu","Sevgi̇, uzay ve zaman katlaması̇."],
+["Hereditary",2018,127,"Korku","Psikolojik","Aile laneti̇ni̇n ağır psikolojik korkusu̇."],
+["Black Swan",2010,108,"Dram","Psikolojik","Balenin karanlık aynası̇; mükemmelli̇k çılgınlığı̇."],
+["Requiem for a Dream",2000,102,"Dram","Psikolojik","Hayalleri̇n acı̇ çöküşü̇."],
+["Get Out",2017,104,"Korku","Psikolojik","Zeki̇ gerilim ve toplumsal korku."],
+["Shutter Island",2010,138,"Gerilim","Psikolojik","Adada rüzgâr ve kırık akıl."],
+["The Prestige",2006,130,"Gerilim","Psikolojik","İki sihirbazın ölümcül rekabeti̇."],
+["Joker",2019,122,"Dram","Psikolojik","Gotham'ın yalnız palyaçosu̇."],
+["Parasite",2019,132,"Gerilim","Gizli Cevher","Sınıf çatışması̇; altı Oscar'lı̇ kült."],
+["Whiplash",2014,106,"Dram","Gizli Cevher","Jazz ve acı̇msız mükemmelli̇k."],
+["La La Land",2016,128,"Müzikal","Gizli Cevher","Hayaller şehri̇nde aşk ve caz."],
+["Moonlight",2016,111,"Dram","Gizli Cevher","Üç çağda bir kimlik portresi̇."],
+["The Lives of Others",2006,137,"Dram","Gizli Cevher","Doğu Berlin'de dinleyicinin dönüşümü̇."],
+["Cinema Paradiso",1988,155,"Dram","Kült","Si̇nema sevgi̇si̇ne bir veda mektubu̇."],
+["Oldboy",2003,120,"Gerilim","Kült","İntikam triloji̇si̇nin sarsıcı̇ zirvesi̇."],
+["Spirited Away",2001,125,"Animasyon","Kült","Ruhlar dünyası̇nda cesaret masalı̇."],
+["The Green Mile",1999,189,"Dram","Kült","Ölüm koridorunda mucizevi̇ dostluk."],
+["Fargo",1996,98,"Gerilim","Kült","Karlı̇ bir suç ve saflık hikâyesi̇."],
+["No Country for Old Men",2007,122,"Gerilim","Kült","Çölde kader avcısı̇."],
+["The Big Lebowski",1998,117,"Komedi","Kült","Düdenin izinde absürt bir yolculuk."],
+["Memento",2000,113,"Gerilim","Gizli Cevher","Ters akan hafıza; intikam bulmacası̇."],
+["Eternal Sunshine of the Spotless Mind",2004,108,"Bilimkurgu","Gizli Cevher","Silenmiş aşktan geri̇ kalanlar."],
+["The Truman Show",1998,103,"Komedi","Kült","Hayatı̇ni̇ izleyen adami̇ fark edişi̇."],
+["Life of Pi",2012,127,"Macera","Gizli Cevher","Yengeçle birlikte inanç yolculuğu̇."],
+["Amores Perros",2000,154,"Dram","Gizli Cevher","Meksika'da üç hikâye, bir kaza."],
+["Pan's Labyrinth",2006,118,"Fantastik","Gizli Cevher","Savaş ve masal iç içe."],
+["The Secret in Their Eyes",2009,129,"Gerilim","Gizli Cevher","Argentin bir davanın uzun gölgesi̇."],
+["Grand Illusion",1937,113,"Savaş","Kült","Esirlikte onur ve sınıflar."],
+["Stalker",1979,162,"Bilimkurgu","Kült","Bölgeye yolculuk; ruh testi̇."],
+["WALL·E",2008,98,"Animasyon","Beynimi Yormasın","Çöp robotu̇ ve yıldız sevgi̇si̇."]
+];
+const VIBES=["Ters Köşe","Beynimi Yormasın","Yağmurlu Gece","Bilimkurgu","Psikolojik","Gizli Cevher","Kült"];
+const DUR=[90,110,130,150,999];
+const DURL=["90 dk","110 dk","130 dk","150+ dk","Hepsi"];
+let state=store.get('state',{dur:0,vibe:null,dna:null,log:[],duo:null});
+const save=()=>store.set('state',state);
+const TABS=[["süre","⏱ 90 Dakikam Var"],["ortak","👥 Ortak Seçici"],["dna","🧬 Buna Benzer"],["günlük","📔 Günlüğüm"]];
+let curTab='süre';
+const $=id=>document.getElementById(id);
+function poster(f,extra){return `<div class="poster"><div class="t">${f[0]}</div><div class="m">${f[1]} · ${f[2]} dk · ${f[3]}</div><div class="d">${f[5]}</div><div class="tags">${f[4].split('|').map(t=>`<span class="tag">${t}</span>`).join('')}${extra||''}</div></div>`}
+function renderTabs(){$('tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab ${k===curTab?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}
+function go(k){curTab=k;buzz();document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$('v-'+k).classList.add('on');renderTabs();render()}
+function render(){
+ if(curTab==='süre'){
+  const max=DUR[state.dur];
+  let list=F.filter(f=>f[2]<=max&&(!state.vibe||f[4].includes(state.vibe)));
+  $('v-süre').innerHTML=`<div class="card"><h3>Kaç dakikan var?</h3><div class="chips">${DURL.map((d,i)=>`<button class="chip ${state.dur===i?'on':''}" onclick="setDur(${i})">${d}</button>`).join('')}</div><h3 style="margin-top:12px">Mikro-vibe</h3><div class="chips">${VIBES.map(v=>`<button class="chip ${state.vibe===v?'on':''}" onclick="setVibe('${v}')">${v}</button>`).join('')}</div></div>`+
+  (list.length?list.map(f=>poster(f,`<button class="tag" style="cursor:pointer" onclick="logAdd('${f[0].replace(/'/g,"\\'")}')">✓ İzledim</button>`)).join(''):'<div class="card mut">Bu filtrelerle film yok — bir çipi gevşet, perde açsın.</div>');
+ }
+ if(curTab==='ortak'){
+  const d=state.duo;
+  if(!d||d.done){$('v-ortak').innerHTML=`<div class="card"><h3>İki Kişilik Ortak Film Seçici</h3><div class="mut">Sırayla Kişi 1 ve Kişi 2 beğendikleri ilk filmi seçer; ikinizin de beğendiği ilk film perdeye düşer. Tamamen çevrimdışı çalışır.</div><button class="btn" onclick="startDuo()">🎬 Eşleştirmeyi Başlat</button></div>`}
+  else{
+   const p=d.turn===0?'Kişi 1':'Kişi 2';
+   const pool=F.filter(f=>!d.p1.includes(f[0])&&!d.p2.includes(f[0]));
+   const pick=pool[(d.turn*7+d.step*13)%pool.length];
+   $('v-ortak').innerHTML=`<div class="turn">Sıra: <b>${p}</b> — beğeniyor musun?</div>`+poster(pick)+
+   `<div class="row"><button class="btn" onclick="duoPick(true)">❤️ Beğendim</button><button class="btn ghost" onclick="duoPick(false)">⏭ Geç</button></div>`+
+   (d.p1.length||d.p2.length?`<div class="card" style="margin-top:12px"><div class="mut">Kişi 1: ${d.p1.length} beğeni · Kişi 2: ${d.p2.length} geçme</div></div>`:'');
+  }
+ }
+ if(curTab==='dna'){
+  const liked=state.log.slice(-8).reverse();
+  $('v-dna').innerHTML=`<div class="card"><h3>🧬 Tema DNA Eşleştiricisi</h3><div class="mut">Son izlediklerinden birini seç; aynı tür ve vibe genlerini taşıyan filmleri açığa çıkarır.</div><select id="dnaSel" style="margin-top:10px"><option value="">— Film seç —</option>${liked.map(f=>`<option ${state.dna===f?'selected':''}>${f}</option>`).join('')}</select><button class="btn" onclick="runDna()">DNA'yı Tara</button></div>`+
+  (state.dna?(()=>{const src=F.find(f=>f[0]===state.dna);const sims=F.filter(f=>f[0]!==state.dna&&(f[3]===src[3]||f[4].split('|').some(t=>src[4].includes(t)))).slice(0,6);return `<div class="card"><h3>${src[0]} benzerleri</h3>${sims.map(f=>poster(f)).join('')||'<div class="mut">Yakın DNA bulunamadı.</div>'}</div>`})():'');
+ }
+ if(curTab==='günlük'){
+  const c={};state.log.forEach(t=>c[t]=(c[t]||0)+1);
+  const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  $('v-günlük').innerHTML=`<div class="card"><h3>📔 İzleme Günlüğü (${state.log.length} kayıt)</h3>${state.log.length?state.log.slice().reverse().map((t,i)=>`<div class="logrow"><span>${t}</span><small onclick="logDel(${state.log.length-1-i})" style="cursor:pointer">🗑 sil</small></div>`).join(''):'<div class="mut">Henüz kayıt yok. "90 Dakikam Var" sekmesinden ✓ İzledim ile ekle.</div>'}</div>`+
+  (top.length?`<div class="card"><h3>🏆 Top 10 Favorilerim</h3><ol class="top10">${top.map(([t,n])=>`<li>${t} <small style="color:var(--mut)">×${n}</small></li>`).join('')}</ol><button class="btn" onclick="shareTop()">📤 Listeyi Paylaş</button></div>`:'');
+ }
+}
+function setDur(i){state.dur=i;buzz();save();render()}
+function setVibe(v){state.vibe=state.vibe===v?null:v;buzz();save();render()}
+function startDuo(){state.duo={turn:0,step:0,p1:[],p2:[],done:false};buzz();save();render()}
+function duoPick(like){
+ const d=state.duo;const pool=F.filter(f=>!d.p1.includes(f[0])&&!d.p2.includes(f[0]));
+ const pick=pool[(d.turn*7+d.step*13)%pool.length];
+ if(like){if(d.turn===0)d.p1.push(pick[0]);else d.p2.push(pick[0]);
+  const match=d.p1.find(t=>d.p2.includes(t));
+  if(match){d.done=true;openSheet(`<h3>🎉 Ortak Film Bulundu!</h3>${poster(F.find(f=>f[0]===match))}<button class="btn" onclick="closeSheet()">Perdeye İnindi</button>`);buzz();try{window.MACBridge?.notify?.('Melpomene','Ortak filminiz: '+match)}catch(e){}save();render();return}
+ }else{if(d.turn===0)d.p2.push('geçti');else d.p1.push('geçti')}
+ d.step++;if(d.step>2){d.step=0;d.turn=1-d.turn}
+ buzz();save();render();
+}
+function runDna(){const s=$('dnaSel').value;if(!s){toast('Önce bir film seç');return}state.dna=s;buzz();save();render();toast('DNA tarandı 🧬')}
+function logAdd(t){if(state.log.includes(t)){toast('Zaten günlüğünde');return}state.log.push(t);buzz();save();render();toast('Günlüğe eklendi ✓')}
+function logDel(i){state.log.splice(i,1);buzz();save();render()}
+function shareTop(){
+ const c={};state.log.forEach(t=>c[t]=(c[t]||0)+1);
+ const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ const txt='🎭 Melpomene Top 10 Film Listem:\n'+top.map(([t,n],i)=>`${i+1}. ${t} (×${n})`).join('\n');
+ try{if(window.MACBridge?.shareText)window.MACBridge.shareText(txt);else if(navigator.share)navigator.share({text:txt});else{navigator.clipboard.writeText(txt);toast('Kopyalandı 📋')}}catch(e){toast('Paylaşım başarısız')}
+}
+function openSheet(html){$('sheet').innerHTML=html;$('modal').classList.add('on')}
+function closeSheet(){$('modal').classList.remove('on')}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeSheet()});
+window.MACAppBack=function(){if($('modal').classList.contains('on')){closeSheet();return true}if(curTab!=='süre'){go('süre');return true}return false};
+renderTabs();render();
+</script>
+</body>
+</html>

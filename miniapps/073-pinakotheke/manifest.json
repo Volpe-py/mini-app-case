@@ -1,0 +1,25 @@
+{
+  "id": "pinakotheke",
+  "number": 73,
+  "name": "Pinakotheke",
+  "mythological_meaning": "Antik Yunan'da seçkin resim ve sanat galerisi",
+  "category": "Medya",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Sola/sağa kaydırarak galeri temizleme, baskın renk filtresi, yan yana netlik kıyaslama ve EXIF/histogram.",
+  "description": "Çerçevesiz saf fotoğraf deneyimi: cihaz görsellerini hızla ayıkla, iki benzer kareyi yan yana yakınlaştırarak kıyasla.",
+  "features": [
+    "'Kaydırarak Temizle' (Sola Çöp / Sağa Sakla hızlı ayıklama modu)",
+    "Canvas RGB Histogram & Çözünürlük/Boyut Bilgi Dedektifi",
+    "Baskın Renk Tonu & Özel Etiketlere Göre Anında Filtreleme",
+    "İki Benzer Fotoğrafı Yan Yana Kıyaslama & Yakınlaştırma Modu",
+    "Albüm Klasörleri & Tam Ekran Slayt Gösterisi"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Çerçevesiz galeri siyahı (#07080a), temiz keskin fotoğraf ızgarası ve akıcı kaydırma kartları.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='6' width='10' height='10' rx='2' stroke='#eef2f8' stroke-width='1.8'/><rect x='18' y='6' width='10' height='10' rx='2' stroke='#38bdf8' stroke-width='1.8'/><rect x='4' y='18' width='10' height='8' rx='2' stroke='#8b9ab2' stroke-width='1.8'/><rect x='18' y='18' width='10' height='8' rx='2' stroke='#eef2f8' stroke-width='1.8'/></svg>"
+}

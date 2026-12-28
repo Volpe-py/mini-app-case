@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 70,
+  "completed_count": 71,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -634,7 +634,16 @@
       "sha256": "85c4c3fc77411963",
       "size_bytes": 8952,
       "updated_at": "2026-12-28T00:24:27Z"
+    },
+    "melpomene": {
+      "number": 74,
+      "name": "Melpomene",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "45849c5aa9a03175",
+      "size_bytes": 7697,
+      "updated_at": "2026-12-28T00:27:38Z"
     }
   },
-  "updated_at": "2026-12-28T00:24:27Z"
+  "updated_at": "2026-12-28T00:27:38Z"
 }
