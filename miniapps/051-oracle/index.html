@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Oracle – Mini‑App #51</title>
+<style>
+:root{
+  --bg:#0c101a;
+  --fg:#e0e0e0;
+  --accent:#4a90e2;
+  --card:#151b26;
+  --radius:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;}
+body{background:var(--bg);color:var(--fg);height:100vh;display:flex;flex-direction:column;}
+#app{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+#topBar{
+  display:flex;align-items:center;justify-content:center;position:relative;
+  background:var(--card);padding:12px;
+}
+#backPill{
+  position:absolute;right:48px;top:12px;background:var(--accent);
+  color:#fff;padding:4px 8px;border-radius:12px;cursor:pointer;
+}
+#chatContainer{
+  flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;
+}
+.msg{
+  max-width:85%;padding:10px;border-radius:var(--radius);
+  background:var(--card);position:relative;
+}
+.msg.user{align-self:flex-end;background:#1e2a38;}
+.msg.assistant{align-self:flex-start;}
+.msg .content{white-space:pre-wrap;word-break:break-word;}
+.msg .tools{
+  position:absolute;right:4px;bottom:-20px;display:flex;gap:4px;
+}
+.msg .tools button{
+  background:var(--accent);border:none;color:#fff;padding:2px 6px;
+  border-radius:4px;font-size:12px;cursor:pointer;
+}
+#inputBar{
+  display:flex;gap:8px;padding:8px;background:var(--card);
+}
+#msgInput{
+  flex:1;padding:8px;border:none;border-radius:var(--radius);
+  background:#1a212d;color:var(--fg);
+}
+#sendBtn{
+  background:var(--accent);border:none;color:#fff;padding:8px 12px;
+  border-radius:var(--radius);cursor:pointer;
+}
+.drawer{
+  position:fixed;top:0;right:0;width:80%;height:100%;background:var(--card);
+  box-shadow:-2px 0 8px rgba(0,0,0,0.5);padding:16px;overflow-y:auto;
+  transition:transform .3s ease;z-index:10;
+}
+.drawer.hidden{transform:translateX(100%);}
+.drawer h2{margin-bottom:12px;color:var(--accent);}
+.drawer section{margin-bottom:16px;}
+.drawer label{display:block;margin:6px 0 2px;}
+.drawer input{
+  width:100%;padding:6px;border:none;border-radius:4px;background:#1a212d;color:var(--fg);
+}
+.drawer button{
+  background:var(--accent);border:none;color:#fff;padding:6px 10px;
+  border-radius:4px;cursor:pointer;margin-top:8px;
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topBar">
+    <div id="backPill">← Kasa</div>
+    <h1>Oracle</h1>
+  </div>
+  <div id="chatContainer"></div>
+  <div id="inputBar">
+    <input id="msgInput" placeholder="Mesajınızı yazın..." autocomplete="off">
+    <button id="sendBtn">Gönder</button>
+  </div>
+</div>
+
+<div id="settingsDrawer" class="drawer hidden">
+  <h2>Ayarlar</h2>
+  <section id="apiSection">
+    <h3>API Anahtarları</h3>
+    <label for="geminiKey">Gemini</label>
+    <input id="geminiKey" placeholder="Gemini API anahtarı">
+    <label for="groqKey">Groq</label>
+    <input id="groqKey" placeholder="Groq API anahtarı">
+    <label for="openrouterKey">OpenRouter</label>
+    <input id="openrouterKey" placeholder="OpenRouter API anahtarı">
+    <button id="saveApiBtn">Kaydet</button>
+  </section>
+  <section id="personaSection">
+    <h3>Persona Kütüphanesi</h3>
+    <select id="personaSelect">
+      <option>Sokratik Öğretmen</option>
+      <option>Kod Denetçisi</option>
+      <option>Şef</option>
+      <option>Sert Editör</option>
+    </select>
+    <button id="savePersonaBtn">Seç</button>
+  </section>
+  <button id="closeSettings">Kapat</button>
+</div>
+
+<div id="branchDrawer" class="drawer hidden">
+  <h2>Dallar</h2>
+  <ul id="branchList"></ul>
+  <button id="newBranchBtn">Yeni Dal</button>
+  <button id="closeBranch">Kapat</button>
+</div>
+
+<script>
+const APP_ID='oracle';
+const storage={
+  get(k){
+    try{ return window.MACBridge?.storageGet(APP_ID,k) ?? localStorage.getItem(k); }
+    catch(e){ return localStorage.getItem(k); }
+  },
+  set(k,v){
+    try{ window.MACBridge?.storageSet(APP_ID,k,v); }catch(e){}
+    finally{ localStorage.setItem(k,v); }
+  }
+};
+function vibrate(ms){ if(window.MACBridge?.vibrate) window.MACBridge.vibrate(ms); else navigator.vibrate?.(ms); }
+function copyText(txt){ if(window.MACBridge?.copyText) window.MACBridge.copyText(txt); else navigator.clipboard.writeText(txt).catch(()=>{}); }
+function notify(msg){ if(window.MACBridge?.notify) window.MACBridge.notify(msg); else alert(msg); }
+
+let state={
+  messages:[],
+  currentBranch:'root',
+  branches:{root:{id:'root',name:'Ana',parent:null,children:[]}},
+  apiKeys:{gemini:'',groq:'',openrouter:''},
+  persona:'Sokratik Öğretmen'
+};
+
+function loadState(){
+  const s=storage.get('state');
+  if(s){ state=JSON.parse(s); }
+}
+function saveState(){ storage.set('state',JSON.stringify(state)); }
+
+function simpleMarkdown(txt){
+  return txt
+    .replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g,'<em>$1</em>')
+    .replace(/^(#+)\s*(.*)$/gm,(_,lvl,content)=>`<h${lvl.length}>${content}</h${lvl.length}>`);
+}
+
+function renderChat(){
+  const c=document.getElementById('chatContainer');
+  c.innerHTML='';
+  const msgs=state.messages.filter(m=>m.branchId===state.currentBranch);
+  msgs.forEach(m=>{
+    const d=document.createElement('div');
+    d.className='msg '+m.role;
+    const cnt=document.createElement('div');
+    cnt.className='content';
+    cnt.innerHTML=simpleMarkdown(m.content);
+    d.appendChild(cnt);
+    const tools=document.createElement('div');
+    tools.className='tools';
+    const cp=document.createElement('button');
+    cp.textContent='Kopyala';
+    cp.onclick=()=>{ copyText(m.content); notify('Kopyalandı'); };
+    const br=document.createElement('button');
+    br.textContent='Dal Aç';
+    br.onclick=()=>{ openBranch(m.id); };
+    tools.appendChild(cp);
+    tools.appendChild(br);
+    d.appendChild(tools);
+    c.appendChild(d);
+  });
+  c.scrollTop=c.scrollHeight;
+}
+
+function addMessage(role,content){
+  const id='msg_'+Date.now();
+  state.messages.push({id,role,content,branchId:state.currentBranch});
+  saveState();
+  renderChat();
+}
+
+function sendMessage(){
+  const i=document.getElementById('msgInput');
+  const txt=i.value.trim();
+  if(!txt) return;
+  addMessage('user',txt);
+  i.value='';
+  handleCommandOrAI(txt);
+}
+
+function handleCommandOrAI(txt){
+  if(txt.startsWith('/')){ handleCommand(txt); return; }
+  // Placeholder AI response (offline)
+  addMessage('assistant','(Bu yanıt çevrimdışı bir örnek yanıtıdır.)');
+}
+
+function handleCommand(cmd){
+  const parts=cmd.split(' ');
+  const base=parts[0];
+  const args=parts.slice(1).join(' ');
+  switch(base){
+    case '/hesap':
+      try{ const res=eval(args); addMessage('assistant','Sonuç: '+res); }
+      catch(e){ addMessage('assistant','Hata: '+e.message); }
+      break;
+    case '/not':
+      addMessage('assistant','🗒️ Not: '+args);
+      break;
+    case '/özet':
+      addMessage('assistant','📝 Özet: '+args);
+      break;
+    case '/şifre':
+      const pwd=generatePassword(args||'12');
+      addMessage('assistant','🔐 Şifre: '+pwd);
+      break;
+    case '/çevir':
+      translateText(args);
+      break;
+    default:
+      addMessage('assistant','Bilinmeyen komut.');
+  }
+}
+
+function generatePassword(len){
+  const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()';
+  let p='';
+  for(let i=0;i<parseInt(len,10);i++) p+=chars[Math.floor(Math.random()*chars.length)];
+  return p;
+}
+function translateText(txt){
+  const rev=txt.split('').reverse().join('');
+  addMessage('assistant','🔁 Çeviri (ters): '+rev);
+}
+
+function openBranch(parentMsgId){
+  const newId='branch_'+Date.now();
+  state.branches[newId]={id:newId,name:'Dal '+Object.keys(state.branches).length,parent:state.currentBranch,children:[]};
+  state.branches[state.currentBranch].children.push(newId);
+  state.currentBranch=newId;
+  saveState();
+  renderBranchList();
+  renderChat();
+}
+function renderBranchList(){
+  const ul=document.getElementById('branchList');
+  ul.innerHTML='';
+  for(const id in state.branches){
+    const b=state.branches[id];
+    const li=document.createElement('li');
+    li.textContent=b.name+(b.id===state.currentBranch?' (aktif)':'');
+    li.style.cursor='pointer';
+    li.onclick=()=>{ state.currentBranch=id; renderChat(); };
+    ul.appendChild(li);
+  }
+}
+function toggleDrawer(id,show){
+  const el=document.getElementById(id);
+  if(show) el.classList.remove('hidden'); else el.classList.add('hidden');
+}
+
+/* UI bindings */
+document.getElementById('sendBtn').onclick=sendMessage;
+document.getElementById('msgInput').addEventListener('keydown',e=>{ if(e.key==='Enter') sendMessage(); });
+
+document.getElementById('backPill').onclick=()=>{ if(window.MACAppBack()){} };
+window.MACAppBack=function(){
+  if(!document.getElementById('settingsDrawer').classList.contains('hidden')){
+    toggleDrawer('settingsDrawer',false); return true;
+  }
+  if(!document.getElementById('branchDrawer').classList.contains('hidden')){
+    toggleDrawer('branchDrawer',false); return true;
+  }
+  return false;
+};
+
+document.getElementById('closeSettings').onclick=()=>{ toggleDrawer('settingsDrawer',false); };
+document.getElementById('closeBranch').onclick=()=>{ toggleDrawer('branchDrawer',false); };
+document.getElementById('newBranchBtn').onclick=()=>{ openBranch(null); };
+
+/* Settings persistence */
+document.getElementById('saveApiBtn').onclick=()=>{
+  state.apiKeys.gemini=document.getElementById('geminiKey').value;
+  state.apiKeys.groq=document.getElementById('groqKey').value;
+  state.apiKeys.openrouter=document.getElementById('openrouterKey').value;
+  saveState(); notify('API anahtarları kaydedildi');
+};
+document.getElementById('savePersonaBtn').onclick=()=>{
+  state.persona=document.getElementById('personaSelect').value;
+  saveState(); notify('Persona seçildi');
+};
+
+/* Init */
+function init(){
+  loadState();
+  // populate settings UI
+  document.getElementById('geminiKey').value=state.apiKeys.gemini;
+  document.getElementById('groqKey').value=state.apiKeys.groq;
+  document.getElementById('openrouterKey').value=state.apiKeys.openrouter;
+  document.getElementById('personaSelect').value=state.persona;
+  renderChat();
+  renderBranchList();
+}
+init();
+</script>
+</body>
+</html>

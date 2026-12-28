@@ -1,0 +1,25 @@
+{
+  "id": "orpheus",
+  "number": 54,
+  "name": "Orpheus",
+  "mythological_meaning": "Liriyle tüm doğayı büyüleyen efsanevi müzisyen",
+  "category": "Müzik",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Yerel ses oynatıcı, gerçek 10-bant Web Audio ekolayzır, A-B döngü/hız kontrolü, akor/söz notu ve uyku sayacı.",
+  "description": "Plak/kaset sadeliğinde çalışan, gerçek 10-bant ekolayzırlı ve müzisyenler için A-B döngü destekli yerel müzik oynatıcısı.",
+  "features": [
+    "Cihazdan Yerel MP3/WAV/OGG/FLAC Dosyaları Yükleyip Çalma + Çalma Listesi & Demo Sentez Parça",
+    "Gerçek 10-Bant Web Audio BiquadFilter Ekolayzır (Rock, Metal, Akustik, Bas, Düz profiller)",
+    "Müzisyen A-B Döngü (Loop) & 0.5x–1.5x Hız Kontrolü",
+    "Şarkıya Özel Söz (.lrc) & Gitar Akor Notu Alanı",
+    "Yumuşak Fade-Out Uyku Zamanlayıcısı & Dinleme Sayacı"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Sıcak analog vinil siyahı (#111114), turuncu/bakır VU çizgileri ve temiz kaydırmalı ekolayzır.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M12 22V9L24 6V19' stroke='#f59e0b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='9.5' cy='22' r='2.8' stroke='#eef2f8' stroke-width='2'/><circle cx='21.5' cy='19' r='2.8' stroke='#eef2f8' stroke-width='2'/></svg>"
+}

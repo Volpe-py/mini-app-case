@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 51,
+  "completed_count": 53,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -463,7 +463,25 @@
       "sha256": "325b61514004019a",
       "size_bytes": 5607,
       "updated_at": "2026-12-28T00:00:11Z"
+    },
+    "oracle": {
+      "number": 51,
+      "name": "Oracle",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "a57d8fc7343525ba",
+      "size_bytes": 4791,
+      "updated_at": "2026-12-28T00:08:05Z"
+    },
+    "bricolage": {
+      "number": 52,
+      "name": "Bricolage",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "7ac6a419b9df98e6",
+      "size_bytes": 5328,
+      "updated_at": "2026-12-28T00:08:05Z"
     }
   },
-  "updated_at": "2026-12-28T00:00:11Z"
+  "updated_at": "2026-12-28T00:08:05Z"
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-28T00:00:11Z",
+  "updated_at": "2026-12-28T00:08:05Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1468,6 +1468,62 @@
       "sha256": "325b61514004019a153f3093bd9fb33bf46d9491335a7b244928ec1c199ddd69",
       "size_bytes": 5607,
       "updated_at": "2026-12-28T00:00:11Z"
+    },
+    {
+      "id": "oracle",
+      "number": 51,
+      "name": "Oracle",
+      "mythological_meaning": "Delphoi kâhini Pythia — soru, analiz ve diyalog merkezi",
+      "category": "Yapay Zeka",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Çoklu API (BYOK: Gemini/Groq/OpenRouter) sohbet, persona kütüphanesi, sohbet dallandırma ve çevrimdışı araç modu.",
+      "description": "Kendi API anahtarlarınla veya tamamen çevrimdışı yerel bilgi/hesaplama komutlarıyla çalışan çok yönlü kişisel asistan.",
+      "features": [
+        "BYOK Çoklu API Desteği (Gemini, Groq, OpenRouter — anahtarlar yalnızca yerel cihazda saklanır)",
+        "Özel Persona Kütüphanesi (Sokratik Öğretmen, Kod Denetçisi, Şef, Sert Editör + özel persona ekle)",
+        "Sohbet Dallandırma (Branching): Herhangi bir mesajdan alternatif dal açma",
+        "Tam Çevrimdışı Akıllı Komut Modu (/hesap, /not, /özet, /şifre, /çevir — internetsiz çalışır)",
+        "Değişkenli Prompt Şablonları & Tek Tıkla Kod Kopyalama"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Dingin derin lacivert (#0c101a), sol sohbet çekmecesi, net Markdown/kod blokları ve persona rozeti.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#a78bfa' stroke-width='2'/><circle cx='16' cy='16' r='4' stroke='#eef2f8' stroke-width='2'/><path d='M16 3V6M16 26V29M3 16H6M26 16H29' stroke='#a78bfa' stroke-width='1.8' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/oracle.macpkg",
+      "sha256": "a57d8fc7343525baa4cf60d477ba7270a1c123a453f6e85e675dd21b32a6a38d",
+      "size_bytes": 4791,
+      "updated_at": "2026-12-28T00:08:05Z"
+    },
+    {
+      "id": "bricolage",
+      "number": 52,
+      "name": "Bricolage",
+      "mythological_meaning": "Ev onarımı, pratik çözüm ve ustalık sanatı",
+      "category": "Yaşam",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Arıza teşhis sihirbazı, mevsimsel bakım takvimi, usta defteri, teklif kıyaslama ve vana/sigorta haritası.",
+      "description": "Evdeki tesisat, elektrik ve tadilat işlerini kontrol altına alan teknik bakım rehberi ve güvenilir usta arşivi.",
+      "features": [
+        "Adım Adım Arıza Teşhis Sihirbazı (sigorta atması, kombi basıncı, tıkanıklık, su sızıntısı güvenli ön kontrol)",
+        "Mevsimsel Ev Bakım Takvimi (kombi, klima filtresi, pencere fitili, gider kontrolü)",
+        "Güvenilir Usta & İş Geçmişi Defteri (tarih, ücret, telefon, puan)",
+        "3 Usta Tadilat Teklif Karşılaştırma Tablosu (malzeme + işçilik)",
+        "Acil Su/Doğalgaz Vanası & Sigorta Kutusu Etiket Haritası"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Teknik servis mavisi (#1d4ed8) ve temiz açık gri (#f1f5f9) kontrol kartları.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M21 7A5 5 0 0 0 14 14L7 21L11 25L18 18A5 5 0 0 0 25 11L22 14L18 10L21 7Z' stroke='#3b82f6' stroke-width='2' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/bricolage.macpkg",
+      "sha256": "7ac6a419b9df98e634ebe81e0530a1464c1385b23fc6c6d71a310a2738715119",
+      "size_bytes": 5328,
+      "updated_at": "2026-12-28T00:08:05Z"
     }
   ]
 }

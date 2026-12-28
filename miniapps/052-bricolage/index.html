@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Bricolage – Ev Bakım Rehberi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --primary:#1d4ed8;
+  --bg:#f1f5f9;
+  --text:#111;
+  --card:#fff;
+  --radius:8px;
+}
+html,body{margin:0;padding:0;font-family:sans-serif;background:var(--bg);color:var(--text);height:100%;overflow:hidden;}
+#app{display:flex;flex-direction:column;height:100%;}
+header{
+  background:var(--primary);
+  color:#fff;
+  padding:12px 16px;
+  position:relative;
+}
+header .pill{
+  position:absolute;
+  top:12px;
+  right:12px;
+  background:#fff;
+  color:var(--primary);
+  padding:4px 8px;
+  border-radius:12px;
+  font-size:12px;
+}
+nav{
+  display:flex;
+  background:#fff;
+  border-bottom:1px solid #ddd;
+}
+nav button{
+  flex:1;
+  padding:12px;
+  border:none;
+  background:none;
+  font-weight:bold;
+  color:var(--primary);
+}
+nav button.active{background:var(--primary);color:#fff;}
+main{
+  flex:1;
+  overflow-y:auto;
+  padding:12px;
+}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:12px;
+  margin-bottom:12px;
+  box-shadow:0 1px 3px rgba(0,0,0,0.1);
+}
+h2{margin:0 0 8px;font-size:1.2em;color:var(--primary);}
+label{display:block;margin:8px 0 4px;}
+input,select,textarea{
+  width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;
+}
+button.action{
+  background:var(--primary);color:#fff;border:none;padding:10px 16px;border-radius:4px;margin-top:8px;
+}
+.modal{
+  position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);
+  display:flex;align-items:center;justify-content:center;z-index:1000;
+}
+.modal .content{
+  background:#fff;border-radius:var(--radius);padding:16px;max-width:90%;max-height:90%;overflow:auto;
+}
+.close{
+  position:absolute;top:8px;right:8px;background:#eee;border:none;border-radius:50%;width:24px;height:24px;
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <span>Bricolage</span>
+  <div class="pill">← Kasa</div>
+</header>
+<nav>
+  <button data-tab="wizard" class="active">Arıza Sihirbazı</button>
+  <button data-tab="calendar">Bakım Takvimi</button>
+  <button data-tab="masters">Usta Defteri</button>
+  <button data-tab="compare">Teklif Karşılaştırma</button>
+  <button data-tab="map">Vanalar</button>
+</nav>
+<main id="content"></main>
+</div>
+
+<script>
+/* ---------- Persistence Helper ---------- */
+const APP_ID='bricolage';
+function storageGet(k){
+  try{
+    if(window.MACBridge && typeof window.MACBridge.storageGet==='function'){
+      return window.MACBridge.storageGet(APP_ID,k);
+    }
+  }catch(e){}
+  try{
+    const raw=localStorage.getItem(APP_ID+'_'+k);
+    return raw?JSON.parse(raw):null;
+  }catch(e){return null;}
+}
+function storageSet(k,v){
+  try{
+    if(window.MACBridge && typeof window.MACBridge.storageSet==='function'){
+      window.MACBridge.storageSet(APP_ID,k,v);
+      return;
+    }
+  }catch(e){}
+  try{
+    localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));
+  }catch(e){}
+}
+
+/* ---------- UI Helpers ---------- */
+function vibrate(ms=25){
+  if(window.MACBridge && window.MACBridge.vibrate) window.MACBridge.vibrate(ms);
+  else if(navigator.vibrate) navigator.vibrate(ms);
+}
+function copyText(txt){
+  if(window.MACBridge && window.MACBridge.copyText) window.MACBridge.copyText(txt);
+  else navigator.clipboard.writeText(txt);
+}
+function shareText(txt){
+  if(window.MACBridge && window.MACBridge.shareText) window.MACBridge.shareText(txt);
+  else if(navigator.share) navigator.share({text:txt});
+}
+function notify(msg){
+  if(window.MACBridge && window.MACBridge.notify) window.MACBridge.notify(msg);
+  else alert(msg);
+}
+
+/* ---------- Modal System ---------- */
+let modalStack=[];
+function openModal(html){
+  const overlay=document.createElement('div');
+  overlay.className='modal';
+  overlay.innerHTML=`<div class="content">${html}<button class="close">✕</button></div>`;
+  overlay.querySelector('.close').onclick=()=>closeModal();
+  document.body.appendChild(overlay);
+  modalStack.push(overlay);
+}
+function closeModal(){
+  const top=modalStack.pop();
+  if(top) top.remove();
+}
+window.MACAppBack=function(){
+  if(modalStack.length){closeModal();return true;}
+  return false;
+};
+
+/* ---------- Data Models ---------- */
+const wizardSteps=[
+  {id:'sigorta',title:'Sigorta Atması',question:'Sigorta atıyor mu?',options:['Evet','Hayır']},
+  {id:'kombi',title:'Kombi Basıncı',question:'Kombi basıncı düşük mü?',options:['Evet','Hayır']},
+  {id:'tikanik',title:'Tıkanıklık',question:'Tıkanıklık şikayetiniz var mı?',options:['Evet','Hayır']},
+  {id:'suzin',title:'Su Sızıntısı',question:'Su sızıntısı var mı?',options:['Evet','Hayır']},
+];
+function loadWizardState(){return storageGet('wizard')||{};}
+function saveWizardState(state){storageSet('wizard',state);}
+
+/* ---------- Render Functions ---------- */
+function renderWizard(){
+  const state=loadWizardState();
+  const container=document.createElement('div');
+  wizardSteps.forEach(step=>{
+    const card=document.createElement('div');card.className='card';
+    const h2=document.createElement('h2');h2.textContent=step.title;
+    const p=document.createElement('p');p.textContent=step.question;
+    const sel=document.createElement('select');
+    sel.dataset.step=step.id;
+    sel.innerHTML='<option value="">Seçiniz</option>'+step.options.map(o=>`<option value="${o}">${o}</option>`).join('');
+    sel.value=state[step.id]||'';
+    sel.onchange=e=>{state[step.id]=e.target.value;saveWizardState(state);vibrate();}
+    card.append(h2,p,sel);
+    container.appendChild(card);
+  });
+  const btn=document.createElement('button');btn.className='action';
+  btn.textContent='Sonuçları Göster';
+  btn.onclick=()=>showWizardResult(state);
+  container.appendChild(btn);
+  return container;
+}
+function showWizardResult(state){
+  let msgs=[];
+  if(state.sigorta==='Evet') msgs.push('Sigortayı kontrol edin ve gerekirse değiştirin.');
+  if(state.kombi==='Evet') msgs.push('Kombi basıncını artırın veya servise başvurun.');
+  if(state.tikanik==='Evet') msgs.push('Tıkanıklık için pompa veya kimyasal temizleyici kullanın.');
+  if(state.suzin==='Evet') msgs.push('Su sızıntısını tespit edip tamir edin.');
+  if(msgs.length===0) msgs.push('Her şey yolunda görünüyor.');
+  openModal(`<h2>Tanı Sonuçları</h2><ul>${msgs.map(m=>`<li>${m}</li>`).join('')}</ul>`);
+}
+
+/* ---------- Calendar ---------- */
+function loadCalendar(){return storageGet('calendar')||{};}
+function saveCalendar(data){storageSet('calendar',data);}
+function renderCalendar(){
+  const data=loadCalendar();
+  const container=document.createElement('div');
+  const items=[
+    {key:'kombi','title':'Kombi Bakımı','desc':'Yıllık kontrol ve temizlik'},
+    {key:'klima','title':'Klima Filtre Değişimi','desc':'3 ayda bir filtre temizliği'},
+    {key:'pencere','title':'Pencere Fitili','desc':'Kış öncesi fitil kontrolü'},
+    {key:'gider','title':'Gider Kontrolü','desc':'Ayda bir gider temizliği'}
+  ];
+  items.forEach(it=>{
+    const card=document.createElement('div');card.className='card';
+    const h2=document.createElement('h2');h2.textContent=it.title;
+    const p=document.createElement('p');p.textContent=it.desc;
+    const inp=document.createElement('input');
+    inp.type='date';
+    inp.value=data[it.key]||'';
+    inp.onchange=e=>{data[it.key]=e.target.value;saveCalendar(data);vibrate();}
+    card.append(h2,p,inp);
+    container.appendChild(card);
+  });
+  return container;
+}
+
+/* ---------- Masters ---------- */
+function loadMasters(){return storageGet('masters')||[];}
+function saveMasters(arr){storageSet('masters',arr);}
+function renderMasters(){
+  const list=loadMasters();
+  const container=document.createElement('div');
+  const addBtn=document.createElement('button');addBtn.className='action';
+  addBtn.textContent='Usta Ekle';
+  addBtn.onclick=()=>openModal(renderMasterForm());
+  container.appendChild(addBtn);
+  list.forEach((m,i)=>{
+    const card=document.createElement('div');card.className='card';
+    card.innerHTML=`<strong>${m.isim}</strong> - ${m.telefon}<br>Ücret: ${m.ucret}₺ - Puan: ${m.puan}/5`;
+    const del=document.createElement('button');del.textContent='Sil';del.style.marginTop='6px';
+    del.onclick=()=>{list.splice(i,1);saveMasters(list);renderCurrent();};
+    card.appendChild(del);
+    container.appendChild(card);
+  });
+  return container;
+}
+function renderMasterForm(master={},idx){
+  const form=document.createElement('div');
+  form.innerHTML=`
+    <h2>${master.isim?'Usta Düzenle':'Yeni Usta'}</h2>
+    <label>İsim</label><input id="m_isim" type="text" value="${master.isim||''}">
+    <label>Telefon</label><input id="m_tel" type="tel" value="${master.telefon||''}">
+    <label>Ücret (₺)</label><input id="m_ucret" type="number" value="${master.ucret||''}">
+    <label>Puan (1-5)</label><input id="m_puan" type="number" min="1" max="5" value="${master.puan||''}">
+    <button class="action" id="m_save">Kaydet</button>
+  `;
+  form.querySelector('#m_save').onclick=()=>{
+    const yeni={isim:form.querySelector('#m_isim').value.trim(),
+                telefon:form.querySelector('#m_tel').value.trim(),
+                ucret:parseFloat(form.querySelector('#m_ucret').value)||0,
+                puan:parseInt(form.querySelector('#m_puan').value)||0};
+    const arr=loadMasters();
+    if(idx!=null) arr[idx]=yeni; else arr.push(yeni);
+    saveMasters(arr);
+    closeModal();
+    renderCurrent();
+    vibrate();
+  };
+  return form.outerHTML;
+}
+
+/* ---------- Comparison ---------- */
+function loadCompare(){return storageGet('compare')||[];}
+function saveCompare(arr){storageSet('compare',arr);}
+function renderCompare(){
+  const data=loadCompare();
+  const container=document.createElement('div');
+  const addBtn=document.createElement('button');addBtn.className='action';
+  addBtn.textContent='Teklif Ekle';
+  addBtn.onclick=()=>openModal(renderCompareForm());
+  container.appendChild(addBtn);
+  if(data.length){
+    const table=document.createElement('table');
+    table.style.width='100%';table.style.borderCollapse='collapse';
+    const header=document.createElement('tr');
+    ['Usta','Malzeme (₺)','İşçilik (₺)','Toplam'].forEach(t=>{const th=document.createElement('th');th.textContent=t;th.style.borderBottom='1px solid #ccc';header.appendChild(th);});
+    table.appendChild(header);
+    data.forEach((c,i)=>{
+      const tr=document.createElement('tr');
+      const total=c.malzeme+c.iscilik;
+      [c.isim,c.malzeme,c.iscilik,total].forEach(v=>{const td=document.createElement('td');td.textContent=v;td.style.padding='4px';tr.appendChild(td);});
+      const del=document.createElement('button');del.textContent='Sil';del.style.fontSize='12px';
+      del.onclick=()=>{data.splice(i,1);saveCompare(data);renderCurrent();};
+      const td=document.createElement('td');td.appendChild(del);
+      tr.appendChild(td);
+      table.appendChild(tr);
+    });
+    container.appendChild(table);
+  }
+  return container;
+}
+function renderCompareForm(item={},idx){
+  const form=document.createElement('div');
+  form.innerHTML=`
+    <h2>${item.isim?'Teklifi Düzenle':'Yeni Teklif'}</h2>
+    <label>Usta İsmi</label><input id="c_isim" type="text" value="${item.isim||''}">
+    <label>Malzeme (₺)</label><input id="c_malzeme" type="number" value="${item.malzeme||''}">
+    <label>İşçilik (₺)</label><input id="c_iscilik" type="number" value="${item.iscilik||''}">
+    <button class="action" id="c_save">Kaydet</button>
+  `;
+  form.querySelector('#c_save').onclick=()=>{
+    const yeni={isim:form.querySelector('#c_isim').value.trim(),
+                malzeme:parseFloat(form.querySelector('#c_malzeme').value)||0,
+                iscilik:parseFloat(form.querySelector('#c_iscilik').value)||0};
+    const arr=loadCompare();
+    if(idx!=null) arr[idx]=yeni; else arr.push(yeni);
+    saveCompare(arr);
+    closeModal();
+    renderCurrent();
+    vibrate();
+  };
+  return form.outerHTML;
+}
+
+/* ---------- Valve Map ---------- */
+function renderMap(){
+  const container=document.createElement('div');
+  container.innerHTML=`
+    <h2>Acil Vanalar & Sigorta Kutusu</h2>
+    <svg viewBox="0 0 200 200" style="width:100%;height:auto;background:#e0e0e0;border-radius:8px;">
+      <circle cx="50" cy="50" r="30" fill="#1d4ed8"/>
+      <text x="50" y="55" fill="#fff" font-size="12" text-anchor="middle">Su Vanası</text>
+      <circle cx="150" cy="50" r="30" fill="#1d4ed8"/>
+      <text x="150" y="55" fill="#fff" font-size="12" text-anchor="middle">Doğalgaz Vanası</text>
+      <rect x="75" y="130" width="50" height="30" fill="#1d4ed8"/>
+      <text x="100" y="150" fill="#fff" font-size="12" text-anchor="middle">Sigorta Kutusu</text>
+    </svg>
+    <button class="action" id="copyMap">Kopyala</button>
+  `;
+  container.querySelector('#copyMap').onclick=()=>{copyText('Su Vanası, Doğalgaz Vanası, Sigorta Kutusu');notify('Konum bilgileri kopyalandı');};
+  return container;
+}
+
+/* ---------- Navigation ---------- */
+const tabs={
+  wizard:renderWizard,
+  calendar:renderCalendar,
+  masters:renderMasters,
+  compare:renderCompare,
+  map:renderMap
+};
+function renderCurrent(){
+  const active=document.querySelector('nav button.active').dataset.tab;
+  const content=document.getElementById('content');
+  content.innerHTML='';
+  content.appendChild(tabs[active]());
+}
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelector('nav button.active').classList.remove('active');
+    btn.classList.add('active');
+    renderCurrent();
+  };
+});
+/* ---------- Initial Render ---------- */
+renderCurrent();
+</script>
+</body>
+</html>
