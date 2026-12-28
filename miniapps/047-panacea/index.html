@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Panacea – Sağlık</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --bg:#f6fbf9;
+    --accent:#059669;
+    --danger:#dc2626;
+    --text:#111827;
+    --muted:#6b7280;
+    --radius:8px;
+    --spacing:0.5rem;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+    font-family:system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);
+}
+header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:var(--spacing) var(--spacing) 0 var(--spacing);
+}
+header h1{font-size:1.2rem;font-weight:600;}
+header .pill{
+    background:var(--accent);
+    color:#fff;
+    padding:0.3rem 0.6rem;
+    border-radius:var(--radius);
+    font-size:0.9rem;
+}
+nav{
+    display:flex;justify-content:space-around;background:var(--accent);
+    margin:var(--spacing);
+    border-radius:var(--radius);
+    overflow:hidden;
+}
+nav button{
+    flex:1;background:none;border:none;color:#fff;padding:var(--spacing);
+    font-weight:500;cursor:pointer;
+}
+nav button.active{background:#fff;color:var(--accent);}
+main{padding:var(--spacing);}
+section{display:none;}
+section.active{display:block;}
+.card{
+    background:#fff;border-radius:var(--radius);
+    padding:var(--spacing);margin-bottom:var(--spacing);
+    box-shadow:0 1px 3px rgba(0,0,0,0.1);
+}
+.card h2{font-size:1rem;margin-bottom:var(--spacing);}
+.input-group{display:flex;flex-direction:column;margin-bottom:var(--spacing);}
+.input-group label{font-size:0.85rem;color:var(--muted);margin-bottom:0.2rem;}
+.input-group input,.input-group select{
+    padding:0.4rem;border:1px solid #d1d5db;
+    border-radius:var(--radius);font-size:0.9rem;
+}
+.btn{
+    background:var(--accent);color:#fff;border:none;
+    padding:0.5rem 1rem;border-radius:var(--radius);
+    cursor:pointer;font-size:0.9rem;
+}
+.btn.danger{background:var(--danger);}
+.list{list-style:none;}
+.list li{display:flex;justify-content:space-between;align-items:center;padding:0.3rem 0;}
+.list li:nth-child(odd){background:#f9fafb;}
+.badge{padding:0.2rem 0.4rem;border-radius:var(--radius);font-size:0.75rem;color:#fff;}
+.badge.danger{background:var(--danger);}
+.badge.warn{background:#f59e0b;}
+.modal{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;
+    visibility:hidden;opacity:0;transition:opacity .2s;
+}
+.modal.active{visibility:visible;opacity:1;}
+.modal .content{
+    background:#fff;padding:1rem;border-radius:var(--radius);
+    width:90%;max-width:400px;
+}
+.close{
+    background:none;border:none;font-size:1.2rem;position:absolute;top:0.5rem;right:0.5rem;cursor:pointer;
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>Panacea</h1>
+    <div class="pill">← Kasa</div>
+</header>
+<nav>
+    <button data-tab="inventory" class="active">Envanter</button>
+    <button data-tab="dosage">Dozaj</button>
+    <button data-tab="reminder">Hatırlatıcı</button>
+    <button data-tab="notes">Notlar</button>
+    <button data-tab="profiles">Profiller</button>
+</nav>
+<main>
+    <!-- Inventory -->
+    <section id="inventory" class="active">
+        <div class="card">
+            <h2>İlaç Ekle</h2>
+            <div class="input-group"><label>İlaç Adı</label><input id="med-name" type="text"></div>
+            <div class="input-group"><label>Adet</label><input id="med-qty" type="number" min="1"></div>
+            <div class="input-group"><label>Son Kullanma Tarihi</label><input id="med-exp" type="date"></div>
+            <button class="btn" id="add-med">Ekle</button>
+        </div>
+        <ul class="list" id="med-list"></ul>
+    </section>
+
+    <!-- Dosage -->
+    <section id="dosage">
+        <div class="card">
+            <h2>Günlük Dozaj</h2>
+            <div class="input-group"><label>İlaç Seç</label>
+                <select id="dose-med-select"></select>
+            </div>
+            <div class="input-group"><label>Dozaj Zamanı</label>
+                <select id="dose-time-select">
+                    <option value="sabah">Sabah</option>
+                    <option value="ogle">Öğle</option>
+                    <option value="aksam">Akşam</option>
+                </select>
+            </div>
+            <button class="btn" id="record-dose">Aldım</button>
+            <button class="btn danger" id="skip-dose">Atladım</button>
+        </div>
+        <ul class="list" id="dose-log"></ul>
+    </section>
+
+    <!-- Reminder -->
+    <section id="reminder">
+        <div class="card">
+            <h2>Yenileme Hatırlatıcısı</h2>
+            <p id="refill-msg">Kalan hap sayısına göre bir hatırlatma yok.</p>
+        </div>
+    </section>
+
+    <!-- Notes -->
+    <section id="notes">
+        <div class="card">
+            <h2>Reçete Kodu</h2>
+            <div class="input-group"><label>Kod</label><input id="presc-code" type="text"></div>
+            <button class="btn" id="save-code">Kaydet</button>
+        </div>
+        <div class="card">
+            <h2>Yakın Nöbetçi Eczane</h2>
+            <div class="input-group"><label>Adres / Not</label><input id="pharmacy-note" type="text"></div>
+            <button class="btn" id="save-pharmacy">Kaydet</button>
+        </div>
+        <div class="card">
+            <h3>Kod</h3>
+            <p id="display-code">-</p>
+            <h3>Eczane Notu</h3>
+            <p id="display-pharmacy">-</p>
+        </div>
+    </section>
+
+    <!-- Profiles -->
+    <section id="profiles">
+        <div class="card">
+            <h2>Profil Ekle</h2>
+            <div class="input-group"><label>İsim</label><input id="profile-name" type="text"></div>
+            <button class="btn" id="add-profile">Ekle</button>
+        </div>
+        <ul class="list" id="profile-list"></ul>
+    </section>
+</main>
+
+<!-- Modal for alerts -->
+<div class="modal" id="alert-modal">
+    <div class="content">
+        <button class="close" id="close-modal">&times;</button>
+        <p id="alert-msg"></p>
+    </div>
+</div>
+
+<script>
+/* ---------- MACBridge storage fallback ---------- */
+const APP_ID = 'panacea';
+const storage = {
+    get(k){
+        if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID,k);
+        const data = localStorage.getItem(APP_ID+'_'+k);
+        return data ? JSON.parse(data) : null;
+    },
+    set(k,v){
+        if(window.MACBridge?.storageSet) return window.MACBridge.storageSet(APP_ID,k,v);
+        localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));
+    }
+};
+
+/* ---------- State ---------- */
+let state = {
+    currentProfile: null,
+    profiles: {}
+};
+
+/* ---------- Init ---------- */
+function loadState(){
+    const saved = storage.get('state');
+    if(saved){
+        state = saved;
+    }else{
+        // default profile
+        const id = Date.now().toString();
+        state.currentProfile = id;
+        state.profiles[id] = {name:'Kendim',inventory:[],dosage:[],prescCode:'',pharmacyNote:''};
+        persist();
+    }
+}
+function persist(){ storage.set('state',state); }
+
+/* ---------- UI Helpers ---------- */
+function $(sel){return document.querySelector(sel);}
+function $$(sel){return document.querySelectorAll(sel);}
+function showAlert(msg){
+    $('#alert-msg').textContent = msg;
+    $('#alert-modal').classList.add('active');
+}
+function closeAlert(){ $('#alert-modal').classList.remove('active'); }
+$('#close-modal').addEventListener('click',closeAlert);
+
+/* ---------- Navigation ---------- */
+$('nav').addEventListener('click',e=>{
+    if(e.target.tagName!=='BUTTON') return;
+    const tab = e.target.dataset.tab;
+    $$('#nav button').forEach(b=>b.classList.toggle('active',b===e.target));
+    $$('#main section').forEach(s=>s.classList.toggle('active',s.id===tab));
+});
+/* ---------- Profile Management ---------- */
+function renderProfiles(){
+    const list = $('#profile-list');
+    list.innerHTML='';
+    Object.entries(state.profiles).forEach(([id,prof])=>{
+        const li=document.createElement('li');
+        li.innerHTML=`<span>${prof.name}</span>
+            <button class="btn" data-id="${id}">Seç</button>`;
+        list.appendChild(li);
+    });
+}
+$('#add-profile').addEventListener('click',()=>{
+    const name=$('#profile-name').value.trim();
+    if(!name){showAlert('İsim giriniz');return;}
+    const id=Date.now().toString();
+    state.profiles[id]={name,inventory:[],dosage:[],prescCode:'',pharmacyNote:''};
+    state.currentProfile=id;
+    persist();
+    renderProfiles();
+    renderInventory();
+    renderDosageSelect();
+    renderNotes();
+});
+$('#profile-list').addEventListener('click',e=>{
+    if(e.target.tagName!=='BUTTON') return;
+    const id=e.target.dataset.id;
+    state.currentProfile=id;
+    persist();
+    renderInventory();
+    renderDosageSelect();
+    renderNotes();
+    renderProfiles();
+});
+
+/* ---------- Inventory ---------- */
+function renderInventory(){
+    const inv = currentProfile().inventory;
+    const list = $('#med-list');
+    list.innerHTML='';
+    inv.forEach((m,i)=>{
+        const li=document.createElement('li');
+        const expDate = new Date(m.exp);
+        const today = new Date();
+        const diff = (expDate - today)/(1000*60*60*24);
+        const badge = diff<=7 ? `<span class="badge danger">SKT Yaklaşıyor</span>` : '';
+        li.innerHTML=`<span>${m.name} (${m.qty}) ${badge}</span>
+            <button class="btn danger" data-idx="${i}">Sil</button>`;
+        list.appendChild(li);
+    });
+}
+function currentProfile(){return state.profiles[state.currentProfile];}
+$('#add-med').addEventListener('click',()=>{
+    const name=$('#med-name').value.trim();
+    const qty=parseInt($('#med-qty').value);
+    const exp=$('#med-exp').value;
+    if(!name||!qty||!exp){showAlert('Tüm alanları doldurun');return;}
+    currentProfile().inventory.push({name,qty,exp});
+    persist();
+    renderInventory();
+    renderDosageSelect();
+    computeRefill();
+});
+$('#med-list').addEventListener('click',e=>{
+    if(e.target.tagName!=='BUTTON') return;
+    const idx=e.target.dataset.idx;
+    currentProfile().inventory.splice(idx,1);
+    persist();
+    renderInventory();
+    renderDosageSelect();
+    computeRefill();
+});
+
+/* ---------- Dosage ---------- */
+function renderDosageSelect(){
+    const select=$('#dose-med-select');
+    select.innerHTML='';
+    currentProfile().inventory.forEach((m,i)=>{
+        const opt=document.createElement('option');
+        opt.value=i;
+        opt.textContent=m.name;
+        select.appendChild(opt);
+    });
+}
+function logDose(taken){
+    const medIdx = $('#dose-med-select').value;
+    const time = $('#dose-time-select').value;
+    const med = currentProfile().inventory[medIdx];
+    if(!med){showAlert('İlaç seçiniz');return;}
+    const entry={med:med.name,time,taken:taken?1:0,date:new Date().toISOString()};
+    currentProfile().dosage.push(entry);
+    persist();
+    renderDoseLog();
+    if(taken){
+        window.MACBridge?.vibrate?.(25);
+    }
+}
+$('#record-dose').addEventListener('click',()=>logDose(true));
+$('#skip-dose').addEventListener('click',()=>logDose(false));
+function renderDoseLog(){
+    const ul=$('#dose-log');
+    ul.innerHTML='';
+    const logs=currentProfile().dosage.slice(-10).reverse();
+    logs.forEach(l=>{
+        const li=document.createElement('li');
+        const badge=l.taken?`<span class="badge" style="background:${'var(--accent)'}">Aldım</span>`:
+            `<span class="badge danger">Atladım</span>`;
+        li.innerHTML=`<span>${l.date.split('T')[0]} – ${l.med} – ${l.time}</span>${badge}`;
+        ul.appendChild(li);
+    });
+}
+
+/* ---------- Refill Reminder ---------- */
+function computeRefill(){
+    const total = currentProfile().inventory.reduce((s,m)=>s+m.qty,0);
+    const daily = 3; // assume 3 doses per day
+    const daysLeft = Math.floor(total/daily);
+    const msg = daysLeft<=5 ? `Kalan hap sayısı ${total}. ${daysLeft} gün içinde yenileme yapın!` : 'Kalan hap sayısına göre bir hatırlatma yok.';
+    $('#refill-msg').textContent=msg;
+}
+
+/* ---------- Notes ---------- */
+function renderNotes(){
+    const prof=currentProfile();
+    $('#presc-code').value=prof.prescCode||'';
+    $('#pharmacy-note').value=prof.pharmacyNote||'';
+    $('#display-code').textContent=prof.prescCode||'-';
+    $('#display-pharmacy').textContent=prof.pharmacyNote||'-';
+}
+$('#save-code').addEventListener('click',()=>{
+    currentProfile().prescCode=$('#presc-code').value.trim();
+    persist();
+    renderNotes();
+});
+$('#save-pharmacy').addEventListener('click',()=>{
+    currentProfile().pharmacyNote=$('#pharmacy-note').value.trim();
+    persist();
+    renderNotes();
+});
+
+/* ---------- Back Handler ---------- */
+window.MACAppBack = function(){
+    const modal = $('#alert-modal');
+    if(modal.classList.contains('active')){
+        closeAlert();
+        return true;
+    }
+    const activeTab = document.querySelector('nav button.active');
+    const tabs = Array.from(document.querySelectorAll('nav button'));
+    const idx = tabs.indexOf(activeTab);
+    if(idx>0){
+        tabs[idx-1].click();
+        return true;
+    }
+    return false;
+};
+
+/* ---------- Init Call ---------- */
+loadState();
+renderProfiles();
+renderInventory();
+renderDosageSelect();
+renderDoseLog();
+computeRefill();
+renderNotes();
+</script>
+</body>
+</html>

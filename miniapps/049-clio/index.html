@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Clio - Hikaye Stüdyosu</title>
+    <style>
+        :root {
+            --bg: #0f1117;
+            --surface: #1a1d26;
+            --accent: #ffbf00;
+            --text: #e2e8f0;
+            --muted: #64748b;
+            --danger: #ef4444;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg); color: var(--text); overflow: hidden; height: 100vh; display: flex; flex-direction: column;
+        }
+        header {
+            padding: 16px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(15, 17, 23, 0.9); border-bottom: 1px solid #2d3748; z-index: 10;
+        }
+        .logo { font-weight: 800; letter-spacing: 2px; color: var(--accent); font-size: 1.2rem; }
+        
+        #preview-container {
+            flex: 1; display: flex; align-items: center; justify-content: center; background: #000; position: relative; overflow: hidden;
+        }
+        canvas { max-width: 100%; max-height: 100%; box-shadow: 0 0 40px rgba(0,0,0,0.5); background: #000; }
+
+        #timeline-container {
+            height: 180px; background: var(--surface); border-top: 1px solid #2d3748;
+            display: flex; flex-direction: column; position: relative;
+        }
+        .timeline-header {
+            display: flex; justify-content: space-between; padding: 8px 16px; font-size: 12px; color: var(--muted);
+            border-bottom: 1px solid #2d3748;
+        }
+        #timeline-scroll {
+            flex: 1; overflow-x: auto; overflow-y: hidden; position: relative; display: flex; align-items: center; padding: 0 50%;
+            scrollbar-width: none;
+        }
+        #timeline-scroll::-webkit-scrollbar { display: none; }
+        #tracks { display: flex; gap: 4px; height: 80px; align-items: center; }
+        .clip {
+            height: 70px; background: #2d3748; border-radius: 6px; flex-shrink: 0; position: relative;
+            overflow: hidden; border: 2px solid transparent; transition: 0.2s; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 10px; text-align: center;
+        }
+        .clip.active { border-color: var(--accent); background: #3d4758; }
+        .clip img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+        .clip-label { position: absolute; bottom: 4px; left: 4px; background: rgba(0,0,0,0.6); padding: 2px 4px; border-radius: 3px; }
+
+        #playhead {
+            position: absolute; top: 30px; left: 50%; width: 2px; height: 100px;
+            background: var(--accent); z-index: 5; pointer-events: none;
+        }
+        #playhead::after {
+            content: ''; position: absolute; top: -5px; left: -4px; 
+            border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--accent);
+        }
+
+        .controls {
+            padding: 12px; display: flex; gap: 12px; justify-content: center; background: var(--surface);
+        }
+        .btn {
+            background: #2d3748; border: none; color: white; padding: 10px 16px; border-radius: 8px;
+            font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer;
+        }
+        .btn-primary { background: var(--accent); color: #000; }
+        .btn-icon { width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%; }
+
+        .modal {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100;
+            display: none; flex-direction: column; padding: 20px;
+        }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--surface); border-radius: 16px; padding: 20px; max-width: 400px; margin: auto; width: 100%; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 6px; font-size: 14px; color: var(--muted); }
+        input, select, textarea {
+            width: 100%; background: #0f1117; border: 1px solid #2d3748; color: white;
+            padding: 10px; border-radius: 8px; font-size: 14px;
+        }
+        .export-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 200;
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">CLIO</div>
+    <div style="display: flex; gap: 8px;">
+        <button class="btn" onclick="exportVideo()">Dışa Aktar</button>
+    </div>
+</header>
+
+<div id="preview-container">
+    <canvas id="mainCanvas" width="1080" height="1080"></canvas>
+</div>
+
+<div id="timeline-container">
+    <div class="timeline-header">
+        <span id="time-display">00:00.0</span>
+        <span>Zaman Çizelgesi (BPM: 120)</span>
+    </div>
+    <div id="playhead"></div>
+    <div id="timeline-scroll" onscroll="handleScroll(this)">
+        <div id="tracks">
+            <!-- Clips injected here -->
+        </div>
+    </div>
+</div>
+
+<div class="controls">
+    <button class="btn btn-icon" onclick="togglePlay()" id="playBtn">▶</button>
+    <button class="btn" onclick="openAddModal()">+ Sahne Ekle</button>
+    <button class="btn btn-icon" onclick="deleteActiveClip()">🗑</button>
+    <button class="btn btn-icon" onclick="openSettings()">⚙</button>
+</div>
+
+<div id="clipModal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle">Sahne Düzenle</h3>
+        <div class="form-group">
+            <label>Görsel Seç</label>
+            <input type="file" id="fileInput" accept="image/*" onchange="handleFile(this)">
+        </div>
+        <div class="form-group">
+            <label>Süre (Saniye)</label>
+            <input type="number" id="durationInput" value="3" step="0.1">
+        </div>
+        <div class="form-group">
+            <label>Başlık Metni</label>
+            <input type="text" id="textInput" placeholder="Kinetik yazı...">
+        </div>
+        <div class="form-group">
+            <label>Hareket (Ken Burns)</label>
+            <select id="effectInput">
+                <option value="zoom-in">Yavaş Yakınlaş</option>
+                <option value="zoom-out">Yavaş Uzaklaş</option>
+                <option value="pan-left">Sola Kaydır</option>
+                <option value="none">Sabit</option>
+            </select>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button class="btn" style="flex:1" onclick="closeModal()">İptal</button>
+            <button class="btn btn-primary" style="flex:1" onclick="saveClip()">Kaydet</button>
+        </div>
+    </div>
+</div>
+
+<div id="exportOverlay" class="export-overlay">
+    <div style="text-align: center;">
+        <div id="exportProgress" style="font-size: 24px; margin-bottom: 10px; color: var(--accent);">%0</div>
+        <p>Video İşleniyor...</p>
+    </div>
+</div>
+
+<script>
+    const APP_ID = 'clio';
+    const canvas = document.getElementById('mainCanvas');
+    const ctx = canvas.getContext('2d');
+    const tracksEl = document.getElementById('tracks');
+    const scrollEl = document.getElementById('timeline-scroll');
+    
+    let state = {
+        clips: [],
+        currentTime: 0,
+        isPlaying: false,
+        activeClipIndex: -1,
+        totalDuration: 0
+    };
+
+    const DB = {
+        get: (k) => {
+            try {
+                const v = window.MACBridge?.storageGet ? window.MACBridge.storageGet(APP_ID, k) : localStorage.getItem(APP_ID + '_' + k);
+                return v ? JSON.parse(v) : null;
+            } catch(e) { return null; }
+        },
+        set: (k, v) => {
+            const str = JSON.stringify(v);
+            if(window.MACBridge?.storageSet) window.MACBridge.storageSet(APP_ID, k, str);
+            localStorage.setItem(APP_ID + '_' + k, str);
+        }
+    };
+
+    function init() {
+        const saved = DB.get('state');
+        if (saved && saved.clips) {
+            state.clips = saved.clips.map(c => {
+                if (c.imgData) {
+                    const img = new Image();
+                    img.src = c.imgData;
+                    c.img = img;
+                }
+                return c;
+            });
+            renderTimeline();
+        }
+        requestAnimationFrame(loop);
+    }
+
+    function renderTimeline() {
+        tracksEl.innerHTML = '';
+        let total = 0;
+        state.clips.forEach((clip, idx) => {
+            const div = document.createElement('div');
+            div.className = `clip ${state.activeClipIndex === idx ? 'active' : ''}`;
+            div.style.width = (clip.duration * 40) + 'px';
+            div.onclick = () => selectClip(idx);
+            
+            if (clip.imgData) {
+                const img = document.createElement('img');
+                img.src = clip.imgData;
+                div.appendChild(img);
+            }
+            
+            const label = document.createElement('div');
+            label.className = 'clip-label';
+            label.innerText = clip.text || (idx + 1);
+            div.appendChild(label);
+            
+            tracksEl.appendChild(div);
+            total += clip.duration;
+        });
+        state.totalDuration = total;
+    }
+
+    function selectClip(idx) {
+        state.activeClipIndex = idx;
+        let offset = 0;
+        for(let i=0; i<idx; i++) offset += state.clips[i].duration;
+        seekTo(offset);
+        renderTimeline();
+    }
+
+    function seekTo(time) {
+        state.currentTime = Math.max(0, Math.min(time, state.totalDuration));
+        scrollEl.scrollLeft = state.currentTime * 40;
+    }
+
+    function handleScroll(el) {
+        if (!state.isPlaying) {
+            state.currentTime = el.scrollLeft / 40;
+            updateTimeDisplay();
+        }
+    }
+
+    function updateTimeDisplay() {
+        const m = Math.floor(state.currentTime / 60);
+        const s = (state.currentTime % 60).toFixed(1);
+        document.getElementById('time-display').innerText = `${m.toString().padStart(2,'0')}:${s.toString().padStart(4,'0')}`;
+    }
+
+    function togglePlay() {
+        state.isPlaying = !state.isPlaying;
+        document.getElementById('playBtn').innerText = state.isPlaying ? '⏸' : '▶';
+        if (state.currentTime >= state.totalDuration) state.currentTime = 0;
+    }
+
+    function loop() {
+        if (state.isPlaying) {
+            state.currentTime += 1/60;
+            if (state.currentTime >= state.totalDuration) {
+                state.currentTime = state.totalDuration;
+                state.isPlaying = false;
+                document.getElementById('playBtn').innerText = '▶';
+            }
+            scrollEl.scrollLeft = state.currentTime * 40;
+            updateTimeDisplay();
+        }
+        draw();
+        requestAnimationFrame(loop);
+    }
+
+    function draw(targetCtx = ctx, time = state.currentTime) {
+        const w = canvas.width;
+        const h = canvas.height;
+        targetCtx.fillStyle = '#000';
+        targetCtx.fillRect(0, 0, w, h);
+
+        let elapsed = 0;
+        const currentClip = state.clips.find(c => {
+            if (time >= elapsed && time <= elapsed + c.duration) return true;
+            elapsed += c.duration;
+            return false;
+        });
+
+        if (currentClip && currentClip.img) {
+            const clipProgress = (time - elapsed) / currentClip.duration;
+            let scale = 1.0;
+            let tx = 0, ty = 0;
+
+            if (currentClip.effect === 'zoom-in') scale = 1 + (0.2 * clipProgress);
+            if (currentClip.effect === 'zoom-out') scale = 1.2 - (0.2 * clipProgress);
+            if (currentClip.effect === 'pan-left') tx = -100 * clipProgress;
+
+            targetCtx.save();
+            targetCtx.translate(w/2 + tx, h/2 + ty);
+            targetCtx.scale(scale, scale);
+            
+            const img = currentClip.img;
+            const aspect = img.width / img.height;
+            let dw, dh;
+            if (aspect > 1) { dh = h; dw = h * aspect; }
+            else { dw = w; dh = w / aspect; }
+            
+            targetCtx.drawImage(img, -dw/2, -dh/2, dw, dh);
+            targetCtx.restore();
+
+            if (currentClip.text) {
+                targetCtx.fillStyle = 'white';
+                targetCtx.shadowColor = 'black';
+                targetCtx.shadowBlur = 10;
+                targetCtx.font = 'bold 60px sans-serif';
+                targetCtx.textAlign = 'center';
+                // Kinetic entry
+                const textY = h * 0.8;
+                const textAlpha = Math.min(1, clipProgress * 5) * Math.min(1, (1 - clipProgress) * 5);
+                targetCtx.globalAlpha = textAlpha;
+                targetCtx.fillText(currentClip.text.toUpperCase(), w/2, textY + (1 - textAlpha) * 20);
+                targetCtx.globalAlpha = 1.0;
+            }
+        }
+    }
+
+    let tempImgData = null;
+    function handleFile(input) {
+        const file = input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            tempImgData = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function openAddModal() {
+        tempImgData = null;
+        document.getElementById('clipModal').classList.add('active');
+        document.getElementById('modalTitle').innerText = "Yeni Sahne Ekle";
+        document.getElementById('textInput').value = "";
+        document.getElementById('durationInput').value = "3";
+    }
+
+    function closeModal() {
+        document.getElementById('clipModal').classList.remove('active');
+    }
+
+    function saveClip() {
+        const duration = parseFloat(document.getElementById('durationInput').value) || 3;
+        const text = document.getElementById('textInput').value;
+        const effect = document.getElementById('effectInput').value;
+
+        if (!tempImgData && state.activeClipIndex === -1) {
+            alert("Lütfen bir görsel seçin.");
+            return;
+        }
+
+        const img = new Image();
+        img.src = tempImgData;
+
+        const newClip = {
+            duration, text, effect,
+            imgData: tempImgData,
+            img: img
+        };
+
+        state.clips.push(newClip);
+        renderTimeline();
+        DB.set('state', { clips: state.clips.map(c => ({...c, img: null})) });
+        closeModal();
+        window.MACBridge?.vibrate?.(25);
+    }
+
+    function deleteActiveClip() {
+        if (state.activeClipIndex === -1) return;
+        state.clips.splice(state.activeClipIndex, 1);
+        state.activeClipIndex = -1;
+        renderTimeline();
+        DB.set('state', { clips: state.clips.map(c => ({...c, img: null})) });
+    }
+
+    async function exportVideo() {
+        if (state.clips.length === 0) return;
+        const overlay = document.getElementById('exportOverlay');
+        const progress = document.getElementById('exportProgress');
+        overlay.style.display = 'flex';
+        
+        const stream = canvas.captureStream(30);
+        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+        const chunks = [];
+        
+        recorder.ondataavailable = e => chunks.push(e.data);
+        recorder.onstop = () => {
+            const blob = new Blob(chunks, { type: 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `clio_hikaye_${Date.now()}.webm`;
+            a.click();
+            overlay.style.display = 'none';
+            if(window.MACBridge?.notify) window.MACBridge.notify("Video başarıyla oluşturuldu!");
+        };
+
+        recorder.start();
+        let t = 0;
+        const step = 1/30;
+        const total = state.totalDuration;
+        
+        const renderStep = () => {
+            if (t <= total) {
+                draw(ctx, t);
+                t += step;
+                progress.innerText = `%${Math.floor((t/total)*100)}`;
+                setTimeout(renderStep, 10);
+            } else {
+                recorder.stop();
+            }
+        };
+        renderStep();
+    }
+
+    window.MACAppBack = () => {
+        if (document.querySelector('.modal.active')) {
+            closeModal();
+            return true;
+        }
+        return false;
+    };
+
+    init();
+</script>
+</body>
+</html>
+</html>

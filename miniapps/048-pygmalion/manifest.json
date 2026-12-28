@@ -1,0 +1,25 @@
+{
+  "id": "pygmalion",
+  "number": 48,
+  "name": "Pygmalion",
+  "mythological_meaning": "Eserlerine hayat veren efsanevi heykeltraş ve sanatçı",
+  "category": "Tasarım",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Katmanlı mobil grafik tasarım stüdyosu, hazır oran şablonları, WCAG kontrast denetçisi ve PNG/SVG çıktı.",
+  "description": "Koyu nötr tuval üzerinde katmanlı metin/şekil ekleme, hizalama ızgarası, renk uyumu ve yüksek çözünürlüklü dışa aktarma.",
+  "features": [
+    "Tam Katman (Layer) Yönetimi (Metin, Dikdörtgen, Daire, Çizgi; boyut, renk, opaklık, yukarı/aşağı sıralama, silme)",
+    "Altın Oran & Merkez Hizalama Kılavuz Izgarası (Toggle)",
+    "Hazır Tuval Oranları (1:1 Post, 4:5 Dikey, 9:16 Story, 16:9 Thumbnail)",
+    "Otomatik Renk Uyumu & WCAG Metin Kontrast Oranı Denetçisi",
+    "Yüksek Çözünürlüklü PNG & Şeffaf Arka Plan Dışa Aktarma"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Profesyonel nötr koyu gri stüdyo (#141519), katman çekmecesi, hassas kaydırıcılar ve sade ikon araç çubuğu.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='6' y='6' width='14' height='14' rx='2' stroke='#38bdf8' stroke-width='2'/><circle cx='20' cy='20' r='7' stroke='#eef2f8' stroke-width='2' fill='#141519'/></svg>"
+}

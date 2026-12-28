@@ -1,0 +1,25 @@
+{
+  "id": "clio",
+  "number": 49,
+  "name": "Clio",
+  "mythological_meaning": "Tarihi ve hikâyeleri kaydedip yaşatan ilham perisi",
+  "category": "Medya",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "BPM ritim senkronlu slayt videosu, Ken Burns hareket efekti, kinetik başlık, storyboard ve WebM render.",
+  "description": "Yatay zaman çizelgeli hikâye/slayt video stüdyosu: fotoğraflardan Ken Burns hareketli ve başlık animasyonlu WebM klip üretir.",
+  "features": [
+    "BPM Ritim Senkronlu Slayt Zaman Çizelgesi (fotoğraf/renk kartı ekle, süre ve geçiş ayarla)",
+    "Ken Burns Akıllı Yakınlaştırma & Kaydırma Hareket Efekti",
+    "Kinetik Tipografi Başlık & Altyazı Katmanı",
+    "Storyboard (Sahne Taslağı) Metin & Seslendirme Planlayıcı",
+    "Gerçek Canvas + MediaRecorder WebM Video Render & İndirme"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Koyu kurgu stüdyosu (#0f1117), zaman çizelgesi blokları ve sinematik kehribar oynatma imleci.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='7' width='24' height='18' rx='3' stroke='#f59e0b' stroke-width='2'/><path d='M9 7V25M23 7V25M14 13L19 16L14 19V13Z' stroke='#eef2f8' stroke-width='1.7' stroke-linejoin='round'/></svg>"
+}

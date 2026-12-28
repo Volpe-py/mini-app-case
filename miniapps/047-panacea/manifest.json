@@ -1,0 +1,27 @@
+{
+  "id": "panacea",
+  "number": 47,
+  "name": "Panacea",
+  "mythological_meaning": "Yunan mitolojisinde her derde deva şifa tanrıçası",
+  "category": "Sağlık",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Ev ecza dolabı & SKT alarmı, görsel dozaj takvimi, bitmeden temin uyarısı ve aile profilleri.",
+  "description": "Steril eczane düzeninde ilaç stoğu, son kullanma tarihi kontrolü ve sabah-öğle-akşam dozaj takipçisi.",
+  "features": [
+    "Ev Ecza Dolabı Envanteri & Son Kullanma Tarihi (SKT) Kırmızı Alarmı",
+    "Sabah-Öğle-Akşam Tok/Aç Dozaj Takvimi ('Aldım / Atladım' kayıtlı)",
+    "Kalan Hap Sayısına Göre 5 Gün Önceden Reçete Yenileme Hatırlatıcısı",
+    "Reçete Kodu & Yakın Nöbetçi Eczane Hızlı Not Kartı",
+    "Çoklu Aile Üyesi Profili (Kendim / Anne-Baba / Çocuk ayrı takvim)"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Steril beyaz (#f6fbf9), eczane yeşili (#059669) ve net dozaj zaman kapsülleri.",
+  "permissions": [
+    "notifications"
+  ],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='7' y='11' width='18' height='10' rx='5' transform='rotate(-35 16 16)' stroke='#10b981' stroke-width='2'/><path d='M13 12L19 20' stroke='#eef2f8' stroke-width='2'/></svg>"
+}

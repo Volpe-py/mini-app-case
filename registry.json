@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-27T23:55:49Z",
+  "updated_at": "2026-12-28T00:00:00Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1324,6 +1324,120 @@
       "sha256": "7db860f113a2e3e425e264f5ae03d5e7671e956e8dc1ed4b42d42b5375065a0b",
       "size_bytes": 4377,
       "updated_at": "2026-12-27T23:55:49Z"
+    },
+    {
+      "id": "penates",
+      "number": 46,
+      "name": "Penates",
+      "mythological_meaning": "Roma mitolojisinde ev, bina ve komşuluk koruyucuları",
+      "category": "Yaşam",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Apartman/site aidat bütçesi, arıza bileti, komşu ödünç alet kütüphanesi ve ortak alan rezervasyonu.",
+      "description": "Modern apartman ve yurt panosu: şeffaf gelir-gider dağılımı, ortak alan sıra sistemi ve acil bina rehberi.",
+      "features": [
+        "Şeffaf Aidat & Gelir-Gider Dağılım Grafiği (elektrik, temizlik, asansör)",
+        "Durum Takipli Arıza & Bakım Bilet Sistemi (Açık / İnceleniyor / Çözüldü)",
+        "Komşu Ödünç Alet Kütüphanesi (matkap, merdiven, ütü masası ödünç durumu)",
+        "Çakışmasız Ortak Alan (Çamaşırhane / Bahçe / Toplantı) Saat Rezervasyonu",
+        "Sessiz Saat Kuralı & Acil Tesisatçı/Elektrikçi/Yönetici Rehberi"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Temiz mimari pano (#f4f6f8), arduvaz başlıklar (#334155) ve net durum etiketleri.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='6' y='5' width='20' height='22' rx='2' stroke='#64748b' stroke-width='2'/><path d='M11 10H14M18 10H21M11 15H14M18 15H21M14 27V21H18V27' stroke='#eef2f8' stroke-width='1.8' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/penates.macpkg",
+      "sha256": "9b02dcc429790d2483d69abfde3dfc022702ed8d9174e86602ad9fe77f5f0229",
+      "size_bytes": 6418,
+      "updated_at": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "panacea",
+      "number": 47,
+      "name": "Panacea",
+      "mythological_meaning": "Yunan mitolojisinde her derde deva şifa tanrıçası",
+      "category": "Sağlık",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Ev ecza dolabı & SKT alarmı, görsel dozaj takvimi, bitmeden temin uyarısı ve aile profilleri.",
+      "description": "Steril eczane düzeninde ilaç stoğu, son kullanma tarihi kontrolü ve sabah-öğle-akşam dozaj takipçisi.",
+      "features": [
+        "Ev Ecza Dolabı Envanteri & Son Kullanma Tarihi (SKT) Kırmızı Alarmı",
+        "Sabah-Öğle-Akşam Tok/Aç Dozaj Takvimi ('Aldım / Atladım' kayıtlı)",
+        "Kalan Hap Sayısına Göre 5 Gün Önceden Reçete Yenileme Hatırlatıcısı",
+        "Reçete Kodu & Yakın Nöbetçi Eczane Hızlı Not Kartı",
+        "Çoklu Aile Üyesi Profili (Kendim / Anne-Baba / Çocuk ayrı takvim)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Steril beyaz (#f6fbf9), eczane yeşili (#059669) ve net dozaj zaman kapsülleri.",
+      "permissions": [
+        "notifications"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='7' y='11' width='18' height='10' rx='5' transform='rotate(-35 16 16)' stroke='#10b981' stroke-width='2'/><path d='M13 12L19 20' stroke='#eef2f8' stroke-width='2'/></svg>",
+      "package_path": "dist/packages/panacea.macpkg",
+      "sha256": "b82145318bdff9625cb059dffbcf2f68f6ecf0c6bbdf3bda8fba10ad7455f2ae",
+      "size_bytes": 5042,
+      "updated_at": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "pygmalion",
+      "number": 48,
+      "name": "Pygmalion",
+      "mythological_meaning": "Eserlerine hayat veren efsanevi heykeltraş ve sanatçı",
+      "category": "Tasarım",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Katmanlı mobil grafik tasarım stüdyosu, hazır oran şablonları, WCAG kontrast denetçisi ve PNG/SVG çıktı.",
+      "description": "Koyu nötr tuval üzerinde katmanlı metin/şekil ekleme, hizalama ızgarası, renk uyumu ve yüksek çözünürlüklü dışa aktarma.",
+      "features": [
+        "Tam Katman (Layer) Yönetimi (Metin, Dikdörtgen, Daire, Çizgi; boyut, renk, opaklık, yukarı/aşağı sıralama, silme)",
+        "Altın Oran & Merkez Hizalama Kılavuz Izgarası (Toggle)",
+        "Hazır Tuval Oranları (1:1 Post, 4:5 Dikey, 9:16 Story, 16:9 Thumbnail)",
+        "Otomatik Renk Uyumu & WCAG Metin Kontrast Oranı Denetçisi",
+        "Yüksek Çözünürlüklü PNG & Şeffaf Arka Plan Dışa Aktarma"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Profesyonel nötr koyu gri stüdyo (#141519), katman çekmecesi, hassas kaydırıcılar ve sade ikon araç çubuğu.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='6' y='6' width='14' height='14' rx='2' stroke='#38bdf8' stroke-width='2'/><circle cx='20' cy='20' r='7' stroke='#eef2f8' stroke-width='2' fill='#141519'/></svg>",
+      "package_path": "dist/packages/pygmalion.macpkg",
+      "sha256": "b6b88214752eade1c749fcfc298a3bfc6b4a47c59aef6e6ae4feb337fcc93d64",
+      "size_bytes": 3998,
+      "updated_at": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "clio",
+      "number": 49,
+      "name": "Clio",
+      "mythological_meaning": "Tarihi ve hikâyeleri kaydedip yaşatan ilham perisi",
+      "category": "Medya",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "BPM ritim senkronlu slayt videosu, Ken Burns hareket efekti, kinetik başlık, storyboard ve WebM render.",
+      "description": "Yatay zaman çizelgeli hikâye/slayt video stüdyosu: fotoğraflardan Ken Burns hareketli ve başlık animasyonlu WebM klip üretir.",
+      "features": [
+        "BPM Ritim Senkronlu Slayt Zaman Çizelgesi (fotoğraf/renk kartı ekle, süre ve geçiş ayarla)",
+        "Ken Burns Akıllı Yakınlaştırma & Kaydırma Hareket Efekti",
+        "Kinetik Tipografi Başlık & Altyazı Katmanı",
+        "Storyboard (Sahne Taslağı) Metin & Seslendirme Planlayıcı",
+        "Gerçek Canvas + MediaRecorder WebM Video Render & İndirme"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Koyu kurgu stüdyosu (#0f1117), zaman çizelgesi blokları ve sinematik kehribar oynatma imleci.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='7' width='24' height='18' rx='3' stroke='#f59e0b' stroke-width='2'/><path d='M9 7V25M23 7V25M14 13L19 16L14 19V13Z' stroke='#eef2f8' stroke-width='1.7' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/clio.macpkg",
+      "sha256": "325dd443321c873dfc56b782b22240bcce8fc8230c728c52a64fe2fe22c91a23",
+      "size_bytes": 5900,
+      "updated_at": "2026-12-28T00:00:00Z"
     }
   ]
 }

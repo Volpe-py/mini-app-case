@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 46,
+  "completed_count": 50,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -418,7 +418,43 @@
       "sha256": "c033c011714bb2ab",
       "size_bytes": 4724,
       "updated_at": "2026-12-27T23:55:49Z"
+    },
+    "penates": {
+      "number": 46,
+      "name": "Penates",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "9b02dcc429790d24",
+      "size_bytes": 6418,
+      "updated_at": "2026-12-28T00:00:00Z"
+    },
+    "pygmalion": {
+      "number": 48,
+      "name": "Pygmalion",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "b6b88214752eade1",
+      "size_bytes": 3998,
+      "updated_at": "2026-12-28T00:00:00Z"
+    },
+    "panacea": {
+      "number": 47,
+      "name": "Panacea",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "b82145318bdff962",
+      "size_bytes": 5042,
+      "updated_at": "2026-12-28T00:00:00Z"
+    },
+    "clio": {
+      "number": 49,
+      "name": "Clio",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "325dd443321c873d",
+      "size_bytes": 5900,
+      "updated_at": "2026-12-28T00:00:00Z"
     }
   },
-  "updated_at": "2026-12-27T23:55:49Z"
+  "updated_at": "2026-12-28T00:00:00Z"
 }
