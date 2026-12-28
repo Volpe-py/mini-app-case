@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Thoth – Dil Öğrenme Sistemi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --emerald:#064e3b;
+    --cream:#f5f5dc;
+    --text:#212529;
+    --bg:#e6f2ea;
+    --accent:#ff9800;
+}
+body{
+    margin:0;
+    font-family:system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-tap-highlight-color:transparent;
+}
+header{
+    background:var(--emerald);
+    color:#fff;
+    padding:12px 16px;
+    position:relative;
+}
+header h1{
+    margin:0;
+    font-size:1.2rem;
+}
+header .pill{
+    position:absolute;
+    top:12px;
+    right:48px;
+    background:var(--cream);
+    color:var(--emerald);
+    padding:4px 8px;
+    border-radius:12px;
+    font-size:0.8rem;
+}
+nav{
+    display:flex;
+    background:var(--cream);
+    border-bottom:1px solid #ccc;
+}
+nav button{
+    flex:1;
+    padding:10px;
+    border:none;
+    background:none;
+    font-size:0.9rem;
+    color:var(--emerald);
+}
+nav button.active{
+    background:var(--emerald);
+    color:#fff;
+}
+section{
+    padding:12px 16px;
+    display:none;
+}
+section.active{display:block;}
+textarea, input[type=text]{
+    width:100%;
+    box-sizing:border-box;
+    padding:8px;
+    margin:6px 0;
+    border:1px solid #bbb;
+    border-radius:4px;
+    font-size:0.9rem;
+}
+button{
+    background:var(--emerald);
+    color:#fff;
+    border:none;
+    padding:8px 12px;
+    margin:4px 0;
+    border-radius:4px;
+    font-size:0.9rem;
+    cursor:pointer;
+}
+button:active{opacity:0.8;}
+.card{
+    background:#fff;
+    border:1px solid #ddd;
+    border-radius:6px;
+    padding:10px;
+    margin:8px 0;
+}
+.card .question{font-weight:600;}
+.card .answer{margin-top:6px;display:none;}
+.card.show .answer{display:block;}
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+}
+.modal.active{display:flex;}
+.modal .content{
+    background:#fff;
+    padding:16px;
+    border-radius:8px;
+    max-width:90%;
+    max-height:80%;
+    overflow:auto;
+}
+.close{
+    position:absolute;
+    top:8px;
+    right:12px;
+    background:none;
+    color:#333;
+    font-size:1.2rem;
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>Thoth – Dil Öğrenme</h1>
+    <div class="pill">← Kasa</div>
+</header>
+<nav>
+    <button data-tab="home" class="active">Ana Sayfa</button>
+    <button data-tab="extract">Kelime Çıkar</button>
+    <button data-tab="cloze">Cloze</button>
+    <button data-tab="sm2">SM‑2</button>
+    <button data-tab="dialogue">Mikro Diyalog</button>
+</nav>
+
+<section id="home" class="active">
+    <p>Thoth’a hoş geldiniz! Aşağıdaki sekmelerden öğrenme deneyiminizi yönetin.</p>
+</section>
+
+<section id="extract">
+    <h2>Metinden Kelime Çıkar</h2>
+    <textarea id="rawText" rows="6" placeholder="Yabancı metni buraya yapıştır..."></textarea>
+    <button id="btnExtract">Kelime Çıkar</button>
+    <div id="extractedList"></div>
+</section>
+
+<section id="cloze">
+    <h2>Cloze Alıştırması</h2>
+    <textarea id="clozeInput" rows="4" placeholder="Cümleyi {{c1::kelime}} biçiminde girin..."></textarea>
+    <button id="btnClozeCreate">Alıştırma Oluştur</button>
+    <div id="clozeContainer"></div>
+</section>
+
+<section id="sm2">
+    <h2>SM‑2 Tekrar Motoru</h2>
+    <div id="addCard">
+        <input type="text" id="newQuestion" placeholder="Soru (Türkçe)"/>
+        <input type="text" id="newAnswer" placeholder="Cevap (İngilizce)"/>
+        <button id="btnAddCard">Kart Ekle</button>
+    </div>
+    <h3>Bugünkü Kartlar</h3>
+    <div id="dueCards"></div>
+</section>
+
+<section id="dialogue">
+    <h2>Mikro Diyalog</h2>
+    <select id="levelSelect">
+        <option value="A1">A1</option>
+        <option value="A2">A2</option>
+        <option value="B1">B1</option>
+        <option value="B2">B2</option>
+        <option value="C1">C1</option>
+    </select>
+    <button id="btnLoadDialogue">Yükle</button>
+    <div id="dialogueContainer"></div>
+</section>
+
+<div class="modal" id="ttsModal">
+    <div class="content">
+        <button class="close" data-close>&times;</button>
+        <h3>Sesli Okuma</h3>
+        <textarea id="ttsText" rows="4"></textarea>
+        <label>Hız:
+            <select id="ttsSpeed">
+                <option value="0.7">0.7x</option>
+                <option value="1.0" selected>1.0x</option>
+                <option value="1.3">1.3x</option>
+            </select>
+        </label>
+        <button id="btnSpeak">Konuş</button>
+    </div>
+</div>
+
+<script>
+/* ---------- Persistence Helper ---------- */
+const APP_ID='thoth';
+const storage = {
+    get(k){
+        if(window.MACBridge?.storageGet){
+            return JSON.parse(window.MACBridge.storageGet(APP_ID,k)||'null');
+        }
+        return JSON.parse(localStorage.getItem(APP_ID+'_'+k)||'null');
+    },
+    set(k,v){
+        const s=JSON.stringify(v);
+        if(window.MACBridge?.storageSet){
+            window.MACBridge.storageSet(APP_ID,k,s);
+        }else{
+            localStorage.setItem(APP_ID+'_'+k,s);
+        }
+    }
+};
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll('nav button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const target=btn.dataset.tab;
+        document.querySelectorAll('section').forEach(sec=>sec.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+    });
+});
+
+/* ---------- SM‑2 Engine ---------- */
+const SM2 = {
+    load(){ return storage.get('cards')||[]; },
+    save(cards){ storage.set('cards',cards); },
+    add(q,a){
+        const cards=this.load();
+        cards.push({id:Date.now(),q,a,interval:1,ef:2.5,reps:0,due:Date.now()});
+        this.save(cards);
+    },
+    due(){
+        const now=Date.now();
+        return this.load().filter(c=>c.due<=now);
+    },
+    grade(id,grade){
+        const cards=this.load();
+        const c=cards.find(x=>x.id===id);
+        if(!c) return;
+        // grade: 0=Again, 1=Hard, 2=Good, 3=Easy
+        const q=grade===0?0:grade===1?3:grade===2?5:5;
+        if(grade===0){
+            c.reps=0; c.interval=1;
+        }else{
+            if(c.reps===0) c.interval=1;
+            else if(c.reps===1) c.interval=6;
+            else c.interval=Math.round(c.interval * c.ef);
+            c.reps+=1;
+        }
+        c.ef = Math.max(1.3, c.ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+        c.due = Date.now() + c.interval*24*60*60*1000;
+        this.save(cards);
+    }
+};
+
+function renderDueCards(){
+    const container=document.getElementById('dueCards');
+    container.innerHTML='';
+    const due=SM2.due();
+    if(due.length===0){
+        container.textContent='Bugün tekrar edilecek kart yok.';
+        return;
+    }
+    due.forEach(c=>{
+        const div=document.createElement('div');
+        div.className='card';
+        div.innerHTML=`<div class="question">${c.q}</div>
+        <div class="answer">${c.a}</div>
+        <div style="margin-top:6px;">
+            <button data-grade="0">Tekrar</button>
+            <button data-grade="1">Zor</button>
+            <button data-grade="2">Orta</button>
+            <button data-grade="3">Kolay</button>
+        </div>`;
+        div.querySelectorAll('button').forEach(b=>{
+            b.addEventListener('click',()=>{SM2.grade(c.id,parseInt(b.dataset.grade)); renderDueCards();});
+        });
+        container.appendChild(div);
+    });
+}
+document.getElementById('btnAddCard').addEventListener('click',()=>{
+    const q=document.getElementById('newQuestion').value.trim();
+    const a=document.getElementById('newAnswer').value.trim();
+    if(q&&a){SM2.add(q,a); document.getElementById('newQuestion').value=''; document.getElementById('newAnswer').value=''; renderDueCards();}
+});
+renderDueCards();
+
+/* ---------- Word Extractor ---------- */
+const knownKey='knownWords';
+function getKnown(){ return storage.get(knownKey)||[]; }
+function addKnown(w){ const k=getKnown(); if(!k.includes(w)){k.push(w); storage.set(knownKey,k);} }
+document.getElementById('btnExtract').addEventListener('click',()=>{
+    const text=document.getElementById('rawText').value;
+    const words=text.match(/\b\w+\b/g)||[];
+    const known=getKnown();
+    const unknown=[...new Set(words.filter(w=>!known.includes(w.toLowerCase())))];
+    const list=document.getElementById('extractedList');
+    list.innerHTML='';
+    unknown.forEach(w=>{
+        const div=document.createElement('div');
+        div.className='card';
+        div.innerHTML=`<span>${w}</span> <button data-word="${w}">Ekle</button>`;
+        div.querySelector('button').addEventListener('click',e=>{
+            addKnown(w.toLowerCase());
+            e.target.disabled=true;
+        });
+        list.appendChild(div);
+    });
+});
+
+/* ---------- Cloze Exercise ---------- */
+function parseCloze(str){
+    const parts=[];
+    let idx=0;
+    const regex=/\{\{c\d+::(.*?)\}\}/g;
+    let match;
+    while((match=regex.exec(str))!==null){
+        const before=str.slice(idx,match.index);
+        if(before) parts.push({type:'text',value:before});
+        parts.push({type:'blank',value:match[1]});
+        idx=regex.lastIndex;
+    }
+    const after=str.slice(idx);
+    if(after) parts.push({type:'text',value:after});
+    return parts;
+}
+document.getElementById('btnClozeCreate').addEventListener('click',()=>{
+    const src=document.getElementById('clozeInput').value;
+    const parts=parseCloze(src);
+    const container=document.getElementById('clozeContainer');
+    container.innerHTML='';
+    const card=document.createElement('div');
+    card.className='card';
+    parts.forEach(p=>{
+        if(p.type==='text'){
+            const span=document.createElement('span');
+            span.textContent=p.value;
+            card.appendChild(span);
+        }else{
+            const input=document.createElement('input');
+            input.type='text';
+            input.dataset.answer=p.value;
+            input.placeholder='_____';
+            input.style.width='80px';
+            input.addEventListener('input',e=>{
+                if(e.target.value.trim().toLowerCase()===p.value.toLowerCase()){
+                    e.target.style.borderColor='green';
+                }else{
+                    e.target.style.borderColor='#bbb';
+                }
+            });
+            card.appendChild(input);
+        }
+    });
+    const checkBtn=document.createElement('button');
+    checkBtn.textContent='Kontrol Et';
+    checkBtn.addEventListener('click',()=>{
+        const inputs=card.querySelectorAll('input');
+        let ok=true;
+        inputs.forEach(inp=>{
+            if(inp.value.trim().toLowerCase()!==inp.dataset.answer.toLowerCase()){
+                ok=false;
+                inp.style.borderColor='red';
+            }else{
+                inp.style.borderColor='green';
+            }
+        });
+        if(ok) alert('Tebrikler! Tüm boşluklar doğru.');
+    });
+    container.appendChild(card);
+    container.appendChild(checkBtn);
+});
+
+/* ---------- TTS Modal ---------- */
+function openTTS(text){
+    document.getElementById('ttsText').value=text;
+    document.getElementById('ttsModal').classList.add('active');
+}
+document.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',()=>{el.closest('.modal').classList.remove('active');}));
+document.getElementById('btnSpeak').addEventListener('click',()=>{
+    const utter=new SpeechSynthesisUtterance(document.getElementById('ttsText').value);
+    utter.rate=parseFloat(document.getElementById('ttsSpeed').value);
+    speechSynthesis.speak(utter);
+});
+
+/* ---------- Micro Dialogue ---------- */
+const dialogues={
+    A1:[{tr:"Merhaba!",en:"Hello!"},{tr:"Nasılsın?",en:"How are you?"}],
+    A2:[{tr:"Bugün hava çok güzel.",en:"The weather is nice today."}],
+    B1:[{tr:"Yarın toplantıya katılacak mısın?",en:"Will you attend the meeting tomorrow?"}],
+    B2:[{tr:"Projeyi zamanında teslim etmek için ekstra çaba harcamalıyız.",en:"We must make extra effort to deliver the project on time."}],
+    C1:[{tr:"Küresel ısınmanın etkileri, iklim politikalarının yeniden değerlendirilmesini gerektiriyor.",en:"The effects of global warming require a reassessment of climate policies."}]
+};
+document.getElementById('btnLoadDialogue').addEventListener('click',()=>{
+    const level=document.getElementById('levelSelect').value;
+    const list=dialogues[level]||[];
+    const container=document.getElementById('dialogueContainer');
+    container.innerHTML='';
+    list.forEach(item=>{
+        const card=document.createElement('div');
+        card.className='card';
+        card.innerHTML=`<div class="question">${item.tr}</div>
+        <div class="answer">${item.en}</div>`;
+        card.addEventListener('click',()=>{card.classList.toggle('show');});
+        container.appendChild(card);
+    });
+});
+
+/* ---------- Vibration & MACAppBack ---------- */
+function vibrate(){ if(window.MACBridge?.vibrate){window.MACBridge.vibrate(25);} else if(navigator.vibrate){navigator.vibrate(25);} }
+let modalStack=0;
+function MACAppBack(){
+    if(modalStack>0){
+        document.querySelector('.modal.active')?.classList.remove('active');
+        modalStack--;
+        return true;
+    }
+    // root view, cannot go back
+    return false;
+}
+document.querySelectorAll('.modal').forEach(m=>{ m.addEventListener('transitionend',()=>{ if(m.classList.contains('active')) modalStack++; else if(modalStack>0) modalStack--; }); });
+
+/* ---------- Example: TTS from Card ---------- */
+document.addEventListener('click',e=>{
+    if(e.target.matches('.card .question')){
+        const txt=e.target.textContent;
+        openTTS(txt);
+    }
+});
+</script>
+</body>
+</html>

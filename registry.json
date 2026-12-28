@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-28T00:00:00Z",
+  "updated_at": "2026-12-28T00:00:11Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1438,6 +1438,36 @@
       "sha256": "325dd443321c873dfc56b782b22240bcce8fc8230c728c52a64fe2fe22c91a23",
       "size_bytes": 5900,
       "updated_at": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "thoth",
+      "number": 50,
+      "name": "Thoth",
+      "mythological_meaning": "Mısır mitolojisinde dil, yazı ve bilgeliğin tanrısı",
+      "category": "Eğitim",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "SM-2 aralıklı tekrar kartları, bağlam boşluk testi (Cloze), TTS telaffuz gölgeleme ve metinden kelime çıkarıcı.",
+      "description": "Bilimsel SM-2 algoritmalı sofistike dil öğrenme sistemi: kendi makalenden kelime destesi çıkar ve sesli gölgeleme çalış.",
+      "features": [
+        "Gerçek SM-2 Aralıklı Tekrar (Spaced Repetition) Motoru (Zor/Orta/Kolay ile sonraki tekrar günü hesabı)",
+        "Bağlam İçinde Cümle Boşluk Doldurma (Cloze) Alıştırması",
+        "Web Speech TTS Telaffuz Dinleme & Hız Ayarı (0.7x / 1.0x)",
+        "Kendi Metninden Otomatik Kelime Çıkarıcı (yabancı metni yapıştır, bilmediğin kelimeleri tek tıkla desteye ekle)",
+        "Seviye Bazlı (A1-C1) Mikro Diyalog Okuma & Dokun-Çevir Kartları"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Zarif akademik koyu zümrüt/krem kartlar, net telaffuz dalga düğmesi ve öğrenme eğrisi çubuğu.",
+      "permissions": [
+        "audio"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 25L12 7L17 25M9 19H15M19 13H26M22.5 10V22M19 22#34d39921 20 24 17 26 13' stroke='#34d399' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/thoth.macpkg",
+      "sha256": "325b61514004019a153f3093bd9fb33bf46d9491335a7b244928ec1c199ddd69",
+      "size_bytes": 5607,
+      "updated_at": "2026-12-28T00:00:11Z"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 50,
+  "completed_count": 51,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -454,7 +454,16 @@
       "sha256": "325dd443321c873d",
       "size_bytes": 5900,
       "updated_at": "2026-12-28T00:00:00Z"
+    },
+    "thoth": {
+      "number": 50,
+      "name": "Thoth",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "325b61514004019a",
+      "size_bytes": 5607,
+      "updated_at": "2026-12-28T00:00:11Z"
     }
   },
-  "updated_at": "2026-12-28T00:00:00Z"
+  "updated_at": "2026-12-28T00:00:11Z"
 }
