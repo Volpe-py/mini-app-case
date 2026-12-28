@@ -158,19 +158,29 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void injectFloatingReturnPill() {
-        String js = "(function(){"
+        try {
+            InputStream is = getAssets().open("vault/inapp-note.js");
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            byte[] buf = new byte[4096];
+            int n;
+            while ((n = is.read(buf)) > 0) bos.write(buf, 0, n);
+            is.close();
+            webView.evaluateJavascript(bos.toString("UTF-8"), null);
+            return;
+        } catch (Exception ignored) {
+        }
+        String fallbackJs = "(function(){"
                 + "if(document.getElementById('mac-vault-pill')) return;"
                 + "var b=document.createElement('button');"
                 + "b.id='mac-vault-pill';"
                 + "b.textContent='← Kasa';"
-                + "b.setAttribute('aria-label','Mini App Case Kasasına Dön');"
                 + "b.style.cssText='position:fixed;top:10px;right:10px;z-index:2147483646;padding:5px 10px;"
                 + "border-radius:999px;border:1px solid rgba(128,128,128,0.35);background:rgba(15,18,24,0.72);"
                 + "color:#f1f5f9;font:600 11px/1 system-ui,sans-serif;backdrop-filter:blur(8px);opacity:0.78;cursor:pointer;';"
                 + "b.onclick=function(){if(window.MACBridge) window.MACBridge.returnToVault();};"
                 + "document.body.appendChild(b);"
                 + "})();";
-        webView.evaluateJavascript(js, null);
+        webView.evaluateJavascript(fallbackJs, null);
     }
 
     @Override
@@ -180,9 +190,9 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         if (activeMiniAppId != null) {
-            // Hierarchy: 1) Mini-app modal/subpage -> 2) Close mini-app & return cleanly to Vault (NEVER exit host!)
+            // Hierarchy: 1) In-app note overlay -> 2) Mini-app modal/subpage -> 3) Return cleanly to Vault
             webView.evaluateJavascript(
-                    "(function(){ return (window.MACAppBack && window.MACAppBack()) ? 'handled' : 'root'; })()",
+                    "(function(){ if(window.MACNoteOverlayBack && window.MACNoteOverlayBack()) return 'handled'; return (window.MACAppBack && window.MACAppBack()) ? 'handled' : 'root'; })()",
                     val -> {
                         if (val != null && val.contains("handled")) {
                             return;
@@ -815,6 +825,31 @@ public class MainActivity extends AppCompatActivity {
         }
 
         // --- Agent Notes (Per-App Report Notes & Delivery to Antigravity) ---
+        @JavascriptInterface
+        public String getActiveMiniAppMeta() {
+            JSONObject o = new JSONObject();
+            String id = activeMiniAppId;
+            if (id == null || id.trim().isEmpty()) return o.toString();
+            try {
+                o.put("id", id);
+                File mf = new File(new File(getMiniAppsRoot(), id), "manifest.json");
+                if (mf.exists()) {
+                    JSONObject m = new JSONObject(readFileUtf8(mf));
+                    o.put("number", m.optInt("number", 0));
+                    o.put("name", m.optString("name", id));
+                    o.put("version", m.optString("version", "1.0.0"));
+                    o.put("category", m.optString("category", ""));
+                } else {
+                    o.put("number", 0);
+                    o.put("name", id);
+                    o.put("version", "1.0.0");
+                    o.put("category", "");
+                }
+            } catch (Exception ignored) {
+            }
+            return o.toString();
+        }
+
         private SharedPreferences notesPrefs() {
             return getSharedPreferences(PREFS_NOTES, MODE_PRIVATE);
         }

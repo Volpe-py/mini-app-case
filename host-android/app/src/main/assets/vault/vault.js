@@ -291,10 +291,11 @@
   function formatSingleNoteMessage(app, note) {
     const num = String(app.number ?? note.appNumber ?? 0).padStart(2, "0");
     const ver = app.installedVersion || app.remoteVersion || app.version || note.version || "1.0.0";
+    const cat = app.category || note.category || "";
     const lines = [
       "[MACase Notu]",
       `Uygulama: ${num}. ${app.name || note.appName || app.id} (id: ${app.id})`,
-      `Sürüm: v${ver}`,
+      `Sürüm: v${ver}${cat ? " · Kategori: " + cat : ""}`,
     ];
     if (note.tag) lines.push(`Tür: ${note.tag}`);
     lines.push(`Not: ${note.text}`);
