@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Veritas – Sözün Doğruluğu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --primary:#2c3e50;
+    --accent:#e74c3c;
+    --bg:#f5f5f5;
+    --card:#ffffff;
+    --text:#333;
+    --muted:#777;
+    --radius:8px;
+    --spacing:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+    font-family:system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    padding:var(--spacing);
+    padding-top:calc(var(--spacing)+48px);
+}
+header{
+    position:fixed;top:0;right:0;left:0;height:48px;
+    background:var(--primary);color:#fff;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 var(--spacing);
+    font-weight:600;z-index:10;
+}
+header .pill{background:var(--accent);border-radius:24px;padding:4px 12px;font-size:14px;}
+main{margin-top:var(--spacing);}
+.card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:0 2px 4px rgba(0,0,0,.1);
+    margin-bottom:var(--spacing);
+    overflow:hidden;
+}
+.card header{
+    background:var(--primary);
+    color:#fff;
+    padding:var(--spacing);
+    font-size:1rem;
+}
+.card .content{
+    padding:var(--spacing);
+}
+button{
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    border-radius:var(--radius);
+    padding:var(--spacing);
+    font-size:1rem;
+    cursor:pointer;
+}
+button:active{opacity:.8;}
+input,select,textarea{
+    width:100%;
+    padding:var(--spacing);
+    margin-top:var(--spacing);
+    border:1px solid #ccc;
+    border-radius:var(--radius);
+    font-size:1rem;
+}
+.modal{
+    position:fixed;top:0;left:0;right:0;bottom:0;
+    background:rgba(0,0,0,.5);
+    display:flex;align-items:center;justify-content:center;
+    visibility:hidden;opacity:0;transition:opacity .2s;
+}
+.modal.active{visibility:visible;opacity:1;}
+.modal .dialog{
+    background:#fff;
+    border-radius:var(--radius);
+    width:90%;max-width:400px;
+    max-height:90%;
+    overflow:auto;
+    padding:var(--spacing);
+}
+.close{
+    position:absolute;top:8px;right:8px;
+    background:none;color:#333;font-size:1.2rem;cursor:pointer;
+}
+.list{list-style:none;}
+.list li{padding:var(--spacing) 0;border-bottom:1px solid #eee;}
+.list li:last-child{border:none;}
+.timestamp{font-size:.85rem;color:var(--muted);}
+.tag{background:var(--accent);color:#fff;padding:2px 6px;border-radius:4px;margin-right:4px;font-size:.8rem;}
+</style>
+</head>
+<body>
+<header>
+    <div>Veritas</div>
+    <div class="pill">← Kasa</div>
+</header>
+<main>
+    <section class="card" id="recorderCard">
+        <header>Kayıt Başlat</header>
+        <div class="content">
+            <button id="startBtn">🎙️ Kayıt Başlat</button>
+            <button id="stopBtn" disabled>⏹️ Kayıt Durdur</button>
+            <div id="timer" class="timestamp"></div>
+        </div>
+    </section>
+
+    <section class="card" id="listCard">
+        <header>Arşiv</header>
+        <div class="content">
+            <ul class="list" id="recordList"></ul>
+        </div>
+    </section>
+</main>
+
+<!-- Modal: Kayıt Detay -->
+<div class="modal" id="detailModal">
+    <div class="dialog">
+        <span class="close" data-close>&times;</span>
+        <h3>Kayıt Detayı</h3>
+        <audio id="playback" controls></audio>
+        <div id="pinContainer"></div>
+        <label>Kişi</label>
+        <input type="text" id="personInput" placeholder="Müşteri, Kiracı, vb.">
+        <label>Etiketler (virgül)</label>
+        <input type="text" id="tagsInput" placeholder="Müşteri,Kira">
+        <label>Özet</label>
+        <textarea id="summaryInput" rows="3" placeholder="Görüşme özeti..."></textarea>
+        <label>Aksiyon Maddeleri</label>
+        <div id="actionsContainer"></div>
+        <button id="addActionBtn">+ Aksiyon Ekle</button>
+        <button id="saveDetailBtn">💾 Kaydet</button>
+    </div>
+</div>
+
+<!-- Modal: Yasal Rıza -->
+<div class="modal" id="consentModal">
+    <div class="dialog">
+        <span class="close" data-close>&times;</span>
+        <h3>Yasal Bilgilendirme & Rıza</h3>
+        <p>Bu görüşme kaydı, ilgili tarafların açık rızasıyla saklanmaktadır. Kayıtları yalnızca yasal amaçlarla kullanabilirsiniz.</p>
+        <label><input type="checkbox" id="consentCheck"> Rızayı onaylıyorum</label>
+        <button id="consentSaveBtn">Kaydet</button>
+    </div>
+</div>
+
+<script>
+/* ---------- Storage Helper ---------- */
+const APP_ID = 'veritas';
+const storage = {
+    get(k){
+        if(window.MACBridge?.storageGet){
+            return JSON.parse(window.MACBridge.storageGet(APP_ID,k)||'null');
+        }
+        return JSON.parse(localStorage.getItem(APP_ID+'_'+k)||'null');
+    },
+    set(k,v){
+        const s = JSON.stringify(v);
+        if(window.MACBridge?.storageSet){
+            window.MACBridge.storageSet(APP_ID,k,s);
+        }else{
+            localStorage.setItem(APP_ID+'_'+k,s);
+        }
+    }
+};
+
+/* ---------- State ---------- */
+let recordings = storage.get('recordings')||[];
+let mediaRecorder;
+let chunks=[];
+let startTime;
+let timerInterval;
+
+/* ---------- UI Elements ---------- */
+const startBtn=document.getElementById('startBtn');
+const stopBtn=document.getElementById('stopBtn');
+const timerEl=document.getElementById('timer');
+const recordList=document.getElementById('recordList');
+const detailModal=document.getElementById('detailModal');
+const consentModal=document.getElementById('consentModal');
+
+/* ---------- Helper Functions ---------- */
+function vibrate(){ window.MACBridge?.vibrate?.(25); }
+function formatTime(ms){
+    const s=Math.floor(ms/1000)%60;
+    const m=Math.floor(ms/60000);
+    return `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+}
+function renderList(){
+    recordList.innerHTML='';
+    recordings.sort((a,b)=>b.createdAt-a.createdAt);
+    recordings.forEach(rec=>{
+        const li=document.createElement('li');
+        const ts=document.createElement('div');
+        ts.className='timestamp';
+        ts.textContent=new Date(rec.createdAt).toLocaleString();
+        const title=document.createElement('div');
+        title.textContent=`${rec.person||'Bilinmeyen'} – ${rec.tags?.join(', ')||'Etiket Yok'}`;
+        const actions=document.createElement('div');
+        actions.style.marginTop='6px';
+        const playBtn=document.createElement('button');
+        playBtn.textContent='▶️ Oynat';
+        playBtn.onclick=()=>openDetail(rec.id);
+        const delBtn=document.createElement('button');
+        delBtn.textContent='🗑️ Sil';
+        delBtn.style.background='var(--muted)';
+        delBtn.onclick=()=>deleteRecord(rec.id);
+        actions.append(playBtn,delBtn);
+        li.append(ts,title,actions);
+        recordList.appendChild(li);
+    });
+}
+function saveAll(){
+    storage.set('recordings',recordings);
+    renderList();
+}
+function deleteRecord(id){
+    if(confirm('Bu kaydı silmek istediğinize emin misiniz?')){
+        recordings=recordings.filter(r=>r.id!==id);
+        saveAll();
+    }
+}
+function openDetail(id){
+    const rec=recordings.find(r=>r.id===id);
+    if(!rec)return;
+    currentEditId=id;
+    document.getElementById('playback').src=rec.audioData;
+    document.getElementById('personInput').value=rec.person||'';
+    document.getElementById('tagsInput').value=(rec.tags||[]).join(',');
+    document.getElementById('summaryInput').value=rec.summary||'';
+    renderPins(rec);
+    renderActions(rec);
+    showModal(detailModal);
+}
+function renderPins(rec){
+    const container=document.getElementById('pinContainer');
+    container.innerHTML='<h4>Önemli Anlar</h4>';
+    const list=document.createElement('ul');
+    (rec.pins||[]).forEach((sec,i)=>{
+        const li=document.createElement('li');
+        li.textContent=`${formatTime(sec*1000)} `;
+        const jump=document.createElement('button');
+        jump.textContent='⏩';
+        jump.onclick=()=>{
+            const audio=document.getElementById('playback');
+            audio.currentTime=sec;
+            audio.play();
+        };
+        const del=document.createElement('button');
+        del.textContent='🗑️';
+        del.style.background='var(--muted)';
+        del.onclick=()=>{
+            rec.pins.splice(i,1);
+            renderPins(rec);
+        };
+        li.append(jump,del);
+        list.appendChild(li);
+    });
+    const addBtn=document.createElement('button');
+    addBtn.textContent='+ Pin Ekle';
+    addBtn.onclick=()=>{
+        const audio=document.getElementById('playback');
+        const sec=Math.floor(audio.currentTime);
+        rec.pins = rec.pins||[];
+        if(!rec.pins.includes(sec)) rec.pins.push(sec);
+        renderPins(rec);
+    };
+    container.append(list,addBtn);
+}
+function renderActions(rec){
+    const container=document.getElementById('actionsContainer');
+    container.innerHTML='';
+    (rec.actions||[]).forEach((act,i)=>{
+        const div=document.createElement('div');
+        const txt=document.createElement('input');
+        txt.type='text';
+        txt.value=act.text;
+        txt.oninput=e=>act.text=e.target.value;
+        const date=document.createElement('input');
+        date.type='date';
+        date.value=act.due||'';
+        date.oninput=e=>act.due=e.target.value;
+        const del=document.createElement('button');
+        del.textContent='🗑️';
+        del.style.background='var(--muted)';
+        del.onclick=()=>{rec.actions.splice(i,1);renderActions(rec);};
+        div.append(txt,date,del);
+        container.appendChild(div);
+    });
+}
+function showModal(mod){
+    mod.classList.add('active');
+}
+function hideModal(mod){
+    mod.classList.remove('active');
+}
+function cleanupOld(){
+    const now=Date.now();
+    const limit=30*24*60*60*1000;
+    recordings=recordings.filter(r=>now-r.createdAt<limit);
+    saveAll();
+}
+
+/* ---------- Recording Logic ---------- */
+startBtn.onclick=async()=>{
+    vibrate();
+    if(!navigator.mediaDevices?.getUserMedia){
+        alert('Mikrofon erişimi desteklenmiyor.');
+        return;
+    }
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    mediaRecorder=new MediaRecorder(stream);
+    chunks=[];
+    mediaRecorder.ondataavailable=e=>chunks.push(e.data);
+    mediaRecorder.onstop=()=>{
+        const blob=new Blob(chunks,{type:'audio/webm'});
+        const reader=new FileReader();
+        reader.onloadend=()=>{
+            const base64=reader.result;
+            const rec={id:Date.now().toString(),createdAt:Date.now(),audioData:base64};
+            recordings.push(rec);
+            saveAll();
+        };
+        reader.readAsDataURL(blob);
+    };
+    mediaRecorder.start();
+    startTime=Date.now();
+    timerInterval=setInterval(()=>{
+        timerEl.textContent=formatTime(Date.now()-startTime);
+    },500);
+    startBtn.disabled=true;
+    stopBtn.disabled=false;
+};
+stopBtn.onclick=()=>{
+    vibrate();
+    mediaRecorder.stop();
+    clearInterval(timerInterval);
+    timerEl.textContent='';
+    startBtn.disabled=false;
+    stopBtn.disabled=true;
+};
+
+/* ---------- Detail Modal Buttons ---------- */
+let currentEditId=null;
+document.getElementById('saveDetailBtn').onclick=()=>{
+    const rec=recordings.find(r=>r.id===currentEditId);
+    if(!rec)return;
+    rec.person=document.getElementById('personInput').value.trim();
+    rec.tags=document.getElementById('tagsInput').value.split(',').map(t=>t.trim()).filter(t=>t);
+    rec.summary=document.getElementById('summaryInput').value.trim();
+    // actions already bound
+    saveAll();
+    hideModal(detailModal);
+};
+document.getElementById('addActionBtn').onclick=()=>{
+    const rec=recordings.find(r=>r.id===currentEditId);
+    if(!rec)return;
+    rec.actions=rec.actions||[];
+    rec.actions.push({text:'',due:''});
+    renderActions(rec);
+};
+
+/* ---------- Consent Modal ---------- */
+document.getElementById('consentSaveBtn').onclick=()=>{
+    const ok=document.getElementById('consentCheck').checked;
+    if(!ok){alert('Rıza onaylanmalı!');return;}
+    const rec=recordings.find(r=>r.id===currentEditId);
+    if(rec) rec.consentGiven=true;
+    hideModal(consentModal);
+};
+
+/* ---------- Global Modal Close ---------- */
+document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=e=>{
+    hideModal(e.target.closest('.modal'));
+});
+
+/* ---------- MACAppBack ---------- */
+window.MACAppBack=function(){
+    const openMod=document.querySelector('.modal.active');
+    if(openMod){
+        hideModal(openMod);
+        return true;
+    }
+    return false;
+};
+
+/* ---------- Init ---------- */
+cleanupOld();
+renderList();
+</script>
+</body>
+</html>

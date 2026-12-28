@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-28T00:21:39Z",
+  "updated_at": "2026-12-28T00:24:27Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1927,6 +1927,96 @@
       "sha256": "960035f74d51cfb79c0e9de517cdd37395bdb86be0ce7dd9a6c04bd7221806f4",
       "size_bytes": 7375,
       "updated_at": "2026-12-28T00:21:39Z"
+    },
+    {
+      "id": "babel",
+      "number": 69,
+      "name": "Babel",
+      "mythological_meaning": "Diller arası köprü ve karşılıklı anlayış kulesi",
+      "category": "İletişim",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "180° dönebilen yüz yüze çeviri ekranı, çevrimdışı sesli hayatta kalma kartları ve resmi/samimi ton seçici.",
+      "description": "Masaya konduğunda iki kişinin kendi dilinde okuyabildiği 180° bölünmüş ekranlı konuşma çevirmeni ve seyahat ifade kılavuzu.",
+      "features": [
+        "180° Dönebilen Yüz Yüze Bölünmüş Konuşma Ekranı (masada karşılıklı diyalog)",
+        "Çevrimdışı Sesli Hayatta Kalma Kartları (Restoran, Acil, Yön, Alışveriş, Alerji — TR/EN/DE/FR/ES/AR)",
+        "Resmi / Samimi Ton Varyasyonları Gösterici",
+        "0.7x Tane Tane Yavaşlatılmış Web Speech TTS Telaffuz Okuyucu",
+        "Favori Kişisel Seyahat Cümleleri Sabitleme Defteri"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "İkiye bölünmüş yüksek kontrastlı diyalog kartları (koyu üst 180° dönebilen + açık alt panel), net konuşma butonları.",
+      "permissions": [
+        "audio"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 9H17M11 6V9M8 9#38bdf88.5 14 11 17 15 19M14 9#38bdf813 13 10.5 16 7 18M17 24L21 14L25 24M18.5 20.5H23.5' stroke='#38bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/babel.macpkg",
+      "sha256": "b565565c16d3434e43bed7ead46c9d931a0cb25813084eeee5c92c6ba74289e4",
+      "size_bytes": 4764,
+      "updated_at": "2026-12-28T00:24:27Z"
+    },
+    {
+      "id": "veritas",
+      "number": 70,
+      "name": "Veritas",
+      "mythological_meaning": "Roma mitolojisinde sözün doğruluğu ve kaydı tanrıçası",
+      "category": "İletişim",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Görüşme ses kayıt arşivi, aksiyon/söz kartı, kritik 15 sn klip işaretleme ve 30 gün otomatik temizlik.",
+      "description": "Telefon ve iş görüşmelerinden sonra verilen sözleri, önemli anları ve yasal bilgilendirmeyi düzenli saklayan arşiv.",
+      "features": [
+        "Hoparlör/Mikrofon Görüşme Ses Kaydı + Kişi & Etiket Bazlı Arşiv (Müşteri/Kira/Mülakat)",
+        "Görüşme Özeti & 'Ne Söz Verildi / Son Tarih' Aksiyon Maddeleri",
+        "Kayıt İçi Kritik Anları Pinleme (saniye damgalı önemli kesitler)",
+        "Yasal Bilgilendirme & Karşı Taraf Rıza Kontrol Şablonu",
+        "Önemli İşaretlenmeyen Kayıtlar İçin 30 Gün Depolama Temizlik Kuralı"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Temiz kayıt defteri (#10131a), dalga önizlemeli kartlar ve etiketli arama çubuğu.",
+      "permissions": [
+        "audio"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M8 7H24V25H8V7ZM12 12H20M12 16H20M12 20H16' stroke='#10b981' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/veritas.macpkg",
+      "sha256": "b524f60b852f8961f9f19e0cd0d10b945e8fd08e20e29a80437ca0080783008b",
+      "size_bytes": 5057,
+      "updated_at": "2026-12-28T00:24:27Z"
+    },
+    {
+      "id": "lyra",
+      "number": 72,
+      "name": "Lyra",
+      "mythological_meaning": "Orpheus'un çalgısı — müzikal kulak, akort ve ritim rehberi",
+      "category": "Müzik",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Canlı mikrofon kromatik akort (Gitar/Bağlama), aksak 5/8-7/8-9/8 metronom, gitar akor kütüphanesi ve kulak oyunu.",
+      "description": "Sıcak ahşap/abanoz estetiğinde gerçek zamanlı otokorelasyon akort cihazı, Türk aksak usullü metronom ve sentezli akor rehberi.",
+      "features": [
+        "Gerçek Zamanlı Mikrofon Kromatik Akort Cihazı (Web Audio pitch detection + Gitar Standart/Drop D & Bağlama Düzeni referans tonları)",
+        "Web Audio Hassas Metronom (30-260 BPM, Tap-Tempo ve 4/4, 3/4, 5/8, 7/8, 9/8 aksak Türk usulleri)",
+        "İnteraktif Gitar Akor & Gam Diyagramı (gerçekçi Web Audio sentezle akoru dinleme)",
+        "Kulak Eğitimi Oyunu (Aralık / Majör-Minör Akor Tanıma skoru)",
+        "Günlük Enstrüman Pratik Kronometresi & Hedef Günlüğü"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Sıcak abanoz/ceviz (#17120e), pirinç akort ibresi (#d4a359) ve yüksek kontrastlı sap/klavye diyagramları.",
+      "permissions": [
+        "audio"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M9 8#d4a3599 17 11 24 16 26#d4a35921 24 23 17 23 8M7 10H25M13 10V23M16 10V25M19 10V23' stroke='#d4a359' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/lyra.macpkg",
+      "sha256": "85c4c3fc774119634ac21927500c35f1b8776a2d628d6bc7508dbc05b29d3508",
+      "size_bytes": 8952,
+      "updated_at": "2026-12-28T00:24:27Z"
     }
   ]
 }

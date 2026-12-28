@@ -1,0 +1,27 @@
+{
+  "id": "babel",
+  "number": 69,
+  "name": "Babel",
+  "mythological_meaning": "Diller arası köprü ve karşılıklı anlayış kulesi",
+  "category": "İletişim",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "180° dönebilen yüz yüze çeviri ekranı, çevrimdışı sesli hayatta kalma kartları ve resmi/samimi ton seçici.",
+  "description": "Masaya konduğunda iki kişinin kendi dilinde okuyabildiği 180° bölünmüş ekranlı konuşma çevirmeni ve seyahat ifade kılavuzu.",
+  "features": [
+    "180° Dönebilen Yüz Yüze Bölünmüş Konuşma Ekranı (masada karşılıklı diyalog)",
+    "Çevrimdışı Sesli Hayatta Kalma Kartları (Restoran, Acil, Yön, Alışveriş, Alerji — TR/EN/DE/FR/ES/AR)",
+    "Resmi / Samimi Ton Varyasyonları Gösterici",
+    "0.7x Tane Tane Yavaşlatılmış Web Speech TTS Telaffuz Okuyucu",
+    "Favori Kişisel Seyahat Cümleleri Sabitleme Defteri"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "İkiye bölünmüş yüksek kontrastlı diyalog kartları (koyu üst 180° dönebilen + açık alt panel), net konuşma butonları.",
+  "permissions": [
+    "audio"
+  ],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 9H17M11 6V9M8 9#38bdf88.5 14 11 17 15 19M14 9#38bdf813 13 10.5 16 7 18M17 24L21 14L25 24M18.5 20.5H23.5' stroke='#38bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+}

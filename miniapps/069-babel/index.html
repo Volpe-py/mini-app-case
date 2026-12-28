@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Babel – İletişim</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --dark-bg:#222;
+    --light-bg:#fafafa;
+    --accent:#ff9800;
+    --text-light:#fff;
+    --text-dark:#111;
+    --radius:8px;
+    --gap:12px;
+    --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font);}
+body{background:#e0e0e0;overflow:hidden;display:flex;flex-direction:column;height:100vh;}
+#top{
+    flex:1;
+    background:var(--dark-bg);
+    color:var(--text-light);
+    display:flex;
+    flex-direction:column;
+    transform:rotate(180deg);
+    padding:var(--gap);
+    gap:var(--gap);
+    overflow:auto;
+}
+#bottom{
+    flex:1;
+    background:var(--light-bg);
+    color:var(--text-dark);
+    display:flex;
+    flex-direction:column;
+    padding:var(--gap);
+    gap:var(--gap);
+    overflow:auto;
+}
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.title{font-size:1.2rem;font-weight:bold;}
+.pill{
+    position:absolute;
+    top:8px;
+    right:8px;
+    background:var(--accent);
+    color:#fff;
+    padding:4px 8px;
+    border-radius:var(--radius);
+    font-size:0.9rem;
+    cursor:pointer;
+}
+.btn{
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    border-radius:var(--radius);
+    padding:8px 12px;
+    font-size:0.9rem;
+    cursor:pointer;
+}
+.btn:active{opacity:0.8;}
+.card{
+    background:#fff;
+    border-radius:var(--radius);
+    padding:var(--gap);
+    box-shadow:0 2px 4px rgba(0,0,0,0.1);
+}
+.card h3{margin-bottom:8px;font-size:1rem;}
+.phrase{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:6px;
+    padding:4px 0;
+    border-top:1px solid #ddd;
+}
+.phrase span{flex:1;}
+.phrase .actions button{
+    background:none;
+    border:none;
+    color:var(--accent);
+    margin-left:6px;
+    cursor:pointer;
+}
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:10;
+}
+.modal.active{display:flex;}
+.modal .content{
+    background:#fff;
+    border-radius:var(--radius);
+    padding:var(--gap);
+    max-width:90%;
+    max-height:80%;
+    overflow:auto;
+}
+.toggle{
+    display:flex;
+    gap:8px;
+    margin-top:8px;
+}
+.toggle button{
+    flex:1;
+    background:#ddd;
+    color:#111;
+}
+.toggle button.active{
+    background:var(--accent);
+    color:#fff;
+}
+</style>
+</head>
+<body>
+<div class="pill" onclick="window.MACAppBack()">← Kasa</div>
+
+<div id="top">
+    <div class="header">
+        <div class="title">Babel – Konuşma</div>
+        <button class="btn" id="speakBtn">🗣️ Sesli Oku</button>
+    </div>
+    <textarea id="inputText" rows="3" placeholder="Mesajınızı yazın..." style="width:100%;border-radius:var(--radius);padding:8px;"></textarea>
+    <div class="toggle" id="toneToggle">
+        <button data-tone="formal" class="active">Resmi</button>
+        <button data-tone="casual">Samimi</button>
+    </div>
+    <div class="card" id="conversationLog"></div>
+</div>
+
+<div id="bottom">
+    <div class="header">
+        <div class="title">Çevrimdışı Hayatta Kalma Kartları</div>
+        <button class="btn" id="favBtn">⭐ Favoriler</button>
+    </div>
+
+    <div class="card" id="phraseCategories"></div>
+</div>
+
+<div class="modal" id="modal">
+    <div class="content" id="modalContent"></div>
+</div>
+
+<script>
+/* ---------- MACBridge fallback ---------- */
+const MACBridge = window.MACBridge || {};
+const APP_ID = 'babel';
+function storageGet(k){return MACBridge.storageGet?.(APP_ID,k) ?? localStorage.getItem(k);}
+function storageSet(k,v){MACBridge.storageSet?.(APP_ID,k,v); localStorage.setItem(k,v);}
+function vibrate(ms){MACBridge.vibrate?.(ms) ?? navigator.vibrate?.(ms);}
+function copyText(txt){MACBridge.copyText?.(txt) ?? navigator.clipboard.writeText(txt);}
+function shareText(txt){MACBridge.shareText?.(txt) ?? (function(){alert('Paylaşım desteklenmiyor');})();}
+function notify(msg){MACBridge.notify?.(msg) ?? alert(msg);}
+function getLocation(){return MACBridge.getLocation?.() ?? Promise.reject('Konum bulunamadı');}
+function setTorch(on){MACBridge.setTorch?.(on);}
+
+/* ---------- State ---------- */
+let favorites = JSON.parse(storageGet('favorites')||'[]');
+let tone = 'formal';
+let modalOpen = false;
+
+/* ---------- UI Builders ---------- */
+const phrases = {
+    "Restoran": [
+        {tr:"Menüyü görebilir miyim?", en:"May I see the menu?", de:"Kann ich die Speisekarte sehen?", fr:"Puis-je voir le menu?", es:"¿Puedo ver el menú?", ar:"هل يمكنني رؤية القائمة؟"},
+        {tr:"Su alabilir miyim?", en:"Can I have water?", de:"Kann ich Wasser haben?", fr:"Puis-je avoir de l'eau?", es:"¿Puedo tomar agua?", ar:"هل يمكنني الحصول على ماء؟"}
+    ],
+    "Acil": [
+        {tr:"Polisi arayın!", en:"Call the police!", de:"Rufen Sie die Polizei!", fr:"Appelez la police!", es:"¡Llama a la policía!", ar:"اتصل بالشرطة!"},
+        {tr:"Acil durum!", en:"Emergency!", de:"Notfall!", fr:"Urgence!", es:"¡Emergencia!", ar:"حالة طارئة!"}
+    ],
+    "Yön": [
+        {tr:"Bu yol nereye gidiyor?", en:"Where does this road lead?", de:"Wohin führt diese Straße?", fr:"Où mène cette route?", es:"¿A dónde lleva esta calle?", ar:"إلى أين تؤدي هذه الطريق؟"}
+    ],
+    "Alışveriş": [
+        {tr:"Bu ne kadar?", en:"How much is this?", de:"Wie viel kostet das?", fr:"Combien ça coûte?", es:"¿Cuánto cuesta?", ar:"كم سعر هذا؟"}
+    ],
+    "Alerji": [
+        {tr:"Bu yemeğe alerjim var.", en:"I am allergic to this dish.", de:"Ich bin allergisch gegen dieses Gericht.", fr:"Je suis allergique à ce plat.", es:"Soy alérgico a este plato.", ar:"أنا حساس لهذا الطبق."}
+    ]
+};
+
+function renderCategories(){
+    const container=document.getElementById('phraseCategories');
+    container.innerHTML='';
+    Object.keys(phrases).forEach(cat=>{
+        const card=document.createElement('div');
+        card.className='card';
+        const h3=document.createElement('h3');
+        h3.textContent=cat;
+        card.appendChild(h3);
+        phrases[cat].forEach((p,i)=>{
+            const div=document.createElement('div');
+            div.className='phrase';
+            const span=document.createElement('span');
+            span.textContent=p.tr;
+            const actions=document.createElement('div');
+            actions.className='actions';
+            const copyBtn=document.createElement('button');
+            copyBtn.textContent='📋';
+            copyBtn.title='Kopyala';
+            copyBtn.onclick=()=>{copyText(p.tr); vibrate(25); notify('Kopyalandı');};
+            const speakBtn=document.createElement('button');
+            speakBtn.textContent='🔊';
+            speakBtn.title='Sesli Oku';
+            speakBtn.onclick=()=>{speak(p.tr);};
+            const favBtn=document.createElement('button');
+            favBtn.textContent='⭐';
+            favBtn.title='Favori';
+            favBtn.onclick=()=>{toggleFav(p);};
+            actions.append(copyBtn,speakBtn,favBtn);
+            div.append(span,actions);
+            card.appendChild(div);
+        });
+        container.appendChild(card);
+    });
+}
+function toggleFav(phrase){
+    const idx=favorites.findIndex(f=>f.tr===phrase.tr);
+    if(idx>-1){favorites.splice(idx,1);}
+    else{favorites.push(phrase);}
+    storageSet('favorites',JSON.stringify(favorites));
+    notify('Favori güncellendi');
+}
+function renderFavorites(){
+    const modal=document.getElementById('modal');
+    const content=document.getElementById('modalContent');
+    content.innerHTML='<h2>Favori Cümleler</h2>';
+    if(favorites.length===0){
+        content.innerHTML+='<p>Henüz favori eklenmedi.</p>';
+    }else{
+        favorites.forEach(p=>{
+            const div=document.createElement('div');
+            div.className='phrase';
+            const span=document.createElement('span');
+            span.textContent=p.tr;
+            const actions=document.createElement('div');
+            actions.className='actions';
+            const copyBtn=document.createElement('button');
+            copyBtn.textContent='📋';
+            copyBtn.onclick=()=>{copyText(p.tr); vibrate(25);};
+            const speakBtn=document.createElement('button');
+            speakBtn.textContent='🔊';
+            speakBtn.onclick=()=>{speak(p.tr);};
+            const delBtn=document.createElement('button');
+            delBtn.textContent='❌';
+            delBtn.onclick=()=>{toggleFav(p); renderFavorites();};
+            actions.append(copyBtn,speakBtn,delBtn);
+            div.append(span,actions);
+            content.appendChild(div);
+        });
+    }
+    modal.classList.add('active');
+    modalOpen=true;
+}
+
+/* ---------- Speech ---------- */
+function speak(text){
+    const utter=new SpeechSynthesisUtterance(text);
+    utter.lang='tr-TR';
+    utter.rate=0.7;
+    speechSynthesis.speak(utter);
+}
+
+/* ---------- Conversation ---------- */
+function addMessage(txt, fromUser){
+    const log=document.getElementById('conversationLog');
+    const div=document.createElement('div');
+    div.style.marginBottom='6px';
+    div.style.textAlign=fromUser?'right':'left';
+    div.textContent=txt;
+    log.appendChild(div);
+    log.scrollTop=log.scrollHeight;
+}
+
+/* ---------- Event Listeners ---------- */
+document.getElementById('speakBtn').onclick=()=>{const txt=document.getElementById('inputText').value.trim(); if(txt){speak(txt); addMessage(txt,true); document.getElementById('inputText').value='';}};
+document.getElementById('toneToggle').addEventListener('click',e=>{
+    if(e.target.tagName!=='BUTTON')return;
+    tone=e.target.dataset.tone;
+    Array.from(e.target.parentNode.children).forEach(b=>b.classList.toggle('active',b===e.target));
+});
+document.getElementById('favBtn').onclick=renderFavorites;
+document.getElementById('modal').onclick=e=>{if(e.target===e.currentTarget){e.currentTarget.classList.remove('active'); modalOpen=false;}};
+
+/* ---------- Back Handling ---------- */
+window.MACAppBack=function(){
+    if(modalOpen){
+        document.getElementById('modal').classList.remove('active');
+        modalOpen=false;
+        return true;
+    }
+    return false;
+};
+
+/* ---------- Init ---------- */
+renderCategories();
+</script>
+</body>
+</html>

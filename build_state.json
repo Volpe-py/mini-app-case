@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 67,
+  "completed_count": 70,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -607,7 +607,34 @@
       "sha256": "960035f74d51cfb7",
       "size_bytes": 7375,
       "updated_at": "2026-12-28T00:21:39Z"
+    },
+    "babel": {
+      "number": 69,
+      "name": "Babel",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "b565565c16d3434e",
+      "size_bytes": 4764,
+      "updated_at": "2026-12-28T00:24:27Z"
+    },
+    "veritas": {
+      "number": 70,
+      "name": "Veritas",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "b524f60b852f8961",
+      "size_bytes": 5057,
+      "updated_at": "2026-12-28T00:24:27Z"
+    },
+    "lyra": {
+      "number": 72,
+      "name": "Lyra",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "85c4c3fc77411963",
+      "size_bytes": 8952,
+      "updated_at": "2026-12-28T00:24:27Z"
     }
   },
-  "updated_at": "2026-12-28T00:21:39Z"
+  "updated_at": "2026-12-28T00:24:27Z"
 }

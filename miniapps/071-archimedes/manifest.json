@@ -1,0 +1,25 @@
+{
+  "id": "archimedes",
+  "number": 71,
+  "name": "Archimedes",
+  "mythological_meaning": "Antik çağın büyük matematik ve mekanik dehası",
+  "category": "Araçlar",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Braun ET66 tuş takımlı hesap makinesi, canlı metin defteri, malzeme bazlı mutfak/birim dönüştürücü, HEX/BIN ve f(x) grafik.",
+  "description": "Sıfır gecikmeli dokunsal hesap makinesi + satır satır doğal metin hesaplayıcısı ('Kira 12000 + %18 KDV') ve fonksiyon grafiği.",
+  "features": [
+    "Braun ET66 Bilimsel & Standart Dokunsal Tuş Takımı (sıfır gecikme, haptik tık, sürükle-kullan geçmiş)",
+    "Canlı Metin Defteri Hesaplayıcı ('Kira 12000 + Elektrik 850 + %18 KDV' -> satır satır sonuç & genel toplam)",
+    "Akıllı Birim & Malzeme Bazlı Mutfak Dönüştürücü (1 su bardağı un=120g vs. su=200g, uzunluk, veri, KDV)",
+    "Programcı Modu (DEC/HEX/BIN/OCT) & Canvas y=f(x) Fonksiyon Grafik Çizici",
+    "Bileşik Faiz & Hesap/Bahşiş Bölüşüm Modülü"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Dieter Rams / Braun ET66 estetiği: mat antrasit gövde (#1b1d20), keskin yuvarlak tuşlar, sarı eşittir (#eab308) ve yeşil LCD ekran.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='6' y='4' width='20' height='24' rx='3' stroke='#eab308' stroke-width='2'/><rect x='9' y='7' width='14' height='5' rx='1' fill='#34d399' opacity='0.8'/><circle cx='11' cy='16.5' r='1.3' fill='#eef2f8'/><circle cx='16' cy='16.5' r='1.3' fill='#eef2f8'/><circle cx='21' cy='16.5' r='1.3' fill='#eab308'/><circle cx='11' cy='22' r='1.3' fill='#eef2f8'/><circle cx='16' cy='22' r='1.3' fill='#eef2f8'/><circle cx='21' cy='22' r='1.3' fill='#eab308'/></svg>"
+}

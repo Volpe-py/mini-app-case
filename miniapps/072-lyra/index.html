@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lyra — Müzik Rehberi</title>
+<style>
+:root{--bg:#17120e;--panel:#241a12;--panel2:#2e2117;--brass:#d4a359;--brass2:#b8863b;--cream:#f0e2cc;--dim:#9c8468;--good:#7fb069;--bad:#c0574f}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--cream);font-family:Georgia,'Times New Roman',serif;min-height:100vh;padding:14px 14px 90px;max-width:480px;margin:0 auto}
+header{padding:6px 90px 12px 0}
+header h1{font-size:26px;color:var(--brass);letter-spacing:1px}
+header p{font-size:12px;color:var(--dim);margin-top:2px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{flex:0 0 auto;background:var(--panel);border:1px solid #3a2a1c;color:var(--dim);padding:8px 12px;border-radius:20px;font-family:inherit;font-size:12px;cursor:pointer}
+nav button.on{background:var(--brass);color:#17120e;border-color:var(--brass);font-weight:bold}
+section{display:none;animation:fade .25s}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.card{background:var(--panel);border:1px solid #3a2a1c;border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;color:var(--brass);margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button.btn{background:var(--panel2);border:1px solid var(--brass2);color:var(--cream);padding:10px 14px;border-radius:10px;font-family:inherit;font-size:13px;cursor:pointer;min-height:44px}
+button.btn:active{transform:scale(.96)}
+button.btn.pri{background:var(--brass);color:#17120e;font-weight:bold}
+select{background:var(--panel2);color:var(--cream);border:1px solid var(--brass2);border-radius:8px;padding:8px;font-family:inherit;font-size:13px}
+.big{font-size:52px;text-align:center;color:var(--brass);font-weight:bold;line-height:1.1}
+.note{text-align:center;font-size:14px;color:var(--dim)}
+.meter{height:14px;background:var(--panel2);border-radius:7px;position:relative;margin:12px 0;overflow:hidden}
+.meter .mid{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--dim)}
+.meter .pin{position:absolute;top:0;bottom:0;width:10px;border-radius:5px;background:var(--brass);transition:left .12s,left .12s ease}
+.tune-ok{color:var(--good)!important}
+.tune-bad{color:var(--bad)!important}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{background:var(--panel2);border:1px solid #4a3624;color:var(--cream);padding:7px 10px;border-radius:8px;font-family:inherit;font-size:12px;cursor:pointer}
+.chips button.on{background:var(--brass);color:#17120e;font-weight:bold}
+.bpm{font-size:44px;text-align:center;color:var(--brass);font-weight:bold}
+input[type=range]{width:100%;accent-color:var(--brass);height:32px}
+.beats{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.beats span{width:34px;height:34px;border-radius:50%;background:var(--panel2);border:2px solid #4a3624;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--dim)}
+.beats span.hit{background:var(--brass);color:#17120e;border-color:var(--brass);font-weight:bold}
+.beats span.accent{border-color:var(--brass)}
+svg text{font-family:Georgia,serif}
+.fret{fill:none;stroke:#5a4530;stroke-width:1.5}
+.dot{fill:var(--brass);cursor:pointer}
+.dot.off{fill:var(--panel2);stroke:var(--brass2);stroke-width:1.5}
+.score{font-size:30px;text-align:center;color:var(--brass);font-weight:bold}
+.log{font-size:12px;color:var(--dim);max-height:120px;overflow-y:auto;line-height:1.7}
+.stat{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px dashed #3a2a1c}
+.stat b{color:var(--brass)}
+.modal{position:fixed;inset:0;background:rgba(10,7,4,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.on{display:flex}
+.modal .box{background:var(--panel);border:1px solid var(--brass2);border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--brass);color:#17120e;padding:10px 18px;border-radius:20px;font-size:13px;font-weight:bold;opacity:0;transition:opacity .3s;z-index:60;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><h1>Lyra ♪</h1><p>Orpheus'un çalgısı — akort, usul ve kulak rehberi</p></header>
+<nav id="nav">
+<button data-t="tuner" class="on">Akort</button>
+<button data-t="metro">Metronom</button>
+<button data-t="chords">Akorlar</button>
+<button data-t="ear">Kulak</button>
+<button data-t="log">Pratik</button>
+</nav>
+
+<section id="s-tuner" class="on">
+<div class="card">
+<h2>🎙 Kromatik Akort Cihazı</h2>
+<div class="big" id="tNote">–</div>
+<div class="note" id="tHz">Mikrofonu açın</div>
+<div class="meter"><div class="mid"></div><div class="pin" id="tPin" style="left:calc(50% - 5px)"></div></div>
+<div class="note" id="tCents">&nbsp;</div>
+<div class="row" style="justify-content:center;margin-top:10px">
+<button class="btn pri" id="micBtn">Mikrofonu Başlat</button>
+</div>
+</div>
+<div class="card">
+<h2>Referans Dizi</h2>
+<div class="chips" id="tuneSet"></div>
+<div class="note" style="margin-top:8px" id="tuneRef"></div>
+</div>
+</section>
+
+<section id="s-metro">
+<div class="card">
+<h2>⏱ Hassas Metronom</h2>
+<div class="bpm" id="mBpm">120</div>
+<input type="range" id="mRange" min="30" max="260" value="120">
+<div class="beats" id="mBeats"></div>
+<div class="chips" id="mUsul"></div>
+<div class="row" style="margin-top:12px">
+<button class="btn pri" id="mPlay">Başlat</button>
+<button class="btn" id="mTap">Tap-Tempo</button>
+</div>
+</div>
+</section>
+
+<section id="s-chords">
+<div class="card">
+<h2>🎸 Akor Diyagramı</h2>
+<div class="chips" id="cList"></div>
+<div id="cSvg" style="margin-top:12px"></div>
+<div class="row" style="justify-content:center;margin-top:8px">
+<button class="btn pri" id="cPlay">Akoru Dinle</button>
+<button class="btn" id="cStrum">Tarama</button>
+</div>
+</div>
+<div class="card">
+<h2>🎵 Gam Rehberi</h2>
+<div class="chips" id="gList"></div>
+<div class="note" style="margin-top:8px" id="gInfo"></div>
+</div>
+</section>
+
+<section id="s-ear">
+<div class="card">
+<h2>👂 Kulak Eğitimi</h2>
+<div class="chips" id="eMode">
+<button data-m="interval" class="on">Aralık</button>
+<button data-m="chord">Akor</button>
+</div>
+<div class="row" style="margin-top:10px">
+<button class="btn pri" id="ePlay">Soruyu Çal</button>
+<button class="btn" id="eAgain">Tekrar</button>
+</div>
+<div class="chips" id="eOpts" style="margin-top:12px"></div>
+<div class="stat" style="margin-top:12px"><span>Doğru / Toplam</span><b id="eScore">0 / 0</b></div>
+<div class="note" id="eMsg">&nbsp;</div>
+</div>
+</section>
+
+<section id="s-log">
+<div class="card">
+<h2>⏲ Pratik Kronometresi</h2>
+<div class="bpm" id="pTime">00:00</div>
+<div class="row" style="justify-content:center;margin-top:8px">
+<button class="btn pri" id="pStart">Başlat</button>
+<button class="btn" id="pStop">Bitir & Kaydet</button>
+</div>
+<div class="note" style="margin-top:8px">Hedef: <span id="pGoalTxt">30 dk</span></div>
+<div class="row" style="margin-top:6px">
+<select id="pGoal">
+<option value="15">15 dk</option><option value="30">30 dk</option>
+<option value="45">45 dk</option><option value="60">60 dk</option>
+</select>
+</div>
+</div>
+<div class="card">
+<h2>📔 Hedef Günlüğü</h2>
+<div class="stat"><span>Bu hafta toplam</span><b id="lWeek">0 dk</b></div>
+<div class="stat"><span>Toplam seans</span><b id="lCount">0</b></div>
+<div class="log" id="lList"></div>
+</div>
+</section>
+
+<div class="modal" id="modal"><div class="box">
+<h2 id="mdTitle" style="color:var(--brass);margin-bottom:8px"></h2>
+<div id="mdBody" style="font-size:14px;line-height:1.6"></div>
+<button class="btn pri" style="margin-top:14px" onclick="closeModal()">Kapat</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const APP_ID='lyra';
+const store={
+ get(k,d){try{const v=window.MACBridge?.storageGet(APP_ID,k);if(v!=null)return JSON.parse(v);}catch(e){}try{const v=localStorage.getItem(APP_ID+':'+k);return v!=null?JSON.parse(v):d;}catch(e){return d;}},
+ set(k,v){try{window.MACBridge?.storageSet(APP_ID,k,JSON.stringify(v));}catch(e){}try{localStorage.setItem(APP_ID+':'+k,JSON.stringify(v));}catch(e){}}
+};
+const $=id=>document.getElementById(id);
+const vib=ms=>{try{window.MACBridge?.vibrate?.(ms||25);}catch(e){navigator.vibrate?.(ms||25);}};
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800);}
+function modal(title,body){$('mdTitle').textContent=title;$('mdBody').innerHTML=body;$('modal').classList.add('on');}
+function closeModal(){$('modal').classList.remove('on');}
+
+/* ---- Tabs ---- */
+let curTab='tuner';
+const tabs=['tuner','metro','chords','ear','log'];
+$('nav').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ curTab=b.dataset.t;
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+curTab));
+ vib(15);
+});
+window.MACAppBack=function(){
+ if($('modal').classList.contains('on')){closeModal();return true;}
+ if(curTab!=='tuner'){document.querySelector('nav button[data-t="tuner"]').click();return true;}
+ return false;
+};
+
+/* ---- Web Audio ---- */
+let AC=null;
+function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
+function pluck(freq,when,dur,vol){
+ const c=ac(),o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
+ o.type='sawtooth';o.frequency.value=freq;
+ f.type='lowpass';f.frequency.setValueAtTime(2400,when);f.frequency.exponentialRampToValueAtTime(300,when+dur);
+ g.gain.setValueAtTime(vol,when);g.gain.exponentialRampToValueAtTime(0.001,when+dur);
+ o.connect(f);f.connect(g);g.connect(c.destination);o.start(when);o.stop(when+dur+0.05);
+}
+const midiHz=m=>440*Math.pow(2,(m-69)/12);
+
+/* ---- 1) Tuner ---- */
+const TUNE_SETS={
+ 'Gitar Standart':[['E2',40],['A2',45],['D3',50],['G3',55],['B3',59],['E4',64]],
+ 'Drop D':[['D2',38],['A2',45],['D3',50],['G3',55],['B3',59],['E4',64]],
+ 'Bağlama':[['C3',48],['G3',55],['C4',60]]
+};
+const NOTE_NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+let tuneSet=store.get('tuneSet','Gitar Standart');
+let micOn=false,analyser=null,mediaStream=null;
+function renderTuneSet(){
+ const box=$('tuneSet');box.innerHTML='';
+ Object.keys(TUNE_SETS).forEach(k=>{
+  const b=document.createElement('button');b.textContent=k;b.className=k===tuneSet?'on':'';
+  b.onclick=()=>{tuneSet=k;store.set('tuneSet',k);renderTuneSet();vib(15);};
+  box.appendChild(b);
+ });
+ $('tuneRef').textContent=TUNE_SETS[tuneSet].map(p=>p[0]).join(' · ')+' — dinlemek için nota adına dokunun';
+ $('tuneRef').style.cursor='pointer';
+ $('tuneRef').onclick=()=>{const c=ac(),t=c.currentTime;TUNE_SETS[tuneSet].forEach((p,i)=>pluck(midiHz(p[1]),t+i*0.35,0.9,0.25));};
+}
+renderTuneSet();
+$('micBtn').onclick=async()=>{
+ if(micOn){micOn=false;$('micBtn').textContent='Mikrofonu Başlat';$('tNote').textContent='–';$('tHz').textContent='Durduruldu';if(mediaStream)mediaStream.getTracks().forEach(t=>t.stop());return;}
+ try{
+  const c=ac();
+  mediaStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}});
+  const src=c.createMediaStreamSource(mediaStream);
+  analyser=c.createAnalyser();analyser.fftSize=2048;src.connect(analyser);
+  micOn=true;$('micBtn').textContent='Durdur';$('tHz').textContent='Dinleniyor…';vib(25);
+  loopTuner();
+ }catch(e){toast('Mikrofon erişimi reddedildi');}
+};
+function autoCorrelate(buf,sr){
+ let SIZE=buf.length,rms=0;
+ for(let i=0;i<SIZE;i++){rms+=buf[i]*buf[i];}
+ rms=Math.sqrt(rms/SIZE);
+ if(rms<0.012)return -1;
+ let r1=0,r2=SIZE-1,thres=0.2;
+ for(let i=0;i<SIZE/2;i++)if(Math.abs(buf[i])<thres){r1=i;break;}
+ for(let i=1;i<SIZE/2;i++)if(Math.abs(buf[SIZE-i])<thres){r2=SIZE-i;break;}
+ const b=buf.slice(r1,r2),N=b.length;
+ const c=new Array(N).fill(0);
+ for(let i=0;i<N;i++)for(let j=0;j<N-i;j++)c[i]+=b[j]*b[j+i];
+ let d=0;while(c[d]>c[d+1])d++;
+ let maxv=-1,maxp=-1;
+ for(let i=d;i<N;i++)if(c[i]>maxv){maxv=c[i];maxp=i;}
+ let T0=d;
+ if(maxp>0){const x1=c[T0-1],x2=c[T0],x3=c[T0+1]||x2;const a=(x1+x3-2*x2)/2,bb=(x3-x1)/2;if(a)T0=T0-bb/(2*a);}
+ return sr/T0;
+}
+const buf=new Float32Array(2048);
+function loopTuner(){
+ if(!micOn)return;
+ requestAnimationFrame(loopTuner);
+ analyser.getFloatTimeDomainData(buf);
+ const f=autoCorrelate(buf,ac().sampleRate);
+ if(f<0||f<60||f>2000){$('tNote').textContent='–';$('tCents').innerHTML='&nbsp;';$('tHz').textContent='Sinyal zayıf…';return;}
+ const midi=Math.round(69+12*Math.log2(f/440));
+ const refHz=midiHz(midi),cents=Math.round(1200*Math.log2(f/refHz));
+ const name=NOTE_NAMES[((midi%12)+12)%12]+(Math.floor(midi/12)-1);
+ $('tNote').textContent=name;
+ $('tNote').className='big '+(Math.abs(cents)<=5?'tune-ok':Math.abs(cents)<=15?'':'tune-bad');
+ $('tHz').textContent=f.toFixed(1)+' Hz — hedef '+refHz.toFixed(1)+' Hz';
+ $('tCents').textContent=(cents>0?'+':'')+cents+' cent';
+ const pct=50+Math.max(-48,Math.min(48,cents));
+ $('tPin').style.left='calc('+pct+'% - 5px)';
+ $('tPin').style.background=Math.abs(cents)<=5?'var(--good)':'var(--brass)';
+}
+
+/* ---- 2) Metronom ---- */
+const USULS={'4/4':[4,1,0,0],'3/4':[3,1,0],'5/8':[5,1,1,0,0],'7/8':[7,2,2,1,1,0,0],'9/8':[9,2,2,2,2,1,1,1,1]};
+let usul=store.get('usul','4/4'),bpm=store.get('bpm',120),playing=false,beatIdx=0,nextTime=0,timer=null;
+function renderUsul(){
+ const box=$('mUsul');box.innerHTML='';
+ Object.keys(USULS).forEach(k=>{
+  const b=document.createElement('button');b.textContent=k;b.className=k===usul?'on':'';
+  b.onclick=()=>{usul=k;store.set('usul',k);beatIdx=0;renderUsul();renderBeats();vib(15);};
+  box.appendChild(b);
+ });
+}
+function renderBeats(){
+ const box=$('mBeats');box.innerHTML='';
+ USULS[usul].forEach((acc,i)=>{
+  const s=document.createElement('span');s.textContent=i+1;
+  if(acc)s.classList.add('accent');
+  box.appendChild(s);
+ });
+}
+renderUsul();renderBeats();
+$('mRange').value=bpm;$('mBpm').textContent=bpm;
+$('mRange').oninput=e=>{bpm=+e.target.value;$('mBpm').textContent=bpm;store.set('bpm',bpm);};
+function click(when,accent){
+ const c=ac(),o=c.createOscillator(),g=c.createGain();
+ o.frequency.value=accent?1600:1000;o.type='sine';
+ g.gain.setValueAtTime(accent?0.5:0.3,when);g.gain.exponentialRampToValueAtTime(0.001,when+0.06);
+ o.connect(g);g.connect(c.destination);o.start(when);o.stop(when+0.08);
+}
+function schedule(){
+ const c=ac(),pats=USULS[usul];
+ while(nextTime<c.currentTime+0.12){
+  const i=beatIdx%pats.length,acc=pats[i]===1;
+  click(nextTime,acc);
+  const idx=i,dl=(nextTime-c.currentTime)*1000;
+  setTimeout(()=>{
+   document.querySelectorAll('#mBeats span').forEach((s,j)=>s.classList.toggle('hit',j===idx));
+   if(acc)vib(35);
+  },Math.max(0,dl));
+  nextTime+=60/bpm;beatIdx++;
+ }
+}
+$('mPlay').onclick=()=>{
+ playing=!playing;
+ $('mPlay').textContent=playing?'Durdur':'Başlat';
+ if(playing){ac();beatIdx=0;nextTime=ac().currentTime+0.05;timer=setInterval(schedule,25);vib(25);}
+ else{clearInterval(timer);document.querySelectorAll('#mBeats span').forEach(s=>s.classList.remove('hit'));}
+};
+let taps=[];
+$('mTap').onclick=()=>{
+ const now=performance.now();
+ taps=taps.filter(t=>now-t<3000);taps.push(now);
+ if(taps.length>=2){
+  const avg=(taps[taps.length-1]-taps[0])/(taps.length-1);
+  bpm=Math.max(30,Math.min(260,Math.round(60000/avg)));
+  $('mRange').value=bpm;$('mBpm').textContent=bpm;store.set('bpm',bpm);
+ }
+ vib(20);
+};
+
+/* ---- 3) Chords ---- */
+const CHORDS={
+ 'Am':[0,-2,2,2,1,0],'Em':[0,2,2,2,0,0],'E':[0,2,2,1,0,0],'A':[-1,0,2,2,2,0],'D':[-1,-1,0,2,3,2],'G':[3,2,0,0,0,3],'C':[-1,3,2,0,1,0],'F':[1,3,3,2,1,1],'Dm':[-1,-1,0,2,3,1]
+};
+const STR_MIDI=[40,45,50,55,59,64];
+const SCALES={'Majör Penta':{iv:[0,2,4,7,9],d:'C D E G A'},'Minör Penta':{iv:[0,3,5,7,10],d:'C E♭ F G B♭'},'Duygu (Doğal Minör)':{iv:[0,2,3,5,7,8,10],d:'C D E♭ F G A♭ B♭'},'Hicaz':{iv:[0,1,4,5,7,8,11],d:'C D♭ E F# G A♭ B'}};
+let curChord=store.get('chord','Am');
+function renderChips(){
+ const box=$('cList');box.innerHTML='';
+ Object.keys(CHORDS).forEach(k=>{
+  const b=document.createElement('button');b.textContent=k;b.className=k===curChord?'on':'';
+  b.onclick=()=>{curChord=k;store.set('chord',k);renderChips();drawChord();vib(15);};
+  box.appendChild(b);
+ });
+}
+function drawChord(){
+ const f=CHORDS[curChord];let s='<svg viewBox="0 0 220 240" width="100%" height="240">';
+ s+='<text x="110" y="20" text-anchor="middle" fill="#d4a359" font-size="20" font-weight="bold">'+curChord+'</text>';
+ for(let i=0;i<6;i++){const x=30+i*32;s+='<line class="fret" x1="'+x+'" y1="40" x2="'+x+'" y2="220"/>';}
+ for(let j=0;j<=4;j++){const y=40+j*45;s+='<line class="fret" x1="30" y1="'+y+'" x2="190" y2="'+y+'"/>';}
+ for(let i=0;i<6;i++){
+  const x=30+i*32,v=f[i];
+  if(v===-1)s+='<text x="'+x+'" y="34" text-anchor="middle" fill="#c0574f" font-size="14">✕</text>';
+  else if(v===0)s+='<circle cx="'+x+'" cy="32" r="6" fill="none" stroke="#d4a359" stroke-width="2"/>';
+  else{const y=40+(v-0.5)*45;s+='<circle class="dot" cx="'+x+'" cy="'+y+'" r="10" data-str="'+i+'"/>';}
+ }
+ s+='</svg>';$('cSvg').innerHTML=s;
+ $('cSvg').querySelectorAll('.dot').forEach(d=>d.onclick=()=>{pluck(midiHz(STR_MIDI[+d.dataset.str]+f[+d.dataset.str]),ac().currentTime,0.8,0.3);vib(15);});
+}
+renderChips();drawChord();
+$('cPlay').onclick=()=>{const c=ac(),t=c.currentTime;CHORDS[curChord].forEach((v,i)=>{if(v>=0)pluck(midiHz(STR_MIDI[i]+v),t,1.4,0.22);});vib(25);};
+$('cStrum').onclick=()=>{const c=ac(),t=c.currentTime;CHORDS[curChord].forEach((v,i)=>{if(v>=0)pluck(midiHz(STR_MIDI[i]+v),t+i*0.05,1.2,0.2);});vib(25);};
+let curScale=store.get('scale','Majör Penta');
+function renderScales(){
+ const box=$('gList');box.innerHTML='';
+ Object.keys(SCALES).forEach(k=>{
+  const b=document.createElement('button');b.textContent=k;b.className=k===curScale?'on':'';
+  b.onclick=()=>{curScale=k;store.set('scale',k);renderScales();$('gInfo').textContent=SCALES[k].d+' — çalmak için dokunun';vib(15);};
+  box.appendChild(b);
+ });
+ $('gInfo').textContent=SCALES[curScale].d+' — çalmak için dokunun';
+ $('gInfo').style.cursor='pointer';
+ $('gInfo').onclick=()=>{const c=ac(),t=c.currentTime;SCALES[curScale].iv.forEach((iv,i)=>pluck(midiHz(60+iv),t+i*0.28,0.7,0.25));};
+}
+renderScales();
+
+/* ---- 4) Ear training ---- */
+const INTERVALS=[['küçük 2',1],['büyük 2',2],['küçük 3',3],['büyük 3',4],['tam 4',5],['tam 5',7],['küçük 6',8],['oktav',12]];
+const EAR_CHORDS=[['Majör',[0,4,7]],['Minör',[0,3,7]],['Diminuş',[0,3,6]],['Suspended',[0,5,7]]];
+let earMode=store.get('earMode','interval'),earAns=null,earOK=0,earTot=store.get('earTot',0);
+function renderEar(){
+ $('eScore').textContent=earOK+' / '+earTot;
+ document.querySelectorAll('#eMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===earMode));
+ const opts=earMode==='interval'?INTERVALS.map(x=>x[0]):EAR_CHORDS.map(x=>x[0]);
+ const box=$('eOpts');box.innerHTML='';
+ opts.forEach(o=>{
+  const b=document.createElement('button');b.textContent=o;
+  b.onclick=()=>{
+   if(!earAns){toast('Önce soruyu çalın');return;}
+   earTot++;store.set('earTot',earTot);
+   if(o===earAns){earOK++;$('eMsg').textContent='✔ Doğru!';$('eMsg').style.color='var(--good)';vib(40);}
+   else{$('eMsg').textContent='✘ Doğru cevap: '+earAns;$('eMsg').style.color='var(--bad)';vib(60);}
+   earAns=null;renderEar();
+  };
+  box.appendChild(b);
+ });
+}
+document.querySelectorAll('#eMode button').forEach(b=>b.onclick=()=>{earMode=b.dataset.m;store.set('earMode',earMode);earAns=null;renderEar();vib(15);});
+function playEar(){
+ const c=ac(),t=c.currentTime+0.05,base=57;
+ if(earMode==='interval'){
+  const iv=INTERVALS[Math.floor(Math.random()*INTERVALS.length)];
+  earAns=iv[0];pluck(midiHz(base),t,1,0.3);pluck(midiHz(base+iv[1]),t+0.6,1.2,0.3);
+ }else{
+  const ch=EAR_CHORDS[Math.floor(Math.random()*EAR_CHORDS.length)];
+  earAns=ch[0];ch[1].forEach((iv,i)=>pluck(midiHz(base+iv),t+i*0.06,1.4,0.25));
+ }
+ $('eMsg').innerHTML='&nbsp;';vib(25);
+}
+$('ePlay').onclick=playEar;$('eAgain').onclick=playEar;
+renderEar();
+
+/* ---- 5) Practice log ---- */
+let pStart=0,pRunning=false,pTimer=null,goal=store.get('goal',30);
+$('pGoal').value=goal;$('pGoalTxt').textContent=goal+' dk';
+$('pGoal').onchange=e=>{goal=+e.target.value;store.set('goal',goal);$('pGoalTxt').textContent=goal+' dk';};
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');}
+$('pStart').onclick=()=>{
+ if(pRunning)return;ac();pRunning=true;pStart=Date.now();
+ pTimer=setInterval(()=>{$('pTime').textContent=fmt((Date.now()-pStart)/1000);},500);
+ $('pStart').textContent='Devam…';vib(25);
+};
+$('pStop').onclick=()=>{
+ if(!pRunning){toast('Önce kronometreyi başlatın');return;}
+ clearInterval(pTimer);pRunning=false;
+ const mins=Math.round((Date.now()-pStart)/60000);
+ $('pTime').textContent='00:00';$('pStart').textContent='Başlat';
+ if(mins<1){toast('1 dakikadan kısa seans kaydedilmedi');return;}
+ const log=store.get('log',[]);
+ log.unshift({d:new Date().toLocaleDateString('tr-TR'),m:mins});
+ store.set('log',log.slice(0,50));
+ renderLog();vib(40);
+ if(mins>=goal){try{window.MACBridge?.notify?.('Lyra','🎯 Günlük hedefi tamamladın! Tebrikler!');}catch(e){}toast('🎯 Hedef tamamlandı!');}
+ else toast(mins+' dk kaydedildi');
+};
+function renderLog(){
+ const log=store.get('log',[]);
+ const week=log.filter(e=>{const p=e.d.split('.');return p.length===3;});
+ const wk=log.slice(0,7).reduce((a,e)=>a+e.m,0);
+ $('lWeek').textContent=wk+' dk';
+ $('lCount').textContent=log.length;
+ $('lList').innerHTML=log.length?log.map(e=>'<div class="stat"><span>'+e.d+'</span><b>'+e.m+' dk</b></div>').join(''):'<div class="note">Henüz seans yok — ilk pratiğini kaydet!</div>';
+}
+renderLog();
+</script>
+</body>
+</html>
