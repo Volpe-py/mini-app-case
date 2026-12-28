@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 63,
+  "completed_count": 67,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -571,7 +571,43 @@
       "sha256": "3f472a5d8a314353",
       "size_bytes": 5280,
       "updated_at": "2026-12-28T00:17:40Z"
+    },
+    "hygeia": {
+      "number": 66,
+      "name": "Hygeia",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "773916672ec74566",
+      "size_bytes": 7987,
+      "updated_at": "2026-12-28T00:21:39Z"
+    },
+    "ariadne": {
+      "number": 67,
+      "name": "Ariadne",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "34f6b36f49ee2bef",
+      "size_bytes": 5269,
+      "updated_at": "2026-12-28T00:21:39Z"
+    },
+    "pegasus": {
+      "number": 65,
+      "name": "Pegasus",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "149e40f860ac5acd",
+      "size_bytes": 4970,
+      "updated_at": "2026-12-28T00:21:39Z"
+    },
+    "sideros": {
+      "number": 68,
+      "name": "Sideros",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "960035f74d51cfb7",
+      "size_bytes": 7375,
+      "updated_at": "2026-12-28T00:21:39Z"
     }
   },
-  "updated_at": "2026-12-28T00:17:40Z"
+  "updated_at": "2026-12-28T00:21:39Z"
 }

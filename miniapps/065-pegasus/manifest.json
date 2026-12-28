@@ -1,0 +1,25 @@
+{
+  "id": "pegasus",
+  "number": 65,
+  "name": "Pegasus",
+  "mythological_meaning": "Kanatlı güç ve sadık yolculuk arkadaşı",
+  "category": "Ulaşım",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Çoklu araç garajı, gösterge ikaz ışıkları rehberi, muayene/sigorta/bakım takvimi ve yakıt verimliliği.",
+  "description": "Modern araç kokpiti estetiğinde otomobil/motosiklet bakım, sigorta, yakıt tüketimi ve arıza anı protokolü.",
+  "features": [
+    "Çoklu Araç Garajı (Otomobil/Motosiklet/Bisiklet ayrı profil ve toplam sahip olma maliyeti)",
+    "Araç Gösterge İkaz Işıkları Rehberi (Kırmızı=Hemen Dur / Sarı=Servise Git aciliyet koduyla)",
+    "Km ve Tarih Bazlı Çift Tetiklemeli Bakım/Muayene/Sigorta/MTV Takvimi",
+    "Pompa Fişi Yakıt Girişi -> Canlı L/100km ve TL/km Verimlilik Grafiği",
+    "Kaza / Arıza Anı Adım Adım Protokol & Çekici Bilgi Kartı"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Kokpit mat siyahı (#0c0e12), hız göstergesi beyaz/kırmızı çizgileri ve net ikaz kartları.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 20A11 11 0 1 1 27 20' stroke='#ef4444' stroke-width='2.2' stroke-linecap='round'/><path d='M16 19L21 12' stroke='#eef2f8' stroke-width='2.2' stroke-linecap='round'/><circle cx='16' cy='19' r='2' fill='#ef4444'/></svg>"
+}

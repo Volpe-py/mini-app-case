@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Hygeia — Bütünsel Zindelik</title>
+<style>
+:root{--bg:#f8fafc;--ink:#0f172a;--mut:#64748b;--heart:#f43f5e;--sleep:#6366f1;--step:#10b981;--card:#ffffff;--line:#e2e8f0}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:16px 16px 96px}
+header{padding-right:56px;margin-bottom:14px}
+header h1{font-size:22px;letter-spacing:-.5px}
+header h1 span{color:var(--heart)}
+header p{font-size:12px;color:var(--mut);margin-top:2px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;color:var(--mut);cursor:pointer;transition:.15s}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.view{display:none;animation:fade .2s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.card h2{font-size:15px;margin-bottom:4px}
+.card .sub{font-size:12px;color:var(--mut);margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+label{font-size:12px;color:var(--mut);display:block;margin:8px 0 4px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--sleep);outline-offset:-1px}
+button{border:none;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:700;cursor:pointer;transition:.12s;font-family:inherit}
+button:active{transform:scale(.96)}
+.btn-heart{background:var(--heart);color:#fff}
+.btn-sleep{background:var(--sleep);color:#fff}
+.btn-step{background:var(--step);color:#fff}
+.btn-ghost{background:#f1f5f9;color:var(--ink)}
+.big{font-size:34px;font-weight:800;letter-spacing:-1px}
+.stat{flex:1;min-width:90px;text-align:center;padding:10px;border-radius:14px;background:#f8fafc;border:1px solid var(--line)}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:11px;color:var(--mut)}
+.ring{width:150px;height:150px;margin:6px auto;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .val b{font-size:36px;letter-spacing:-1px}
+.ring .val span{font-size:11px;color:var(--mut)}
+.bar{height:8px;border-radius:99px;background:#f1f5f9;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.chip{display:inline-block;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700}
+.timer{font-size:52px;font-weight:800;text-align:center;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.timer small{display:block;font-size:13px;font-weight:600;color:var(--mut);letter-spacing:0}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:flex-end;z-index:50}
+.overlay.on{display:flex}
+.sheet{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:20px 16px 28px;animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-size:16px;margin-bottom:10px}
+.list{font-size:13px;color:var(--mut);line-height:1.7}
+.list b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hygeia <span>·</span> Sağlık Panosu</h1>
+  <p>Koruyucu sağlık tanrıçası nefesinle — bütünsel zindeliğin tek ekranda.</p>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-v="pano">Pano</button>
+  <button class="tab" data-v="adim">Adımsayar</button>
+  <button class="tab" data-v="uyku">Uyku</button>
+  <button class="tab" data-v="vucut">Vücut</button>
+  <button class="tab" data-v="mola">Mola</button>
+</nav>
+
+<section class="view on" id="v-pano">
+  <div class="card">
+    <h2>Günlük Hazır Oluş Skoru</h2>
+    <div class="sub">Uyku, su, adım ve stres verinden hesaplanır.</div>
+    <div class="ring">
+      <svg width="150" height="150"><circle cx="75" cy="75" r="64" fill="none" stroke="#f1f5f9" stroke-width="12"/><circle id="ringArc" cx="75" cy="75" r="64" fill="none" stroke="#10b981" stroke-width="12" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/></svg>
+      <div class="val"><b id="readyVal">–</b><span id="readyTxt">veri gir</span></div>
+    </div>
+    <label>Uyku süresi: <b id="lSleep">7,0</b> saat</label>
+    <input type="range" id="inSleep" min="3" max="10" step="0.5" value="7" style="width:100%">
+    <label>Günlük su: <b id="lWater">6</b> bardak</label>
+    <input type="range" id="inWater" min="0" max="12" step="1" value="6" style="width:100%">
+    <label>Bugünkü adım: <b id="lSteps">0</b></label>
+    <input type="range" id="inSteps" min="0" max="15000" step="500" value="0" style="width:100%">
+    <label>Stres seviyesi: <b id="lStress">5</b>/10</label>
+    <input type="range" id="inStress" min="0" max="10" step="1" value="5" style="width:100%">
+    <div class="row" style="margin-top:12px">
+      <button class="btn-step" style="flex:1" onclick="saveReadiness()">Skoru Kaydet</button>
+      <button class="btn-ghost" onclick="shareReady()">Paylaş</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Bugünün Özeti</h2>
+    <div class="row">
+      <div class="stat"><b id="sSteps" style="color:var(--step)">0</b><span>adım</span></div>
+      <div class="stat"><b id="sKm" style="color:var(--step)">0,0</b><span>km</span></div>
+      <div class="stat"><b id="sKcal" style="color:var(--heart)">0</b><span>kcal</span></div>
+      <div class="stat"><b id="sWater" style="color:var(--sleep)">0</b><span>su bardağı</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-adim">
+  <div class="card">
+    <h2>Yerel Adımsayar</h2>
+    <div class="sub">Telefonun ivmeölçeri adımlarını sayar; dilersen manuel ekle.</div>
+    <div class="row">
+      <div class="stat" style="flex:2"><b id="stepToday" style="color:var(--step);font-size:28px">0</b><span>bugünkü adım</span></div>
+      <div class="stat"><b id="stepKm">0,00</b><span>km</span></div>
+      <div class="stat"><b id="stepKcal">0</b><span>kcal</span></div>
+    </div>
+    <div class="bar"><i id="stepBar" style="background:var(--step);width:0%"></i></div>
+    <div class="sub" style="margin-top:6px">Hedef: <b id="stepGoalTxt">8.000</b> adım</div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn-step" style="flex:1" id="btnMotion" onclick="toggleMotion()">İvmeölçeri Başlat</button>
+      <button class="btn-ghost" onclick="addSteps(500)">+500</button>
+      <button class="btn-ghost" onclick="openManual()">Manuel</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn-ghost" style="flex:1" onclick="resetSteps()">Sıfırla</button>
+      <button class="btn-ghost" style="flex:1" onclick="cycleGoal()">Hedef Değiştir</button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-uyku">
+  <div class="card">
+    <h2>Sirkadiyen 90 Dakikalık Uyku Döngüsü</h2>
+    <div class="sub">Her döngü 90 dk; uykuya dalmak ~15 dk sürer. Dinç uyanmak için katları dene.</div>
+    <label>Uyanma saati</label>
+    <div class="row">
+      <input type="time" id="wakeTime" value="07:30" style="flex:1">
+      <button class="btn-sleep" onclick="calcSleep()">Hesapla</button>
+    </div>
+    <div id="sleepOut" class="list" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>Uyku Hijyeni Notları</h2>
+    <div class="list">
+      • Son kafeini <b>14:00</b>'e kadar kes.<br>
+      • Yatmadan <b>1 saat</b> önce ekranı bırak.<br>
+      • Oda sıcaklığı <b>18-20°C</b> idealdir.<br>
+      • Aynı saatte kalkmak sirkadiyen ritmi güçlendirir.
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-vucut">
+  <div class="card">
+    <h2>Vücut Metrikleri Laboratuvarı</h2>
+    <div class="sub">VKİ, bel/boy oranı ve bazal metabolizma (Mifflin-St Jeor).</div>
+    <div class="row">
+      <div style="flex:1"><label>Boy (cm)</label><input type="number" id="bHeight" placeholder="172" inputmode="numeric"></div>
+      <div style="flex:1"><label>Kilo (kg)</label><input type="number" id="bWeight" placeholder="70" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div style="flex:1"><label>Bel (cm)</label><input type="number" id="bWaist" placeholder="82" inputmode="numeric"></div>
+      <div style="flex:1"><label>Yaş</label><input type="number" id="bAge" placeholder="30" inputmode="numeric"></div>
+    </div>
+    <label>Cinsiyet</label>
+    <select id="bSex"><option value="m">Erkek</option><option value="f">Kadın</option></select>
+    <div class="row" style="margin-top:12px">
+      <button class="btn-heart" style="flex:1" onclick="calcBody()">Hesapla</button>
+      <button class="btn-ghost" onclick="saveBody()">Kaydet</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Sonuçlar</h2>
+    <div class="row">
+      <div class="stat"><b id="rBmi">–</b><span>VKİ</span></div>
+      <div class="stat"><b id="rWhtr">–</b><span>Bel/Boy</span></div>
+      <div class="stat"><b id="rBmr">–</b><span>BMR kcal</span></div>
+    </div>
+    <div class="bar"><i id="bmiBar" style="background:var(--heart);width:0%"></i></div>
+    <div class="list" id="bodyNote" style="margin-top:8px">Metriklerini girip hesapla.</div>
+  </div>
+</section>
+
+<section class="view" id="v-mola">
+  <div class="card">
+    <h2>20-20-20 Göz & Duruş Molası</h2>
+    <div class="sub">Her 20 dakikada bir: 20 saniye boyunca 20 feet (6 m) uzağa bak, sonra duruşunu düzelt.</div>
+    <div class="timer"><span id="timerTxt">20:00</span><small id="timerPhase">çalışma süresi</small></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn-sleep" style="flex:1" id="btnTimer" onclick="toggleTimer()">Başlat</button>
+      <button class="btn-ghost" onclick="resetTimer()">Sıfırla</button>
+    </div>
+    <div class="list" style="margin-top:10px">Bugünkü tamamlanan molalar: <b id="breakCount">0</b></div>
+  </div>
+  <div class="card">
+    <h2>Duruş Kontrol Listesi</h2>
+    <div class="list">
+      • Ekranın üst kenarı göz hizasında.<br>
+      • Ayaklar yere tam basıyor, dizler 90°.<br>
+      • Omuzlar gevşek, bilekler düz.<br>
+      • Her molada <b>5 derin nefes</b> al.
+    </div>
+  </div>
+</section>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet" id="sheetContent"></div>
+</div>
+
+<script>
+const APP_ID='hygeia';
+const store={
+  get(k,d){try{const v=window.MACBridge?.storageGet(APP_ID,k);if(v!=null)return JSON.parse(v);}catch(e){}try{const v=localStorage.getItem(APP_ID+':'+k);return v!=null?JSON.parse(v):d;}catch(e){return d;}},
+  set(k,v){try{window.MACBridge?.storageSet(APP_ID,k,JSON.stringify(v));}catch(e){}try{localStorage.setItem(APP_ID+':'+k,JSON.stringify(v));}catch(e){}}
+};
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('tr-TR');
+const today=()=>new Date().toISOString().slice(0,10);
+const buzz=()=>{try{window.MACBridge?.vibrate?.(25);}catch(e){}};
+
+let tab='pano';
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{buzz();setTab(t.dataset.v);});
+function setTab(v){tab=v;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));}
+
+/* ---- Adımsayar ---- */
+let steps=store.get('steps_'+today(),0);
+let goal=store.get('goal',8000);
+let motionOn=false,lastMag=0,lastStepTs=0;
+function renderSteps(){
+  $('stepToday').textContent=fmt(steps);
+  $('stepKm').textContent=(steps*0.00000072*1000).toFixed(2).replace('.',',');
+  $('stepKcal').textContent=fmt(Math.round(steps*0.04));
+  $('stepBar').style.width=Math.min(100,steps/goal*100)+'%';
+  $('stepGoalTxt').textContent=fmt(goal);
+  $('sSteps').textContent=fmt(steps);
+  $('sKm').textContent=(steps*0.00072).toFixed(1).replace('.',',');
+  $('sKcal').textContent=fmt(Math.round(steps*0.04));
+  $('inSteps').value=Math.min(15000,steps);$('lSteps').textContent=fmt(steps);
+}
+function addSteps(n){steps+=n;store.set('steps_'+today(),steps);renderSteps();buzz();}
+function resetSteps(){steps=0;store.set('steps_'+today(),0);renderSteps();buzz();}
+function cycleGoal(){const g=[6000,8000,10000,12000];goal=g[(g.indexOf(goal)+1)%g.length];store.set('goal',goal);renderSteps();buzz();}
+function onMotion(e){
+  const a=e.accelerationIncludingGravity||e.acceleration;if(!a)return;
+  const mag=Math.sqrt((a.x||0)**2+(a.y||0)**2+(a.z||0)**2);
+  if(mag-lastMag>2.2&&Date.now()-lastStepTs>300){lastStepTs=Date.now();addSteps(1);}
+  lastMag=mag;
+}
+function toggleMotion(){
+  motionOn=!motionOn;
+  if(motionOn){
+    const start=()=>{window.addEventListener('devicemotion',onMotion);$('btnMotion').textContent='İvmeölçeri Durdur';$('btnMotion').classList.remove('btn-step');$('btnMotion').classList.add('btn-heart');};
+    if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
+      DeviceMotionEvent.requestPermission().then(s=>{if(s==='granted')start();else{motionOn=false;openSheet('<h3>İzin gerekli</h3><div class="list">İvmeölçeri için hareket izni vermelisin. Manuel ekleme yapabilirsin.</div>');}}).catch(()=>{motionOn=false;});
+    }else start();
+  }else{
+    window.removeEventListener('devicemotion',onMotion);
+    $('btnMotion').textContent='İvmeölçeri Başlat';$('btnMotion').classList.add('btn-step');$('btnMotion').classList.remove('btn-heart');
+  }
+  buzz();
+}
+function openManual(){
+  openSheet('<h3>Manuel Adım Ekle</h3><input type="number" id="manSteps" placeholder="Örn: 1200" inputmode="numeric"><div class="row" style="margin-top:12px"><button class="btn-step" style="flex:1" onclick="confirmManual()">Ekle</button><button class="btn-ghost" onclick="closeSheet()">Vazgeç</button></div>');
+}
+function confirmManual(){const n=parseInt($('manSteps').value)||0;if(n>0)addSteps(n);closeSheet();}
+
+/* ---- Hazır Oluş ---- */
+const rIds=['inSleep','inWater','inSteps','inStress'];
+function calcReady(){
+  const s=+$('inSleep').value,w=+$('inWater').value,st=+$('inSteps').value,x=+$('inStress').value;
+  const sleepScore=Math.min(100,Math.abs(s-8)<=1?100:Math.max(0,100-Math.abs(s-8)*22));
+  const waterScore=Math.min(100,w/8*100);
+  const stepScore=Math.min(100,st/8000*100);
+  const stressScore=Math.max(0,100-x*10);
+  return Math.round(sleepScore*.35+waterScore*.2+stepScore*.3+stressScore*.15);
+}
+function renderReady(){
+  const v=calcReady();
+  $('readyVal').textContent=v;
+  $('readyTxt').textContent=v>=75?'mükaphazır':v>=50?'iyi toparlanma':v>=30?'orta seviye':'toparlanma gerek';
+  const arc=$('ringArc');arc.style.strokeDashoffset=402-402*v/100;
+  arc.style.stroke=v>=75?'#10b981':v>=50?'#6366f1':'#f43f5e';
+  $('lSleep').textContent=(+$('inSleep').value).toString().replace('.',',');
+  $('lWater').textContent=$('inWater').value;
+  $('lStress').textContent=$('inStress').value;
+}
+rIds.forEach(id=>$(id).addEventListener('input',renderReady));
+function saveReadiness(){
+  store.set('ready',{sleep:+$('inSleep').value,water:+$('inWater').value,steps:+$('inSteps').value,stress:+$('inStress').value,score:calcReady(),date:today()});
+  buzz();openSheet('<h3>Skor kaydedildi ✓</h3><div class="list">Bugünkü hazır oluş puanın: <b>'+calcReady()+'/100</b>. Yarın da ritmini sürdür.</div><div class="row" style="margin-top:12px"><button class="btn-step" style="flex:1" onclick="closeSheet()">Tamam</button></div>');
+}
+function shareReady(){
+  const txt='Hygeia hazır oluş skorum: '+calcReady()+'/100 🌿';
+  try{window.MACBridge?.shareText?.(txt);}catch(e){}
+  try{navigator.clipboard?.writeText(txt);}catch(e){}
+  buzz();
+}
+
+/* ---- Uyku ---- */
+function calcSleep(){
+  const t=$('wakeTime').value;if(!t)return;
+  const[h,m]=t.split(':').map(Number);
+  let wake=h*60+m;
+  let rows='';
+  [6,5,4].forEach(c=>{
+    let bed=wake-c*90-15;while(bed<0)bed+=1440;
+    const bh=Math.floor(bed/60),bm=bed%60;
+    const pad=String(bh).padStart(2,'0')+':'+String(bm).padStart(2,'0');
+    const best=c===5;
+    rows+='<div style="padding:8px 10px;border-radius:12px;margin-bottom:6px;background:'+(best?'#eef2ff':'#f8fafc')+';border:1px solid '+(best?'#6366f1':'#e2e8f0')+'"><b>'+pad+'</b> — '+c+' döngü ('+(c*1.5).toString().replace('.',',')+' saat)'+(best?' · <span class="chip" style="background:#6366f1;color:#fff">önerilen</span>':'')+'</div>';
+  });
+  $('sleepOut').innerHTML='<div style="margin-bottom:6px"><b>'+t+'</b> için dinç uyanma yatış saatleri:</div>'+rows;
+  buzz();
+}
+
+/* ---- Vücut ---- */
+function calcBody(){
+  const h=+$('bHeight').value,w=+$('bWeight').value,wa=+$('bWaist').value,age=+$('bAge').value,sex=$('bSex').value;
+  if(!h||!w){openSheet('<h3>Eksik veri</h3><div class="list">Boy ve kilo alanlarını doldur.</div><div class="row" style="margin-top:12px"><button class="btn-heart" style="flex:1" onclick="closeSheet()">Tamam</button></div>');return;}
+  const bmi=w/((h/100)**2);
+  const whtr=wa?wa/h:0;
+  const bmr=sex==='m'?10*w+6.25*h-5*age+5:10*w+6.25*h-5*age-161;
+  $('rBmi').textContent=bmi.toFixed(1).replace('.',',');
+  $('rWhtr').textContent=whtr?whtr.toFixed(2).replace('.',','):'–';
+  $('rBmr').textContent=fmt(Math.round(bmr));
+  $('bmiBar').style.width=Math.min(100,(bmi-14)/(35-14)*100)+'%';
+  const bmiTxt=bmi<18.5?'zayıf sınır':bmi<25?'normal aralık ✓':bmi<30?'fazla kilo':'obezite bölgesi';
+  const whTxt=whtr?(whtr<0.5?'bel/boy oranı sağlıklı ✓':'bel/boy oranı yüksek, dikkat'):'bel ölçüsü girilmedi';
+  $('bodyNote').innerHTML='VKİ: <b>'+bmiTxt+'</b><br>'+whTxt+'<br>Günlük bazal metabolizma: <b>'+fmt(Math.round(bmr))+' kcal</b> (hareketsiz gün).';
+  store.set('body',{h,w,wa,age,sex});buzz();
+}
+function saveBody(){calcBody();}
+
+/* ---- Mola ---- */
+let timerInt=null,timerLeft=1200,phase='work',breaks=store.get('breaks_'+today(),0);
+function renderTimer(){
+  const mm=String(Math.floor(timerLeft/60)).padStart(2,'0'),ss=String(timerLeft%60).padStart(2,'0');
+  $('timerTxt').textContent=mm+':'+ss;
+  $('timerPhase').textContent=phase==='work'?'çalışma süresi':'GÖZ MOLASI — 6 m uzağa bak!';
+  $('breakCount').textContent=fmt(breaks);
+}
+function toggleTimer(){
+  if(timerInt){clearInterval(timerInt);timerInt=null;$('btnTimer').textContent='Başlat';}
+  else{
+    $('btnTimer').textContent='Durdur';
+    timerInt=setInterval(()=>{
+      timerLeft--;
+      if(timerLeft<=0){
+        if(phase==='work'){phase='break';timerLeft=20;breaks++;store.set('breaks_'+today(),breaks);buzz();try{window.MACBridge?.notify?.('20-20-20 Molası','20 saniye boyunca 6 metre uzağa bak 👀');}catch(e){}}
+        else{phase='work';timerLeft=1200;buzz();}
+      }
+      renderTimer();
+    },1000);
+  }
+}
+function resetTimer(){if(timerInt){clearInterval(timerInt);timerInt=null;}phase='work';timerLeft=1200;$('btnTimer').textContent='Başlat';renderTimer();buzz();}
+
+/* ---- Sheet & Back ---- */
+function openSheet(html){$('sheetContent').innerHTML=html;$('overlay').classList.add('on');}
+function closeSheet(){$('overlay').classList.remove('on');}
+window.MACAppBack=function(){
+  if($('overlay').classList.contains('on')){closeSheet();return true;}
+  if(tab!=='pano'){setTab('pano');return true;}
+  return false;
+};
+
+/* ---- Init ---- */
+(function init(){
+  const r=store.get('ready',null);
+  if(r&&r.date===today()){$('inSleep').value=r.sleep;$('inWater').value=r.water;$('inStress').value=r.stress;}
+  $('sWater').textContent=$('inWater').value;
+  const b=store.get('body',null);
+  if(b){$('bHeight').value=b.h;$('bWeight').value=b.w;$('bWaist').value=b.wa;$('bAge').value=b.age;$('bSex').value=b.sex;}
+  renderSteps();renderReady();renderTimer();calcSleep();
+  if(b)calcBody();
+})();
+</script>
+</body>
+</html>

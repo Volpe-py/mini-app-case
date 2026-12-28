@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sideros — Sefer Defteri</title>
+<style>
+:root{--bg:#111317;--panel:#1a1d23;--panel2:#22262e;--line:#2e333d;--yel:#fbbf24;--yel2:#f59e0b;--txt:#e8e6df;--dim:#9aa0ab;--red:#ef4444;--grn:#34d399}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:'Courier New',ui-monospace,monospace;min-height:100vh;padding-bottom:24px}
+header{padding:18px 64px 10px 16px;border-bottom:2px solid var(--line);background:linear-gradient(180deg,#15181d,#111317)}
+header h1{color:var(--yel);font-size:20px;letter-spacing:4px}
+header p{color:var(--dim);font-size:11px;letter-spacing:1px;margin-top:2px}
+nav{display:flex;gap:4px;padding:8px 8px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{flex:1;min-width:64px;background:var(--panel2);color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:9px 4px;font-family:inherit;font-size:10px;letter-spacing:.5px;cursor:pointer}
+nav button.on{background:var(--yel);color:#111;font-weight:bold;border-color:var(--yel)}
+main{padding:12px}
+section{display:none}
+section.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.card h2{color:var(--yel);font-size:13px;letter-spacing:2px;margin-bottom:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.flap{background:#0b0d10;border:1px solid var(--line);border-radius:6px;padding:10px;text-align:center;font-size:26px;color:var(--yel);letter-spacing:6px;text-shadow:0 0 8px rgba(251,191,36,.4);position:relative}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.7)}
+label{display:block;color:var(--dim);font-size:11px;margin:8px 0 3px;letter-spacing:1px}
+input,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--txt);padding:10px;font-family:inherit;font-size:14px}
+input:focus,select:focus{outline:none;border-color:var(--yel)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{width:100%;margin-top:10px;background:var(--yel);color:#111;border:none;border-radius:6px;padding:12px;font-family:inherit;font-weight:bold;font-size:13px;letter-spacing:1px;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--panel2);color:var(--yel);border:1px solid var(--yel2)}
+.btn.sm{padding:8px;font-size:11px;margin-top:6px}
+.item{display:flex;justify-content:space-between;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:8px;font-size:12px}
+.item b{color:var(--yel)}
+.item .del{background:none;border:none;color:var(--red);font-size:16px;cursor:pointer;padding:4px 8px}
+.tag{display:inline-block;background:#0b0d10;border:1px solid var(--yel2);color:var(--yel);border-radius:4px;padding:2px 6px;font-size:10px;margin-right:4px}
+.big{font-size:22px;color:var(--yel);letter-spacing:2px}
+.ok{color:var(--grn)}.bad{color:var(--red)}.warn{color:var(--yel)}
+.note{color:var(--dim);font-size:11px;line-height:1.5;margin-top:8px}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;align-items:center;justify-content:center;padding:20px}
+#modal.on{display:flex}
+#modal .box{background:var(--panel);border:2px solid var(--yel);border-radius:12px;padding:20px;max-width:340px;width:100%}
+#modal h3{color:var(--yel);letter-spacing:2px;font-size:14px;margin-bottom:10px}
+#modal p{font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<h1>SIDEROS</h1>
+<p>DEMİR YOLLARI · KALKIŞ PANOSU · KESİNTİSİZ HAT</p>
+</header>
+<nav id="tabs">
+<button data-t="0" class="on">DEFTER</button>
+<button data-t="1">KOLTUK</button>
+<button data-t="2">AKTARMA</button>
+<button data-t="3">İNİŞ</button>
+<button data-t="4">PASAPORT</button>
+</nav>
+<main>
+
+<section id="v0" class="on">
+<div class="card">
+<h2>SONRAKİ SEFER</h2>
+<div class="flap" id="nextFlap">--:--</div>
+<div class="note" id="nextInfo">Kayıtlı sık hat yok. Aşağıdan hattını ekle.</div>
+</div>
+<div class="card">
+<h2>SİK HAT KAYDI</h2>
+<div class="row">
+<div><label>TREN / HAT</label><input id="fName" placeholder="YHT 402 / Marmaray"></div>
+<div><label>KALKIŞ</label><input id="fFrom" placeholder="Söğütlüçeşme"></div>
+</div>
+<div class="row">
+<div><label>VARIŞ</label><input id="fTo" placeholder="Ankara"></div>
+<div><label>KALKIŞ SAATİ</label><input id="fTime" type="time"></div>
+</div>
+<div class="row">
+<div><label>KM</label><input id="fKm" type="number" inputmode="numeric" placeholder="448"></div>
+<div><label>TÜR</label><select id="fType"><option>YHT</option><option>BANLİYÖ</option><option>AYAR</option></select></div>
+</div>
+<button class="btn" id="addLine">PANAYA EKLE</button>
+<div id="lineList"></div>
+</div>
+</section>
+
+<section id="v1">
+<div class="card">
+<h2>GİDİŞ YÖNÜ &amp; SAAT</h2>
+<div class="row">
+<div><label>YÖN</label><select id="sDir"><option value="90">DOĞUYA</option><option value="270">BATIYA</option><option value="0">KUZEYE</option><option value="180">GÜNEYE</option></select></div>
+<div><label>SAAT</label><input id="sHour" type="number" min="0" max="23" value="14"></div>
+</div>
+<button class="btn" id="calcSeat">GÜNEŞ ANALİZİ</button>
+<div id="seatOut"></div>
+</div>
+<div class="card">
+<h2>KOLTUK STRATEJİ NOTLARI</h2>
+<div class="note">
+<span class="tag">SESSİZLİK</span>Sessiz vagon genellikle son vagondur; aileli vagon ise ilk vagondur.<br><br>
+<span class="tag">PRİZ</span>YHT'de pencere kenarı koltuklarda ve birinci sınıfta priz bolca bulunur.<br><br>
+<span class="tag">MANZARA</span>Boğaz/dağ manzarası için rotana göre pencere tarafını planla.<br><br>
+<span class="tag">UYKU</span>Gece seferlerinde güneş almayan taraf + pencere panjurunu indir.
+</div>
+</div>
+</section>
+
+<section id="v2">
+<div class="card">
+<h2>TAMPON SÜRESİ RİSKİ</h2>
+<div class="row">
+<div><label>GECİKMELİ TREN (DK)</label><input id="rDelay" type="number" inputmode="numeric" value="0"></div>
+<div><label>AKTARMA SÜRESİ (DK)</label><input id="rBuffer" type="number" inputmode="numeric" value="20"></div>
+</div>
+<div class="row">
+<div><label>AKTARMA SAYISI</label><input id="rCount" type="number" inputmode="numeric" value="1"></div>
+<div><label>İSTASYON TÜRÜ</label><select id="rType"><option value="15">BÜYÜK HUB (15dk)</option><option value="10">AKTARMA İSTASYONU (10dk)</option><option value="6">DURAK (6dk)</option></div>
+</div>
+<button class="btn" id="calcRisk">RİSK HESAPLA</button>
+<div id="riskOut"></div>
+<div class="note">Güvenli tampon = gecikme + (aktarma sayısı × minimum bağlantı süresi). Tampon bundan büyükse risk düşük kabul edilir.</div>
+</div>
+</section>
+
+<section id="v3">
+<div class="card">
+<h2>İSTASYON YAKLAŞMA ALARMI</h2>
+<label>HEDEF İSTASYON</label>
+<select id="aStation"></select>
+<div class="row">
+<div><label>KALAN SÜRE (DK)</label><input id="aMin" type="number" inputmode="numeric" value="10"></div>
+<div><label>KAÇ DAKİKA ÖNCE</label><select id="aBefore"><option value="0">TAM İSTASYONDA</option><option value="2">2 DK ÖNCE</option><option value="5">5 DK ÖNCE</option></select></div>
+</div>
+<button class="btn" id="aStart">GERİ SAYIMI BAŞLAT</button>
+<button class="btn ghost sm" id="aStop">İPTAL</button>
+<div class="note" id="aStatus">Alarm kurulduğunda sesli bildirim ve titreşim tetiklenir.</div>
+</div>
+</section>
+
+<section id="v4">
+<div class="card">
+<h2>DEMİRYOLU PASAPORTU</h2>
+<div class="flap" id="pKm">0 KM</div>
+<div class="note" id="pStats">0 kayıt · 0 istasyon</div>
+</div>
+<div class="card">
+<h2>YENİ KAYIT</h2>
+<div class="row">
+<div><label>İSTASYON</label><input id="pStation" placeholder="Eskişehir"></div>
+<div><label>KM</label><input id="pKmIn" type="number" inputmode="numeric" placeholder="289"></div>
+</div>
+<button class="btn" id="pAdd">GÜNLÜĞE İŞLE</button>
+<button class="btn ghost sm" id="pShare">PASAPORTU PAYLAŞ</button>
+<div id="pList"></div>
+</div>
+</section>
+
+</main>
+
+<div id="modal"><div class="box">
+<h3 id="mTitle"></h3>
+<p id="mBody"></p>
+<button class="btn" id="mClose">PANOYA DÖN</button>
+</div></div>
+
+<script>
+const APP_ID='sideros';
+const $=id=>document.getElementById(id);
+const store={
+ get(k,d){try{const v=window.MACBridge?.storageGet(APP_ID,k);if(v!=null)return JSON.parse(v);}catch(e){}
+  try{const v=localStorage.getItem(APP_ID+':'+k);return v!=null?JSON.parse(v):d;}catch(e){return d;}},
+ set(k,v){try{window.MACBridge?.storageSet(APP_ID,k,JSON.stringify(v));}catch(e){}
+  try{localStorage.setItem(APP_ID+':'+k,JSON.stringify(v));}catch(e){}}
+};
+const buzz=()=>{try{window.MACBridge?.vibrate?.(25);}catch(e){navigator.vibrate?.(25);}};
+const notify=(t,b)=>{try{if(window.MACBridge?.notify){window.MACBridge.notify(t,b);return;}}catch(e){}
+ try{if(Notification?.permission==='granted')new Notification(t,{body:b});}catch(e){}};
+
+let tab=0;
+function setTab(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.t===t));
+ document.querySelectorAll('main section').forEach((s,i)=>s.classList.toggle('on',i===t));buzz();}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(+b.dataset.t));
+
+function openModal(title,body){$('mTitle').textContent=title;$('mBody').innerHTML=body;$('modal').classList.add('on');buzz();}
+$('mClose').onclick=closeModal;
+function closeModal(){$('modal').classList.remove('on');}
+
+window.MACAppBack=function(){
+ if($('modal').classList.contains('on')){closeModal();return true;}
+ if(tab!==0){setTab(0);return true;}
+ return false;
+};
+
+/* ---- 1) Sefer Defteri ---- */
+let lines=store.get('lines',[]);
+function saveLines(){store.set('lines',lines);renderLines();}
+function renderLines(){
+ const el=$('lineList');el.innerHTML='';
+ lines.forEach((l,i)=>{
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML='<div><b>'+l.name+'</b> · '+l.from+' → '+l.to+'<br><span class="tag">'+l.type+'</span><span class="tag">'+l.time+'</span><span class="tag">'+l.km+' km</span></div>';
+  const b=document.createElement('button');b.className='del';b.textContent='✕';
+  b.onclick=()=>{lines.splice(i,1);saveLines();buzz();};
+  d.appendChild(b);el.appendChild(d);
+ });
+}
+$('addLine').onclick=()=>{
+ const name=$('fName').value.trim(),from=$('fFrom').value.trim(),to=$('fTo').value.trim(),time=$('fTime').value,km=+$('fKm').value||0;
+ if(!name||!from||!to||!time){openModal('EKSİK BİLGİ','Lütfen tren, kalkış, varış ve saat alanlarını doldur.');return;}
+ lines.push({name,from,to,time,km,type:$('fType').value});
+ lines.sort((a,b)=>a.time.localeCompare(b.time));
+ saveLines();buzz();
+ ['fName','fFrom','fTo','fTime','fKm'].forEach(i=>$(i).value='');
+};
+function nextDeparture(){
+ const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+ let best=null,bestDiff=1441;
+ lines.forEach(l=>{const[h,m]=l.time.split(':').map(Number);const t=h*60+m;
+  let diff=t-nm;if(diff<0)diff+=1440;if(diff<bestDiff){bestDiff=diff;best=l;}});
+ return best?{l:best,diff:bestDiff}:null;
+}
+setInterval(()=>{
+ const n=nextDeparture();
+ if(!n){$('nextFlap').textContent='--:--';$('nextInfo').textContent='Kayıtlı sık hat yok. Aşağıdan hattını ekle.';return;}
+ const h=Math.floor(n.diff/60),m=n.diff%60;
+ $('nextFlap').textContent=(h>0?h+'s ':'')+String(m).padStart(2,'0')+'d';
+ $('nextInfo').textContent=n.l.name+' · '+n.l.from+' → '+n.l.to+' · kalkış '+n.l.time;
+},1000);
+
+/* ---- 2) Koltuk Stratejisi ---- */
+$('calcSeat').onclick=()=>{
+ const heading=+$('sDir').value,h=Math.min(23,Math.max(0,+$('sHour').value||12));
+ let sunAz;
+ if(h>=6&&h<12)sunAz=90;else if(h>=12&&h<17)sunAz=180;else if(h>=17&&h<21)sunAz=270;else sunAz=null;
+ let out;
+ if(sunAz===null){out='<div class="item"><div><b>GECE SEFERİ</b><br>Güneş riski yok. Her iki taraf da uyku için uygun; pencere panjurunu indir.</div></div>';}
+ else{
+  let rel=sunAz-heading;while(rel>180)rel-=360;while(rel<-180)rel+=360;
+  const sunSide=rel>10?'SAĞ':(rel<-10?'SOL':'HER İKİ TARAFTAN');
+  const shade=sunSide==='SAĞ'?'SOL':(sunSide==='SOL'?'SAĞ':'ÖN/ARKA');
+  out='<div class="item"><div><b>GÜNEŞ TARAFI: '+sunSide+'</b><br>Güneş almayan taraf: <b>'+shade+'</b> · saat '+String(h).padStart(2,'0')+':00</div></div>'+
+   '<div class="note">Güneşten korunmak için <b>'+shade+'</b> taraf pencere koltuğunu seç. Sessiz vagon için son vagonu, priz için pencere kenarını tercih et.</div>';
+ }
+ $('seatOut').innerHTML=out;buzz();
+};
+
+/* ---- 3) Aktarma Riski ---- */
+$('calcRisk').onclick=()=>{
+ const delay=Math.max(0,+$('rDelay').value||0),buf=Math.max(0,+$('rBuffer').value||0),
+  cnt=Math.max(1,+$('rCount').value||1),min=+$('rType').value;
+ const need=delay+cnt*min,slack=buf-need;
+ let cls,msg;
+ if(slack>=10){cls='ok';msg='DÜŞÜK RİSK';}
+ else if(slack>=0){cls='warn';msg='ORTA RİSK';}
+ else{cls='bad';msg='YÜKSEK RİSK';}
+ $('riskOut').innerHTML='<div class="item"><div><b>'+msg+'</b><br>Gerekli tampon: <b>'+need+' dk</b> · Var olan: '+buf+' dk</div><div class="big '+cls+'">'+(slack>=0?'+':'')+slack+'</div></div>'+
+  '<div class="note">'+(slack<0?'Bu aktarma büyük olasılıkla kaçar. Bir sonraki sefer için yedek plan veya bilet değişimi yap.':slack<10?'Dar bakiye. Vagonu aktarma yönüne yakın seç ve acele et.':'Rahat tampon var. Aktarma sırasında kahve molansı bile yapabilirsin.')+'</div>';
+ buzz();
+};
+
+/* ---- 4) İniş Alarmı ---- */
+let alarm=null;
+function fillStations(){
+ const sel=$('aStation');sel.innerHTML='';
+ const names=[...new Set(lines.map(l=>l.to))];
+ if(!names.length)names.push('Terminal');
+ names.forEach(n=>{const o=document.createElement('option');o.textContent=n;sel.appendChild(o);});
+}
+$('aStart').onclick=()=>{
+ if(alarm)clearInterval(alarm.iv);
+ const st=$('aStation').value,min=Math.max(1,+$('aMin').value||10),before=+$('aBefore').value;
+ const target=Date.now()+min*60000-before*60000;
+ $('aStatus').textContent='Hedef: '+st+' · alarm '+min+' dk sonra kuruluyor.';
+ alarm={st,target,fired:false,iv:null};
+ alarm.iv=setInterval(()=>{
+  const left=alarm.target-Date.now();
+  if(left<=0&&!alarm.fired){
+   alarm.fired=true;clearInterval(alarm.iv);
+   notify('SİDEROS · '+alarm.st,alarm.st+' istasyonuna yaklaşıyorsun! Eşyalarını topla.');
+   openModal('İNİŞ ZAMANI',alarm.st+' istasyonundasın. Çantalarını al, vagon kapısına ön positional.');
+   $('aStatus').textContent='Alarm tetiklendi.';
+  }else if(left>0){
+   const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+   $('aStatus').textContent=alarm.st+' inişine '+m+' dk '+String(s).padStart(2,'0')+' sn.';
+  }
+ },1000);
+ buzz();
+};
+$('aStop').onclick=()=>{if(alarm)clearInterval(alarm.iv);alarm=null;$('aStatus').textContent='Alarm iptal edildi.';buzz();};
+
+/* ---- 5) Pasaport ---- */
+let log=store.get('log',[]);
+function renderPassport(){
+ const total=log.reduce((a,e)=>a+e.km,0);
+ const stations=new Set(log.map(e=>e.station)).size;
+ $('pKm').textContent=total+' KM';
+ $('pStats').textContent=log.length+' kayıt · '+stations+' istasyon';
+ const el=$('pList');el.innerHTML='';
+ [...log].reverse().forEach((e,i)=>{
+  const idx=log.length-1-i;
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML='<div><b>'+e.station+'</b> · +'+e.km+' km<br><span class="tag">'+e.date+'</span></div>';
+  const b=document.createElement('button');b.className='del';b.textContent='✕';
+  b.onclick=()=>{log.splice(idx,1);store.set('log',log);renderPassport();buzz();};
+  d.appendChild(b);el.appendChild(d);
+ });
+}
+$('pAdd').onclick=()=>{
+ const st=$('pStation').value.trim(),km=+$('pKmIn').value||0;
+ if(!st||km<=0){openModal('EKSİK BİLGİ','İstasyon adı ve geçerli km gir.');return;}
+ const d=new Date();
+ log.push({station:st,km,date:String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()});
+ store.set('log',log);renderPassport();buzz();
+ $('pStation').value='';$('pKmIn').value='';
+};
+$('pShare').onclick=async()=>{
+ const total=log.reduce((a,e)=>a+e.km,0);
+ const txt='SİDEROS Pasaportum: '+total+' km · '+log.length+' kayıt · '+log.map(e=>e.station).join(' → ');
+ try{if(window.MACBridge?.shareText){window.MACBridge.shareText(txt);return;}}catch(e){}
+ try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){}
+ try{if(window.MACBridge?.copyText){window.MACBridge.copyText(txt);}else{await navigator.clipboard.writeText(txt);}
+  openModal('KOPYALANDI','Pasaport özeti panoya kopyalandı.');}catch(e){}
+};
+
+/* ---- Init ---- */
+renderLines();renderPassport();fillStations();
+const _rl=renderLines;renderLines=function(){_rl();fillStations();};
+</script>
+</body>
+</html>

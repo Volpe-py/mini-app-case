@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Pegasus – Araç Bakım & Yolculuk Asistanı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --bg:#0c0e12;
+    --txt:#e0e0e0;
+    --accent:#ff3b30;
+    --warn:#ff9500;
+    --card:#1a1e24;
+    --radius:8px;
+    --gap:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;}
+body{background:var(--bg);color:var(--txt);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--card);border-radius:var(--radius);margin:var(--gap);}
+header h1{font-size:1.2rem;}
+header .back{font-size:0.9rem;background:var(--accent);color:#fff;padding:6px 10px;border-radius:var(--radius);cursor:pointer;}
+nav{display:flex;justify-content:center;gap:var(--gap);margin:var(--gap);}
+nav button{flex:1;padding:10px;background:var(--card);border:none;border-radius:var(--radius);color:var(--txt);cursor:pointer;}
+nav button.active{background:var(--accent);}
+section{display:none;padding:var(--gap);}
+section.active{display:block;}
+.card{background:var(--card);border-radius:var(--radius);padding:var(--gap);margin-bottom:var(--gap);}
+input,select,button{width:100%;padding:8px;margin-top:6px;border:none;border-radius:var(--radius);}
+button{background:var(--accent);color:#fff;cursor:pointer;}
+button.warn{background:var(--warn);}
+table{width:100%;border-collapse:collapse;margin-top:8px;}
+th,td{border:1px solid #333;padding:6px;text-align:left;}
+canvas{background:#111;width:100%;border-radius:var(--radius);margin-top:8px;}
+</style>
+</head>
+<body>
+<header>
+    <div class="back" onclick="handleBack()">← Kasa</div>
+    <h1>Pegasus</h1>
+    <div style="width:48px;"></div>
+</header>
+<nav>
+    <button id="tab-garage" class="active" onclick="showSection('garage')">Garaj</button>
+    <button id="tab-indicator" onclick="showSection('indicator')">İkazlar</button>
+    <button id="tab-maintenance" onclick="showSection('maintenance')">Takvim</button>
+    <button id="tab-fuel" onclick="showSection('fuel')">Yakıt</button>
+    <button id="tab-accident" onclick="showSection('accident')">Kaza</button>
+</nav>
+
+<section id="garage" class="active">
+    <div class="card">
+        <h2>Çoklu Araç Garajı</h2>
+        <select id="vehicle-type">
+            <option value="Otomobil">Otomobil</option>
+            <option value="Motosiklet">Motosiklet</option>
+            <option value="Bisiklet">Bisiklet</option>
+        </select>
+        <input type="text" id="vehicle-name" placeholder="Araç adı">
+        <input type="number" id="vehicle-cost" placeholder="Maliyet (TL)" min="0">
+        <button onclick="addVehicle()">Araç Ekle</button>
+        <table id="garage-table">
+            <thead><tr><th>Tür</th><th>İsim</th><th>Maliyet</th><th>Sil</th></tr></thead>
+            <tbody></tbody>
+        </table>
+        <p>Toplam Maliyet: <span id="total-cost">0</span> TL</p>
+    </div>
+</section>
+
+<section id="indicator">
+    <div class="card">
+        <h2>Araç Gösterge İkaz Işıkları Rehberi</h2>
+        <ul>
+            <li><strong>Kırmızı:</strong> Hemen Dur – Acil müdahale gereklidir.</li>
+            <li><strong>Sarı:</strong> Servise Git – Aciliyet kodu: <code>Y</code>.</li>
+        </ul>
+    </div>
+</section>
+
+<section id="maintenance">
+    <div class="card">
+        <h2>Km ve Tarih Bazlı Çift Tetiklemeli Takvim</h2>
+        <input type="number" id="current-km" placeholder="Mevcut km" min="0">
+        <input type="date" id="current-date">
+        <hr>
+        <h3>Bakım</h3>
+        <input type="number" id="last-service-km" placeholder="Son bakım km" min="0">
+        <input type="date" id="last-service-date">
+        <input type="number" id="service-interval-km" placeholder="Bakım aralığı (km)" min="0">
+        <input type="number" id="service-interval-days" placeholder="Bakım aralığı (gün)" min="0">
+        <h3>Sigorta</h3>
+        <input type="date" id="last-insurance-date">
+        <input type="number" id="insurance-interval-days" placeholder="Sigorta süresi (gün)" min="0">
+        <h3>MTV</h3>
+        <input type="date" id="last-mtv-date">
+        <input type="number" id="mtv-interval-days" placeholder="MTV süresi (gün)" min="0">
+        <button onclick="calcSchedule()">Takvimi Hesapla</button>
+        <div id="schedule-output" style="margin-top:8px;"></div>
+    </div>
+</section>
+
+<section id="fuel">
+    <div class="card">
+        <h2>Pompa Fişi Yakıt Girişi</h2>
+        <input type="number" id="fuel-liters" placeholder="Alınan Litre" step="0.01" min="0">
+        <input type="number" id="fuel-cost" placeholder="Toplam TL" step="0.01" min="0">
+        <input type="number" id="fuel-distance" placeholder="Gidilen km" step="0.1" min="0">
+        <button onclick="addFuelEntry()">Kaydet & Çiz</button>
+        <p>L/100km: <span id="fuel-efficiency">-</span></p>
+        <p>TL/km: <span id="cost-per-km">-</span></p>
+        <canvas id="fuel-chart" height="120"></canvas>
+    </div>
+</section>
+
+<section id="accident">
+    <div class="card">
+        <h2>Kaza / Arıza Protokolü</h2>
+        <ol id="protocol-steps">
+            <li>Güvenli bir yere çekin.</li>
+            <li>İşaret lambalarını açın.</li>
+            <li>Yaralı varsa ilk yardım uygulayın.</li>
+            <li>Polise ve sigorta şirketine haber verin.</li>
+            <li>Aracı çekiciye bağlayın.</li>
+        </ol>
+        <button class="warn" onclick="copyTowInfo()">Çekici Bilgi Kartını Kopyala</button>
+        <div id="tow-info" style="margin-top:8px;">
+            <strong>Çekici Şirketi:</strong> Hızlı Çekici<br>
+            <strong>Telefon:</strong> 0 212 555 00 00<br>
+            <strong>Ücret:</strong> 150 TL + km başına 2 TL
+        </div>
+    </div>
+</section>
+
+<script>
+/* ---------- MACBridge persistence ---------- */
+const APP_ID = 'pegasus';
+const storage = {
+    get(k){ 
+        if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID,k);
+        return JSON.parse(localStorage.getItem(APP_ID+'_'+k));
+    },
+    set(k,v){
+        if(window.MACBridge?.storageSet) return window.MACBridge.storageSet(APP_ID,k,v);
+        localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));
+    }
+};
+
+/* ---------- Navigation & Back handling ---------- */
+let viewStack = [];
+function showSection(name){
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(name).classList.add('active');
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.getElementById('tab-'+name).classList.add('active');
+    viewStack.push(name);
+}
+function handleBack(){
+    if(viewStack.length>1){
+        viewStack.pop();
+        const prev = viewStack[viewStack.length-1];
+        showSection(prev);
+        return true;
+    }
+    return false;
+}
+window.MACAppBack = function(){ return handleBack(); };
+
+/* ---------- Garage ---------- */
+let garage = storage.get('garage')||[];
+function renderGarage(){
+    const tbody=document.querySelector('#garage-table tbody');
+    tbody.innerHTML='';
+    let total=0;
+    garage.forEach((v,i)=>{
+        total+=v.cost;
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${v.type}</td><td>${v.name}</td><td>${v.cost} TL</td><td><button onclick="removeVehicle(${i})">✕</button></td>`;
+        tbody.appendChild(tr);
+    });
+    document.getElementById('total-cost').textContent=total;
+}
+function addVehicle(){
+    const type=document.getElementById('vehicle-type').value;
+    const name=document.getElementById('vehicle-name').value.trim();
+    const cost=parseFloat(document.getElementById('vehicle-cost').value)||0;
+    if(!name){alert('Araç adı girin');return;}
+    garage.push({type,name,cost});
+    storage.set('garage',garage);
+    renderGarage();
+    document.getElementById('vehicle-name').value='';
+    document.getElementById('vehicle-cost').value='';
+}
+function removeVehicle(idx){
+    garage.splice(idx,1);
+    storage.set('garage',garage);
+    renderGarage();
+}
+renderGarage();
+
+/* ---------- Maintenance Schedule ---------- */
+function calcSchedule(){
+    const nowKm=parseInt(document.getElementById('current-km').value)||0;
+    const nowDate=new Date(document.getElementById('current-date').value);
+    const out=document.getElementById('schedule-output');
+    out.innerHTML='';
+    function addItem(label, due){
+        const p=document.createElement('p');
+        p.innerHTML=`<strong>${label}:</strong> ${due}`;
+        out.appendChild(p);
+    }
+    // Service
+    const lastSrvKm=parseInt(document.getElementById('last-service-km').value)||0;
+    const lastSrvDate=new Date(document.getElementById('last-service-date').value);
+    const srvIntKm=parseInt(document.getElementById('service-interval-km').value)||0;
+    const srvIntDays=parseInt(document.getElementById('service-interval-days').value)||0;
+    const nextSrvKm=lastSrvKm+srvIntKm;
+    const nextSrvDate=new Date(lastSrvDate.getTime()+srvIntDays*86400000);
+    if(nowKm>=nextSrvKm || nowDate>=nextSrvDate){
+        addItem('Bakım', 'Hemen yapılmalı!');
+    }else{
+        addItem('Bakım', `Km: ${nextSrvKm}, Tarih: ${nextSrvDate.toISOString().split('T')[0]}`);
+    }
+    // Insurance
+    const lastInsDate=new Date(document.getElementById('last-insurance-date').value);
+    const insIntDays=parseInt(document.getElementById('insurance-interval-days').value)||0;
+    const nextInsDate=new Date(lastInsDate.getTime()+insIntDays*86400000);
+    if(nowDate>=nextInsDate){
+        addItem('Sigorta', 'Yenileme zamanı!');
+    }else{
+        addItem('Sigorta', `Tarih: ${nextInsDate.toISOString().split('T')[0]}`);
+    }
+    // MTV
+    const lastMtvDate=new Date(document.getElementById('last-mtv-date').value);
+    const mtvIntDays=parseInt(document.getElementById('mtv-interval-days').value)||0;
+    const nextMtvDate=new Date(lastMtvDate.getTime()+mtvIntDays*86400000);
+    if(nowDate>=nextMtvDate){
+        addItem('MTV', 'Yenileme zamanı!');
+    }else{
+        addItem('MTV', `Tarih: ${nextMtvDate.toISOString().split('T')[0]}`);
+    }
+}
+
+/* ---------- Fuel Tracker ---------- */
+let fuelLog = storage.get('fuelLog')||[];
+function renderFuelChart(){
+    const canvas=document.getElementById('fuel-chart');
+    const ctx=canvas.getContext('2d');
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    if(fuelLog.length===0) return;
+    const maxL = Math.max(...fuelLog.map(e=>e.lper100));
+    const maxX = fuelLog.length-1;
+    const w=canvas.width, h=canvas.height;
+    ctx.strokeStyle=varAccent();
+    ctx.beginPath();
+    fuelLog.forEach((e,i)=>{
+        const x=i/maxX*w;
+        const y=h-(e.lper100/maxL*h);
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    });
+    ctx.stroke();
+}
+function varAccent(){return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();}
+function addFuelEntry(){
+    const L=parseFloat(document.getElementById('fuel-liters').value);
+    const cost=parseFloat(document.getElementById('fuel-cost').value);
+    const km=parseFloat(document.getElementById('fuel-distance').value);
+    if(!L||!km){alert('Litre ve km girin');return;}
+    const lper100=(L*100/km).toFixed(2);
+    const tlperkm=(cost/km).toFixed(3);
+    document.getElementById('fuel-efficiency').textContent=lper100;
+    document.getElementById('cost-per-km').textContent=tlperkm;
+    fuelLog.push({L,cost,km,lper100:parseFloat(lper100)});
+    storage.set('fuelLog',fuelLog);
+    renderFuelChart();
+    document.getElementById('fuel-liters').value='';
+    document.getElementById('fuel-cost').value='';
+    document.getElementById('fuel-distance').value='';
+}
+
+/* ---------- Accident Protocol ---------- */
+function copyTowInfo(){
+    const txt=document.getElementById('tow-info').innerText;
+    if(window.MACBridge?.copyText){
+        window.MACBridge.copyText(txt);
+    }else{
+        navigator.clipboard.writeText(txt).catch(()=>{});
+    }
+    if(window.MACBridge?.notify){
+        window.MACBridge.notify('Çekici bilgisi kopyalandı');
+    }else{
+        alert('Çekici bilgisi kopyalandı');
+    }
+}
+
+/* ---------- Initial View ---------- */
+showSection('garage');
+</script>
+</body>
+</html>

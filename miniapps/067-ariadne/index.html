@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Ariadne - Doğa ve Şehir Keşif Pusulası</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --bg:#0e171e;
+    --fg:#e0e0e0;
+    --accent:#ffcc00;
+    --card:#1a242f;
+    --border:#2c3a48;
+    --radius:8px;
+    --spacing:12px;
+    --font:"Arial",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font);}
+body{background:var(--bg);color:var(--fg);padding:var(--spacing);overflow-x:hidden;}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--spacing);}
+.back-pill{position:fixed;top:12px;right:12px;background:var(--accent);color:#000;padding:6px 12px;border-radius:20px;font-weight:bold;cursor:pointer;z-index:10;}
+.tabs{display:flex;gap:var(--spacing);margin-bottom:var(--spacing);}
+.tab{flex:1;padding:8px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);text-align:center;cursor:pointer;}
+.tab.active{background:var(--accent);color:#000;}
+.section{display:none;padding:var(--spacing);background:var(--card);border-radius:var(--radius);}
+.section.active{display:block;}
+.btn{background:var(--accent);color:#000;padding:8px 12px;border:none;border-radius:var(--radius);cursor:pointer;margin-top:var(--spacing);}
+.input{width:100%;padding:8px;margin-top:var(--spacing);border:1px solid var(--border);border-radius:var(--radius);background:#000;color:#fff;}
+.list{margin-top:var(--spacing);}
+.item{padding:8px;border-bottom:1px solid var(--border);}
+.tag{display:inline-block;background:var(--accent);color:#000;padding:2px 6px;border-radius:4px;font-size:0.8em;margin-left:6px;}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:20;display:none;}
+.modal.active{display:flex;}
+.modal-content{background:var(--card);padding:var(--spacing);border-radius:var(--radius);width:90%;max-width:400px;}
+.compass{position:relative;width:200px;height:200px;margin:auto;}
+.compass .dial{position:absolute;top:0;left:0;width:100%;height:100%;border:2px solid var(--accent);border-radius:50%;}
+.compass .needle{position:absolute;top:50%;left:50%;width:4px;height:50%;background:var(--accent);transform-origin:bottom center;transform:rotate(0deg);}
+</style>
+</head>
+<body>
+<div class="back-pill" onclick="if(!window.MACAppBack()){}">← Kasa</div>
+<header>
+    <h1>Ariadne</h1>
+</header>
+<div class="tabs">
+    <div class="tab active" data-target="compass">Pusula</div>
+    <div class="tab" data-target="places">Yer Defteri</div>
+    <div class="tab" data-target="measure">Ölçüm</div>
+</div>
+
+<section id="compass" class="section active">
+    <div class="compass">
+        <div class="dial"></div>
+        <div class="needle" id="needle"></div>
+    </div>
+    <div id="compassInfo" style="text-align:center;margin-top:var(--spacing);"></div>
+    <button class="btn" id="setTargetBtn">Hedef Kaydet (Şu Anki Konum)</button>
+    <button class="btn" id="clearTargetBtn">Hedefi Sil</button>
+</section>
+
+<section id="places" class="section">
+    <input class="input" type="text" id="placeName" placeholder="Yer adı">
+    <select class="input" id="placeTag">
+        <option value="Kahve">Kahve</option>
+        <option value="Kamp">Kamp</option>
+        <option value="Manzara">Manzara</option>
+        <option value="Otopark">Otopark</option>
+    </select>
+    <button class="btn" id="savePlaceBtn">Kaydet</button>
+    <div class="list" id="placesList"></div>
+</section>
+
+<section id="measure" class="section">
+    <button class="btn" id="addPointBtn">Koordinat Ekle</button>
+    <button class="btn" id="clearPointsBtn">Temizle</button>
+    <button class="btn" id="exportGPXBtn">GPX Dışa Aktar</button>
+    <div id="measureInfo" style="margin-top:var(--spacing);"></div>
+</section>
+
+<div class="modal" id="modal">
+    <div class="modal-content" id="modalContent"></div>
+</div>
+
+<script>
+/* ---------- Persistence Helper ---------- */
+const APP_ID = 'ariadne';
+const storage = {
+    get(k){ 
+        if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID,k);
+        return JSON.parse(localStorage.getItem(APP_ID+'_'+k));
+    },
+    set(k,v){
+        if(window.MACBridge?.storageSet) window.MACBridge.storageSet(APP_ID,k,v);
+        else localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));
+    }
+};
+
+/* ---------- Navigation ---------- */
+function showSection(id){
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.target===id));
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showSection(t.dataset.target));
+
+/* ---------- Back Handling ---------- */
+let modalOpen = false;
+window.MACAppBack = function(){
+    if(modalOpen){
+        closeModal();
+        return true;
+    }
+    // root view, cannot go back further
+    return false;
+};
+
+/* ---------- Modal ---------- */
+function openModal(content){
+    modalOpen = true;
+    const m = document.getElementById('modal');
+    document.getElementById('modalContent').innerHTML = content;
+    m.classList.add('active');
+}
+function closeModal(){
+    modalOpen = false;
+    document.getElementById('modal').classList.remove('active');
+}
+
+/* ---------- Geolocation ---------- */
+function getLocation(options){
+    return new Promise((res,rej)=>{
+        if(window.MACBridge?.getLocation){
+            window.MACBridge.getLocation(res,rej);
+        }else if(navigator.geolocation){
+            navigator.geolocation.getCurrentPosition(p=>res(p.coords),rej,options);
+        }else rej(new Error('Geolocation not supported'));
+    });
+}
+let watchId=null;
+let currentPos={lat:null,lng:null,alt:null,speed:null};
+function startWatch(){
+    if(window.MACBridge?.watchPosition){
+        // Not defined in spec, fallback to navigator
+    }
+    if(navigator.geolocation){
+        watchId=navigator.geolocation.watchPosition(p=>{
+            const c=p.coords;
+            currentPos={lat:c.latitude,lng:c.longitude,alt:c.altitude,speed:c.speed};
+            updateCompassInfo();
+        });
+    }
+}
+startWatch();
+
+/* ---------- Compass ---------- */
+let targetCoord = storage.get('target')||null;
+const needle=document.getElementById('needle');
+let heading=0;
+if(window.DeviceOrientationEvent){
+    window.addEventListener('deviceorientationabsolute',e=>{
+        if(e.absolute===true && e.alpha!==null){
+            heading=e.alpha;
+            needle.style.transform=`rotate(${360-heading}deg)`;
+            updateCompassInfo();
+        }
+    },true);
+}
+function bearingToTarget(){
+    if(!targetCoord||!currentPos.lat) return null;
+    const φ1=currentPos.lat*Math.PI/180, φ2=targetCoord.lat*Math.PI/180;
+    const Δλ=(targetCoord.lng-currentPos.lng)*Math.PI/180;
+    const y=Math.sin(Δλ)*Math.cos(φ2);
+    const x=Math.cos(φ1)*Math.sin(φ2)-Math.sin(φ1)*Math.cos(φ2)*Math.cos(Δλ);
+    let θ=Math.atan2(y,x);
+    θ=(θ*180/Math.PI+360)%360;
+    return θ;
+}
+function distanceToTarget(){
+    if(!targetCoord||!currentPos.lat) return null;
+    const R=6371;
+    const φ1=currentPos.lat*Math.PI/180, φ2=targetCoord.lat*Math.PI/180;
+    const Δφ=(targetCoord.lat-currentPos.lat)*Math.PI/180;
+    const Δλ=(targetCoord.lng-currentPos.lng)*Math.PI/180;
+    const a=Math.sin(Δφ/2)**2+Math.cos(φ1)*Math.cos(φ2)*Math.sin(Δλ/2)**2;
+    const c=2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+    return R*c;
+}
+function updateCompassInfo(){
+    const info=document.getElementById('compassInfo');
+    let txt=`Yön: ${Math.round(heading)}°`;
+    if(targetCoord){
+        const d=distanceToTarget();
+        const b=bearingToTarget();
+        txt+=` | Hedef: ${d?d.toFixed(2):'--'} km`;
+        txt+=` | Hedef Açısı: ${b?Math.round(b):'--'}°`;
+    }
+    txt+=` | Hız: ${currentPos.speed? (currentPos.speed*3.6).toFixed(1):'--'} km/sa`;
+    txt+=` | Rakım: ${currentPos.alt!==null? currentPos.alt.toFixed(1):'--'} m`;
+    info.textContent=txt;
+}
+
+/* ---------- Target Buttons ---------- */
+document.getElementById('setTargetBtn').onclick=async()=>{
+    try{
+        const pos=await getLocation();
+        targetCoord={lat:pos.latitude,lng:pos.longitude};
+        storage.set('target',targetCoord);
+        window.MACBridge?.vibrate?.(25);
+        updateCompassInfo();
+        openModal('<p>Hedef kaydedildi.</p>');
+    }catch(e){openModal('<p>Konum alınamadı.</p>');}
+};
+document.getElementById('clearTargetBtn').onclick=()=>{
+    targetCoord=null;
+    storage.set('target',null);
+    updateCompassInfo();
+    openModal('<p>Hedef silindi.</p>');
+};
+
+/* ---------- Places ---------- */
+let places = storage.get('places')||[];
+function renderPlaces(){
+    const list=document.getElementById('placesList');
+    list.innerHTML='';
+    places.forEach((p,i)=>{
+        const div=document.createElement('div');
+        div.className='item';
+        div.innerHTML=`${p.name}<span class="tag">${p.tag}</span>
+            <br>${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}
+            <button class="btn" style="margin-top:4px;" onclick="removePlace(${i})">Sil</button>`;
+        list.appendChild(div);
+    });
+}
+function removePlace(idx){
+    places.splice(idx,1);
+    storage.set('places',places);
+    renderPlaces();
+}
+document.getElementById('savePlaceBtn').onclick=async()=>{
+    const name=document.getElementById('placeName').value.trim();
+    const tag=document.getElementById('placeTag').value;
+    if(!name){openModal('<p>Yer adı giriniz.</p>');return;}
+    try{
+        const pos=await getLocation();
+        const p={name,tag,lat:pos.latitude,lng:pos.longitude};
+        places.push(p);
+        storage.set('places',places);
+        renderPlaces();
+        document.getElementById('placeName').value='';
+        window.MACBridge?.vibrate?.(25);
+        openModal('<p>Yer kaydedildi.</p>');
+    }catch(e){openModal('<p>Konum alınamadı.</p>');}
+};
+renderPlaces();
+
+/* ---------- Measure ---------- */
+let polyPoints=[];
+function updateMeasureInfo(){
+    const info=document.getElementById('measureInfo');
+    if(polyPoints.length<2){
+        info.textContent='En az iki nokta ekleyin.';
+        return;
+    }
+    const d=totalDistance(polyPoints);
+    const a=polygonArea(polyPoints);
+    info.innerHTML=`Toplam Mesafe: ${d.toFixed(3)} km<br>Alan: ${a.toFixed(2)} m²`;
+}
+function totalDistance(arr){
+    let sum=0;
+    for(let i=1;i<arr.length;i++) sum+=haversine(arr[i-1],arr[i]);
+    return sum;
+}
+function haversine(p1,p2){
+    const R=6371;
+    const φ1=p1.lat*Math.PI/180, φ2=p2.lat*Math.PI/180;
+    const Δφ=(p2.lat-p1.lat)*Math.PI/180;
+    const Δλ=(p2.lng-p1.lng)*Math.PI/180;
+    const a=Math.sin(Δφ/2)**2+Math.cos(φ1)*Math.cos(φ2)*Math.sin(Δλ/2)**2;
+    const c=2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+    return R*c;
+}
+function polygonArea(arr){
+    // Spherical excess (approx)
+    if(arr.length<3) return 0;
+    let total=0;
+    const rad= Math.PI/180;
+    for(let i=0;i<arr.length;i++){
+        const {lat:φ1,lng:λ1}=arr[i];
+        const {lat:φ2,lng:λ2}=arr[(i+1)%arr.length];
+        total+= (λ2-λ1)*Math.sin((φ1+φ2)/2*rad);
+    }
+    const area=Math.abs(total)*6378137*6378137/2; // Earth radius in meters
+    return area;
+}
+document.getElementById('addPointBtn').onclick=async()=>{
+    try{
+        const pos=await getLocation();
+        polyPoints.push({lat:pos.latitude,lng:pos.longitude});
+        updateMeasureInfo();
+        window.MACBridge?.vibrate?.(25);
+    }catch(e){openModal('<p>Konum alınamadı.</p>');}
+};
+document.getElementById('clearPointsBtn').onclick=()=>{
+    polyPoints=[];
+    updateMeasureInfo();
+};
+document.getElementById('exportGPXBtn').onclick=()=>{
+    if(polyPoints.length===0){openModal('<p>İhracat için nokta yok.</p>');return;}
+    const gpx=`<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Ariadne" xmlns="http://www.topografix.com/GPX/1/1">
+<trk><name>Ariadne Ölçüm</name><trkseg>
+${polyPoints.map(p=>`<trkpt lat="${p.lat}" lon="${p.lng}"/>`).join('\n')}
+</trkseg></trk>
+</gpx>`;
+    if(window.MACBridge?.shareText){
+        window.MACBridge.shareText(gpx,'text/xml','Ariadne Ölçüm.gpx');
+    }else{
+        const blob=new Blob([gpx],{type:'application/gpx+xml'});
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');
+        a.href=url;a.download='AriadneOlcum.gpx';a.click();
+        URL.revokeObjectURL(url);
+    }
+};
+
+/* ---------- Initial UI Update ---------- */
+updateCompassInfo();
+</script>
+</body>
+</html>
