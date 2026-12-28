@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Musa — Tasarım</title>
+<style>
+:root{--paper:#f8f7f5;--ink:#1c1b1a;--mat:#262423;--mat2:#33302e;--line:#e4e1dc;--accent:#b8562f;--soft:#8a8580}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+header{padding:14px 16px 10px 18px;display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-right:120px}
+header h1{font-size:20px;letter-spacing:2px;font-weight:normal}
+header span{font-size:11px;color:var(--soft);font-style:italic}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.view{display:none;padding:14px 16px 90px}
+.view.on{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--mat);display:flex;z-index:20}
+nav button{flex:1;background:none;border:none;color:#9c968f;padding:12px 4px 14px;font-family:inherit;font-size:11px;letter-spacing:1px;cursor:pointer}
+nav button.on{color:var(--paper);border-top:2px solid var(--accent)}
+canvas#board{display:block;background:#fff;border:1px solid var(--line);touch-action:none;width:100%;height:52vh}
+.toolbar{background:var(--mat);border-radius:10px;padding:10px;margin-top:10px;color:#d8d3cc}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.row:last-child{margin-bottom:0}
+.tbtn{background:var(--mat2);border:1px solid #454140;color:#d8d3cc;border-radius:6px;padding:7px 10px;font-family:inherit;font-size:12px;cursor:pointer}
+.tbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tbtn:disabled{opacity:.35}
+input[type=range]{flex:1;accent-color:var(--accent)}
+.lbl{font-size:10px;letter-spacing:1px;color:#9c968f;min-width:52px}
+h2{font-size:14px;letter-spacing:2px;font-weight:normal;margin:6px 0 10px;color:var(--ink)}
+h2 em{color:var(--soft);font-size:11px;letter-spacing:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:52px;height:52px;border-radius:8px;border:1px solid var(--line);cursor:pointer;position:relative}
+.sw small{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font-size:9px;color:var(--soft);font-family:monospace}
+.swrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font-family:inherit;font-size:14px;background:var(--paper);resize:vertical}
+.btn{background:var(--ink);color:var(--paper);border:none;border-radius:8px;padding:10px 14px;font-family:inherit;font-size:13px;cursor:pointer;letter-spacing:1px}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+.btn.acc{background:var(--accent)}
+.mini{font-size:11px;color:var(--soft);margin-top:6px;font-style:italic}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px;margin-bottom:8px;font-size:13px;line-height:1.5}
+.note b{display:block;font-size:10px;color:var(--soft);letter-spacing:1px;margin-bottom:4px;font-weight:normal}
+.note .del{float:right;color:var(--soft);cursor:pointer;font-size:12px}
+#overlay{position:fixed;inset:0;background:rgba(28,27,26,.5);display:none;z-index:40;align-items:flex-end}
+#overlay.on{display:flex}
+#sheet{background:var(--paper);width:100%;border-radius:16px 16px 0 0;padding:18px 18px 30px;max-height:80vh;overflow-y:auto}
+#sheet h3{font-size:15px;letter-spacing:2px;font-weight:normal;margin-bottom:12px}
+.promptbox{background:var(--mat);color:var(--paper);border-radius:10px;padding:16px;margin-bottom:12px}
+.promptbox .t{font-size:17px;line-height:1.4;margin-bottom:10px}
+.promptbox .c{display:flex;gap:8px;align-items:center;font-size:12px;color:#c9c3bb}
+.promptbox .c i{width:22px;height:22px;border-radius:50%;display:inline-block;border:1px solid #555}
+</style>
+</head>
+<body>
+<header><h1>MUSA</h1><span>estetik ilham perisi</span></header>
+<main>
+  <section class="view on" id="v-draw">
+    <canvas id="board"></canvas>
+    <div class="toolbar">
+      <div class="row" id="brushRow">
+        <button class="tbtn on" data-b="kalem">Kurşun</button>
+        <button class="tbtn" data-b="murekkep">Mürekkep</button>
+        <button class="tbtn" data-b="fosforlu">Fosforlu</button>
+        <button class="tbtn" data-b="sprey">Sprey</button>
+      </div>
+      <div class="row"><span class="lbl">BÖLÜK</span><input type="range" id="sizeR" min="1" max="40" value="4"><span class="lbl" style="min-width:30px;text-align:right" id="sizeV">4</span></div>
+      <div class="row"><span class="lbl">OPAKLIK</span><input type="range" id="alphaR" min="10" max="100" value="100"><span class="lbl" style="min-width:30px;text-align:right" id="alphaV">100%</span></div>
+      <div class="row" id="symRow">
+        <button class="tbtn on" data-s="1">Düz</button>
+        <button class="tbtn" data-s="h">Yatay</button>
+        <button class="tbtn" data-s="v">Dikey</button>
+        <button class="tbtn" data-s="4">4 Eksen</button>
+        <button class="tbtn" data-s="6">6 Eksen</button>
+        <button class="tbtn" data-s="8">8 Eksen</button>
+      </div>
+      <div class="row">
+        <input type="color" id="colorP" value="#1c1b1a" style="width:44px;height:32px;border:none;background:none">
+        <button class="tbtn" id="undoB">↶ Geri</button>
+        <button class="tbtn" id="redoB">↩ İleri</button>
+        <button class="tbtn" id="clearB">Temizle</button>
+        <button class="tbtn" id="saveB">PNG Kaydet</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-pal">
+    <h2>FOTOĞRAFTAN PALET <em>baskın 5 renk</em></h2>
+    <div class="card">
+      <input type="file" accept="image/*" id="photoIn">
+      <canvas id="palCv" style="display:none;max-width:100%;margin-top:10px;border-radius:8px"></canvas>
+      <div class="swrow" id="palOut" style="margin-top:14px;margin-bottom:6px"></div>
+      <div class="mini">Bir kareye dokun: kartelaya eklenir veya kopyalanır.</div>
+    </div>
+    <h2>KİŞİSEL KARTELAM <em id="palCount"></em></h2>
+    <div class="card">
+      <div class="swrow" id="paletteOut"></div>
+      <button class="btn ghost" id="clearPal">Kartelayı boşalt</button>
+    </div>
+  </section>
+
+  <section class="view" id="v-mood">
+    <h2>İLSHAM PANOSU <em>moodboard</em></h2>
+    <div class="card">
+      <input type="text" id="noteTitle" placeholder="Not başlığı (örn. toprak tonları)">
+      <textarea id="noteBody" rows="3" placeholder="İlham notu, kompozisyon fikri, doku tarifi..." style="margin-top:8px"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn acc" id="addNote">Panoya ekle</button>
+        <button class="btn ghost" id="shareMood">Panoyu paylaş</button>
+      </div>
+    </div>
+    <div id="noteList"></div>
+  </section>
+
+  <section class="view" id="v-spark">
+    <h2>5 DAKİKA TIkanıklık ÇÖZÜCÜ <em>tema + renk kısıtı</em></h2>
+    <div class="promptbox" id="promptBox">
+      <div class="t" id="pTheme">"Işığı olmayan bir odayı yalnızca gölgeyle çiz."</div>
+      <div class="c"><span>Renk kısıtı:</span><i id="pC1"></i><i id="pC2"></i><span id="pCt"></span></div>
+    </div>
+    <div class="row">
+      <button class="btn acc" id="newPrompt">Yeni istem çek</button>
+      <button class="btn ghost" id="copyPrompt">Kopyala</button>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="mini">Süre: 5 dakika. Mükemmeliyet yok, yalnızca çizgi. Süre dolunca eseri PNG olarak kaydet ve panoya bir not bırak.</div>
+    </div>
+  </section>
+</main>
+
+<div id="overlay"><div id="sheet">
+  <h3 id="sheetTitle"></h3>
+  <div id="sheetBody"></div>
+  <button class="btn ghost" style="margin-top:14px;width:100%" id="sheetClose">Kapat</button>
+</div></div>
+
+<nav>
+  <button class="on" data-v="draw">Çizim</button>
+  <button data-v="pal">Palet</button>
+  <button data-v="mood">Pano</button>
+  <button data-v="spark">İstem</button>
+</nav>
+
+<script>
+(function(){
+'use strict';
+var APP_ID='musa';
+function sGet(k,d){try{var r=window.MACBridge?.storageGet(APP_ID,k);if(r!=null)return JSON.parse(r);}catch(e){}try{var l=localStorage.getItem(APP_ID+':'+k);return l!=null?JSON.parse(l):d;}catch(e){return d;}}
+function sSet(k,v){try{window.MACBridge?.storageSet(APP_ID,k,JSON.stringify(v));}catch(e){}try{localStorage.setItem(APP_ID+':'+k,JSON.stringify(v));}catch(e){}}
+function buzz(){try{window.MACBridge?.vibrate?.(25);}catch(e){}}
+function copy(t){try{if(window.MACBridge?.copyText){window.MACBridge.copyText(t);return;}}catch(e){}try{navigator.clipboard.writeText(t);}catch(e){}}
+function share(t){try{if(window.MACBridge?.shareText){window.MACBridge.shareText(t);return;}}catch(e){}try{navigator.share&&navigator.share({text:t});}catch(e){}}
+function notify(t){try{if(window.MACBridge?.notify){window.MACBridge.notify(t);return;}}catch(e){}try{alert(t);}catch(e){}}
+
+var views=['draw','pal','mood','spark'],cur='draw';
+function go(v){cur=v;views.forEach(function(x){document.getElementById('v-'+x).classList.toggle('on',x===v);});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){buzz();go(b.dataset.v);};});
+
+window.MACAppBack=function(){
+  if(document.getElementById('overlay').classList.contains('on')){closeSheet();return true;}
+  if(cur!=='draw'){go('draw');return true;}
+  return false;
+};
+
+/* ---- Sheet ---- */
+function openSheet(title,html){document.getElementById('sheetTitle').textContent=title;document.getElementById('sheetBody').innerHTML=html;document.getElementById('overlay').classList.add('on');}
+function closeSheet(){document.getElementById('overlay').classList.remove('on');}
+document.getElementById('sheetClose').onclick=closeSheet;
+document.getElementById('overlay').onclick=function(e){if(e.target===this)closeSheet();};
+
+/* ---- Drawing engine ---- */
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var brush='kalem',size=4,alpha=1,color='#1c1b1a',sym='1';
+var undoStack=[],redoStack=[],drawing=false,last=null;
+function fit(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;var img=undoStack.length?undoStack[undoStack.length-1]:null;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,r.width,r.height);if(img){var im=new Image();im.onload=function(){ctx.drawImage(im,0,0,r.width,r.height);};im.src=img;}}
+window.addEventListener('resize',fit);
+function snapshot(){undoStack.push(cv.toDataURL());if(undoStack.length>25)undoStack.shift();redoStack=[];updHist();}
+function updHist(){document.getElementById('undoB').disabled=!undoStack.length;document.getElementById('redoB').disabled=!redoStack.length;}
+function strokeStyle(a){ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=size;ctx.lineCap='round';ctx.lineJoin='round';ctx.globalCompositeOperation=(brush==='fosforlu')?'multiply':'source-over';}
+function drawSeg(x1,y1,x2,y2){
+  var W=cv.getBoundingClientRect().width,H=cv.getBoundingClientRect().height;
+  if(brush==='sprey'){for(var i=0;i<size*3;i++){var a=Math.random()*Math.PI*2,r=Math.random()*size*1.6;ctx.globalAlpha=alpha*0.5;ctx.fillRect(x2+Math.cos(a)*r,y2+Math.sin(a)*r,1.4,1.4);}return;}
+  ctx.globalAlpha=(brush==='fosforlu')?alpha*0.35:alpha;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  if(brush==='murekkep'){ctx.globalAlpha=alpha*0.15;ctx.lineWidth=size*1.8;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.lineWidth=size;}
+}
+function symPoints(x,y){
+  var W=cv.getBoundingClientRect().width,H=cv.getBoundingClientRect().height;
+  var pts=[[x,y]];
+  if(sym==='h')pts.push([x,H-y]);
+  if(sym==='v')pts.push([W-x,y]);
+  if(sym==='4'||sym==='6'||sym==='8'){
+    var n=+sym,cx=W/2,cy=H/2,dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy),th=Math.atan2(dy,dx);
+    for(var i=1;i<n;i++){var t=th+i*2*Math.PI/n;pts.push([cx+Math.cos(t)*r,cy+Math.sin(t)*r]);}
+    if(sym==='4'){pts.push([2*cx-x,y]);pts.push([x,2*cy-y]);}
+  }
+  return pts;
+}
+function paint(x1,y1,x2,y2){
+  strokeStyle();
+  var P1=symPoints(x1,y1),P2=symPoints(x2,y2);
+  if(sym==='1'){drawSeg(x1,y1,x2,y2);return;}
+  if(sym==='h'||sym==='v'){drawSeg(x1,y1,x2,y2);drawSeg(P1[1][0],P1[1][1],P2[1][0],P2[1][1]);return;}
+  for(var i=0;i<P1.length;i++)drawSeg(P1[i][0],P1[i][1],P2[i][0],P2[i][1]);
+}
+function pos(e){var r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[t.clientX-r.left,t.clientY-r.top];}
+function down(e){e.preventDefault();snapshot();drawing=true;last=pos(e);paint(last[0],last[1],last[0]+0.1,last[1]+0.1);}
+function move(e){if(!drawing)return;e.preventDefault();var p=pos(e);paint(last[0],last[1],p[0],p[1]);last=p;}
+function up(){if(drawing){drawing=false;sSet('canvas',cv.toDataURL());}}
+cv.addEventListener('mousedown',down);cv.addEventListener('mousemove',move);window.addEventListener('mouseup',up);
+cv.addEventListener('touchstart',down,{passive:false});cv.addEventListener('touchmove',move,{passive:false});cv.addEventListener('touchend',up);
+
+document.getElementById('brushRow').onclick=function(e){var b=e.target.closest('[data-b]');if(!b)return;buzz();brush=b.dataset.b;this.querySelectorAll('.tbtn').forEach(function(x){x.classList.toggle('on',x===b);});};
+document.getElementById('symRow').onclick=function(e){var b=e.target.closest('[data-s]');if(!b)return;buzz();sym=b.dataset.s;this.querySelectorAll('.tbtn').forEach(function(x){x.classList.toggle('on',x===b);});};
+document.getElementById('sizeR').oninput=function(){size=+this.value;document.getElementById('sizeV').textContent=size;};
+document.getElementById('alphaR').oninput=function(){alpha=this.value/100;document.getElementById('alphaV').textContent=this.value+'%';};
+document.getElementById('colorP').oninput=function(){color=this.value;};
+document.getElementById('undoB').onclick=function(){if(!undoStack.length)return;redoStack.push(cv.toDataURL());var d=undoStack.pop();var im=new Image();im.onload=function(){ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.drawImage(im,0,0,cv.getBoundingClientRect().width,cv.getBoundingClientRect().height);};im.src=d;updHist();sSet('canvas',cv.toDataURL());};
+document.getElementById('redoB').onclick=function(){if(!redoStack.length)return;undoStack.push(cv.toDataURL());var d=redoStack.pop();var im=new Image();im.onload=function(){ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.drawImage(im,0,0,cv.getBoundingClientRect().width,cv.getBoundingClientRect().height);};im.src=d;updHist();sSet('canvas',cv.toDataURL());};
+document.getElementById('clearB').onclick=function(){buzz();snapshot();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);sSet('canvas',cv.toDataURL());};
+document.getElementById('saveB').onclick=function(){buzz();var a=document.createElement('a');a.download='musa-eser.png';a.href=cv.toDataURL('image/png');a.click();notify('Eser PNG olarak kaydedildi.');};
+
+/* ---- Palette extraction ---- */
+var palette=sGet('palette',[]);
+function renderPal(){
+  var o=document.getElementById('paletteOut');o.innerHTML='';
+  palette.forEach(function(c,i){
+    var d=document.createElement('div');d.className='sw';d.style.background=c;
+    d.innerHTML='<small>'+c+'</small>';
+    d.onclick=function(){buzz();openSheet('Renk '+c,'<div style="font-size:13px;line-height:2;font-family:monospace">HEX: '+c+'<br>RGB: '+rgbOf(c)+'<br><br><button class="btn" id="cpHex">HEX kopyala</button> <button class="btn ghost" id="delSw">Sil</button></div>');
+      document.getElementById('cpHex').onclick=function(){copy(c);notify('Kopyalandı: '+c);};
+      document.getElementById('delSw').onclick=function(){palette.splice(i,1);sSet('palette',palette);renderPal();closeSheet();};
+    };
+    o.appendChild(d);
+  });
+  document.getElementById('palCount').textContent=palette.length+' renk';
+}
+function rgbOf(h){var n=parseInt(h.slice(1),16);return(n>>16)+', '+((n>>8)&255)+', '+(n&255);}
+document.getElementById('clearPal').onclick=function(){buzz();palette=[];sSet('palette',palette);renderPal();};
+document.getElementById('photoIn').onchange=function(e){
+  var f=e.target.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var c=document.getElementById('palCv'),g=c.getContext('2d');
+      var W=120,H=Math.round(120*im.height/im.width);c.width=W;c.height=H;
+      c.style.display='block';g.drawImage(im,0,0,W,H);
+      var data=g.getImageData(0,0,W,H).data,buckets={};
+      for(var i=0;i<data.length;i+=16){
+        var r=data[i]>>5,gr=data[i+1]>>5,b=data[i+2]>>5;
+        if(data[i+3]<128)continue;
+        var k=r+'-'+gr+'-'+b;
+        if(!buckets[k])buckets[k]={n:0,r:0,g:0,b:0};
+        var bk=buckets[k];bk.n++;bk.r+=data[i];bk.g+=data[i+1];bk.b+=data[i+2];
+      }
+      var top=Object.values(buckets).sort(function(a,b){return b.n-a.n;}).slice(0,5);
+      var out=document.getElementById('palOut');out.innerHTML='';
+      top.forEach(function(t){
+        var hex='#'+[t.r/t.n,t.g/t.n,t.b/t.n].map(function(v){return Math.round(v).toString(16).padStart(2,'0');}).join('');
+        var d=document.createElement('div');d.className='sw';d.style.background=hex;d.innerHTML='<small>'+hex+'</small>';
+        d.onclick=function(){buzz();if(palette.indexOf(hex)<0){palette.push(hex);sSet('palette',palette);renderPal();notify(hex+' kartelaya eklendi.');}else{copy(hex);notify(hex+' kopyalandı.');}};
+        out.appendChild(d);
+      });
+      buzz();
+    };
+    im.src=rd.result;
+  };
+  rd.readAsDataURL(f);
+};
+
+/* ---- Moodboard ---- */
+var notes=sGet('notes',[]);
+function renderNotes(){
+  var l=document.getElementById('noteList');l.innerHTML='';
+  notes.forEach(function(n,i){
+    var d=document.createElement('div');d.className='note';
+    d.innerHTML='<span class="del">✕ sil</span><b>'+esc(n.t)+' · '+n.d+'</b>'+esc(n.b);
+    d.querySelector('.del').onclick=function(){buzz();notes.splice(i,1);sSet('notes',notes);renderNotes();};
+    l.appendChild(d);
+  });
+  if(!notes.length)l.innerHTML='<div class="mini">Pano henüz boş. İlk ilhamını yaz.</div>';
+}
+function esc(s){return String(s).replace(/[<>&]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;'}[c];});}
+document.getElementById('addNote').onclick=function(){
+  var t=document.getElementById('noteTitle').value.trim(),b=document.getElementById('noteBody').value.trim();
+  if(!t&&!b)return;buzz();
+  notes.unshift({t:t||'İsimsiz not',b:b||'—',d:new Date().toLocaleDateString('tr-TR')});
+  sSet('notes',notes);renderNotes();
+  document.getElementById('noteTitle').value='';document.getElementById('noteBody').value='';
+  notify('Panoya eklendi.');
+};
+document.getElementById('shareMood').onclick=function(){
+  if(!notes.length){notify('Paylaşılacak not yok.');return;}
+  share('Musa İlham Panom:\n\n'+notes.map(function(n){return '• '+n.t+(n.b!=='—'?' — '+n.b:'');}).join('\n'));
+};
+
+/* ---- Prompt generator ---- */
+var THEMES=['Işığı olmayan bir odayı yalnızca gölgeyle çiz.','Bir fincan kahvenin buharını soyut çizgilerle anlat.','Çocukluğun bir kokusunu kompozisyona dönüştür.','Kırık bir seramik objeyi altın damgalarla canlandır (kintsugi ruhu).','Şehrin gürültüsünü tek bir çizgisel ritme indir.','Yaşlı bir çınarın hafızasını kökleriyle birlikte çiz.','Sessizliğin rengi nedir? Onu bir desenle ifade et.','Bir mektubun açılmamış zarfını çiz; içinde ne var, sadece dokunla belli olsun.','Denizin alacakaranlıkta nefes alışını kâğıda aktar.','Ellerinin hikâyesini çizgilerine bakarak anlat.','Bir kapı ve ardında kalan hayalini çiz.','Yağmurun camdan süzülen son damlasını büyüt.','Rüyanı hatırladığın kadarıyla, detay kaybetmek pahasına çiz.','Bir müzik notasyonunu görsel bir desen olarak yeniden yaz.','Kalabalık bir pazarda yalnız bir portakalı odak yap.'];
+var COLORS=[['#b8562f','#f8f7f5','toprak ve kum'],['#2e4a3f','#d9c9a3','orman ve keten'],['#3a3a5c','#e8b04b','gece ve safran'],['#7a2e2e','#efe6da','kil ve pamuk'],['#262423','#b8562f','mürekkep ve terrakota'],['#4a6b8a','#f2ede4','deniz ve tuz'],['#5c4a6e','#c9b8d8','lavanta ve kurşun']];
+var curPrompt=null;
+function newPrompt(){
+  buzz();
+  var t=THEMES[Math.floor(Math.random()*THEMES.length)];
+  var c=COLORS[Math.floor(Math.random()*COLORS.length)];
+  curPrompt={t:t,c:c};
+  document.getElementById('pTheme').textContent='"'+t+'"';
+  document.getElementById('pC1').style.background=c[0];
+  document.getElementById('pC2').style.background=c[1];
+  document.getElementById('pCt').textContent=c[2]+' · '+c[0]+' + '+c[1];
+  sSet('prompt',curPrompt);
+}
+document.getElementById('newPrompt').onclick=newPrompt;
+document.getElementById('copyPrompt').onclick=function(){if(curPrompt){copy('Musa 5 Dakika İstemi: '+curPrompt.t+' | Renkler: '+curPrompt.c[0]+' + '+curPrompt.c[1]);notify('İstem kopyalandı.');}};
+
+/* ---- Init ---- */
+fit();
+var saved=sGet('canvas',null);
+if(saved){var im=new Image();im.onload=function(){ctx.drawImage(im,0,0,cv.getBoundingClientRect().width,cv.getBoundingClientRect().height);};im.src=saved;}
+updHist();renderPal();renderNotes();
+var sp=sGet('prompt',null);
+if(sp){curPrompt=sp;document.getElementById('pTheme').textContent='"'+sp.t+'"';document.getElementById('pC1').style.background=sp.c[0];document.getElementById('pC2').style.background=sp.c[1];document.getElementById('pCt').textContent=sp.c[2]+' · '+sp.c[0]+' + '+sp.c[1];}
+else newPrompt();
+})();
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-28T00:15:16Z",
+  "updated_at": "2026-12-28T00:17:40Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1694,6 +1694,123 @@
       "sha256": "fe16ca3723744ec77742d1af418837f3b9bf277df4068cc6296f12c49ee73fb8",
       "size_bytes": 3985,
       "updated_at": "2026-12-28T00:15:16Z"
+    },
+    {
+      "id": "zephyrus",
+      "number": 61,
+      "name": "Zephyrus",
+      "mythological_meaning": "Yunan mitolojisinde batı rüzgârı ve gökyüzünün habercisi",
+      "category": "Yaşam",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Canlı Open-Meteo hava durumu, 'Ne Giymeliyim?' rehberi, Altın Saat, UV/AQI ve dış mekan aktivite skoru.",
+      "description": "Anahtarsız gerçek Open-Meteo hava verisi + çevrimdışı önbellek ile saatlik/7 günlük tahmin ve pratik yaşam rehberi.",
+      "features": [
+        "Gerçek Open-Meteo Canlı Veri (şehir seç veya GPS al) + Çevrimdışı Son Önbellek",
+        "'Ne Giymeliyim?' Akıllı Katman Rehberi (sıcaklık, rüzgâr ve yağışa göre pratik giyim tavsiyesi)",
+        "Fotoğrafçılar İçin Altın Saat (Golden Hour) & Mavi Saat Hesaplayıcı",
+        "İki Şehri Yan Yana Canlı Hava Karşılaştırması",
+        "Dış Mekan Aktivite Uygunluk Skorları (Koşu, Çamaşır, Bisiklet, Yıldız İzleme)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Gökyüzü tonlarına göre yumuşak değişen minimalist tipografik hava ekranı, büyük ince rakamlar.",
+      "permissions": [
+        "location"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 18H21A4 4 0 1 0 18 11.2A5.5 5.5 0 0 0 7.5 14A3.5 3.5 0 0 0 7 18Z' stroke='#38bdf8' stroke-width='2' stroke-linejoin='round'/><path d='M6 23H22M10 26H18' stroke='#eef2f8' stroke-width='1.8' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/zephyrus.macpkg",
+      "sha256": "33e3d3d651399049a0b74394871fdf3a7772ca3122fdd76f2d44f523e89e066f",
+      "size_bytes": 4989,
+      "updated_at": "2026-12-28T00:17:40Z"
+    },
+    {
+      "id": "vocation",
+      "number": 62,
+      "name": "Vocation",
+      "mythological_meaning": "Minerva Career — Meslek, çağrı ve kariyer pusulası",
+      "category": "İş",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Kanban başvuru boru hattı, ATS CV yapılandırıcı, STAR mülakat provası ve iki teklif net değer kıyaslayıcı.",
+      "description": "İş ve staj arayışını düzene sokan sade kariyer konsolu: başvuru aşamaları, mülakat kartları ve brüt-net teklif analizi.",
+      "features": [
+        "Kanban İş/Staj Başvuru Boru Hattı (İncelenecek → Başvuruldu → Mülakat → Teklif → Arşiv)",
+        "ATS Dostu Sade CV & Ön Yazı Yapılandırıcı (kopyalanabilir/yazdırılabilir temiz çıktı)",
+        "Mülakat STAR Yöntemi (Durum-Görev-Eylem-Sonuç) Prova Kartları & Süre Sayacı",
+        "İki İş Teklifini Objektif Kıyaslama (Maaş + Yemek + Yol + Uzaktan Çalışma Net Değeri)",
+        "7 Gün Sonrası Kibar Takip Mesajı Şablonları"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Temiz editöryal kartlar (#f7f8fa), lacivert Kanban sütunları ve net aşama etiketleri.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='9' width='22' height='17' rx='3' stroke='#4f46e5' stroke-width='2'/><path d='M12 9V6.5#4f46e512 5.7 12.7 5 13.5 5H18.5#4f46e519.3 5 20 5.7 20 6.5V9M5 15H27' stroke='#eef2f8' stroke-width='1.8'/></svg>",
+      "package_path": "dist/packages/vocation.macpkg",
+      "sha256": "3f472a5d8a31435332ff5e1aecaab9c3153a7faeabb38238f085d363df2d8993",
+      "size_bytes": 5280,
+      "updated_at": "2026-12-28T00:17:40Z"
+    },
+    {
+      "id": "iris-live",
+      "number": 63,
+      "name": "Iris Live",
+      "mythological_meaning": "Görüntülü ve berrak canlı iletişim köprüsü",
+      "category": "İletişim",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Ayna & ses kontrol lobisi, ekran dolgu ışığı (Ring Light), canlı toplantı notu ve WebRTC oda hazırlayıcı.",
+      "description": "Görüntülü görüşme öncesi ve sırası için profesyonel kontrol lobisi, yüz aydınlatma çerçevesi ve entegre toplantı tutanağı.",
+      "features": [
+        "Canlı Kamera Ayna & Mikrofon VU Seviye Kontrol Lobisi (getUserMedia)",
+        "Ekran Dolgu Işığı (Ring Light) Modu (karanlık ortamda yüzü aydınlatan sıcak/soğuk beyaz çerçeve)",
+        "Görüşme İçi Hızlı Toplantı Notu & Aksiyon Maddeleri (tek tıkla paylaş)",
+        "Düşük Bant 'Sadece Ses' Hızlı Geçişi & Manuel WebRTC Oda Kodu Paylaşımı",
+        "Verimli Toplantı Geri Sayım Zamanlayıcısı"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Çerçevesiz sinematik koyu zemin (#090b10), alt kapsül kontrolleri ve ayarlanabilir sıcak beyaz dolgu çerçevesi.",
+      "permissions": [
+        "camera",
+        "audio"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#38bdf8' stroke-width='2'/><circle cx='16' cy='16' r='4.5' fill='#eef2f8'/><circle cx='24' cy='8' r='2.5' fill='#ef4444'/></svg>",
+      "package_path": "dist/packages/iris-live.macpkg",
+      "sha256": "ad157f12028f0cf323516ec27cc4d15397dea008fd46343c7c59e64083f52d38",
+      "size_bytes": 4712,
+      "updated_at": "2026-12-28T00:17:40Z"
+    },
+    {
+      "id": "musa",
+      "number": 64,
+      "name": "Musa",
+      "mythological_meaning": "Güzel sanatlar ve yaratıcı estetik ilham perisi",
+      "category": "Tasarım",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Çoklu fırçalı eskiz defteri, radyal simetri/mandala çizimi, fotoğraftan renk paleti çıkarıcı ve günlük çizim istemi.",
+      "description": "Sanat galerisi sadeliğinde mobil çizim defteri: kurşun kalem/mürekkep/suluboya uçları, 4-8 eksen simetri ve ilham panosu.",
+      "features": [
+        "Çoklu Fırça Eskiz Motoru (Kalem, Mürekkep, Fosforlu, Sprey; boyut, opaklık, Undo/Redo, PNG kaydet)",
+        "Yatay, Dikey ve 4/6/8 Eksenli Radyal Simetri & Mandala Çizim Modu",
+        "Fotoğraftan Anında 5'li Baskın HEX/RGB Renk Paleti Çıkarıcı",
+        "Kişisel Renk Kartelası & İlham Notu Panosu (Moodboard)",
+        "Yaratıcı Tıkanıklık Açan Günlük 5 Dakikalık Rastgele Tema + Renk Kısıtı İstemi"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Sanat galerisi temizliği (#f8f7f5 tuval + mat koyu araç çubuğu), geniş nefes alan çizim alanı.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 25L10 17L21 6L26 11L15 22L6 25Z' stroke='#ec4899' stroke-width='2' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/musa.macpkg",
+      "sha256": "fd2046ee16804e32170a0953ec86ed6c75e93935da6fa0acb857d0a71d9b82e5",
+      "size_bytes": 8342,
+      "updated_at": "2026-12-28T00:17:40Z"
     }
   ]
 }

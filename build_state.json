@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 59,
+  "completed_count": 63,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -535,7 +535,43 @@
       "sha256": "f436fbef44a32853",
       "size_bytes": 4918,
       "updated_at": "2026-12-28T00:15:16Z"
+    },
+    "iris-live": {
+      "number": 63,
+      "name": "Iris Live",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "ad157f12028f0cf3",
+      "size_bytes": 4712,
+      "updated_at": "2026-12-28T00:17:40Z"
+    },
+    "musa": {
+      "number": 64,
+      "name": "Musa",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "fd2046ee16804e32",
+      "size_bytes": 8342,
+      "updated_at": "2026-12-28T00:17:40Z"
+    },
+    "zephyrus": {
+      "number": 61,
+      "name": "Zephyrus",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "33e3d3d651399049",
+      "size_bytes": 4989,
+      "updated_at": "2026-12-28T00:17:40Z"
+    },
+    "vocation": {
+      "number": 62,
+      "name": "Vocation",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "3f472a5d8a314353",
+      "size_bytes": 5280,
+      "updated_at": "2026-12-28T00:17:40Z"
     }
   },
-  "updated_at": "2026-12-28T00:15:16Z"
+  "updated_at": "2026-12-28T00:17:40Z"
 }

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Zephyrus – Yaşam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg-day:#e0f7ff;
+  --bg-night:#001d3d;
+  --txt:#212121;
+  --accent:#ff9800;
+  --card:#ffffffcc;
+  --radius:12px;
+}
+html,body{margin:0;padding:0;height:100%;font-family:sans-serif;background:var(--bg-day);color:var(--txt);overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%}
+header{
+  height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;
+  background:var(--card);border-bottom:1px solid #ddd;border-radius:0 0 var(--radius) var(--radius);
+}
+header h1{margin:0;font-size:1.2rem}
+nav{display:flex;gap:8px}
+nav button{
+  flex:1;padding:8px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);
+  font-size:0.9rem;cursor:pointer
+}
+section{flex:1;overflow-y:auto;padding:12px;display:none}
+section.active{display:block}
+.card{
+  background:var(--card);border-radius:var(--radius);padding:12px;margin-bottom:12px;box-shadow:0 2px 4px rgba(0,0,0,0.1)
+}
+.big{font-size:2.5rem;font-weight:300;text-align:center}
+.small{font-size:0.9rem;color:#555}
+input,select,button{
+  width:100%;padding:8px;margin:4px 0;border:1px solid #ccc;border-radius:var(--radius);
+  font-size:0.9rem;box-sizing:border-box
+}
+button.action{background:var(--accent);color:#fff;border:none;cursor:pointer}
+footer{
+  height:48px;background:var(--card);border-top:1px solid #ddd;display:flex;align-items:center;justify-content:center;
+  font-size:0.8rem;color:#777
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1>Zephyrus</h1>
+  <div style="width:48px;"></div>
+</header>
+<nav>
+  <button data-tab="weather">Hava</button>
+  <button data-tab="clothing">Ne Giymeliyim?</button>
+  <button data-tab="golden">Altın Saat</button>
+  <button data-tab="compare">Karşılaştır</button>
+  <button data-tab="activity">Aktivite</button>
+</nav>
+
+<section id="weather" class="active">
+  <div class="card">
+    <input id="cityInput" type="text" placeholder="Şehir adı veya koordinat (lat,lon)">
+    <button id="locBtn" class="action">Konumumu Kullan</button>
+    <button id="fetchBtn" class="action">Veriyi Getir</button>
+  </div>
+  <div id="weatherNow" class="card"></div>
+  <div id="weatherHourly" class="card"></div>
+  <div id="weatherDaily" class="card"></div>
+</section>
+
+<section id="clothing">
+  <div id="clothingAdvice" class="card"></div>
+</section>
+
+<section id="golden">
+  <div id="goldenInfo" class="card"></div>
+</section>
+
+<section id="compare">
+  <div class="card">
+    <input id="cityA" type="text" placeholder="Şehir A">
+    <input id="cityB" type="text" placeholder="Şehir B">
+    <button id="compareBtn" class="action">Karşılaştır</button>
+  </div>
+  <div id="compareResult" class="card"></div>
+</section>
+
+<section id="activity">
+  <div id="activityScores" class="card"></div>
+</section>
+
+<footer>© Zephyrus – Yaşam</footer>
+</div>
+
+<script>
+(() => {
+  const APP_ID='zephyrus';
+  const storage = {
+    get(k){ return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? JSON.parse(localStorage.getItem(k)); },
+    set(k,v){ (window.MACBridge?.storageSet?.(APP_ID,k,v)) ?? localStorage.setItem(k,JSON.stringify(v)); }
+  };
+  const vibrate = () => window.MACBridge?.vibrate?.(25) ?? navigator.vibrate?.(25);
+  const notify = (msg)=> window.MACBridge?.notify?.(msg) ?? alert(msg);
+  const copyText = (txt)=> window.MACBridge?.copyText?.(txt) ?? navigator.clipboard?.writeText(txt);
+  const shareText = (txt)=> window.MACBridge?.shareText?.(txt) ?? navigator.share?.({text:txt});
+  const getLocation = () => new Promise((res,rej)=> {
+    if(window.MACBridge?.getLocation){
+      window.MACBridge.getLocation(res,rej);
+    } else if(navigator.geolocation){
+      navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude}),rej);
+    } else rej('Konum bulunamadı');
+  });
+  const setTorch = (on)=> window.MACBridge?.setTorch?.(on);
+  
+  // UI navigation
+  document.querySelectorAll('nav button').forEach(btn=>{
+    btn.onclick=()=>{ switchTab(btn.dataset.tab); };
+  });
+  function switchTab(id){
+    document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));
+  }
+  
+  // Weather fetching & caching
+  async function fetchWeather(lat,lon){
+    const cacheKey=`weather_${lat}_${lon}`;
+    const cached=storage.get(cacheKey);
+    const now=Date.now();
+    if(cached && now-cached.ts<30*60*1000) return cached.data;
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,relativehumidity_2m,precipitation,windspeed_10m,weathercode&daily=weathercode,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max&timezone=auto`;
+    const resp=await fetch(url);
+    const data=await resp.json();
+    storage.set(cacheKey,{ts:now,data});
+    return data;
+  }
+  
+  // UI helpers
+  function renderNow(data){
+    const cur=data.hourly.time[0];
+    const idx=data.hourly.time.findIndex(t=>t===cur);
+    const temp=data.hourly.temperature_2m[idx];
+    const wind=data.hourly.windspeed_10m[idx];
+    const hum=data.hourly.relativehumidity_2m[idx];
+    const precip=data.hourly.precipitation[idx];
+    const html=`
+      <div class="big">${temp.toFixed(0)}°C</div>
+      <div class="small">Rüzgar: ${wind} km/h • Nem: ${hum}% • Yağış: ${precip} mm</div>
+    `;
+    document.getElementById('weatherNow').innerHTML=html;
+  }
+  function renderHourly(data){
+    const rows=data.hourly.time.slice(0,12).map((t,i)=>`
+      <div>${new Date(t).getHours()}:00 - ${data.hourly.temperature_2m[i]}°C</div>
+    `).join('');
+    document.getElementById('weatherHourly').innerHTML=`<strong>Günlük Saatlik</strong>${rows}`;
+  }
+  function renderDaily(data){
+    const rows=data.daily.time.map((d,i)=>`
+      <div>${new Date(d).toLocaleDateString()} - ${data.daily.temperature_2m_min[i]}°/${data.daily.temperature_2m_max[i]}°C</div>
+    `).join('');
+    document.getElementById('weatherDaily').innerHTML=`<strong>7 Günlük</strong>${rows}`;
+  }
+  function clothingAdvice(temp,wind,precip){
+    let advice='';
+    if(temp<5) advice+='Kalın mont, bere ve eldiven. ';
+    else if(temp<15) advice+='Hafif ceket önerilir. ';
+    else advice+='Kısa kollu rahat. ';
+    if(wind>20) advice+='Rüzgâr koruyucu bir şey giy. ';
+    if(precip>0) advice+='Yağmurluk veya şemsiye al. ';
+    return advice||'Hava güzel, rahat giyebilirsin.';
+  }
+  function renderClothing(temp,wind,precip){
+    document.getElementById('clothingAdvice').innerHTML=`<strong>Ne Giymeliyim?</strong><p>${clothingAdvice(temp,wind,precip)}</p>`;
+  }
+  function goldenInfo(sunrise,sunset){
+    const sr=new Date(sunrise);
+    const ss=new Date(sunset);
+    const ghStart=new Date(sr.getTime()+ (ss-sr)*0.2);
+    const ghEnd=new Date(sr.getTime()+ (ss-sr)*0.3);
+    const mhStart=new Date(ss.getTime()-(ss-sr)*0.3);
+    const mhEnd=new Date(ss.getTime()-(ss-sr)*0.2);
+    return `
+      <strong>Altın Saat</strong>
+      <p>${ghStart.toLocaleTimeString()} – ${ghEnd.toLocaleTimeString()}</p>
+      <strong>Mavi Saat</strong>
+      <p>${mhStart.toLocaleTimeString()} – ${mhEnd.toLocaleTimeString()}</p>
+    `;
+  }
+  function renderGolden(daily){
+    const today=daily.time[0];
+    const idx=daily.time.findIndex(t=>t===today);
+    document.getElementById('goldenInfo').innerHTML=goldenInfo(daily.sunrise[idx],daily.sunset[idx]);
+  }
+  function activityScore(temp,precip,wind){
+    const run=Math.max(0,100-(Math.abs(temp-15)*4)-precip*30-wind*2);
+    const laundry=Math.max(0,100-(precip*40));
+    const bike=Math.max(0,100-(Math.abs(temp-20)*3)-wind*3-precip*20);
+    const stars=Math.max(0,100-(wind*5)-precip*30);
+    return {run,laundry,bike,stars};
+  }
+  function renderActivity(scores){
+    const html=Object.entries(scores).map(([k,v])=>`<div>${k.charAt(0).toUpperCase()+k.slice(1)}: ${v.toFixed(0)}%</div>`).join('');
+    document.getElementById('activityScores').innerHTML=`<strong>Aktivite Uygunluk</strong>${html}`;
+  }
+  
+  // Main actions
+  document.getElementById('fetchBtn').onclick=async()=>{
+    const txt=document.getElementById('cityInput').value.trim();
+    let lat,lon;
+    if(txt.includes(',')){
+      const parts=txt.split(',').map(p=>p.trim());
+      lat=+parts[0];lon=+parts[1];
+    } else {
+      // Simple geocoding via Open-Meteo's geocoding API
+      const geoResp=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(txt)}&count=1`);
+      const geoData=await geoResp.json();
+      if(!geoData.results||!geoData.results[0]){notify('Şehir bulunamadı');return;}
+      lat=geoData.results[0].latitude;lon=geoData.results[0].longitude;
+    }
+    const data=await fetchWeather(lat,lon);
+    renderNow(data);
+    renderHourly(data);
+    renderDaily(data);
+    const curIdx=0;
+    const temp=data.hourly.temperature_2m[curIdx];
+    const wind=data.hourly.windspeed_10m[curIdx];
+    const precip=data.hourly.precipitation[curIdx];
+    renderClothing(temp,wind,precip);
+    renderGolden(data.daily);
+    renderActivity(activityScore(temp,precip,wind));
+    storage.set('lastLocation',{lat,lon});
+  };
+  document.getElementById('locBtn').onclick=async()=>{
+    try{
+      const pos=await getLocation();
+      document.getElementById('cityInput').value=`${pos.lat},${pos.lon}`;
+      vibrate();
+    }catch(e){notify(e);}
+  };
+  document.getElementById('compareBtn').onclick=async()=>{
+    const a=document.getElementById('cityA').value.trim();
+    const b=document.getElementById('cityB').value.trim();
+    if(!a||!b){notify('İki şehir girin');return;}
+    const getLatLon=async (q)=>{
+      if(q.includes(',')){
+        const p=q.split(',').map(v=>v.trim());return {lat:+p[0],lon:+p[1]};
+      }
+      const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1`);
+      const d=await r.json();const f=d.results[0];
+      return {lat:f.latitude,lon:f.longitude};
+    };
+    const [locA,locB]=await Promise.all([getLatLon(a),getLatLon(b)]);
+    const [wA,wB]=await Promise.all([fetchWeather(locA.lat,locA.lon),fetchWeather(locB.lat,locB.lon)]);
+    const curIdx=0;
+    const html=`
+      <strong>${a}</strong> – ${wA.hourly.temperature_2m[curIdx]}°C / ${wA.hourly.windspeed_10m[curIdx]} km/h
+      <br><strong>${b}</strong> – ${wB.hourly.temperature_2m[curIdx]}°C / ${wB.hourly.windspeed_10m[curIdx]} km/h
+    `;
+    document.getElementById('compareResult').innerHTML=html;
+  };
+  
+  // Restore last location
+  const last=storage.get('lastLocation');
+  if(last){document.getElementById('cityInput').value=`${last.lat},${last.lon}`;}
+  
+  // Background based on time
+  function updateBg(){
+    const h=new Date().getHours();
+    document.body.style.background=h>18||h<6? 'var(--bg-night)' : 'var(--bg-day)';
+  }
+  updateBg();
+  setInterval(updateBg,60000);
+  
+  // Back handling
+  window.MACAppBack=function(){
+    const active=document.querySelector('section.active');
+    if(active.id!=='weather'){
+      switchTab('weather');
+      return true;
+    }
+    return false;
+  };
+})();
+</script>
+</body>
+</html>

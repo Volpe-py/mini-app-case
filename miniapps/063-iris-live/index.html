@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>İris Live</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --bg:#090b10;
+    --fg:#e0e0e0;
+    --accent:#ffdd99;
+    --warm:#ffb380;
+    --cool:#a0c4ff;
+    --control-h:48px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+    font-family:sans-serif;
+    background:var(--bg);
+    color:var(--fg);
+    overflow:hidden;
+    height:100vh;
+}
+#back-pill{
+    position:absolute;
+    top:12px;right:12px;
+    padding:6px 12px;
+    background:rgba(255,255,255,0.1);
+    border-radius:12px;
+    font-size:14px;
+    cursor:pointer;
+    z-index:10;
+}
+#camera{
+    position:absolute;
+    top:0;left:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    transform:scaleX(-1);
+}
+#ring-light{
+    position:absolute;
+    top:0;left:0;
+    width:100%;height:100%;
+    pointer-events:none;
+    mix-blend-mode:screen;
+    opacity:0;
+    transition:opacity .2s;
+}
+#controls{
+    position:absolute;
+    bottom:0;left:0;
+    width:100%;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    flex-wrap:wrap;
+    padding:8px;
+    gap:8px;
+    align-items:center;
+}
+.btn{
+    flex:1 1 48px;
+    min-height:var(--control-h);
+    background:rgba(255,255,255,0.1);
+    border:none;
+    border-radius:8px;
+    color:var(--fg);
+    font-size:14px;
+    cursor:pointer;
+}
+.btn:active{background:rgba(255,255,255,0.2);}
+#vu-meter{
+    width:100%;
+    height:8px;
+    background:rgba(255,255,255,0.1);
+    border-radius:4px;
+    overflow:hidden;
+    margin-top:4px;
+}
+#vu-bar{
+    height:100%;
+    width:0%;
+    background:var(--accent);
+    transition:width .1s linear;
+}
+.modal{
+    position:absolute;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    flex-direction:column;
+    padding:16px;
+    gap:8px;
+    overflow:auto;
+    z-index:20;
+}
+.modal.active{display:flex;}
+.modal textarea{
+    flex:1;
+    resize:none;
+    background:rgba(255,255,255,0.1);
+    border:none;
+    color:var(--fg);
+    padding:8px;
+    border-radius:8px;
+}
+.modal .list{
+    flex:1;
+    overflow:auto;
+}
+.modal .list div{
+    background:rgba(255,255,255,0.1);
+    padding:6px 8px;
+    border-radius:6px;
+    margin-bottom:4px;
+}
+.modal .actions{
+    display:flex;
+    gap:8px;
+}
+.slider{
+    -webkit-appearance:none;
+    width:100%;
+    height:6px;
+    background:#555;
+    border-radius:3px;
+    outline:none;
+}
+.slider::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:14px;height:14px;
+    background:var(--accent);
+    border-radius:50%;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div id="back-pill">← Kasa</div>
+<video id="camera" autoplay muted playsinline></video>
+<div id="ring-light"></div>
+<div id="controls">
+    <button class="btn" id="toggle-ring">Ring Light</button>
+    <button class="btn" id="toggle-audio">Ses‑Yalnız</button>
+    <button class="btn" id="open-notes">Notlar</button>
+    <button class="btn" id="open-timer">Geri Sayım</button>
+    <button class="btn" id="open-room">Oda Kodu</button>
+    <div id="vu-meter"><div id="vu-bar"></div></div>
+</div>
+
+<div class="modal" id="notes-modal">
+    <textarea id="note-input" placeholder="Toplantı notu..."></textarea>
+    <div class="actions">
+        <button class="btn" id="save-note">Kaydet</button>
+        <button class="btn" id="share-note">Paylaş</button>
+        <button class="btn" id="close-notes">Kapat</button>
+    </div>
+    <div class="list" id="notes-list"></div>
+</div>
+
+<div class="modal" id="timer-modal">
+    <input type="number" id="timer-mins" placeholder="Dakika" min="0" style="padding:8px;border-radius:8px;border:none;background:rgba(255,255,255,0.1);color:var(--fg);width:100%;">
+    <div class="actions">
+        <button class="btn" id="start-timer">Başlat</button>
+        <button class="btn" id="close-timer">Kapat</button>
+    </div>
+    <div id="countdown" style="font-size:24px;text-align:center;margin-top:8px;"></div>
+</div>
+
+<div class="modal" id="room-modal">
+    <input type="text" id="room-code" placeholder="Oda Kodu" style="padding:8px;border-radius:8px;border:none;background:rgba(255,255,255,0.1);color:var(--fg);width:100%;">
+    <div class="actions">
+        <button class="btn" id="copy-room">Kopyala</button>
+        <button class="btn" id="close-room">Kapat</button>
+    </div>
+</div>
+
+<div class="modal" id="ring-modal">
+    <label>Renk Sıcaklığı</label>
+    <input type="range" min="2000" max="8000" value="4000" class="slider" id="temp-slider">
+    <div class="actions">
+        <button class="btn" id="close-ring">Kapat</button>
+    </div>
+</div>
+
+<script>
+(() => {
+    const APP_ID='iris-live';
+    const storageGet = (k)=> {
+        if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID,k);
+        return JSON.parse(localStorage.getItem(APP_ID+'_'+k)||'null');
+    };
+    const storageSet = (k,v)=> {
+        if(window.MACBridge?.storageSet) return window.MACBridge.storageSet(APP_ID,k,v);
+        localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));
+    };
+    const vibrate = (ms)=> {
+        if(window.MACBridge?.vibrate) window.MACBridge.vibrate(ms);
+        else navigator.vibrate?.(ms);
+    };
+    const copyText = (txt)=> {
+        if(window.MACBridge?.copyText) window.MACBridge.copyText(txt);
+        else navigator.clipboard.writeText(txt);
+    };
+    const shareText = (txt)=> {
+        if(window.MACBridge?.shareText) window.MACBridge.shareText(txt);
+        else if(navigator.share) navigator.share({text:txt});
+    };
+    const notify = (msg)=> {
+        if(window.MACBridge?.notify) window.MACBridge.notify(msg);
+        else alert(msg);
+    };
+    const setTorch = (on)=> {
+        if(window.MACBridge?.setTorch) window.MACBridge.setTorch(on);
+    };
+    // Camera & Audio
+    const video = document.getElementById('camera');
+    const vuBar = document.getElementById('vu-bar');
+    let audioCtx, analyser, dataArray, sourceNode;
+    let stream;
+    const startMedia = async (videoOn=true)=> {
+        if(stream) stream.getTracks().forEach(t=>t.stop());
+        try{
+            stream = await navigator.mediaDevices.getUserMedia({video:videoOn,audio:true});
+            video.srcObject = stream;
+            audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+            sourceNode = audioCtx.createMediaStreamSource(stream);
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 256;
+            dataArray = new Uint8Array(analyser.frequencyBinCount);
+            sourceNode.connect(analyser);
+            requestAnimationFrame(updateVU);
+        }catch(e){notify('Kamera/ Mikrofon hatası');}
+    };
+    const updateVU=()=> {
+        analyser.getByteFrequencyData(dataArray);
+        const sum = dataArray.reduce((a,b)=>a+b,0);
+        const level = sum/(dataArray.length*255);
+        vuBar.style.width = Math.min(100, level*200)+'%';
+        requestAnimationFrame(updateVU);
+    };
+    // Initial start
+    startMedia();
+    // Ring Light
+    const ringLight = document.getElementById('ring-light');
+    const ringModal = document.getElementById('ring-modal');
+    const tempSlider = document.getElementById('temp-slider');
+    const toggleRing = document.getElementById('toggle-ring');
+    let ringActive=false;
+    const applyRing =()=> {
+        const temp = tempSlider.value;
+        const hue = (temp-4000)/4000*30; // approximate
+        const brightness = 0.6 + (temp-2000)/6000*0.4;
+        ringLight.style.background = `hsl(${hue+30},80%,${brightness*100}%)`;
+        ringLight.style.opacity = ringActive?'0.6':'0';
+        setTorch(ringActive);
+    };
+    toggleRing.onclick=()=>{ringActive=!ringActive;applyRing();};
+    tempSlider.oninput=applyRing;
+    // Notes
+    const notesModal=document.getElementById('notes-modal');
+    const noteInput=document.getElementById('note-input');
+    const notesList=document.getElementById('notes-list');
+    const openNotes=document.getElementById('open-notes');
+    const saveNote=document.getElementById('save-note');
+    const shareNote=document.getElementById('share-note');
+    const closeNotes=document.getElementById('close-notes');
+    const loadNotes=()=> {
+        const arr=storageGet('notes')||[];
+        notesList.innerHTML='';
+        arr.forEach((n,i)=> {
+            const div=document.createElement('div');
+            div.textContent=n;
+            div.onclick=()=>{copyText(n);notify('Kopyalandı');};
+            notesList.appendChild(div);
+        });
+    };
+    openNotes.onclick=()=>{notesModal.classList.add('active');loadNotes();};
+    closeNotes.onclick=()=>{notesModal.classList.remove('active');};
+    saveNote.onclick=()=> {
+        const txt=noteInput.value.trim();
+        if(!txt)return;
+        const arr=storageGet('notes')||[];
+        arr.push(txt);
+        storageSet('notes',arr);
+        noteInput.value='';
+        loadNotes();
+        vibrate(25);
+    };
+    shareNote.onclick=()=> {
+        const txt=noteInput.value.trim();
+        if(txt) shareText(txt);
+    };
+    // Timer
+    const timerModal=document.getElementById('timer-modal');
+    const timerMins=document.getElementById('timer-mins');
+    const startTimer=document.getElementById('start-timer');
+    const closeTimer=document.getElementById('close-timer');
+    const countdown=document.getElementById('countdown');
+    let timerId;
+    const openTimer=document.getElementById('open-timer');
+    openTimer.onclick=()=>{timerModal.classList.add('active');};
+    closeTimer.onclick=()=>{timerModal.classList.remove('active');clearInterval(timerId);countdown.textContent='';};
+    startTimer.onclick=()=> {
+        const mins=parseInt(timerMins.value,10);
+        if(isNaN(mins)||mins<=0){notify('Geçerli bir süre girin');return;}
+        let end=Date.now()+mins*60000;
+        clearInterval(timerId);
+        timerId=setInterval(()=> {
+            const left=Math.max(0,end-Date.now());
+            const m=Math.floor(left/60000);
+            const s=Math.floor((left%60000)/1000);
+            countdown.textContent=`${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+            if(left<=0){clearInterval(timerId);notify('Süre doldu');}
+        },1000);
+    };
+    // Room Code
+    const roomModal=document.getElementById('room-modal');
+    const roomCode=document.getElementById('room-code');
+    const copyRoom=document.getElementById('copy-room');
+    const closeRoom=document.getElementById('close-room');
+    const openRoom=document.getElementById('open-room');
+    openRoom.onclick=()=>{roomModal.classList.add('active');};
+    closeRoom.onclick=()=>{roomModal.classList.remove('active');};
+    copyRoom.onclick=()=>{copyText(roomCode.value);notify('Kopyalandı');};
+    // Audio‑only toggle
+    const toggleAudio=document.getElementById('toggle-audio');
+    let audioOnly=false;
+    toggleAudio.onclick=()=> {
+        audioOnly=!audioOnly;
+        startMedia(!audioOnly);
+        toggleAudio.textContent=audioOnly?'Video Aç':'Ses‑Yalnız';
+    };
+    // Back handling
+    const backPill=document.getElementById('back-pill');
+    backPill.onclick=()=>{window.MACAppBack?.();}
+    window.MACAppBack = function(){
+        const modals=[notesModal,timerModal,roomModal,ringModal];
+        for(const m of modals){
+            if(m.classList.contains('active')){
+                m.classList.remove('active');
+                return true;
+            }
+        }
+        return false;
+    };
+    // Ring Light modal (optional UI)
+    const closeRing=document.getElementById('close-ring');
+    closeRing.onclick=()=>{ringModal.classList.remove('active');};
+    // Open ring modal on long press of toggle
+    let pressTimer;
+    toggleRing.addEventListener('mousedown',()=>{pressTimer=setTimeout(()=>{ringModal.classList.add('active');},600);});
+    toggleRing.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>{ringModal.classList.add('active');},600);});
+    const cancelPress=()=>{clearTimeout(pressTimer);};
+    toggleRing.addEventListener('mouseup',cancelPress);
+    toggleRing.addEventListener('mouseleave',cancelPress);
+    toggleRing.addEventListener('touchend',cancelPress);
+})();
+</script>
+</body>
+</html>

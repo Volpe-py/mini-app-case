@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Vocation – İş ve Staj Konsolu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#f7f8fa;
+  --nav:#1a2a5e;
+  --nav-light:#2b3e7a;
+  --text:#212529;
+  --card:#fff;
+  --accent:#0066ff;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:var(--bg);color:var(--text);padding:12px 12px 0}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+header .back{background:var(--nav);color:#fff;padding:6px 12px;border-radius:20px;cursor:pointer}
+header h1{font-size:1.2rem}
+nav{display:flex;gap:6px;margin-bottom:12px}
+nav button{
+  flex:1;background:var(--nav-light);color:#fff;padding:8px;border:none;border-radius:6px;cursor:pointer
+}
+nav button.active{background:var(--accent)}
+section{display:none}
+section.active{display:block}
+.column{background:var(--nav);color:#fff;padding:8px;border-radius:6px;margin-bottom:8px}
+.column h3{font-size:0.9rem;margin-bottom:4px}
+.card{
+  background:var(--card);color:var(--text);padding:6px;margin:4px 0;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.1);
+}
+.card button{background:none;border:none;color:var(--accent);cursor:pointer;margin-left:4px}
+textarea, input[type=text], input[type=number]{width:100%;padding:6px;margin:4px 0;border:1px solid #ccc;border-radius:4px}
+button.action{background:var(--accent);color:#fff;padding:6px 12px;border:none;border-radius:4px;cursor:pointer;margin-top:6px}
+.timer{font-weight:bold;margin-left:6px}
+.modal{
+  position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;display:none
+}
+.modal.active{display:flex}
+.modal .box{
+  background:#fff;padding:12px;border-radius:6px;width:90%;max-width:400px;max-height:80%;overflow:auto
+}
+.modal h2{margin-bottom:8px;font-size:1rem}
+.close{float:right;background:none;border:none;font-size:1.2rem;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div class="back" onclick="window.MACAppBack()">← Kasa</div>
+  <h1>Vocation</h1>
+</header>
+<nav>
+  <button data-tab="kanban" class="active">Kanban</button>
+  <button data-tab="cv">CV & Ön Yazı</button>
+  <button data-tab="star">STAR Prova</button>
+  <button data-tab="compare">Teklif Kıyasla</button>
+  <button data-tab="follow">Takip Şablonları</button>
+</nav>
+
+<section id="kanban" class="active">
+  <div class="column" data-stage="incele">
+    <h3>İncelenecek</h3>
+    <div class="cards"></div>
+    <button class="action" onclick="addKanbanCard('incele')">+ Ekle</button>
+  </div>
+  <div class="column" data-stage="basvuruldu">
+    <h3>Başvuruldu</h3>
+    <div class="cards"></div>
+    <button class="action" onclick="addKanbanCard('basvuruldu')">+ Ekle</button>
+  </div>
+  <div class="column" data-stage="mulakat">
+    <h3>Mülakat</h3>
+    <div class="cards"></div>
+    <button class="action" onclick="addKanbanCard('mulakat')">+ Ekle</button>
+  </div>
+  <div class="column" data-stage="teklif">
+    <h3>Teklif</h3>
+    <div class="cards"></div>
+    <button class="action" onclick="addKanbanCard('teklif')">+ Ekle</button>
+  </div>
+  <div class="column" data-stage="arşiv">
+    <h3>Arşiv</h3>
+    <div class="cards"></div>
+    <button class="action" onclick="addKanbanCard('arşiv')">+ Ekle</button>
+  </div>
+</section>
+
+<section id="cv">
+  <h2>CV & Ön Yazı Oluşturucu</h2>
+  <label>CV Metni</label>
+  <textarea id="cvText" rows="6" placeholder="CV içeriği..."></textarea>
+  <label>Ön Yazı Metni</label>
+  <textarea id="coverText" rows="4" placeholder="Ön yazı içeriği..."></textarea>
+  <button class="action" onclick="copyCV()">Kopyala</button>
+  <button class="action" onclick="printCV()">Yazdır</button>
+</section>
+
+<section id="star">
+  <h2>STAR Prova Kartları</h2>
+  <div id="starList"></div>
+  <button class="action" onclick="addStarCard()">+ Kart Ekle</button>
+</section>
+
+<section id="compare">
+  <h2>İki Teklif Kıyaslama</h2>
+  <div class="offer" id="offerA">
+    <h3>Teklif A</h3>
+    <input type="number" placeholder="Maaş (TL)" data-key="salary">
+    <input type="number" placeholder="Yemek (TL)" data-key="food">
+    <input type="number" placeholder="Ulaşım (TL)" data-key="transport">
+    <label><input type="checkbox" data-key="remote"> Uzaktan Çalışma (+5k)</label>
+  </div>
+  <div class="offer" id="offerB">
+    <h3>Teklif B</h3>
+    <input type="number" placeholder="Maaş (TL)" data-key="salary">
+    <input type="number" placeholder="Yemek (TL)" data-key="food">
+    <input type="number" placeholder="Ulaşım (TL)" data-key="transport">
+    <label><input type="checkbox" data-key="remote"> Uzaktan Çalışma (+5k)</label>
+  </div>
+  <button class="action" onclick="compareOffers()">Kıyasla</button>
+  <pre id="compareResult"></pre>
+</section>
+
+<section id="follow">
+  <h2>7 Gün Sonrası Takip Mesajı</h2>
+  <select id="followTemplate">
+    <option value="1">1 Gün Sonra</option>
+    <option value="3">3 Gün Sonra</option>
+    <option value="5">5 Gün Sonra</option>
+    <option value="7">7 Gün Sonra</option>
+  </select>
+  <textarea id="followMessage" rows="4" placeholder="Mesaj..." readonly></textarea>
+  <button class="action" onclick="copyFollow()">Kopyala</button>
+</section>
+
+<div class="modal" id="modalEdit">
+  <div class="box">
+    <button class="close" onclick="closeModal()">✖</button>
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <button class="action" onclick="saveModal()">Kaydet</button>
+  </div>
+</div>
+
+<script>
+/* ---------- Persistence ---------- */
+const APP_ID='vocation';
+function storageGet(k){return (window.MACBridge?.storageGet?.(APP_ID,k))||localStorage.getItem(k);}
+function storageSet(k,v){window.MACBridge?.storageSet?.(APP_ID,k,v);localStorage.setItem(k,v);}
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{switchTab(b.dataset.tab);});
+function switchTab(name){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===name));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+}
+
+/* ---------- MACAppBack ---------- */
+window.MACAppBack=function(){
+  const modal=document.getElementById('modalEdit');
+  if(modal.classList.contains('active')){closeModal();return true;}
+  return false;
+};
+
+/* ---------- Kanban ---------- */
+const stages=['incele','basvuruldu','mulakat','teklif','arşiv'];
+function loadKanban(){
+  stages.forEach(st=>{renderStage(st);});
+}
+function renderStage(stage){
+  const container=document.querySelector(`.column[data-stage="${stage}"] .cards`);
+  container.innerHTML='';
+  const cards=JSON.parse(storageGet(`kanban_${stage}`)||'[]');
+  cards.forEach((c,i)=>{container.appendChild(createCard(stage,i,c));});
+}
+function createCard(stage,index,text){
+  const div=document.createElement('div');div.className='card';
+  const span=document.createElement('span');span.textContent=text;
+  const move=document.createElement('button');move.textContent='▶';
+  move.title='İleri taşı';
+  move.onclick=()=>{moveCard(stage,index);};
+  const del=document.createElement('button');del.textContent='✖';
+  del.title='Sil';
+  del.onclick=()=>{deleteCard(stage,index);};
+  div.appendChild(span);div.appendChild(move);div.appendChild(del);
+  return div;
+}
+function addKanbanCard(stage){
+  const txt=prompt('Başvuru adı:');
+  if(!txt) return;
+  const cards=JSON.parse(storageGet(`kanban_${stage}`)||'[]');
+  cards.push(txt);
+  storageSet(`kanban_${stage}`,JSON.stringify(cards));
+  renderStage(stage);
+}
+function deleteCard(stage,index){
+  const cards=JSON.parse(storageGet(`kanban_${stage}`)||'[]');
+  cards.splice(index,1);
+  storageSet(`kanban_${stage}`,JSON.stringify(cards));
+  renderStage(stage);
+}
+function moveCard(stage,index){
+  const nextIdx=stages.indexOf(stage)+1;
+  if(nextIdx>=stages.length) return;
+  const nextStage=stages[nextIdx];
+  const src=JSON.parse(storageGet(`kanban_${stage}`)||'[]');
+  const dst=JSON.parse(storageGet(`kanban_${nextStage}`)||'[]');
+  const [item]=src.splice(index,1);
+  dst.push(item);
+  storageSet(`kanban_${stage}`,JSON.stringify(src));
+  storageSet(`kanban_${nextStage}`,JSON.stringify(dst));
+  renderStage(stage);renderStage(nextStage);
+}
+
+/* ---------- CV Builder ---------- */
+function loadCV(){
+  document.getElementById('cvText').value=storageGet('cvText')||'';
+  document.getElementById('coverText').value=storageGet('coverText')||'';
+}
+function copyCV(){
+  const txt=document.getElementById('cvText').value+'\n---\n'+document.getElementById('coverText').value;
+  navigator.clipboard.writeText(txt).then(()=>alert('Kopyalandı'));
+  window.MACBridge?.copyText?.(txt);
+}
+function printCV(){
+  const w=window.open('','_blank');
+  w.document.write('<pre>'+document.getElementById('cvText').value+'\n---\n'+document.getElementById('coverText').value+'</pre>');
+  w.print();
+}
+
+/* ---------- STAR Prova ---------- */
+let starData=[];
+function loadStar(){
+  starData=JSON.parse(storageGet('starData')||'[]');
+  renderStar();
+}
+function renderStar(){
+  const list=document.getElementById('starList');
+  list.innerHTML='';
+  starData.forEach((c,i)=>{list.appendChild(renderStarCard(c,i));});
+}
+function renderStarCard(card,i){
+  const div=document.createElement('div');div.className='card';
+  const title=document.createElement('strong');title.textContent=card.title||'Yeni STAR';
+  const edit=document.createElement('button');edit.textContent='✎';
+  edit.onclick=()=>openStarEdit(i);
+  const del=document.createElement('button');del.textContent='✖';
+  del.onclick=()=>{starData.splice(i,1);saveStar();};
+  const timer=document.createElement('span');timer.className='timer';timer.textContent='0s';
+  const start=document.createElement('button');start.textContent='▶';
+  start.onclick=()=>startTimer(i,timer);
+  div.appendChild(title);div.appendChild(edit);div.appendChild(del);
+  div.appendChild(document.createElement('br'));
+  div.appendChild(timer);div.appendChild(start);
+  return div;
+}
+let timers=[];
+function startTimer(idx,el){
+  clearInterval(timers[idx]);
+  let sec=0;
+  timers[idx]=setInterval(()=>{sec++;el.textContent=sec+'s';},1000);
+}
+function addStarCard(){
+  starData.push({title:'',situation:'',task:'',action:'',result:''});
+  saveStar();
+}
+function openStarEdit(idx){
+  const card=starData[idx];
+  document.getElementById('modalTitle').textContent='STAR Kartı Düzenle';
+  const body=document.getElementById('modalBody');
+  body.innerHTML=`
+    <input type="text" id="starTitle" placeholder="Başlık" value="${card.title||''}">
+    <textarea id="starSituation" placeholder="Durum" rows="2">${card.situation||''}</textarea>
+    <textarea id="starTask" placeholder="Görev" rows="2">${card.task||''}</textarea>
+    <textarea id="starAction" placeholder="Eylem" rows="2">${card.action||''}</textarea>
+    <textarea id="starResult" placeholder="Sonuç" rows="2">${card.result||''}</textarea>
+  `;
+  window.currentStarIdx=idx;
+  openModal();
+}
+function saveModal(){
+  const i=window.currentStarIdx;
+  const c=starData[i];
+  c.title=document.getElementById('starTitle').value;
+  c.situation=document.getElementById('starSituation').value;
+  c.task=document.getElementById('starTask').value;
+  c.action=document.getElementById('starAction').value;
+  c.result=document.getElementById('starResult').value;
+  saveStar();
+  closeModal();
+}
+function saveStar(){storageSet('starData',JSON.stringify(starData));renderStar();}
+
+/* ---------- Offer Comparison ---------- */
+function compareOffers(){
+  const a=readOffer('offerA');
+  const b=readOffer('offerB');
+  const netA=calcNet(a);
+  const netB=calcNet(b);
+  const res=`Teklif A Net: ${netA} TL\nTeklif B Net: ${netB} TL\n${netA>netB?'A daha iyi':'B daha iyi'}`;
+  document.getElementById('compareResult').textContent=res;
+}
+function readOffer(id){
+  const el=document.getElementById(id);
+  return {
+    salary:+el.querySelector('[data-key="salary"]').value||0,
+    food:+el.querySelector('[data-key="food"]').value||0,
+    transport:+el.querySelector('[data-key="transport"]').value||0,
+    remote:el.querySelector('[data-key="remote"]').checked
+  };
+}
+function calcNet(o){
+  let net=o.salary+o.food+o.transport;
+  if(o.remote) net+=5000;
+  return net;
+}
+
+/* ---------- Follow-up Templates ---------- */
+const followTexts={
+  1:'Merhaba, başvurum hakkında bir gün geçti, geri dönüşünüzü merak ediyorum.',
+  3:'Üç gün geçti, sürecin durumu hakkında bilgi alabilir miyim?',
+  5:'Beş gün oldu, hâlâ bir yanıt almadım. İlginiz için teşekkür ederim.',
+  7:'Haftalık bir süre geçti, kararınızı öğrenmek isterim.'
+};
+function loadFollow(){
+  const sel=document.getElementById('followTemplate');
+  sel.onchange=()=>updateFollow();
+  updateFollow();
+}
+function updateFollow(){
+  const days=document.getElementById('followTemplate').value;
+  document.getElementById('followMessage').value=followTexts[days];
+}
+function copyFollow(){
+  const txt=document.getElementById('followMessage').value;
+  navigator.clipboard.writeText(txt).then(()=>alert('Kopyalandı'));
+  window.MACBridge?.copyText?.(txt);
+}
+
+/* ---------- Modal ---------- */
+function openModal(){document.getElementById('modalEdit').classList.add('active');}
+function closeModal(){document.getElementById('modalEdit').classList.remove('active');}
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+/* ---------- Init ---------- */
+loadKanban();
+loadCV();
+loadStar();
+loadFollow();
+
+/* ---------- Save on unload ---------- */
+window.addEventListener('beforeunload',()=>{storageSet('cvText',document.getElementById('cvText').value);
+storageSet('coverText',document.getElementById('coverText').value);});
+</script>
+</body>
+</html>
