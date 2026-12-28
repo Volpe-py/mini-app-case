@@ -817,7 +817,7 @@ public class MainActivity extends AppCompatActivity {
                 o.put("sdk", Build.VERSION.SDK_INT);
                 o.put("model", Build.MODEL);
                 o.put("batteryPct", pct);
-                o.put("hostVersion", "1.1.0");
+                o.put("hostVersion", "1.1.1");
                 o.put("torchAvailable", getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH));
             } catch (Exception ignored) {
             }

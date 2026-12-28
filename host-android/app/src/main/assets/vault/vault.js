@@ -1,5 +1,8 @@
 /* Mini App Case — Vault Controller (Grid + Split-Row, OTA Sync, Offline .macpkg, Report Sheet & Back Stack) */
 (function () {
+  const UI_STATE_KEY = "mac_vault_ui_state_v1";
+  const REGISTRY_CACHE_KEY = "mac_remote_registry_cache_v1";
+
   const state = {
     settings: {
       repo: "Volpe-py/mini-app-case",
@@ -21,11 +24,101 @@
     selectedReportId: null,
     settingsOpen: false,
     busyIds: new Set(),
+    pendingRestoreScroll: null,
+    pendingRestoreAppId: null,
+    silentSync: false,
   };
 
   const $ = (id) => document.getElementById(id);
+  const getMainEl = () => document.querySelector(".vault-main");
   const hasNative = () => typeof window.MACBridge !== "undefined";
   let toastTimer = null;
+  let scrollSaveTimer = null;
+
+  function saveVaultUiState(lastAppId) {
+    try {
+      const mainEl = getMainEl();
+      const prevRaw = localStorage.getItem(UI_STATE_KEY);
+      const prev = prevRaw ? JSON.parse(prevRaw) : {};
+      const payload = {
+        scrollTop: mainEl ? Math.round(mainEl.scrollTop) : (prev.scrollTop || 0),
+        category: state.category || "Tümü",
+        search: state.search || "",
+        lastAppId: lastAppId !== undefined ? lastAppId : (prev.lastAppId || null),
+        ts: Date.now(),
+      };
+      localStorage.setItem(UI_STATE_KEY, JSON.stringify(payload));
+    } catch (_) {}
+  }
+
+  function loadVaultUiState() {
+    try {
+      const raw = localStorage.getItem(UI_STATE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== "object") return;
+      if (typeof saved.category === "string" && saved.category) state.category = saved.category;
+      if (typeof saved.search === "string") {
+        state.search = saved.search;
+        const inp = $("searchInput");
+        if (inp) inp.value = saved.search;
+      }
+      if (typeof saved.scrollTop === "number" && saved.scrollTop > 0) {
+        state.pendingRestoreScroll = saved.scrollTop;
+      }
+      if (typeof saved.lastAppId === "string" && saved.lastAppId) {
+        state.pendingRestoreAppId = saved.lastAppId;
+      }
+    } catch (_) {}
+  }
+
+  function loadCachedRegistry() {
+    try {
+      const raw = localStorage.getItem(REGISTRY_CACHE_KEY);
+      if (!raw) return false;
+      const data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.apps) || !data.apps.length) return false;
+      state.remote = {};
+      for (const a of data.apps) state.remote[a.id] = a;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function saveCachedRegistry(data) {
+    try {
+      if (data && Array.isArray(data.apps)) {
+        localStorage.setItem(REGISTRY_CACHE_KEY, JSON.stringify(data));
+      }
+    } catch (_) {}
+  }
+
+  function applyPendingScrollRestore() {
+    const mainEl = getMainEl();
+    if (!mainEl) return;
+    if (state.pendingRestoreScroll !== null) {
+      const target = state.pendingRestoreScroll;
+      const tryRestore = () => {
+        const maxScroll = Math.max(0, mainEl.scrollHeight - mainEl.clientHeight);
+        if (maxScroll >= target - 4 || Object.keys(state.remote).length > 0) {
+          mainEl.scrollTop = Math.min(target, maxScroll);
+          if (maxScroll >= target - 4) {
+            state.pendingRestoreScroll = null;
+            state.pendingRestoreAppId = null;
+          }
+        }
+      };
+      tryRestore();
+      requestAnimationFrame(tryRestore);
+    } else if (state.pendingRestoreAppId) {
+      const el = document.querySelector(`[data-launch="${CSS.escape(state.pendingRestoreAppId)}"]`);
+      if (el) {
+        el.scrollIntoView({ block: "center" });
+        state.pendingRestoreAppId = null;
+      }
+    }
+  }
 
   function toast(msg) {
     const el = $("vaultToast");
@@ -85,11 +178,21 @@
       .map((c) => `<button class="cat-chip ${state.category === c ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`)
       .join("");
     $("categoryStrip").querySelectorAll("[data-cat]").forEach((btn) => {
-      btn.onclick = () => { state.category = btn.dataset.cat; render(); };
+      btn.onclick = () => {
+        state.category = btn.dataset.cat;
+        state.pendingRestoreScroll = null;
+        state.pendingRestoreAppId = null;
+        const mainEl = getMainEl();
+        if (mainEl) mainEl.scrollTop = 0;
+        render();
+        saveVaultUiState(null);
+      };
     });
   }
 
   function render() {
+    const mainEl = getMainEl();
+    const prevScroll = mainEl ? mainEl.scrollTop : 0;
     const all = mergedApps();
     const installedCount = all.filter((a) => a.isInstalled).length;
     const updates = all.filter((a) => a.hasUpdate);
@@ -199,12 +302,19 @@
         el.onclick = () => openReport(el.dataset.report);
       });
     }
+
+    if (state.pendingRestoreScroll !== null || state.pendingRestoreAppId) {
+      applyPendingScrollRestore();
+    } else if (mainEl && prevScroll > 0) {
+      mainEl.scrollTop = prevScroll;
+    }
   }
 
   function launchOrInstall(appId) {
     const app = mergedApps().find((a) => a.id === appId);
     if (!app) return;
     if (app.isInstalled) {
+      saveVaultUiState(appId);
       if (hasNative()) window.MACBridge.launchMiniApp(appId);
       else toast(`Web önizlemede başlatılıyor: ${app.name}`);
     } else if (app.package_path) {
@@ -640,22 +750,40 @@
   window.MACVaultBack = function () {
     if (state.selectedReportId) { closeReport(); return true; }
     if (state.settingsOpen) { closeSettings(); return true; }
-    if (state.search) { state.search = ""; $("searchInput").value = ""; render(); return true; }
-    if (state.category !== "Tümü") { state.category = "Tümü"; render(); return true; }
+    if (state.search) {
+      state.search = "";
+      $("searchInput").value = "";
+      state.pendingRestoreScroll = null;
+      render();
+      saveVaultUiState(null);
+      return true;
+    }
+    if (state.category !== "Tümü") {
+      state.category = "Tümü";
+      state.pendingRestoreScroll = null;
+      render();
+      saveVaultUiState(null);
+      return true;
+    }
     return false;
   };
 
   window.onMacRegistryLoaded = function (res) {
+    const wasSilent = state.silentSync;
+    state.silentSync = false;
     if (!res.ok) {
-      toast(`Katalog hatası: ${res.error}`);
+      if (!wasSilent) toast(`Katalog hatası: ${res.error}`);
       return;
     }
     state.remote = {};
     for (const a of (res.data.apps || [])) {
       state.remote[a.id] = a;
     }
+    saveCachedRegistry(res.data);
     render();
-    toast(`Katalog güncellendi (${Object.keys(state.remote).length} modül)`);
+    if (!wasSilent) {
+      toast(`Katalog güncellendi (${Object.keys(state.remote).length} modül)`);
+    }
   };
 
   window.onMacPackageInstalled = function (res) {
@@ -680,20 +808,21 @@
     render();
   }
 
-  function syncRemote() {
+  function syncRemote(silent = false) {
+    state.silentSync = !!silent;
     if (hasNative()) {
-      toast("GitHub kataloğu kontrol ediliyor...");
+      if (!silent) toast("GitHub kataloğu kontrol ediliyor...");
       window.MACBridge.fetchRemoteRegistryAsync();
     } else {
       fetch("../../../../../registry.json")
         .then((r) => r.json())
         .then((data) => window.onMacRegistryLoaded({ ok: true, data }))
-        .catch(() => toast("Yerel web önizleme modu"));
+        .catch(() => { if (!silent) toast("Yerel web önizleme modu"); });
     }
   }
 
   // --- Wire UI Controls ---
-  $("btnSync").onclick = syncRemote;
+  $("btnSync").onclick = () => syncRemote(false);
   $("btnImport").onclick = () => hasNative() ? window.MACBridge.pickLocalPackage() : toast("Dosyadan kurulum APK içinde aktiftir");
   $("btnViewToggle").onclick = () => {
     state.settings.viewMode = state.settings.viewMode === "grid" ? "split" : "grid";
@@ -707,7 +836,30 @@
   $("btnCloseReport").onclick = closeReport;
   $("reportBackdrop").onclick = (e) => { if (e.target.id === "reportBackdrop") closeReport(); };
 
-  $("searchInput").oninput = (e) => { state.search = e.target.value; render(); };
+  $("searchInput").oninput = (e) => {
+    state.search = e.target.value;
+    state.pendingRestoreScroll = null;
+    state.pendingRestoreAppId = null;
+    const mainEl = getMainEl();
+    if (mainEl) mainEl.scrollTop = 0;
+    render();
+    saveVaultUiState(null);
+  };
+
+  const mainScrollEl = getMainEl();
+  if (mainScrollEl) {
+    mainScrollEl.addEventListener("scroll", () => {
+      if (state.pendingRestoreScroll === null) {
+        clearTimeout(scrollSaveTimer);
+        scrollSaveTimer = setTimeout(() => saveVaultUiState(), 120);
+      }
+    }, { passive: true });
+    mainScrollEl.addEventListener("touchstart", () => {
+      state.pendingRestoreScroll = null;
+      state.pendingRestoreAppId = null;
+    }, { passive: true });
+  }
+  window.addEventListener("pagehide", () => saveVaultUiState());
 
   $("btnUpdateAll").onclick = () => {
     const updates = mergedApps().filter((a) => a.hasUpdate && a.package_path);
@@ -786,7 +938,9 @@
     } catch (_) {}
   }
   loadAllNotes();
+  const hasCachedReg = loadCachedRegistry();
+  loadVaultUiState();
   applyTheme();
   loadInstalled();
-  syncRemote();
+  syncRemote(hasCachedReg);
 })();
