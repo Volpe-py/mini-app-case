@@ -186,7 +186,7 @@ document.querySelectorAll('.tabBtn').forEach(btn=>{
     });
 });
 /* default tab */
-$('.tabBtn').click();
+$('.tabBtn')?.click();
 
 /* ---------- 1) Taksimetre Logic ---------- */
 let timerInterval, distanceInterval;
@@ -306,7 +306,7 @@ window.MACAppBack = function(){
     }
     const activeTab=document.querySelector('.tab.active');
     if(activeTab && activeTab.id!=='taxi'){
-        document.querySelector('.tabBtn[data-tab="taxi"]').click();
+        document.querySelector('.tabBtn[data-tab="taxi"]')?.click();
         return true;
     }
     return false;

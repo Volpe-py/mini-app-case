@@ -1,0 +1,25 @@
+{
+  "id": "hygieia-shield",
+  "number": 86,
+  "name": "Hygieia Shield",
+  "mythological_meaning": "Halk sağlığı, salgın koruması ve hijyen kalkanı",
+  "category": "Sağlık",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Ateş & semptom günlüğü, izolasyon sayacı, aşı/test arşivi ve kapalı ortam havalandırma hesaplayıcı.",
+  "description": "COVID-19, grip ve mevsimsel solunum riskleri için sakin, paniksiz kişisel takip ve kapalı alan havalandırma aracı.",
+  "features": [
+    "Saatlik Ateş (°C), Nabız & Semptom Günlüğü + SVG İyileşme Trend Grafiği",
+    "İzolasyon / İyileşme Gün Sayacı & Ev İçi Bulaş Önleme Kontrol Listesi",
+    "Aşı, Test & Bağışıklık Tarihli Kişisel Kayıt Kartı",
+    "Kapalı Ortam Havalandırma Hesaplayıcısı (oda m², kişi sayısı -> kaç dakikada bir pencere açılmalı)",
+    "Kanıta Dayalı Pratik Hijyen & Korunma Kılavuzu"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Temiz epidemiyoloji beyazı (#f5f8fb), düşük/orta/yüksek sakin risk rozetleri ve ateş trend grafiği.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 4L26 8V16#0ea5e926 22 21.5 26.5 16 28#0ea5e910.5 26.5 6 22 6 16V8L16 4Z' stroke='#0ea5e9' stroke-width='2'/><path d='M16 11V21M11 16H21' stroke='#eef2f8' stroke-width='2.2' stroke-linecap='round'/></svg>"
+}

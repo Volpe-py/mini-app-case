@@ -239,7 +239,7 @@ input,select,textarea{background:#222;border:none;color:#fff;padding:4px;margin:
         function sync(){
             if(!sourceNode) return;
             const cur=audioCtx.currentTime;
-            while(idx<cues.length && cur>=cues[idx].time){ lyricsDiv.children[idx].style.color=var(--accent); idx++; }
+            while(idx<cues.length && cur>=cues[idx].time){ lyricsDiv.children[idx].style.color='#f59e0b'; idx++; }
             requestAnimationFrame(sync);
         }
         sync();

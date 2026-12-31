@@ -259,7 +259,7 @@ $('calcRisk').onclick=()=>{
 /* ---- 4) İniş Alarmı ---- */
 let alarm=null;
 function fillStations(){
- const sel=$('aStation');sel.innerHTML='';
+ const sel=$('aStation');if(!sel)return;sel.innerHTML='';
  const names=[...new Set(lines.map(l=>l.to))];
  if(!names.length)names.push('Terminal');
  names.forEach(n=>{const o=document.createElement('option');o.textContent=n;sel.appendChild(o);});

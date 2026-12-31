@@ -156,7 +156,7 @@ function renderProfile(){
     {el:$('#pIlgi'),val:profile.ilgi.join(', ')}
   ];
   fields.forEach((f,i)=>{
-    const span = f.el.querySelector('.secret');
+    if(!f.el) return; const span = f.el.querySelector('.secret');
     if(revealed>i) span.textContent = f.val; else span.textContent='???';
   });
 }

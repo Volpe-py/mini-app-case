@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hermes Ledger</title>
+    <style>
+        :root {
+            --bg: #080c12;
+            --surface: #111827;
+            --border: #334155;
+            --primary: #00ff88;
+            --danger: #ff4444;
+            --text: #e2e8f0;
+            --text-dim: #94a3b8;
+            --font: 'Courier New', Courier, monospace;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 14px;
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(8, 12, 18, 0.9);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: bold;
+            color: var(--primary);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo::before { content: '☤'; font-size: 20px; }
+
+        .nav-tabs {
+            display: flex;
+            overflow-x: auto;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            scrollbar-width: none;
+        }
+        .nav-tabs::-webkit-scrollbar { display: none; }
+        .nav-tab {
+            padding: 12px 20px;
+            white-space: nowrap;
+            color: var(--text-dim);
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            padding-bottom: 80px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-box {
+            border-left: 2px solid var(--primary);
+            padding-left: 10px;
+        }
+
+        .stat-label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; }
+        .stat-value { font-size: 16px; font-weight: bold; margin-top: 4px; }
+
+        .pnl-up { color: var(--primary); }
+        .pnl-down { color: var(--danger); }
+
+        input, select, textarea {
+            width: 100%;
+            background: #000;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px;
+            margin-top: 6px;
+            font-family: var(--font);
+            border-radius: 2px;
+        }
+
+        button {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            font-family: var(--font);
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        button.secondary {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .asset-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .asset-info div:first-child { font-weight: bold; }
+        .asset-info div:last-child { font-size: 11px; color: var(--text-dim); }
+        .asset-price { text-align: right; }
+
+        .modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            z-index: 1000;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border: 1px solid var(--primary);
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .journal-entry {
+            border-left: 3px solid var(--border);
+            padding-left: 12px;
+            margin-bottom: 16px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .check-box {
+            width: 18px;
+            height: 18px;
+            border: 1px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .check-box.checked::after { content: '✓'; color: var(--primary); }
+
+        .tag {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 2px;
+            background: var(--border);
+            margin-right: 4px;
+        }
+
+        .mcap-result {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px dashed var(--primary);
+        }
+
+        .top-right-spacer { width: 48px; height: 48px; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <div class="logo">HERMES LEDGER</div>
+        <div class="top-right-spacer"></div>
+    </header>
+
+    <div class="nav-tabs" id="navTabs">
+        <div class="nav-tab active" onclick="switchTab('portfolio')">Portföy</div>
+        <div class="nav-tab" onclick="switchTab('dca')">DCA/Maliyet</div>
+        <div class="nav-tab" onclick="switchTab('fomo')">FOMO Kalkanı</div>
+        <div class="nav-tab" onclick="switchTab('mcap')">Market Cap</div>
+        <div class="nav-tab" onclick="switchTab('security')">Güvenlik</div>
+    </div>
+
+    <div class="content" id="mainContent">
+        <!-- Content injected by JS -->
+    </div>
+</div>
+
+<!-- Modals -->
+<div id="modalOverlay" class="modal">
+    <div class="modal-content" id="modalBody"></div>
+</div>
+
+<script>
+    const APP_ID = 'hermes-ledger';
+    let state = {
+        activeTab: 'portfolio',
+        assets: [], // { id, symbol, amount, avgPrice }
+        journal: [], // { date, coin, why, target, stop }
+        prices: {}, // { symbol: price }
+        securityCheck: [false, false, false, false, false]
+    };
+
+    const STORAGE = {
+        get: (k) => {
+            try {
+                if (window.MACBridge?.storageGet) return JSON.parse(window.MACBridge.storageGet(APP_ID, k) || 'null');
+                return JSON.parse(localStorage.getItem(`${APP_ID}_${k}`) || 'null');
+            } catch { return null; }
+        },
+        set: (k, v) => {
+            const val = JSON.stringify(v);
+            if (window.MACBridge?.storageSet) window.MACBridge.storageSet(APP_ID, k, val);
+            else localStorage.setItem(`${APP_ID}_${k}`, val);
+        }
+    };
+
+    function init() {
+        state.assets = STORAGE.get('assets') || [
+            { id: 1, symbol: 'BTC', amount: 0.05, avgPrice: 42000 },
+            { id: 2, symbol: 'ETH', amount: 1.2, avgPrice: 2400 }
+        ];
+        state.journal = STORAGE.get('journal') || [];
+        state.securityCheck = STORAGE.get('security') || [false, false, false, false, false];
+        
+        fetchPrices();
+        render();
+    }
+
+    async function fetchPrices() {
+        try {
+            // CoinGecko Public API
+            const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,cardano,ripple&vs_currencies=usd');
+            const data = await res.json();
+            state.prices = {
+                'BTC': data.bitcoin.usd,
+                'ETH': data.ethereum.usd,
+                'SOL': data.solana.usd,
+                'ADA': data.cardano.usd,
+                'XRP': data.ripple.usd
+            };
+            render();
+        } catch (e) {
+            console.log("Price fetch failed, using fallback");
+            state.prices = { 'BTC': 64200, 'ETH': 3450, 'SOL': 145, 'ADA': 0.45, 'XRP': 0.62 };
+        }
+    }
+
+    function switchTab(tab) {
+        state.activeTab = tab;
+        document.querySelectorAll('.nav-tab').forEach(el => {
+            el.classList.toggle('active', el.innerText.toLowerCase().includes(tab.substring(0,3)));
+        });
+        render();
+        window.MACBridge?.vibrate?.(10);
+    }
+
+    function render() {
+        const container = document.getElementById('mainContent');
+        container.innerHTML = '';
+
+        if (state.activeTab === 'portfolio') renderPortfolio(container);
+        else if (state.activeTab === 'dca') renderDCA(container);
+        else if (state.activeTab === 'fomo') renderFOMO(container);
+        else if (state.activeTab === 'mcap') renderMCap(container);
+        else if (state.activeTab === 'security') renderSecurity(container);
+    }
+
+    function renderPortfolio(container) {
+        let totalValue = 0;
+        let totalCost = 0;
+
+        const listHtml = state.assets.map(a => {
+            const currentPrice = state.prices[a.symbol] || a.avgPrice;
+            const value = a.amount * currentPrice;
+            const cost = a.amount * a.avgPrice;
+            const pnl = value - cost;
+            const pnlPerc = ((currentPrice / a.avgPrice - 1) * 100).toFixed(2);
+            
+            totalValue += value;
+            totalCost += cost;
+
+            return `
+                <div class="asset-row">
+                    <div class="asset-info">
+                        <div>${a.symbol}</div>
+                        <div>${a.amount} Adet @ $${a.avgPrice.toLocaleString()}</div>
+                    </div>
+                    <div class="asset-price">
+                        <div>$${value.toLocaleString(undefined, {minimumFractionDigits: 2})}</div>
+                        <div class="${pnl >= 0 ? 'pnl-up' : 'pnl-down'}">
+                            ${pnl >= 0 ? '+' : ''}${pnlPerc}%
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        const totalPnl = totalValue - totalCost;
+        const totalPnlPerc = totalCost > 0 ? ((totalValue / totalCost - 1) * 100).toFixed(2) : 0;
+
+        container.innerHTML = `
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-label">Toplam Değer</div>
+                    <div class="stat-value">$${totalValue.toLocaleString(undefined, {maximumFractionDigits:0})}</div>
+                </div>
+                <div class="stat-box" style="border-color: ${totalPnl >= 0 ? 'var(--primary)' : 'var(--danger)'}">
+                    <div class="stat-label">Toplam PnL</div>
+                    <div class="stat-value ${totalPnl >= 0 ? 'pnl-up' : 'pnl-down'}">
+                        ${totalPnl >= 0 ? '+' : ''}${totalPnlPerc}%
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                    <span style="font-weight:bold">VARLIKLARIM</span>
+                    <span style="color:var(--primary); cursor:pointer" onclick="showAddAsset()">+ EKLE</span>
+                </div>
+                ${listHtml || '<div style="text-align:center; color:var(--text-dim); padding:20px;">Henüz varlık eklenmedi.</div>'}
+            </div>
+            <button class="secondary" onclick="fetchPrices()">Fiyatları Güncelle</button>
+        `;
+    }
+
+    function renderDCA(container) {
+        container.innerHTML = `
+            <div class="card">
+                <h3 style="margin-top:0; color:var(--primary)">DCA & Başabaş Hesaplayıcı</h3>
+                <p style="font-size:11px; color:var(--text-dim)">Farklı fiyatlardan alımlarınızı girerek ortalama maliyetinizi ve kâra geçiş noktanızı bulun.</p>
+                
+                <div id="dcaRows">
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+                        <input type="number" placeholder="Miktar" class="dca-qty" oninput="calcDCA()">
+                        <input type="number" placeholder="Fiyat ($)" class="dca-prc" oninput="calcDCA()">
+                    </div>
+                </div>
+                <button class="secondary" style="padding:5px; font-size:10px;" onclick="addDCARow()">+ SATIR EKLE</button>
+
+                <div id="dcaResult" class="mcap-result" style="display:none; margin-top:20px;">
+                    <div class="stat-label">Ortalama Maliyet</div>
+                    <div id="resAvg" class="stat-value" style="margin-bottom:10px;">$0</div>
+                    <div class="stat-label">Toplam Yatırım</div>
+                    <div id="resTotal" class="stat-value">$0</div>
+                </div>
+            </div>
+        `;
+    }
+
+    function addDCARow() {
+        const div = document.createElement('div');
+        div.style.display = 'grid';
+        div.style.gridTemplateColumns = '1fr 1fr';
+        div.style.gap = '8px';
+        div.style.marginBottom = '8px';
+        div.innerHTML = `<input type="number" placeholder="Miktar" class="dca-qty" oninput="calcDCA()">
+                         <input type="number" placeholder="Fiyat ($)" class="dca-prc" oninput="calcDCA()">`;
+        document.getElementById('dcaRows').appendChild(div);
+    }
+
+    function calcDCA() {
+        const qties = document.querySelectorAll('.dca-qty');
+        const prices = document.querySelectorAll('.dca-prc');
+        let totalQty = 0;
+        let totalCost = 0;
+
+        qties.forEach((q, i) => {
+            const qty = parseFloat(q.value) || 0;
+            const prc = parseFloat(prices[i].value) || 0;
+            totalQty += qty;
+            totalCost += (qty * prc);
+        });
+
+        if (totalQty > 0) {
+            document.getElementById('dcaResult').style.display = 'block';
+            document.getElementById('resAvg').innerText = '$' + (totalCost / totalQty).toLocaleString(undefined, {maximumFractionDigits:4});
+            document.getElementById('resTotal').innerText = '$' + totalCost.toLocaleString();
+        }
+    }
+
+    function renderFOMO(container) {
+        const journalHtml = state.journal.map((j, idx) => `
+            <div class="journal-entry">
+                <div style="display:flex; justify-content:space-between">
+                    <span style="color:var(--primary)">${j.coin}</span>
+                    <span style="font-size:10px; color:var(--text-dim)">${j.date}</span>
+                </div>
+                <div style="font-size:12px; margin:4px 0;">"${j.why}"</div>
+                <div style="display:flex; gap:10px;">
+                    <span class="tag">Hedef: $${j.target}</span>
+                    <span class="tag" style="border-color:var(--danger)">Stop: $${j.stop}</span>
+                </div>
+            </div>
+        `).reverse().join('');
+
+        container.innerHTML = `
+            <div class="card">
+                <h3 style="margin-top:0; color:var(--primary)">FOMO Kalkanı</h3>
+                <p style="font-size:11px; color:var(--text-dim)">Duygusal işlem yapmayı bırakın. Her alımdan önce nedenini ve planınızı yazın.</p>
+                <input type="text" id="fCoin" placeholder="Coin (örn: SOL)">
+                <textarea id="fWhy" placeholder="Neden alıyorum? (Strateji/Haber/Teknik)"></textarea>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <input type="number" id="fTarget" placeholder="Hedef Fiyat">
+                    <input type="number" id="fStop" placeholder="Stop-Loss">
+                </div>
+                <button onclick="saveJournal()">GÜNLÜĞE KAYDET</button>
+            </div>
+            <div class="card">
+                <div style="font-weight:bold; margin-bottom:12px;">İŞLEM GEÇMİŞİ</div>
+                ${journalHtml || '<div style="text-align:center; color:var(--text-dim)">Henüz kayıt yok.</div>'}
+            </div>
+        `;
+    }
+
+    function saveJournal() {
+        const coin = document.getElementById('fCoin').value;
+        const why = document.getElementById('fWhy').value;
+        const target = document.getElementById('fTarget').value;
+        const stop = document.getElementById('fStop').value;
+
+        if (!coin || !why) return;
+
+        state.journal.push({
+            date: new Date().toLocaleDateString('tr-TR'),
+            coin: coin.toUpperCase(),
+            why, target, stop
+        });
+        STORAGE.set('journal', state.journal);
+        window.MACBridge?.vibrate?.(25);
+        render();
+    }
+
+    function renderMCap(container) {
+        container.innerHTML = `
+            <div class="card">
+                <h3 style="margin-top:0; color:var(--primary)">Market Cap Karşılaştırıcı</h3>
+                <p style="font-size:11px; color:var(--text-dim)">"X coini BTC'nin piyasa değerine ulaşırsa fiyatı ne olur?" sorusunun matematiksel cevabı.</p>
+                
+                <label style="font-size:11px;">HEDEF COIN (Örn: BTC veya ETH)</label>
+                <select id="mTarget">
+                    <option value="1300000000000">Bitcoin ($1.3T)</option>
+                    <option value="400000000000">Ethereum ($400B)</option>
+                    <option value="80000000000">Solana ($80B)</option>
+                </select>
+
+                <label style="font-size:11px; margin-top:10px; display:block;">SENİN COİNİN</label>
+                <input type="number" id="mSupply" placeholder="Dolaşımdaki Arz (Adet)">
+                <input type="number" id="mPrice" placeholder="Şu Anki Fiyat ($)">
+                
+                <button onclick="calcMCap()">HESAPLA</button>
+
+                <div id="mCapRes" class="mcap-result" style="display:none;">
+                    <div class="stat-label">Potansiyel Fiyat</div>
+                    <div id="mResPrice" class="stat-value" style="color:var(--primary); font-size:24px;">$0</div>
+                    <div id="mResX" style="font-size:12px; margin-top:5px;">0x Yükseliş Potansiyeli</div>
+                </div>
+            </div>
+        `;
+    }
+
+    function calcMCap() {
+        const targetCap = parseFloat(document.getElementById('mTarget').value);
+        const supply = parseFloat(document.getElementById('mSupply').value);
+        const currentPrice = parseFloat(document.getElementById('mPrice').value);
+
+        if (!supply || !currentPrice) return;
+
+        const potentialPrice = targetCap / supply;
+        const upsides = potentialPrice / currentPrice;
+
+        document.getElementById('mCapRes').style.display = 'block';
+        document.getElementById('mResPrice').innerText = '$' + potentialPrice.toLocaleString(undefined, {maximumFractionDigits: 2});
+        document.getElementById('mResX').innerText = upsides.toFixed(1) + 'x Yükseliş Potansiyeli';
+        window.MACBridge?.vibrate?.(20);
+    }
+
+    function renderSecurity(container) {
+        const items = [
+            "Seed phrase'imi asla dijital ortamda (notlar, mail) saklamıyorum.",
+            "Donanım cüzdanı kullanıyorum veya kullanmayı planlıyorum.",
+            "Bilinmeyen linklere cüzdanımı bağlamıyorum.",
+            "2FA (Google Auth) tüm borsalarımda aktif.",
+            "Seed phrase'imi fiziksel olarak güvenli bir yerde yedekledim."
+        ];
+
+        const listHtml = items.map((text, i) => `
+            <div class="checklist-item" onclick="toggleCheck(${i})">
+                <div class="check-box ${state.securityCheck[i] ? 'checked' : ''}"></div>
+                <div style="font-size:12px;">${text}</div>
+            </div>
+        `).join('');
+
+        const score = state.securityCheck.filter(x => x).length;
+        const scoreColor = score < 3 ? 'var(--danger)' : 'var(--primary)';
+
+        container.innerHTML = `
+            <div class="card">
+                <h3 style="margin-top:0; color:var(--primary)">Güvenlik Kontrol Listesi</h3>
+                <p style="font-size:11px; color:var(--text-dim)">Varlıklarınızı korumak için bu temel kurallara uyduğunuzdan emin olun.</p>
+                <div style="margin:20px 0;">
+                    ${listHtml}
+                </div>
+                <div style="text-align:center; padding:15px; border:1px solid ${scoreColor}">
+                    <div class="stat-label">Güvenlik Puanı</div>
+                    <div style="font-size:24px; font-weight:bold; color:${scoreColor}">${score} / 5</div>
+                </div>
+            </div>
+            <div class="card" style="background:rgba(255,68,68,0.1); border-color:var(--danger)">
+                <strong style="color:var(--danger)">UYARI:</strong> Hermes Ledger asla sizden seed phrase veya özel anahtar istemez. Bu bilgileri kimseyle paylaşmayın.
+            </div>
+        `;
+    }
+
+    function toggleCheck(i) {
+        state.securityCheck[i] = !state.securityCheck[i];
+        STORAGE.set('security', state.securityCheck);
+        render();
+        window.MACBridge?.vibrate?.(15);
+    }
+
+    function showAddAsset() {
+        const modal = document.getElementById('modalOverlay');
+        const body = document.getElementById('modalBody');
+        modal.style.display = 'flex';
+        body.innerHTML = `
+            <h3 style="margin-top:0">Varlık Ekle</h3>
+            <input type="text" id="newSym" placeholder="Sembol (BTC, ETH...)">
+            <input type="number" id="newQty" placeholder="Miktar">
+            <input type="number" id="newPrc" placeholder="Ortalama Alış Fiyatı">
+            <button onclick="addAsset()">KAYDET</button>
+            <button class="secondary" onclick="closeModal()">İPTAL</button>
+        `;
+    }
+
+    function addAsset() {
+        const symbol = document.getElementById('newSym').value.toUpperCase();
+        const amount = parseFloat(document.getElementById('newQty').value);
+        const avgPrice = parseFloat(document.getElementById('newPrc').value);
+
+        if (symbol && amount && avgPrice) {
+            state.assets.push({ id: Date.now(), symbol, amount, avgPrice });
+            STORAGE.set('assets', state.assets);
+            closeModal();
+            render();
+        }
+    }
+
+    function closeModal() {
+        document.getElementById('modalOverlay').style.display = 'none';
+    }
+
+    window.MACAppBack = function() {
+        if (document.getElementById('modalOverlay').style.display === 'flex') {
+            closeModal();
+            return true;
+        }
+        if (state.activeTab !== 'portfolio') {
+            switchTab('portfolio');
+            return true;
+        }
+        return false;
+    };
+
+    init();
+</script>
+
+</body>
+</html>

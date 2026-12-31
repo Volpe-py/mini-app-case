@@ -214,6 +214,7 @@ function generateChecklist(){
 }
 function renderChecklist(){
   const ul = $('#checklistResult');
+  if(!ul) return;
   ul.innerHTML='';
   state.checklist.forEach(item=>{ ul.innerHTML+=`<li>${item}</li>`; });
 }

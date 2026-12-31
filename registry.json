@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:02:25Z",
+  "updated_at": "2026-12-31T15:04:16Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -2401,6 +2401,62 @@
       "sha256": "ae5b4366ebb4f092b9664f33cffccf098b2e9e336d3aaa115c737480f044be94",
       "size_bytes": 5825,
       "updated_at": "2026-12-31T15:02:25Z"
+    },
+    {
+      "id": "hermes-ledger",
+      "number": 85,
+      "name": "Hermes Ledger",
+      "mythological_meaning": "Merkeziyetsiz değer, hız ve şeffaf işlem defteri",
+      "category": "Finans",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Kripto portföy & DCA ortalama maliyet, işlem günlüğü (FOMO kalkanı), Market Cap gerçekçilik testi ve hedef alarm.",
+      "description": "Koyu terminal zarafetinde kripto portföy, DCA başabaş hesabı ve duygusal işlemi frenleyen strateji günlüğü.",
+      "features": [
+        "Kripto Portföy & Canlı/Önbellekli Fiyat Panosu (CoinGecko public API + çevrimdışı manuel fiyat girişi)",
+        "DCA (Ortalama Maliyet) & Başabaş (Break-Even) PnL Hesaplayıcısı",
+        "FOMO Kalkanı İşlem Günlüğü (her alımda 'Neden aldım / Hedef / Stop-Loss' kuralı)",
+        "Market Cap Gerçekçilik Karşılaştırıcısı ('X coini BTC piyasa değerine ulaşsa fiyatı ne olur?')",
+        "Güvenlik & Seed Phrase Eğitim Kontrol Listesi (asla gerçek seed istemez!)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Koyu borsa terminali (#080c12), yeşil/kırmızı monospaced PnL sütunları ve keskin çizgi grafik.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><polygon points='16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5' stroke='#22c55e' stroke-width='2'/><path d='M11 19L15 14L18 17L22 12' stroke='#eef2f8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/hermes-ledger.macpkg",
+      "sha256": "79ba9d9c02597423371801c1fbb2b1d1bc1ced55533bb7eef678d835196bff9d",
+      "size_bytes": 7220,
+      "updated_at": "2026-12-31T15:04:16Z"
+    },
+    {
+      "id": "hygieia-shield",
+      "number": 86,
+      "name": "Hygieia Shield",
+      "mythological_meaning": "Halk sağlığı, salgın koruması ve hijyen kalkanı",
+      "category": "Sağlık",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Ateş & semptom günlüğü, izolasyon sayacı, aşı/test arşivi ve kapalı ortam havalandırma hesaplayıcı.",
+      "description": "COVID-19, grip ve mevsimsel solunum riskleri için sakin, paniksiz kişisel takip ve kapalı alan havalandırma aracı.",
+      "features": [
+        "Saatlik Ateş (°C), Nabız & Semptom Günlüğü + SVG İyileşme Trend Grafiği",
+        "İzolasyon / İyileşme Gün Sayacı & Ev İçi Bulaş Önleme Kontrol Listesi",
+        "Aşı, Test & Bağışıklık Tarihli Kişisel Kayıt Kartı",
+        "Kapalı Ortam Havalandırma Hesaplayıcısı (oda m², kişi sayısı -> kaç dakikada bir pencere açılmalı)",
+        "Kanıta Dayalı Pratik Hijyen & Korunma Kılavuzu"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Temiz epidemiyoloji beyazı (#f5f8fb), düşük/orta/yüksek sakin risk rozetleri ve ateş trend grafiği.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 4L26 8V16#0ea5e926 22 21.5 26.5 16 28#0ea5e910.5 26.5 6 22 6 16V8L16 4Z' stroke='#0ea5e9' stroke-width='2'/><path d='M16 11V21M11 16H21' stroke='#eef2f8' stroke-width='2.2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/hygieia-shield.macpkg",
+      "sha256": "3201c7516719aacaa14d20e15e79418e4b2ed1838dc09a081186c1e3ed7a292b",
+      "size_bytes": 6625,
+      "updated_at": "2026-12-31T15:04:16Z"
     }
   ]
 }

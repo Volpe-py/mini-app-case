@@ -160,7 +160,7 @@ function renderJournal(root){
     addBtn.onclick=()=>openJournalForm();
     card.append(title,addBtn);
     const ul=document.createElement('ul');ul.className='list';
-    state.journal.forEach((e,i)=>{
+    (state.journal||[]).forEach((e,i)=>{
         const li=document.createElement('li');
         li.innerHTML=`<strong>${e.date}</strong> – Kesim #: ${e.cut} – Boya: ${e.color}<br>
         Kuaför: ${e.stylist}<br>Not: ${e.note}
@@ -210,7 +210,7 @@ function renderRoutine(root){
         const secDiv=document.createElement('div');
         secDiv.innerHTML=`<strong>${sec==='morning'?'Sabah':'Akşam'}:</strong>`;
         const ul=document.createElement('ul');ul.className='list';
-        state.routine[sec].forEach((ing,i)=>{
+        (state.routine?.[sec]||[]).forEach((ing,i)=>{
             const li=document.createElement('li');
             li.textContent=ing;
             const rm=document.createElement('button');rm.className='secondary';rm.textContent='Sil';
@@ -252,7 +252,7 @@ function renderPAO(root){
     addBtn.onclick=()=>openPAOForm();
     card.append(title,addBtn);
     const ul=document.createElement('ul');ul.className='list';
-    state.pao.forEach((p,i)=>{
+    (state.pao||[]).forEach((p,i)=>{
         const li=document.createElement('li');
         const openDate=new Date(p.open);
         const exp=new Date(openDate);

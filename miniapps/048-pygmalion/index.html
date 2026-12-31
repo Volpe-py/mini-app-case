@@ -65,7 +65,7 @@ html,body{margin:0;height:100%;font-family:sans-serif;background:var(--bg);color
   </div>
 </div>
 <script>
-(()=>'use strict';
+(()=>{ 'use strict';
 const APP_ID='pygmalion';
 const storageGet=(k)=>{if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID,k);return JSON.parse(localStorage.getItem(APP_ID+'_'+k));};
 const storageSet=(k,v)=>{if(window.MACBridge?.storageSet) window.MACBridge.storageSet(APP_ID,k,v);else localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));};

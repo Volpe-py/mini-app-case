@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 83,
+  "completed_count": 85,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -751,7 +751,25 @@
       "sha256": "ae5b4366ebb4f092",
       "size_bytes": 5825,
       "updated_at": "2026-12-31T15:02:25Z"
+    },
+    "hermes-ledger": {
+      "number": 85,
+      "name": "Hermes Ledger",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "79ba9d9c02597423",
+      "size_bytes": 7220,
+      "updated_at": "2026-12-31T15:04:16Z"
+    },
+    "hygieia-shield": {
+      "number": 86,
+      "name": "Hygieia Shield",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "3201c7516719aaca",
+      "size_bytes": 6625,
+      "updated_at": "2026-12-31T15:04:16Z"
     }
   },
-  "updated_at": "2026-12-31T15:02:25Z"
+  "updated_at": "2026-12-31T15:04:16Z"
 }

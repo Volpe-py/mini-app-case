@@ -1,6 +1,30 @@
 {
   "reports": [
     {
+      "batch": "batch-83-86",
+      "timestamp": "2026-12-31T15:04:16Z",
+      "published": [
+        {
+          "number": 85,
+          "id": "hermes-ledger",
+          "name": "Hermes Ledger",
+          "version": "1.0.0",
+          "status": "done"
+        },
+        {
+          "number": 86,
+          "id": "hygieia-shield",
+          "name": "Hygieia Shield",
+          "version": "1.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": [
+        "083-plouton",
+        "084-argus-eye"
+      ]
+    },
+    {
       "batch": "batch-78-82",
       "timestamp": "2026-12-31T15:02:25Z",
       "published": [

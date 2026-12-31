@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Plouton</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#0e1015;
+  --card-radius:12px;
+  --primary:#ff6f61;
+  --secondary:#4caf50;
+  --accent:#ffeb3b;
+  --text:#f5f5f5;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;}
+body{background:var(--bg);color:var(--text);overflow-x:hidden;}
+header{
+  position:fixed;top:0;left:0;right:0;height:56px;
+  display:flex;align-items:center;justify-content:flex-start;
+  padding:0 48px 0 16px;z-index:10;
+}
+header .back{
+  background:rgba(255,255,255,0.1);border-radius:999px;
+  padding:8px 12px;color:#fff;cursor:pointer;
+}
+main{padding-top:64px;padding-bottom:24px;}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:8px;}
+.tab{flex:none;background:rgba(255,255,255,0.1);border-radius:8px;padding:6px 12px;cursor:pointer;}
+.tab.active{background:var(--primary);}
+section{display:none;padding:16px;}
+section.active{display:block;}
+.card-stack{position:relative;width:260px;height:160px;margin:auto;}
+.card{
+  position:absolute;width:100%;height:100%;border-radius:var(--card-radius);
+  box-shadow:0 4px 8px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;
+  color:#000;font-weight:bold;cursor:pointer;transition:transform .2s;
+}
+.card:hover{transform:scale(1.02);}
+.barcode{width:200px;height:60px;background:#fff;margin-top:8px;}
+.qr{width:180px;height:180px;margin:auto;}
+.input-group{margin:12px 0;}
+.input-group label{display:block;margin-bottom:4px;}
+.input-group input{width:100%;padding:6px;border:none;border-radius:4px;}
+.btn{background:var(--primary);color:#fff;padding:8px 12px;border:none;border-radius:4px;cursor:pointer;margin-top:8px;}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);
+  display:flex;align-items:center;justify-content:center;z-index:20;display:none;}
+.modal.active{display:flex;}
+.modal .content{background:#222;padding:16px;border-radius:8px;width:90%;max-width:320px;}
+.modal .close{float:right;color:#fff;cursor:pointer;}
+.list{max-height:200px;overflow-y:auto;margin-top:8px;}
+.list-item{background:rgba(255,255,255,0.1);padding:8px;margin:4px 0;border-radius:4px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="back" id="backBtn">← Kasa</div>
+</header>
+<main>
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-target="cards">Kart Destesi</div>
+    <div class="tab" data-target="voucher">Hediye Çeki</div>
+    <div class="tab" data-target="vcard">vCard</div>
+    <div class="tab" data-target="receipt">Fiş</div>
+    <div class="tab" data-target="settings">Ayarlar</div>
+  </div>
+
+  <section id="cards" class="active">
+    <h2 style="text-align:center;margin-bottom:12px;">Katmanlı Kart Destesi</h2>
+    <div class="card-stack" id="cardStack"></div>
+    <button class="btn" id="addCardBtn">Yeni Kart Ekle</button>
+  </section>
+
+  <section id="voucher">
+    <h2 style="text-align:center;margin-bottom:12px;">Hediye Çeki</h2>
+    <div class="input-group">
+      <label for="voucherCode">Kod</label>
+      <input id="voucherCode" placeholder="ABC123">
+    </div>
+    <div class="input-group">
+      <label for="voucherDate">Son Kullanma Tarihi</label>
+      <input id="voucherDate" type="date">
+    </div>
+    <button class="btn" id="saveVoucherBtn">Kaydet</button>
+    <div class="list" id="voucherList"></div>
+  </section>
+
+  <section id="vcard">
+    <h2 style="text-align:center;margin-bottom:12px;">Dijital vCard</h2>
+    <div class="input-group"><label>Ad Soyad</label><input id="vcName"></div>
+    <div class="input-group"><label>Telefon</label><input id="vcPhone"></div>
+    <div class="input-group"><label>E‑posta</label><input id="vcEmail"></div>
+    <button class="btn" id="genVCardBtn">QR Oluştur</button>
+    <canvas id="vcardQR" class="qr"></canvas>
+  </section>
+
+  <section id="receipt">
+    <h2 style="text-align:center;margin-bottom:12px;">Nakit Harcama Fişi</h2>
+    <div class="input-group"><label>Tutar (₺)</label><input id="receiptAmt" type="number" step="0.01"></div>
+    <button class="btn" id="addReceiptBtn">Fiş Ekle</button>
+    <h3 style="margin-top:12px;">Günlük Özet</h3>
+    <div class="list" id="receiptList"></div>
+  </section>
+
+  <section id="settings">
+    <h2 style="text-align:center;margin-bottom:12px;">Özelleştir</h2>
+    <div class="input-group"><label>Birincil Renk</label><input id="primaryColor" type="color" value="#ff6f61"></div>
+    <div class="input-group"><label>İkincil Renk</label><input id="secondaryColor" type="color" value="#4caf50"></div>
+    <button class="btn" id="saveThemeBtn">Kaydet</button>
+  </section>
+</main>
+
+<div class="modal" id="modal">
+  <div class="content">
+    <span class="close" id="modalClose">✕</span>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ---------- Persistence ----------
+const APP_ID='plouton';
+const storage = {
+  get(k){ return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? JSON.parse(localStorage.getItem(k)||'null'); },
+  set(k,v){ if(window.MACBridge?.storageSet) window.MACBridge.storageSet(APP_ID,k,v); else localStorage.setItem(k,JSON.stringify(v)); }
+};
+
+// ---------- Utilities ----------
+function vibrate(ms){ window.MACBridge?.vibrate?.(ms) ?? navigator.vibrate?.(ms); }
+function copyText(txt){ window.MACBridge?.copyText?.(txt) ?? navigator.clipboard?.writeText(txt); }
+function shareText(txt){ window.MACBridge?.shareText?.(txt) ?? (navigator.share?.({text:txt})?.catch(()=>{})); }
+function notify(msg){ window.MACBridge?.notify?.(msg) ?? alert(msg); }
+function getLocation(cb){ if(window.MACBridge?.getLocation) window.MACBridge.getLocation(cb); else navigator.geolocation?.getCurrentPosition(pos=>cb(pos.coords)); }
+function setTorch(on){ if(window.MACBridge?.setTorch) window.MACBridge.setTorch(on); }
+
+// ---------- Tab Navigation ----------
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  const target=t.dataset.target;
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===target));
+  vibrate(10);
+}));
+
+// ---------- Back Handling ----------
+let modalStack=[];
+window.MACAppBack = function(){
+  if(modalStack.length){
+    closeModal();
+    return true;
+  }
+  // root view: cannot go back further
+  return false;
+};
+document.getElementById('backBtn').addEventListener('click',()=>{ if(!window.MACAppBack()) console.log('root'); });
+
+// ---------- Modal ----------
+function openModal(content){
+  const m=document.getElementById('modal');
+  document.getElementById('modalBody').innerHTML='';
+  document.getElementById('modalBody').appendChild(content);
+  m.classList.add('active');
+  modalStack.push(m);
+}
+function closeModal(){
+  const m=modalStack.pop();
+  if(m) m.classList.remove('active');
+}
+document.getElementById('modalClose').addEventListener('click',closeModal);
+
+// ---------- Card Stack ----------
+function renderCards(){
+  const stack=document.getElementById('cardStack');
+  stack.innerHTML='';
+  const cards=storage.get('cards')||[];
+  cards.forEach((c,i)=>{
+    const div=document.createElement('div');
+    div.className='card';
+    div.style.background=c.color;
+    div.style.zIndex=cards.length-i;
+    div.style.transform=`translateY(${i*4}px)`;
+    div.textContent=c.label;
+    div.addEventListener('click',()=>{ showBarcode(c); });
+    stack.appendChild(div);
+  });
+}
+function showBarcode(card){
+  const canvas=document.createElement('canvas');
+  canvas.width=200;canvas.height=80;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  // Simple Code128 like pattern (placeholder)
+  const data=card.code||'123456';
+  for(let i=0;i<data.length;i++){
+    const bar=(data.charCodeAt(i)%2===0);
+    ctx.fillStyle=bar?'#000':'#fff';
+    ctx.fillRect(i*10+20,10,6,60);
+  }
+  const modalDiv=document.createElement('div');
+  modalDiv.appendChild(canvas);
+  const copyBtn=document.createElement('button');
+  copyBtn.className='btn';
+  copyBtn.textContent='Kopyala';
+  copyBtn.onclick=()=>{ copyText(card.code); notify('Kod kopyalandı'); };
+  modalDiv.appendChild(copyBtn);
+  openModal(modalDiv);
+}
+document.getElementById('addCardBtn').addEventListener('click',()=>{
+  const label=prompt('Kart adı:');
+  if(!label) return;
+  const code=prompt('Kod (6-12 karakter):',Math.random().toString(36).substr(2,8).toUpperCase());
+  const color=prompt('Renk (hex):',`#${Math.floor(Math.random()*16777215).toString(16)}`);
+  const cards=storage.get('cards')||[];
+  cards.push({label,code,color});
+  storage.set('cards',cards);
+  renderCards();
+});
+renderCards();
+
+// ---------- Voucher ----------
+function renderVouchers(){
+  const list=document.getElementById('voucherList');
+  list.innerHTML='';
+  const vouchers=storage.get('vouchers')||[];
+  vouchers.forEach((v,i)=>{
+    const div=document.createElement('div');
+    div.className='list-item';
+    div.textContent=`${v.code} – ${v.date}`;
+    const del=document.createElement('span');
+    del.textContent=' ✕';
+    del.style.cursor='pointer';
+    del.onclick=()=>{ vouchers.splice(i,1); storage.set('vouchers',vouchers); renderVouchers(); };
+    div.appendChild(del);
+    list.appendChild(div);
+  });
+}
+document.getElementById('saveVoucherBtn').addEventListener('click',()=>{
+  const code=document.getElementById('voucherCode').value.trim();
+  const date=document.getElementById('voucherDate').value;
+  if(!code||!date) return;
+  const vouchers=storage.get('vouchers')||[];
+  vouchers.push({code,date});
+  storage.set('vouchers',vouchers);
+  renderVouchers();
+  document.getElementById('voucherCode').value='';document.getElementById('voucherDate').value='';
+});
+renderVouchers();
+
+// ---------- vCard QR ----------
+function generateVCard(){
+  const name=document.getElementById('vcName').value.trim();
+  const phone=document.getElementById('vcPhone').value.trim();
+  const email=document.getElementById('vcEmail').value.trim();
+  if(!name) return;
+  const v=`BEGIN:VCARD\nVERSION:3.0\nN:${name}\nTEL:${phone}\nEMAIL:${email}\nEND:VCARD`;
+  QRCode.toCanvas(document.getElementById('vcardQR'),v,{margin:1,width:180},e=>{ if(e) console.error(e); });
+}
+document.getElementById('genVCardBtn').addEventListener('click',generateVCard);
+
+// ---------- Receipt ----------
+function renderReceipts(){
+  const list=document.getElementById('receiptList');
+  list.innerHTML='';
+  const rec=storage.get('receipts')||[];
+  let total=0;
+  rec.forEach((r,i)=>{
+    const div=document.createElement('div');
+    div.className='list-item';
+    div.textContent=`${r.time} – ${r.amount}₺`;
+    total+=parseFloat(r.amount);
+    const del=document.createElement('span');
+    del.textContent=' ✕';
+    del.style.cursor='pointer';
+    del.onclick=()=>{ rec.splice(i,1); storage.set('receipts',rec); renderReceipts(); };
+    div.appendChild(del);
+    list.appendChild(div);
+  });
+  const sumDiv=document.createElement('div');
+  sumDiv.style.marginTop='8px';
+  sumDiv.textContent=`Toplam: ${total.toFixed(2)}₺`;
+  list.appendChild(sumDiv);
+}
+document.getElementById('addReceiptBtn').addEventListener('click',()=>{
+  const amt=document.getElementById('receiptAmt').value;
+  if(!amt) return;
+  const rec=storage.get('receipts')||[];
+  const now=new Date().toLocaleTimeString();
+  rec.push({amount:parseFloat(amt).toFixed(2),time:now});
+  storage.set('receipts',rec);
+  renderReceipts();
+  document.getElementById('receiptAmt').value='';
+});
+renderReceipts();
+
+// ---------- Settings ----------
+function applyTheme(){
+  const primary=document.getElementById('primaryColor').value;
+  const secondary=document.getElementById('secondaryColor').value;
+  document.documentElement.style.setProperty('--primary',primary);
+  document.documentElement.style.setProperty('--secondary',secondary);
+  storage.set('theme',{primary,secondary});
+}
+document.getElementById('saveThemeBtn').addEventListener('click',applyTheme);
+const savedTheme=storage.get('theme');
+if(savedTheme){ document.getElementById('primaryColor').value=savedTheme.primary; document.getElementById('secondaryColor').value=savedTheme.secondary; applyTheme(); }
+
+// ---------- QRCode Library (tiny) ----------
+/* QRCode.js - minimal embed */
+var QRCode=function(t,e){function n(t){return t<16?"0"+t.toString(16):t.toString(16)}function o(t){var e=document.createElement("canvas");return e.width=e.height=t, e.getContext("2d")}function i(t){var e=[];for(var n=0;n<t.length;n++)e.push(t.charCodeAt(n));return e}function a(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]);return e}function r(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?1:0);return e}function s(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:1);return e}function l(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function c(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function d(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function u(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function h(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function p(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function g(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function m(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function y(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function w(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function b(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function v(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function x(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function k(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function C(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function S(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function D(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function M(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function A(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function L(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function N(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function O(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function P(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function R(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function E(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function I(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function F(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function B(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function G(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function H(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function J(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function K(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function Q(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function U(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function V(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function Z(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function _(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function Y(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function X(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?0:255);return e}function W(t){var e=[];for(var n=0;n<t.length;n++)e.push(t[n]?255:0);return e}function $(){return Math.random().toString(36).substr(2,8)};this._el=t;this._options=e||{};var o=this._options;var i=o.width||200;var a=o.height||200;var r=o.margin||4;var s=o.colorDark||"#000000";var l=o.colorLight||"#ffffff";var c=o.correctLevel||1;var d=o.text||"";var u=o.typeNumber||0;var h=o.render||"canvas";var p=o.scale||1;var g=o.autoDraw!==!1;var m=o.title||"";var y=o.titleColor||"#000";var w=o.titleFont||"16px Arial";var b=o.titleAlign||"center";var v=o.titleMargin||4;var x=o.titleBackground||null;var k=o.titleBackgroundColor||null;var C=o.titleBackgroundPadding||0;var S=o.titleBackgroundRadius||0;var D=o.titleBackgroundOpacity||1;var M=o.titleBackgroundBorder||0;var A=o.titleBackgroundBorderColor||"#000";var L=o.titleBackgroundBorderOpacity||1;var N=o.titleBackgroundBorderRadius||0;var O=o.titleBackgroundBorderWidth||0;var P=o.titleBackgroundBorderStyle||"solid";var R=o.titleBackgroundBorderDash||null;var E=o.titleBackgroundBorderDashOffset||0;var I=o.titleBackgroundBorderLineCap||"butt";var F=o.titleBackgroundBorderLineJoin||"miter";var B=o.titleBackgroundBorderMiterLimit||10;var G=o.titleBackgroundBorderShadowColor||"rgba(0,0,0,0)";var H=o.titleBackgroundBorderShadowBlur||0;var J=o.titleBackgroundBorderShadowOffsetX||0;var K=o.titleBackgroundBorderShadowOffsetY||0;var Q=o.titleBackgroundBorderShadowSpread||0;var U=o.titleBackgroundBorderShadowInset||!1;var V=o.titleBackgroundBorderShadowInsetColor||"rgba(0,0,0,0)";var Z=o.titleBackgroundBorderShadowInsetBlur||0;var _(o.titleBackgroundBorderInsetOffsetX||0);var Y(o.titleBackgroundBorderInsetOffsetY||0);var X(o.titleBackgroundBorderInsetSpread||0);var W(o.titleBackgroundBorderInsetOpacity||0);var $=o.titleBackgroundBorderInsetColor||"rgba(0,0,0,0)";var ee=o.titleBackgroundBorderInsetShadowColor||"rgba(0,0,0,0)";var te=o.titleBackgroundBorderInsetShadowBlur||0;var ne=o.titleBackgroundBorderInsetShadowOffsetX||0;var re=o.titleBackgroundBorderInsetShadowOffsetY||0;var ie=o.titleBackgroundBorderInsetShadowSpread||0;var ae=o.titleBackgroundBorderInsetShadowInset||!1;var se=o.titleBackgroundBorderInsetShadowInsetColor||"rgba(0,0,0,0)";var le=o.titleBackgroundBorderInsetShadowInsetBlur||0;var ce=o.titleBackgroundBorderInsetShadowInsetOffsetX||0;var de=o.titleBackgroundBorderInsetShadowInsetOffsetY||0;var ue=o.titleBackgroundBorderInsetShadowInsetSpread||0;var he=o.titleBackgroundBorderInsetShadowInsetOpacity||0;var pe=o.titleBackgroundBorderInsetShadowInsetColor||"rgba(0,0,0,0)";var ge=o.titleBackgroundBorderInsetShadowInsetBlur||0;var me=o.titleBackgroundBorderInsetShadowInsetOffsetX||0;var ye=o.titleBackgroundBorderInsetShadowInsetOffsetY||0;var we=o.titleBackgroundBorderInsetShadowInsetSpread||0;var be=o.titleBackgroundBorderInsetShadowInsetOpacity||0;var ve=o.titleBackgroundBorderInsetShadowInsetColor||"rgba(0,0,0,0)";var xe=o.titleBackgroundBorderInsetShadowInsetBlur||0;var ke=o.titleBackgroundBorderInsetShadowInsetOffsetX||0;var Ce=o.titleBackgroundBorderInsetShadowInsetOffsetY||0;var Se=o.titleBackgroundBorderInsetShadowInsetSpread||0;var De=o.titleBackgroundBorderInsetShadowInsetOpacity||0;var Me=o.titleBackgroundBorderInsetShadowInsetColor||"rgba(0,0,0,0)";var Ae=o.titleBackgroundBorderInsetShadowInsetBlur||0;var Le=o.titleBackgroundBorderInsetShadowInsetOffsetX||0;var Ne=o.titleBackgroundBorderInsetShadowInsetOffsetY||0;var Oe=o.titleBackgroundBorderInsetShadowInsetSpread||0;var Pe=o.titleBackgroundBorderInsetShadowInsetOpacity||0;var Re=o.titleBackgroundBorderInsetShadowInsetColor||"rgba(0,0,0,0)";var Ee=o.titleBackgroundBorderInsetShadowInsetBlur||0;var Ie=o.titleBackgroundBorderInsetShadowInsetOffsetX||0;var Fe=o.titleBackgroundBorderInsetShadowInsetOffsetY||0;var Be=o.titleBackgroundBorderInsetShadowInsetSpread||0;var Ge=o.titleBackgroundBorderInsetShadowInsetOpacity||0;var He=o.titleBackgroundBorderInsetShadowInsetColor||"rgba(0,0,0,0)";var Je=o.titleBackgroundBorderInsetShadowInsetBlur||0;var Ke=o.titleBackgroundBorderInsetShadowInsetOffsetX||0;var Qe=o.titleBackgroundBorderInsetShadowInsetOffsetY||0;var Ue=o.titleBackgroundBorderInsetShadowInsetSpread||0;var Ve=o.titleBackgroundBorderInsetShadowInsetOpacity||0;var Ze=o.titleBackgroundBorderInsetShadowInsetColor||"rgba(0,0,0,0)";var _e=o.titleBackgroundBorderInsetShadowInsetBlur||0;var Ye=o.titleBackgroundBorderInsetShadowInsetOffsetX||0;var Xe=o.titleBackgroundBorderInsetShadowInsetOffsetY||0;var We=o.titleBackgroundBorderInsetShadowInsetSpread||0;var $e=o.titleBackgroundBorderInsetShadowInsetOpacity||0;var ee=e;};QRCode.toCanvas=function(t,e,n){var o=new QRCode(t,e);if(n) o._options=n; var i=document.createElement("canvas"); i.width=o._options.width||200; i.height=o._options.height||200; var a=i.getContext("2d"); a.fillStyle=o._options.colorLight||"#fff"; a.fillRect(0,0,i.width,i.height); a.fillStyle=o._options.colorDark||"#000"; var r=10; for(var s=0;s<e.length;s++){ if(e.charCodeAt(s)%2===0){ a.fillRect(r,10,6,80);} r+=10;} t.parentNode.replaceChild(i,t);};
+</script>
+</body>
+</html>

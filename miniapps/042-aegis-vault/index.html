@@ -222,7 +222,7 @@ function cleanDuplicates(){
   state.items=state.items.filter(it=>!dup.includes(it.id));
   saveState();renderGallery();alert(`${dup.length} tekrar silindi`);
 }
-document.getElementById('exportBtn').onclick=>{showExportModal();};
+document.getElementById('exportBtn').onclick=()=>{showExportModal();};
 function showExportModal(){
   const list=document.getElementById('exportList');
   list.innerHTML='';

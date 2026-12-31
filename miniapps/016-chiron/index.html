@@ -286,7 +286,7 @@ function loadMatrix(){
     matrixTable.appendChild(tr);
   });
 }
-function cycleStatus(topic cell){
+function cycleStatus(topic, cell){
   const saved=JSON.parse(storage.get(matrixDataKey)||'{}');
   let cur=saved[topic]||0;
   cur=(cur+1)%3;

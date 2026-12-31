@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hygieia Shield</title>
+    <style>
+        :root {
+            --bg-color: #f5f8fb;
+            --card-bg: #ffffff;
+            --primary: #4a90e2;
+            --text-main: #2c3e50;
+            --text-dim: #7f8c8d;
+            --low-risk: #27ae60;
+            --mid-risk: #f39c12;
+            --high-risk: #e74c3c;
+            --border: #e1e8ed;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.4;
+        }
+
+        header {
+            padding: 20px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title { margin-right: 48px; }
+        h1 { font-size: 1.2rem; margin: 0; color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .subtitle { font-size: 0.75rem; color: var(--text-dim); }
+
+        .nav-tabs {
+            display: flex;
+            overflow-x: auto;
+            background: var(--card-bg);
+            padding: 10px 5px;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+            scrollbar-width: none;
+        }
+        .nav-tabs::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: #fff;
+            white-space: nowrap;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .container { padding: 16px; max-width: 600px; margin: 0 auto; padding-bottom: 80px; }
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+        }
+        .card-title { font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+
+        .input-group { margin-bottom: 12px; }
+        label { display: block; font-size: 0.8rem; color: var(--text-dim); margin-bottom: 4px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+        button.primary-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: white;
+        }
+        .risk-low { background: var(--low-risk); }
+        .risk-mid { background: var(--mid-risk); }
+        .risk-high { background: var(--high-risk); }
+
+        .chart-container {
+            width: 100%;
+            height: 120px;
+            margin: 15px 0;
+            background: #f9fbff;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .checklist-item input[type="checkbox"] { width: 20px; height: 20px; }
+
+        .vent-result {
+            background: #eef6ff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .record-item {
+            padding: 10px;
+            border-left: 4px solid var(--primary);
+            background: #fcfcfc;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-title">
+        <h1>HYGIEIA SHIELD</h1>
+        <div class="subtitle">Kişisel Sağlık & Hijyen Kalkanı</div>
+    </div>
+</header>
+
+<div class="nav-tabs" id="navTabs">
+    <div class="tab-btn active" onclick="switchTab('daily')">Günlük</div>
+    <div class="tab-btn" onclick="switchTab('counter')">İzolasyon</div>
+    <div class="tab-btn" onclick="switchTab('records')">Kayıtlar</div>
+    <div class="tab-btn" onclick="switchTab('vent')">Havalandırma</div>
+    <div class="tab-btn" onclick="switchTab('guide')">Rehber</div>
+</div>
+
+<div class="container">
+    <!-- TAB: DAILY LOG -->
+    <div id="tab-daily" class="tab-content">
+        <div class="card">
+            <div class="card-title">🌡️ Semptom Takibi</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="input-group">
+                    <label>Ateş (°C)</label>
+                    <input type="number" id="feverInput" step="0.1" placeholder="36.6">
+                </div>
+                <div class="input-group">
+                    <label>Nabız (bpm)</label>
+                    <input type="number" id="pulseInput" placeholder="72">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Semptomlar</label>
+                <input type="text" id="symptomInput" placeholder="Örn: Öksürük, Halsizlik">
+            </div>
+            <button class="primary-btn" onclick="saveDailyLog()">Kaydet</button>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📈 Ateş Trendi</div>
+            <div class="chart-container" id="feverChart">
+                <!-- SVG Chart injected here -->
+            </div>
+            <div id="logHistory" style="max-height: 200px; overflow-y: auto; font-size: 0.85rem;"></div>
+        </div>
+    </div>
+
+    <!-- TAB: COUNTER -->
+    <div id="tab-counter" class="tab-content hidden">
+        <div class="card">
+            <div class="card-title">⏳ İyileşme Sayacı</div>
+            <div class="input-group">
+                <label>Başlangıç Tarihi</label>
+                <input type="date" id="isoStartDate" onchange="updateIsoCounter()">
+            </div>
+            <div id="isoDisplay" style="text-align: center; padding: 20px 0;">
+                <div style="font-size: 3rem; font-weight: 800; color: var(--primary);" id="isoDays">0</div>
+                <div style="color: var(--text-dim);">Gündür İzolasyondasınız</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">🛡️ Ev İçi Bulaş Önleme</div>
+            <div id="checklist">
+                <div class="checklist-item"><input type="checkbox" id="chk1"> <label for="chk1">Ayrı oda ve yatak kullanımı</label></div>
+                <div class="checklist-item"><input type="checkbox" id="chk2"> <label for="chk2">Ortak alanlarda çift maske</label></div>
+                <div class="checklist-item"><input type="checkbox" id="chk3"> <label for="chk3">Ayrı yemek takımı ve havlu</label></div>
+                <div class="checklist-item"><input type="checkbox" id="chk4"> <label for="chk4">Sık temas edilen yüzeylerin dezenfeksiyonu</label></div>
+                <div class="checklist-item"><input type="checkbox" id="chk5"> <label for="chk5">Günde en az 4 kez 15 dk havalandırma</label></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB: RECORDS -->
+    <div id="tab-records" class="tab-content hidden">
+        <div class="card">
+            <div class="card-title">💉 Aşı & Test Kartı</div>
+            <div class="input-group">
+                <label>Tür</label>
+                <select id="recType">
+                    <option value="Aşı">Aşı (Doz)</option>
+                    <option value="PCR">PCR Testi</option>
+                    <option value="Antijen">Antijen Testi</option>
+                    <option value="Antikor">Antikor Ölçümü</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Sonuç / Detay</label>
+                <input type="text" id="recDetail" placeholder="Örn: Negatif veya Biontech 3. Doz">
+            </div>
+            <div class="input-group">
+                <label>Tarih</label>
+                <input type="date" id="recDate">
+            </div>
+            <button class="primary-btn" onclick="saveRecord()">Karta Ekle</button>
+        </div>
+        <div id="recordList"></div>
+    </div>
+
+    <!-- TAB: VENTILATION -->
+    <div id="tab-vent" class="tab-content hidden">
+        <div class="card">
+            <div class="card-title">🪟 Havalandırma Hesaplayıcı</div>
+            <p style="font-size: 0.8rem; color: var(--text-dim);">Kapalı alanlarda viral yükü azaltmak için ideal pencere açma sıklığını hesaplayın.</p>
+            <div class="input-group">
+                <label>Oda Alanı (m²)</label>
+                <input type="number" id="ventM2" value="20">
+            </div>
+            <div class="input-group">
+                <label>Kişi Sayısı</label>
+                <input type="number" id="ventPeople" value="2">
+            </div>
+            <button class="primary-btn" onclick="calculateVentilation()">Hesapla</button>
+            <div id="ventResult" class="vent-result hidden"></div>
+        </div>
+    </div>
+
+    <!-- TAB: GUIDE -->
+    <div id="tab-guide" class="tab-content hidden">
+        <div class="card">
+            <div class="card-title">📖 Pratik Hijyen Kılavuzu</div>
+            <div style="font-size: 0.9rem;">
+                <details style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px;">
+                    <summary style="font-weight: 600; cursor: pointer;">El Hijyeni</summary>
+                    <p>En az 20 saniye sabunla yıkayın. Sabun yoksa %70+ alkollü dezenfektan kullanın.</p>
+                </details>
+                <details style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px;">
+                    <summary style="font-weight: 600; cursor: pointer;">Maske Kullanımı</summary>
+                    <p>Maske burnu tam kapatmalı. Islanan veya kirlenen maskeyi hemen değiştirin.</p>
+                </details>
+                <details style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px;">
+                    <summary style="font-weight: 600; cursor: pointer;">Bağışıklık Desteği</summary>
+                    <p>Düzenli uyku (7-8 saat), dengeli beslenme ve D vitamini seviyenizi kontrol ettirin.</p>
+                </details>
+                <details style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px;">
+                    <summary style="font-weight: 600; cursor: pointer;">Yüzey Temizliği</summary>
+                    <p>Kapı kolları, telefonlar ve kumandalar her gün silinmelidir.</p>
+                </details>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const APP_ID = 'hygieia-shield';
+    let state = {
+        logs: [],
+        records: [],
+        isoStart: '',
+        checklist: {}
+    };
+
+    // Persistence
+    function saveState() {
+        if (window.MACBridge) {
+            window.MACBridge.storageSet(APP_ID, 'state', JSON.stringify(state));
+        } else {
+            localStorage.setItem(APP_ID + '_state', JSON.stringify(state));
+        }
+    }
+
+    function loadState() {
+        let raw;
+        if (window.MACBridge) {
+            raw = window.MACBridge.storageGet(APP_ID, 'state');
+        } else {
+            raw = localStorage.getItem(APP_ID + '_state');
+        }
+        if (raw) {
+            try {
+                state = JSON.parse(raw);
+                renderLogs();
+                renderRecords();
+                updateIsoCounter();
+                loadChecklist();
+            } catch(e) { console.error(e); }
+        }
+    }
+
+    // Navigation
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('tab-' + tabId).classList.remove('hidden');
+        event.currentTarget.classList.add('active');
+        window.MACBridge?.vibrate?.(10);
+    }
+
+    window.MACAppBack = function() {
+        const activeTab = document.querySelector('.tab-btn.active');
+        if (activeTab && !activeTab.innerText.includes('Günlük')) {
+            switchTab('daily');
+            document.querySelectorAll('.tab-btn')[0].classList.add('active');
+            return true;
+        }
+        return false;
+    };
+
+    // Daily Log Logic
+    function saveDailyLog() {
+        const fever = parseFloat(document.getElementById('feverInput').value);
+        const pulse = document.getElementById('pulseInput').value;
+        const symptom = document.getElementById('symptomInput').value;
+
+        if (!fever) return;
+
+        const entry = {
+            id: Date.now(),
+            time: new Date().toLocaleTimeString('tr-TR', {hour: '2-digit', minute:'2-digit'}),
+            date: new Date().toLocaleDateString('tr-TR'),
+            fever,
+            pulse,
+            symptom
+        };
+
+        state.logs.unshift(entry);
+        if (state.logs.length > 20) state.logs.pop();
+        
+        saveState();
+        renderLogs();
+        
+        document.getElementById('feverInput').value = '';
+        document.getElementById('pulseInput').value = '';
+        document.getElementById('symptomInput').value = '';
+        
+        if (fever >= 38) {
+            window.MACBridge?.notify?.("Yüksek Ateş Uyarı", "Ateşiniz 38°C üzerine çıktı. Dinlenin ve sıvı tüketin.");
+        }
+    }
+
+    function renderLogs() {
+        const list = document.getElementById('logHistory');
+        list.innerHTML = '';
+        
+        state.logs.forEach(log => {
+            const riskClass = log.fever >= 38 ? 'risk-high' : (log.fever >= 37.3 ? 'risk-mid' : 'risk-low');
+            const riskText = log.fever >= 38 ? 'Yüksek' : (log.fever >= 37.3 ? 'Orta' : 'Normal');
+            
+            const div = document.createElement('div');
+            div.style.padding = '8px 0';
+            div.style.borderBottom = '1px solid #eee';
+            div.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span><strong>${log.fever}°C</strong> <small>${log.time}</small></span>
+                    <span class="risk-badge ${riskClass}">${riskText}</span>
+                </div>
+                <div style="font-size:0.75rem; color:var(--text-dim);">${log.symptom || 'Semptom yok'} | Nabız: ${log.pulse || '--'}</div>
+            `;
+            list.appendChild(div);
+        });
+
+        renderChart();
+    }
+
+    function renderChart() {
+        const container = document.getElementById('feverChart');
+        if (state.logs.length < 2) {
+            container.innerHTML = '<div style="text-align:center; padding-top:40px; color:#ccc;">Grafik için daha fazla veri gerekli</div>';
+            return;
+        }
+
+        const points = [...state.logs].reverse().slice(-10);
+        const maxF = Math.max(...points.map(p => p.fever), 39);
+        const minF = Math.min(...points.map(p => p.fever), 36);
+        const range = maxF - minF;
+        
+        const width = container.clientWidth;
+        const height = 120;
+        const step = width / (points.length - 1);
+
+        let pathD = `M 0 ${height - ((points[0].fever - minF) / range * height)}`;
+        points.forEach((p, i) => {
+            const x = i * step;
+            const y = height - ((p.fever - minF) / range * height);
+            pathD += ` L ${x} ${y}`;
+        });
+
+        container.innerHTML = `
+            <svg width="${width}" height="${height}" style="overflow:visible">
+                <path d="${pathD}" fill="none" stroke="var(--primary)" stroke-width="3" />
+                ${points.map((p, i) => `<circle cx="${i * step}" cy="${height - ((p.fever - minF) / range * height)}" r="4" fill="var(--primary)" />`).join('')}
+            </svg>
+        `;
+    }
+
+    // Isolation Logic
+    function updateIsoCounter() {
+        const dateVal = document.getElementById('isoStartDate').value;
+        if (!dateVal) {
+            state.isoStart = '';
+            return;
+        }
+        state.isoStart = dateVal;
+        const start = new Date(dateVal);
+        const now = new Date();
+        const diff = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+        document.getElementById('isoDays').innerText = diff >= 0 ? diff : 0;
+        saveState();
+    }
+
+    function loadChecklist() {
+        document.querySelectorAll('#checklist input').forEach(chk => {
+            chk.checked = !!state.checklist[chk.id];
+            chk.onchange = () => {
+                state.checklist[chk.id] = chk.checked;
+                saveState();
+            };
+        });
+        if (state.isoStart) document.getElementById('isoStartDate').value = state.isoStart;
+    }
+
+    // Records Logic
+    function saveRecord() {
+        const type = document.getElementById('recType').value;
+        const detail = document.getElementById('recDetail').value;
+        const date = document.getElementById('recDate').value;
+
+        if (!detail || !date) return;
+
+        state.records.unshift({ type, detail, date });
+        saveState();
+        renderRecords();
+        
+        document.getElementById('recDetail').value = '';
+    }
+
+    function renderRecords() {
+        const list = document.getElementById('recordList');
+        list.innerHTML = '';
+        state.records.forEach(r => {
+            const div = document.createElement('div');
+            div.className = 'record-item';
+            div.innerHTML = `
+                <div style="font-weight:bold;">${r.type}: ${r.detail}</div>
+                <div style="font-size:0.75rem; color:var(--text-dim);">${new Date(r.date).toLocaleDateString('tr-TR')}</div>
+            `;
+            list.appendChild(div);
+        });
+    }
+
+    // Ventilation Logic
+    function calculateVentilation() {
+        const m2 = parseFloat(document.getElementById('ventM2').value);
+        const people = parseInt(document.getElementById('ventPeople').value);
+        const resultDiv = document.getElementById('ventResult');
+        
+        if (!m2 || !people) return;
+
+        const ratio = m2 / people;
+        let mins = 60;
+        let advice = "";
+
+        if (ratio < 5) {
+            mins = 20;
+            advice = "Yüksek yoğunluk! Pencereleri sürekli aralık bırakın veya her 20 dakikada bir tam açın.";
+        } else if (ratio < 10) {
+            mins = 45;
+            advice = "Orta yoğunluk. Her 45 dakikada bir 10 dakika karşılıklı havalandırma yapın.";
+        } else {
+            mins = 90;
+            advice = "Düşük yoğunluk. Her 1.5 saatte bir havalandırmak yeterlidir.";
+        }
+
+        resultDiv.innerHTML = `<div>Öneri: Her <strong>${mins} dakikada bir</strong></div><div style="font-size:0.7rem; font-weight:normal; margin-top:5px;">${advice}</div>`;
+        resultDiv.classList.remove('hidden');
+        window.MACBridge?.vibrate?.(25);
+    }
+
+    // Init
+    window.onload = () => {
+        loadState();
+        // Set default date for record
+        document.getElementById('recDate').valueAsDate = new Date();
+    };
+</script>
+
+</body>
+</html>

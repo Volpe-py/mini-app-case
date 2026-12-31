@@ -362,7 +362,7 @@ function renderHeatmap(){
   const hm=document.getElementById('heatmap');
   hm.innerHTML='';
   const year=current.getFullYear();
-  const colors=['#e5e7eb','#cbd5e1','#93c5fd','#3b82f6','#2563eb',var(--accent)];
+  const colors=['#e5e7eb','#cbd5e1','#93c5fd','#3b82f6','#2563eb','#dc2626'];
   for(let m=0;m<12;m++){
     const days=new Date(year,m+1,0).getDate();
     let total=0;
