@@ -4,8 +4,8 @@
   "name": "Thespis",
   "mythological_meaning": "Antik Yunan tiyatrosunun ilk oyuncusu ve sahne ruhu",
   "category": "Eğlence",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Etkinlik bileti, interaktif koltuk görüş açısı haritası, çevrimdışı QR bilet cüzdanı ve anı koçanı.",
   "description": "Fiziksel delikli bilet koçanı estetiğinde etkinlik keşfi, koltuk görüş puanlayıcı ve dijital hatıra arşivi.",
   "features": [
@@ -16,6 +16,7 @@
     "Anı Koçanı Arşivi (gidilen konser/tiyatro biletlerine puan ve hatıra notu ekleme)"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Koyu tiyatro kadifesi (#141118), sıcak fildişi bilet koçanı kartları ve pirinç (#d4a359) sahne vurguları.",

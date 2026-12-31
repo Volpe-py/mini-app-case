@@ -4,8 +4,8 @@
   "name": "Hermes",
   "mythological_meaning": "Tanrıların hızlı habercisi — kesintisiz ve güvenli iletişim",
   "category": "İletişim",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Ultra temiz monokrom mesajlaşma, kendi kendini imha eden fısıltı modu, sessiz zamanlı gönderim ve sohbet içi anket/fiş bölüşümü.",
   "description": "Hermes; dikkat dağıtmayan tipografik arayüzüyle yerel/P2P ağ sohbeti, okunduktan sonra silinen şifreli fısıltı baloncukları, sessiz/zamanlanmış gönderim, sohbet içi hızlı anket ve hesap bölüşüm kartları ile sesli not hızlandırıcısını tek çatı altında sunar.",
   "features": [
@@ -16,6 +16,7 @@
     "Sesli Mesaj Kaydı, 1.0x/1.5x/2.0x Hızlandırma ve Zaman Damgalı Not Ekleme"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — monokrom sohbet motoru, fısıltı zamanlayıcı, anket/fiş kartları ve sesli not."
   ],
   "theme_dna": "Saf mürekkep siyahı (#0c0d10) ve kağıt beyazı (#f5f6f8) yüksek kontrastlı monokrom tipografi, ince 1px çizgiler, sıfır gereksiz süsleme.",

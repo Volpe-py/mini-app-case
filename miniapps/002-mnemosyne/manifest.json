@@ -4,8 +4,8 @@
   "name": "Mnemosyne",
   "mythological_meaning": "Yunan mitolojisinde hafıza tanrıçası — anı ve ekranı kayda alan",
   "category": "Araçlar",
-  "version": "1.0.1",
-  "build": 2,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Sesli/sessiz ekran ve tuval kaydı, gizlilik maskesi, dokunuş vurgulayıcı, akıllı kırpma ve 30 sn replay tamponu.",
   "description": "Mnemosyne; endüstriyel kayıt stüdyosu estetiğinde çalışan, gizlilik blur bölgesi, eğitim videoları için dokunuş halkası, çift ses kanalı mikseri, geriye dönük 30 saniyelik replay tamponu ve kayıt arşivi/kırpma aracı sunan kapsamlı kayıt uygulamasıdır.",
   "features": [
@@ -16,6 +16,7 @@
     "Geriye Dönük 'Son 30 Saniyeyi Kaydet' (Replay Buffer) Dairesel Tampon Kaydedici"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.1: Headless Chromium (360px) gerçek çalışma zamanı testi geçildi — JS/taşma düzeltmeleri yapıldı.",
     "v1.0.0: İlk tam sürüm — MediaRecorder / Canvas kayıt stüdyosu, gizlilik maskesi, mikser ve arşiv."
   ],

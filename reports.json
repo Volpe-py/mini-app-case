@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-02-22",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Mnemosyne, Hermes, Nike, Thespis)",
+      "timestamp": "2026-12-31T15:45:26Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Mnemosyne, Hermes, Nike, Thespis.",
+      "published": [
+        {
+          "number": 2,
+          "id": "mnemosyne",
+          "name": "Mnemosyne",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 3,
+          "id": "hermes",
+          "name": "Hermes",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 21,
+          "id": "nike",
+          "name": "Nike",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 22,
+          "id": "thespis",
+          "name": "Thespis",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-17-20",
       "title": "v2.0.0 Arayüz Yükseltmesi (Kairos, Eros, Symposium, Harmonia)",
       "timestamp": "2026-12-31T15:42:14Z",
@@ -454,10 +491,10 @@
       "passed": true,
       "js_errors": 0,
       "mobile_ok": true,
-      "scroll_width": 283,
+      "scroll_width": 298,
       "back_ok": true,
-      "buttons": 6,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "buttons": 5,
+      "tested_at": "2026-12-31T15:45:26Z"
     },
     "hermes": {
       "passed": true,
@@ -465,8 +502,8 @@
       "mobile_ok": true,
       "scroll_width": 298,
       "back_ok": true,
-      "buttons": 11,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "buttons": 8,
+      "tested_at": "2026-12-31T15:45:26Z"
     },
     "terminus": {
       "passed": true,
@@ -628,7 +665,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 9,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "tested_at": "2026-12-31T15:45:26Z"
     },
     "thespis": {
       "passed": true,
@@ -637,7 +674,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 6,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "tested_at": "2026-12-31T15:45:26Z"
     },
     "odysseus": {
       "passed": true,
@@ -1514,6 +1551,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T15:42:14Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "mnemosyne": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:45:26Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "hermes": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:45:26Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "nike": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:45:26Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "thespis": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:45:26Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

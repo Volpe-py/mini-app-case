@@ -26,8 +26,8 @@ V2.0.0 STUDIO-CRAFT UPGRADE SPECIFICATION (NO GENERIC/BAREBONES UI ALLOWED!):
 The user found v1 too barebones. Build a genuinely impressive, flagship-quality mobile web app (360-430px) in a single self-contained index.html (~340-480 clean lines, ZERO external CDNs/fonts/images):
 1. VISUAL CRAFT & DISTINCT IDENTITY:
    - Strictly embody the app's unique Design DNA (surface hierarchy, subtle borders/shadows, refined typography scale, purposeful accent color, crisp spacing).
-   - Include a polished sticky header with app icon/badge, live KPI pill or status indicator, and 72px top-right breathing room for host '← Kasa' + '✎ Not' floating controls.
-   - Include a sleek bottom tab bar (3-4 clear Turkish tabs with inline geometric SVG icons) OR tactile segmented switch for effortless thumb navigation.
+   - Include a polished sticky header with app icon/badge, live KPI pill or status indicator, and `padding-right: 112px` breathing room for the host APK's floating controls (DO NOT render your own '← Kasa' or '✎ Not' buttons).
+   - Include a sleek fixed bottom tab bar (3-4 clear Turkish tabs with inline geometric SVG icons) AND set `padding-bottom: 80px` on main content so nothing is ever hidden behind the tab bar.
    - Include at least ONE rich custom inline SVG visual or interactive Canvas element tailored to the app (e.g. live SVG donut/sparkline chart, progress ring, interactive map/radar, meter/gauge, or visual timeline).
 2. INSTANTLY ALIVE WITH REALISTIC TURKISH DATA:
    - On first launch (when storage is empty), pre-seed 3-5 realistic, thoughtful Turkish sample records so every screen, chart, and list looks rich and immediately usable (user can edit/add/delete/reset).

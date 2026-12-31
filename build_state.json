@@ -26,20 +26,20 @@
     "mnemosyne": {
       "number": 2,
       "name": "Mnemosyne",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "1c99d4fb3f7018b7",
-      "size_bytes": 7630,
-      "updated_at": "2026-12-31T15:01:11Z"
+      "sha256": "25c812697c4e2312",
+      "size_bytes": 6366,
+      "updated_at": "2026-12-31T15:45:26Z"
     },
     "hermes": {
       "number": 3,
       "name": "Hermes",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "c62eea4b92823a46",
-      "size_bytes": 6837,
-      "updated_at": "2026-12-27T23:33:56Z"
+      "sha256": "cacbe4bc3c25ffd9",
+      "size_bytes": 5454,
+      "updated_at": "2026-12-31T15:45:26Z"
     },
     "terminus": {
       "number": 4,
@@ -125,11 +125,11 @@
     "nike": {
       "number": 21,
       "name": "Nike",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "8a21883fe3984da3",
-      "size_bytes": 4800,
-      "updated_at": "2026-12-31T15:01:11Z"
+      "sha256": "b35d7d07bc15ab71",
+      "size_bytes": 4903,
+      "updated_at": "2026-12-31T15:45:26Z"
     },
     "chariot": {
       "number": 10,
@@ -206,11 +206,11 @@
     "thespis": {
       "number": 22,
       "name": "Thespis",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "c16ee6012b628bda",
-      "size_bytes": 6741,
-      "updated_at": "2026-12-27T23:49:06Z"
+      "sha256": "4fbc419c4be32271",
+      "size_bytes": 6856,
+      "updated_at": "2026-12-31T15:45:26Z"
     },
     "odysseus": {
       "number": 23,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:42:14Z"
+  "updated_at": "2026-12-31T15:45:26Z"
 }

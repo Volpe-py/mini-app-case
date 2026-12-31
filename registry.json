@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:42:14Z",
+  "updated_at": "2026-12-31T15:45:26Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -93,8 +93,8 @@
       "name": "Mnemosyne",
       "mythological_meaning": "Yunan mitolojisinde hafıza tanrıçası — anı ve ekranı kayda alan",
       "category": "Araçlar",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Sesli/sessiz ekran ve tuval kaydı, gizlilik maskesi, dokunuş vurgulayıcı, akıllı kırpma ve 30 sn replay tamponu.",
       "description": "Mnemosyne; endüstriyel kayıt stüdyosu estetiğinde çalışan, gizlilik blur bölgesi, eğitim videoları için dokunuş halkası, çift ses kanalı mikseri, geriye dönük 30 saniyelik replay tamponu ve kayıt arşivi/kırpma aracı sunan kapsamlı kayıt uygulamasıdır.",
       "features": [
@@ -105,6 +105,7 @@
         "Geriye Dönük 'Son 30 Saniyeyi Kaydet' (Replay Buffer) Dairesel Tampon Kaydedici"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Headless Chromium (360px) gerçek çalışma zamanı testi geçildi — JS/taşma düzeltmeleri yapıldı.",
         "v1.0.0: İlk tam sürüm — MediaRecorder / Canvas kayıt stüdyosu, gizlilik maskesi, mikser ve arşiv."
       ],
@@ -114,17 +115,17 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='6' width='24' height='16' rx='3' stroke='#eef2f8' stroke-width='2'/><circle cx='16' cy='14' r='4' fill='#ef4444'/><path d='M11 26H21' stroke='#8b9ab2' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/mnemosyne.macpkg",
-      "sha256": "1c99d4fb3f7018b78ca816b3c2d21e55a93762cb9d61349be2a33171d96eace1",
-      "size_bytes": 7630,
-      "updated_at": "2026-12-31T15:01:11Z",
+      "sha256": "25c812697c4e2312a4c1fb90135b522c8a9c6324d87ac06d1508c15fb8c679f2",
+      "size_bytes": 6366,
+      "updated_at": "2026-12-31T15:45:26Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
         "mobile_ok": true,
-        "scroll_width": 283,
+        "scroll_width": 298,
         "back_ok": true,
-        "buttons": 6,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "buttons": 5,
+        "tested_at": "2026-12-31T15:45:26Z"
       }
     },
     {
@@ -133,8 +134,8 @@
       "name": "Hermes",
       "mythological_meaning": "Tanrıların hızlı habercisi — kesintisiz ve güvenli iletişim",
       "category": "İletişim",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Ultra temiz monokrom mesajlaşma, kendi kendini imha eden fısıltı modu, sessiz zamanlı gönderim ve sohbet içi anket/fiş bölüşümü.",
       "description": "Hermes; dikkat dağıtmayan tipografik arayüzüyle yerel/P2P ağ sohbeti, okunduktan sonra silinen şifreli fısıltı baloncukları, sessiz/zamanlanmış gönderim, sohbet içi hızlı anket ve hesap bölüşüm kartları ile sesli not hızlandırıcısını tek çatı altında sunar.",
       "features": [
@@ -145,6 +146,7 @@
         "Sesli Mesaj Kaydı, 1.0x/1.5x/2.0x Hızlandırma ve Zaman Damgalı Not Ekleme"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — monokrom sohbet motoru, fısıltı zamanlayıcı, anket/fiş kartları ve sesli not."
       ],
       "theme_dna": "Saf mürekkep siyahı (#0c0d10) ve kağıt beyazı (#f5f6f8) yüksek kontrastlı monokrom tipografi, ince 1px çizgiler, sıfır gereksiz süsleme.",
@@ -153,17 +155,17 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 8.5C5 6.8 6.3 5.5 8 5.5H24C25.7 5.5 27 6.8 27 8.5V19.5C27 21.2 25.7 22.5 24 22.5H13L7 27V22.5H8C6.3 22.5 5 21.2 5 19.5V8.5Z' stroke='#eef2f8' stroke-width='2' stroke-linejoin='round'/><path d='M10 12H22M10 16H17' stroke='#9fb8c6' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/hermes.macpkg",
-      "sha256": "c62eea4b92823a46c76787fe1642e5d2dd76229a634b2b494a10cc0505977679",
-      "size_bytes": 6837,
-      "updated_at": "2026-12-27T23:33:56Z",
+      "sha256": "cacbe4bc3c25ffd9488185d9be31f4987957fe820bec74a8e1ec1e8002f5982f",
+      "size_bytes": 5454,
+      "updated_at": "2026-12-31T15:45:26Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
         "mobile_ok": true,
         "scroll_width": 298,
         "back_ok": true,
-        "buttons": 11,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "buttons": 8,
+        "tested_at": "2026-12-31T15:45:26Z"
       }
     },
     {
@@ -840,8 +842,8 @@
       "name": "Nike",
       "mythological_meaning": "Yunan mitolojisinde zaferin kanatlı tanrıçası",
       "category": "Spor",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Fantezi spor kadro kurucu, xPts form analizörü, kaptanlık risk simülatörü ve mini arkadaş ligi.",
       "description": "Stadyum skorbordu estetiğinde bütçeli fantezi kadro yönetimi, beklenen puan (xPts) ve kaptanlık risk simülasyonu.",
       "features": [
@@ -852,6 +854,7 @@
         "Mini Arkadaş Ligi & Haftalık Maç Simülasyon Tablosu"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Headless Chromium (360px) gerçek çalışma zamanı testi geçildi — JS/taşma düzeltmeleri yapıldı.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -859,9 +862,9 @@
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 24L13 8L18 17L25 10L21 24H7Z' stroke='#22c55e' stroke-width='2' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/nike.macpkg",
-      "sha256": "8a21883fe3984da321dfd9d59d68bdd879de0052b324dfc56b8b98bfd5e919cc",
-      "size_bytes": 4800,
-      "updated_at": "2026-12-31T15:01:11Z",
+      "sha256": "b35d7d07bc15ab71ea536acd2925ed6e2eefffb0cf224c31e9236e566bfc41c7",
+      "size_bytes": 4903,
+      "updated_at": "2026-12-31T15:45:26Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -869,7 +872,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 9,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "tested_at": "2026-12-31T15:45:26Z"
       }
     },
     {
@@ -878,8 +881,8 @@
       "name": "Thespis",
       "mythological_meaning": "Antik Yunan tiyatrosunun ilk oyuncusu ve sahne ruhu",
       "category": "Eğlence",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Etkinlik bileti, interaktif koltuk görüş açısı haritası, çevrimdışı QR bilet cüzdanı ve anı koçanı.",
       "description": "Fiziksel delikli bilet koçanı estetiğinde etkinlik keşfi, koltuk görüş puanlayıcı ve dijital hatıra arşivi.",
       "features": [
@@ -890,15 +893,16 @@
         "Anı Koçanı Arşivi (gidilen konser/tiyatro biletlerine puan ve hatıra notu ekleme)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Koyu tiyatro kadifesi (#141118), sıcak fildişi bilet koçanı kartları ve pirinç (#d4a359) sahne vurguları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 10H27V14#d4a35925.5 14 25.5 18 27 18V22H5V18#d4a3596.5 18 6.5 14 5 14V10Z' stroke='#d4a359' stroke-width='2' stroke-linejoin='round'/><path d='M12 10V22' stroke='#eef2f8' stroke-width='1.5' stroke-dasharray='2 2'/></svg>",
       "package_path": "dist/packages/thespis.macpkg",
-      "sha256": "c16ee6012b628bda5f799a5c4a0aff5b690e46dcb46d3009bd6293fe4ba1eecb",
-      "size_bytes": 6741,
-      "updated_at": "2026-12-27T23:49:06Z",
+      "sha256": "4fbc419c4be32271e31e13207303540107e376671dbe8238195de67b87bea69c",
+      "size_bytes": 6856,
+      "updated_at": "2026-12-31T15:45:26Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -906,7 +910,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 6,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "tested_at": "2026-12-31T15:45:26Z"
       }
     },
     {
