@@ -4,8 +4,8 @@
   "name": "Eirene",
   "mythological_meaning": "Barış, toplumsal dayanışma ve ortak fayda tanrıçası",
   "category": "Sosyal",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Mikro-gönüllülük panosu, somut ihtiyaç eşleştirici, gönüllülük saat günlüğü ve çevrimdışı afet rehberi.",
   "description": "Sivil toplum ve dayanışma projeleri için şeffaf görev, malzeme koordinasyonu ve gönüllülük sertifika günlüğü.",
   "features": [
@@ -16,6 +16,7 @@
     "Topluluk Etki & Ulaşılan Kişi Sayacı Panosu"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Umut veren sıcak yeşil (#15803d), temiz beyaz kartlar ve şeffaf etki metrik çubukları.",

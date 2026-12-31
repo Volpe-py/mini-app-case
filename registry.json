@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:55:07Z",
+  "updated_at": "2026-12-31T15:55:47Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1691,8 +1691,8 @@
       "name": "Calliope",
       "mythological_meaning": "Destansı edebiyat ve söz sanatının baş ilham perisi",
       "category": "Eğitim",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "E-mürekkep okuyucu, Bionic Reading odak modu, sesli okuyucu (TTS), alıntı kartı ve karakter rehberi.",
       "description": "Sıcak sepya kağıt estetiğinde dikkat dağıtmayan metin/Markdown/kitap okuyucu, okuma hızı hesaplayıcı ve alıntı defteri.",
       "features": [
@@ -1703,15 +1703,16 @@
         "Kitap Bazlı Karakter & Terim Sözlüğü + Yerel TXT/MD Dosya Yükleme"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Göz yormayan sıcak e-mürekkep sepyası (#f5efe2) + gece mürekkebi modu, kusursuz serif satır aralığı.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 7#d9770610 7 14 8.5 16 11#d9770618 8.5 22 7 26 7V24#d9770622 24 18 25 16 27#d9770614 25 10 24 6 24V7Z' stroke='#d97706' stroke-width='2' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/calliope.macpkg",
-      "sha256": "e89b8bbebbbbf8b8dc9ccb994e73d911cafe60d17f8c19c2c0c5087849176735",
-      "size_bytes": 6748,
-      "updated_at": "2026-12-27T23:55:49Z",
+      "sha256": "33d4c590919b1fd2c973f99ff5f12788ad42a0db45a2fe31006869e4d493daeb",
+      "size_bytes": 6864,
+      "updated_at": "2026-12-31T15:55:47Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1719,7 +1720,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 9,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:55:47Z"
       }
     },
     {
@@ -1728,8 +1729,8 @@
       "name": "Terpsichore",
       "mythological_meaning": "Ritim, dans ve hareketli sahnenin ilham perisi",
       "category": "Medya",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "9:16 dikey klip oynatıcı, A-B döngü & 0.5x inceleme, bilinçli izleme sayacı ve zaman damgalı notlar.",
       "description": "Eğitim ve mikro-bilgi odaklı tam ekran dikey video oynatıcı: belirli 5 saniyeyi A-B döngüsüne alma ve saniye bazlı not düşme.",
       "features": [
@@ -1740,6 +1741,7 @@
         "Konu Etiketli Koleksiyon Klasörleri & 9:16 Kapak Karesi Yakalama"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -1747,9 +1749,9 @@
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='9' y='4' width='14' height='24' rx='3' stroke='#ec4899' stroke-width='2'/><polygon points='14,12 20,16 14,20' fill='#eef2f8'/></svg>",
       "package_path": "dist/packages/terpsichore.macpkg",
-      "sha256": "c2bab70c42535f2131e2ba3a8a18f429881d1c447f6224b8eebc04e43ccce10a",
-      "size_bytes": 4804,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "d80406adade1a65ef207e775060de791317ec5673ae6dfa4ad0552eaa1f2b481",
+      "size_bytes": 4911,
+      "updated_at": "2026-12-31T15:55:47Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1757,7 +1759,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 16,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:55:47Z"
       }
     },
     {
@@ -1766,8 +1768,8 @@
       "name": "Eirene",
       "mythological_meaning": "Barış, toplumsal dayanışma ve ortak fayda tanrıçası",
       "category": "Sosyal",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Mikro-gönüllülük panosu, somut ihtiyaç eşleştirici, gönüllülük saat günlüğü ve çevrimdışı afet rehberi.",
       "description": "Sivil toplum ve dayanışma projeleri için şeffaf görev, malzeme koordinasyonu ve gönüllülük sertifika günlüğü.",
       "features": [
@@ -1778,15 +1780,16 @@
         "Topluluk Etki & Ulaşılan Kişi Sayacı Panosu"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Umut veren sıcak yeşil (#15803d), temiz beyaz kartlar ve şeffaf etki metrik çubukları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 27#22c55e16 27 7 22 7 14#22c55e7 9.5 11 6 16 6#22c55e21 6 25 9.5 25 14#22c55e25 22 16 27 16 27Z' stroke='#22c55e' stroke-width='2'/><path d='M12 15L15 18L21 12' stroke='#eef2f8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/eirene.macpkg",
-      "sha256": "7db860f113a2e3e425e264f5ae03d5e7671e956e8dc1ed4b42d42b5375065a0b",
-      "size_bytes": 4377,
-      "updated_at": "2026-12-27T23:55:49Z",
+      "sha256": "8a589370f3ca4c408714a08327084f9f2939c5880a506b58e2e13d85cd72f575",
+      "size_bytes": 4488,
+      "updated_at": "2026-12-31T15:55:47Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1794,7 +1797,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 6,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:55:47Z"
       }
     },
     {
@@ -1803,8 +1806,8 @@
       "name": "Penates",
       "mythological_meaning": "Roma mitolojisinde ev, bina ve komşuluk koruyucuları",
       "category": "Yaşam",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Apartman/site aidat bütçesi, arıza bileti, komşu ödünç alet kütüphanesi ve ortak alan rezervasyonu.",
       "description": "Modern apartman ve yurt panosu: şeffaf gelir-gider dağılımı, ortak alan sıra sistemi ve acil bina rehberi.",
       "features": [
@@ -1815,15 +1818,16 @@
         "Sessiz Saat Kuralı & Acil Tesisatçı/Elektrikçi/Yönetici Rehberi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Temiz mimari pano (#f4f6f8), arduvaz başlıklar (#334155) ve net durum etiketleri.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='6' y='5' width='20' height='22' rx='2' stroke='#64748b' stroke-width='2'/><path d='M11 10H14M18 10H21M11 15H14M18 15H21M14 27V21H18V27' stroke='#eef2f8' stroke-width='1.8' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/penates.macpkg",
-      "sha256": "9b02dcc429790d2483d69abfde3dfc022702ed8d9174e86602ad9fe77f5f0229",
-      "size_bytes": 6418,
-      "updated_at": "2026-12-28T00:00:00Z",
+      "sha256": "fbfec1c4251294787b61da5f29da4c0e5f5927aca4fbdd654e8c66b1e64159e5",
+      "size_bytes": 6535,
+      "updated_at": "2026-12-31T15:55:47Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1831,7 +1835,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 2,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:55:47Z"
       }
     },
     {

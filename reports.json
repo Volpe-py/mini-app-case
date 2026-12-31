@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-43-46",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Calliope, Terpsichore, Eirene, Penates)",
+      "timestamp": "2026-12-31T15:55:47Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Calliope, Terpsichore, Eirene, Penates.",
+      "published": [
+        {
+          "number": 43,
+          "id": "calliope",
+          "name": "Calliope",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 44,
+          "id": "terpsichore",
+          "name": "Terpsichore",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 45,
+          "id": "eirene",
+          "name": "Eirene",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 46,
+          "id": "penates",
+          "name": "Penates",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-39-42",
       "title": "v2.0.0 Arayüz Yükseltmesi (Daedalus, Vulcan, Charon, Aegis Vault)",
       "timestamp": "2026-12-31T15:55:07Z",
@@ -1043,7 +1080,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 9,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:55:47Z"
     },
     "terpsichore": {
       "passed": true,
@@ -1052,7 +1089,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 16,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:55:47Z"
     },
     "eirene": {
       "passed": true,
@@ -1061,7 +1098,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 6,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:55:47Z"
     },
     "penates": {
       "passed": true,
@@ -1070,7 +1107,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 2,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:55:47Z"
     },
     "panacea": {
       "passed": true,
@@ -1915,6 +1952,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T15:55:07Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "calliope": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:55:47Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "terpsichore": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:55:47Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "eirene": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:55:47Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "penates": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:55:47Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

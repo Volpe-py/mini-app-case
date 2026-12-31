@@ -4,8 +4,8 @@
   "name": "Calliope",
   "mythological_meaning": "Destansı edebiyat ve söz sanatının baş ilham perisi",
   "category": "Eğitim",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "E-mürekkep okuyucu, Bionic Reading odak modu, sesli okuyucu (TTS), alıntı kartı ve karakter rehberi.",
   "description": "Sıcak sepya kağıt estetiğinde dikkat dağıtmayan metin/Markdown/kitap okuyucu, okuma hızı hesaplayıcı ve alıntı defteri.",
   "features": [
@@ -16,6 +16,7 @@
     "Kitap Bazlı Karakter & Terim Sözlüğü + Yerel TXT/MD Dosya Yükleme"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Göz yormayan sıcak e-mürekkep sepyası (#f5efe2) + gece mürekkebi modu, kusursuz serif satır aralığı.",
