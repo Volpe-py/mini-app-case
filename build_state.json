@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 89,
+  "completed_count": 93,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -805,7 +805,43 @@
       "sha256": "2b041fb0133dc4dd",
       "size_bytes": 6648,
       "updated_at": "2026-12-31T15:05:18Z"
+    },
+    "plutus-growth": {
+      "number": 91,
+      "name": "Plutus Growth",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "657101f321b413bc",
+      "size_bytes": 4393,
+      "updated_at": "2026-12-31T15:07:53Z"
+    },
+    "asclepia": {
+      "number": 92,
+      "name": "Asclepia",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "861ed9158c136eeb",
+      "size_bytes": 6354,
+      "updated_at": "2026-12-31T15:07:53Z"
+    },
+    "euphrosyne": {
+      "number": 94,
+      "name": "Euphrosyne",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "b16b27efe73d0ba2",
+      "size_bytes": 6817,
+      "updated_at": "2026-12-31T15:07:53Z"
+    },
+    "hera": {
+      "number": 93,
+      "name": "Hera",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "3e9eb30afebfae85",
+      "size_bytes": 6579,
+      "updated_at": "2026-12-31T15:07:53Z"
     }
   },
-  "updated_at": "2026-12-31T15:05:18Z"
+  "updated_at": "2026-12-31T15:07:53Z"
 }

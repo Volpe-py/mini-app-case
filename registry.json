@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:05:18Z",
+  "updated_at": "2026-12-31T15:07:53Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -2569,6 +2569,118 @@
       "sha256": "2b041fb0133dc4ddfefc5f069d533d4f2cf3959c79792aab9fb82ce9a5a3f32f",
       "size_bytes": 6648,
       "updated_at": "2026-12-31T15:05:18Z"
+    },
+    {
+      "id": "plutus-growth",
+      "number": 91,
+      "name": "Plutus Growth",
+      "mythological_meaning": "Uzun vadeli bileşik büyüme ve sabırlı servet yönetimi",
+      "category": "Finans",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Enflasyon arındırmalı bileşik getiri makinesi, portföy rebalancing hesaplayıcı, pasif gelir ve yatırım tezi.",
+      "description": "Hisse, fon, altın ve mevduat yatırımlarında reel alım gücünü ve hedef oran dengelemesini gösteren sakin varlık panosu.",
+      "features": [
+        "Bileşik Getiri Gelecek Makinesi (aylık birikim + yıllık getiri + enflasyon -> 5/10/20 yıl nominal vs. REEL değer SVG grafiği)",
+        "Varlık Dağılımı & Yeniden Dengeleme (Rebalancing) Al/Sat Tutar Hesaplayıcısı",
+        "Enflasyondan Arındırılmış Reel Getiri Analizörü",
+        "Temettü & Aylık Ortalama Pasif Gelir Takvimi",
+        "Varlık Bazlı Yatırım Tezi Günlüğü ('Neden aldım / Hangi şartta satarım?')"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Minimalist varlık yönetimi koyu laciverti (#0c1420), zümrüt/altın alan grafikleri ve sakin tipografi.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 25H27M7 21L13 15L18 18L26 7' stroke='#34d399' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='26' cy='7' r='2' fill='#eef2f8'/></svg>",
+      "package_path": "dist/packages/plutus-growth.macpkg",
+      "sha256": "657101f321b413bc5f79cf53c57ca2d138c1567a5cd8da00b4dc3f6bf99a095f",
+      "size_bytes": 4393,
+      "updated_at": "2026-12-31T15:07:53Z"
+    },
+    {
+      "id": "asclepia",
+      "number": 92,
+      "name": "Asclepia",
+      "mythological_meaning": "Uzaktan şifa, sağlık verisi ve berrak doktor iletişimi",
+      "category": "Sağlık",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Kan tahlili trend defteri (B12/D Vit/Demir), 'Doktora Göster' 1 sayfa özeti, tansiyon/şeker günlüğü.",
+      "description": "Uzaktan veya yüz yüze doktor görüşmelerine tüm tahlil trendlerini ve ölçümlerini tek temiz kartta hazırlayan dijital sağlık dosyası.",
+      "features": [
+        "Tahlil & Kan Değeri Trend Defteri (D Vitamini, B12, Ferritin, HbA1c, TSH -> zaman grafiği & referans aralığı)",
+        "Tek Sayfalık 'Doktora Göster' Profesyonel Sağlık Özeti (kopyala/paylaş)",
+        "Sabah-Akşam Tansiyon, Nabız & Kan Şekeri Ortalama Günlüğü",
+        "Görüşme Öncesi Soru Listesi & Işık/Ses Hazırlık Kontrolü",
+        "Ameliyat / İyileşme Süreci Ağrı Skoru & Kontrol Takibi"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Sakinleştirici klinik buz mavisi (#f2f8fc), temiz grafik kartları ve yüksek okunabilirlikli tahlil etiketleri.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='6' y='5' width='20' height='22' rx='4' stroke='#0284c7' stroke-width='2'/><path d='M16 10V18M12 14H20M11 22H21' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/asclepia.macpkg",
+      "sha256": "861ed9158c136eeb9ee68753e63549fc741c3a8a8b7c958b5ea6b8c63fc0f66e",
+      "size_bytes": 6354,
+      "updated_at": "2026-12-31T15:07:53Z"
+    },
+    {
+      "id": "hera",
+      "number": 93,
+      "name": "Hera",
+      "mythological_meaning": "Evlilik, sadakat ve uzun vadeli hayat ortaklığı tanrıçası",
+      "category": "Sosyal",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "100 kritik yaşam/evlilik sorusu, değer uyumu matrisi, evlilik hazırlık bütçesi ve iletişim rehberi.",
+      "description": "Yüzeysel beğeni yerine derin hayat vizyonu uyumuna odaklanan ciddi ilişki ve evlilik planlama rehberi.",
+      "features": [
+        "Kategorili Kritik Yaşam & Evlilik Soruları Kütüphanesi (Finans, Aile Sınırları, Kariyer, Yaşam Tarzı, Kriz Yönetimi)",
+        "İki Kişilik Değer & Yaşam Vizyonu Uyum Matrisi (1-5 puanlama + uyum yüzdesi)",
+        "Önemli Günler & Ortak Plan Notları Defteri",
+        "Evlilik & Ev Kurma Adım Adım Bütçe Yol Haritası",
+        "Sağlıklı Çatışma Çözme & İletişim Kontrol Kartları"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Zarif fildişi (#faf7f2) ve asil gece laciverti (#172554), sade pirinç çizgiler ve okunaklı soru kartları.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='12.5' cy='16' r='6' stroke='#d4af37' stroke-width='2'/><circle cx='19.5' cy='16' r='6' stroke='#eef2f8' stroke-width='2'/></svg>",
+      "package_path": "dist/packages/hera.macpkg",
+      "sha256": "3e9eb30afebfae85c33d37f438a96a475ca648a948f7da4245b5de734785fe88",
+      "size_bytes": 6579,
+      "updated_at": "2026-12-31T15:07:53Z"
+    },
+    {
+      "id": "euphrosyne",
+      "number": 94,
+      "name": "Euphrosyne",
+      "mythological_meaning": "Yunan mitolojisinde neşe, şenlik ve zarafet perisi",
+      "category": "Eğlence",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Kişi başı yemek/içecek miktar hesaplayıcı, RSVP & diyet tablosu, kim ne getirecek listesi ve dijital davetiye.",
+      "description": "Doğum günü, piknik ve ev buluşmalarını sıfır stresle organize eden, miktar hesaplayıcılı ve davetiyeli parti planlayıcı.",
+      "features": [
+        "Kişi Başı Yemek, İçecek & Buz Miktar Hesaplayıcı (kişi sayısı ve saat -> pizza, litre içecek, kg atıştırmalık)",
+        "Davetli Listesi, RSVP Onayı & Vejetaryen/Alerji Diyet Kısıtları Tablosu",
+        "'Kim Ne Getirecek?' Görev Paylaşımı & Ortak Maliyet Bölüşümü",
+        "Paylaşılabilir Dijital Davetiye Kartı Üretici (Canvas PNG indir veya metin paylaş)",
+        "Saat Saat Etkinlik Akışı & Buz Kırıcı Parti Oyunları Rehberi"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Dengeli neşeli kartlar (#141522 zemin, sıcak mercan/altın/turkuaz vurgular ve geri sayım başlığı).",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 25L13 9L23 19L7 25ZM19 7L21 9M24 11L26 12M16 4V6' stroke='#fbbf24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/euphrosyne.macpkg",
+      "sha256": "b16b27efe73d0ba245faf2b9eebea42fed0738066733d9a51938ca4293f5655d",
+      "size_bytes": 6817,
+      "updated_at": "2026-12-31T15:07:53Z"
     }
   ]
 }

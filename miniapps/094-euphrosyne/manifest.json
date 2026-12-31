@@ -1,0 +1,25 @@
+{
+  "id": "euphrosyne",
+  "number": 94,
+  "name": "Euphrosyne",
+  "mythological_meaning": "Yunan mitolojisinde neşe, şenlik ve zarafet perisi",
+  "category": "Eğlence",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Kişi başı yemek/içecek miktar hesaplayıcı, RSVP & diyet tablosu, kim ne getirecek listesi ve dijital davetiye.",
+  "description": "Doğum günü, piknik ve ev buluşmalarını sıfır stresle organize eden, miktar hesaplayıcılı ve davetiyeli parti planlayıcı.",
+  "features": [
+    "Kişi Başı Yemek, İçecek & Buz Miktar Hesaplayıcı (kişi sayısı ve saat -> pizza, litre içecek, kg atıştırmalık)",
+    "Davetli Listesi, RSVP Onayı & Vejetaryen/Alerji Diyet Kısıtları Tablosu",
+    "'Kim Ne Getirecek?' Görev Paylaşımı & Ortak Maliyet Bölüşümü",
+    "Paylaşılabilir Dijital Davetiye Kartı Üretici (Canvas PNG indir veya metin paylaş)",
+    "Saat Saat Etkinlik Akışı & Buz Kırıcı Parti Oyunları Rehberi"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Dengeli neşeli kartlar (#141522 zemin, sıcak mercan/altın/turkuaz vurgular ve geri sayım başlığı).",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 25L13 9L23 19L7 25ZM19 7L21 9M24 11L26 12M16 4V6' stroke='#fbbf24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+}

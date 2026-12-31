@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Asclepia - Dijital Sağlık Dosyası</title>
+    <style>
+        :root {
+            --bg: #f2f8fc;
+            --card: #ffffff;
+            --primary: #2c7da0;
+            --secondary: #89c2d9;
+            --accent: #01497c;
+            --text: #1a3a4a;
+            --muted: #6c757d;
+            --danger: #e63946;
+            --success: #2a9d8f;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+            user-select: none;
+        }
+
+        .header {
+            padding: 20px;
+            padding-right: 60px;
+            background: var(--card);
+            border-bottom: 1px solid #e1e9f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 { margin: 0; font-size: 22px; color: var(--primary); font-weight: 800; letter-spacing: -0.5px; }
+        .header p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+        .nav-tabs {
+            display: flex;
+            background: var(--card);
+            padding: 10px;
+            gap: 8px;
+            overflow-x: auto;
+            border-bottom: 1px solid #e1e9f0;
+            scrollbar-width: none;
+        }
+        .nav-tabs::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            background: #eef4f8;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .tab-btn.active { background: var(--primary); color: white; }
+
+        .content { padding: 16px; padding-bottom: 100px; }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(44, 125, 160, 0.05);
+            border: 1px solid rgba(44, 125, 160, 0.1);
+        }
+
+        .card-title { font-weight: 700; font-size: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+
+        .trend-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f4f8;
+        }
+        .trend-item:last-child { border-bottom: none; }
+        .trend-info { flex: 1; }
+        .trend-label { font-size: 14px; font-weight: 600; }
+        .trend-ref { font-size: 11px; color: var(--muted); }
+        .trend-value { font-weight: 700; font-size: 16px; color: var(--primary); text-align: right; }
+        .trend-bar-container { height: 6px; background: #eee; border-radius: 3px; margin-top: 8px; overflow: hidden; position: relative; }
+        .trend-bar { height: 100%; background: var(--secondary); border-radius: 3px; transition: width 0.5s ease; }
+
+        .input-group { margin-bottom: 12px; }
+        .input-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #d1d9e0;
+            background: #f9fbfe;
+            font-size: 14px;
+            outline: none;
+        }
+        input:focus { border-color: var(--primary); }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+
+        .summary-box {
+            background: #f8fafc;
+            border: 1px dashed var(--secondary);
+            padding: 15px;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            color: #334155;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f4f8;
+        }
+        .checklist-item input[type="checkbox"] { width: 20px; height: 20px; }
+
+        .pain-scale {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+        }
+        .pain-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .pain-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 28px;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-size: 24px;
+            z-index: 99;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: flex-end;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            width: 100%;
+            border-radius: 20px 20px 0 0;
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .badge {
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .badge-normal { background: #dcfce7; color: #166534; }
+        .badge-alert { background: #fee2e2; color: #991b1b; }
+
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Asclepia</h1>
+    <p>Dijital Sağlık Dosyanız</p>
+</div>
+
+<div class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" onclick="switchTab('trends')">Trendler</button>
+    <button class="tab-btn" onclick="switchTab('vitals')">Günlük</button>
+    <button class="tab-btn" onclick="switchTab('prep')">Hazırlık</button>
+    <button class="tab-btn" onclick="switchTab('summary')">Özet</button>
+    <button class="tab-btn" onclick="switchTab('recovery')">İyileşme</button>
+</div>
+
+<div class="content" id="appContent">
+    <!-- Content injected by JS -->
+</div>
+
+<div class="fab" onclick="openAddModal()">+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    const APP_ID = 'asclepia';
+    let currentTab = 'trends';
+    let state = {
+        labs: [
+            { id: 1, type: 'B12', value: 320, unit: 'pg/mL', ref: '200-900', date: '2023-10-10' },
+            { id: 2, type: 'D Vitamini', value: 18, unit: 'ng/mL', ref: '30-100', date: '2023-10-10' },
+            { id: 3, type: 'Ferritin', value: 45, unit: 'ng/mL', ref: '13-150', date: '2023-10-10' }
+        ],
+        vitals: [],
+        checklist: [
+            { id: 1, text: 'Işık ve ses kontrolü yapıldı mı?', done: false },
+            { id: 2, text: 'İlaç listesi yanımda mı?', done: false },
+            { id: 3, text: 'Son tahlil sonuçları hazır mı?', done: false }
+        ],
+        recovery: [],
+        questions: []
+    };
+
+    const bridge = {
+        get: (k) => {
+            try { return window.MACBridge ? window.MACBridge.storageGet(APP_ID, k) : JSON.parse(localStorage.getItem(`${APP_ID}_${k}`)); }
+            catch(e) { return null; }
+        },
+        set: (k, v) => {
+            try {
+                if(window.MACBridge) window.MACBridge.storageSet(APP_ID, k, JSON.stringify(v));
+                else localStorage.setItem(`${APP_ID}_${k}`, JSON.stringify(v));
+            } catch(e) {}
+        },
+        vibrate: (ms) => window.MACBridge?.vibrate?.(ms),
+        copy: (txt) => {
+            if(window.MACBridge) window.MACBridge.copyText(txt);
+            else { navigator.clipboard.writeText(txt); alert('Kopyalandı!'); }
+        },
+        share: (txt) => {
+            if(window.MACBridge) window.MACBridge.shareText(txt);
+            else alert('Paylaş: ' + txt);
+        }
+    };
+
+    function init() {
+        const saved = bridge.get('state');
+        if(saved) state = JSON.parse(saved);
+        render();
+    }
+
+    function save() {
+        bridge.set('state', state);
+    }
+
+    window.MACAppBack = function() {
+        if(document.getElementById('modal').style.display === 'flex') {
+            closeModal();
+            return true;
+        }
+        return false;
+    };
+
+    function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+            b.classList.toggle('active', b.innerText.toLowerCase().includes(tab.substring(0,3)));
+        });
+        render();
+    }
+
+    function render() {
+        const container = document.getElementById('appContent');
+        let html = '';
+
+        if(currentTab === 'trends') {
+            html = `<div class="card">
+                <div class="card-title">Tahlil Trendleri</div>
+                ${state.labs.length === 0 ? '<div class="empty-state">Henüz tahlil eklenmedi.</div>' : ''}
+                ${state.labs.map(lab => {
+                    const [min, max] = lab.ref.split('-').map(Number);
+                    const isAlert = lab.value < min || lab.value > max;
+                    const percent = Math.min(100, Math.max(5, (lab.value / (max * 1.2)) * 100));
+                    return `
+                        <div class="trend-item">
+                            <div class="trend-info">
+                                <div class="trend-label">${lab.type} <span class="badge ${isAlert ? 'badge-alert' : 'badge-normal'}">${isAlert ? 'DİKKAT' : 'NORMAL'}</span></div>
+                                <div class="trend-ref">Ref: ${lab.ref} ${lab.unit} | ${lab.date}</div>
+                                <div class="trend-bar-container"><div class="trend-bar" style="width: ${percent}%; background: ${isAlert ? 'var(--danger)' : 'var(--success)'}"></div></div>
+                            </div>
+                            <div class="trend-value">${lab.value}</div>
+                        </div>
+                    `;
+                }).join('')}
+            </div>`;
+        } else if(currentTab === 'vitals') {
+            html = `<div class="card">
+                <div class="card-title">Tansiyon & Şeker Günlüğü</div>
+                ${state.vitals.length === 0 ? '<div class="empty-state">Kayıt bulunamadı.</div>' : ''}
+                ${state.vitals.map(v => `
+                    <div class="trend-item">
+                        <div class="trend-info">
+                            <div class="trend-label">${v.sys}/${v.dia} mmHg | ${v.pulse} Nabız</div>
+                            <div class="trend-ref">${v.date} ${v.time} | Şeker: ${v.sugar || '-'} mg/dL</div>
+                        </div>
+                        <button onclick="deleteVital(${v.id})" style="background:none;border:none;color:var(--danger);font-size:18px;">&times;</button>
+                    </div>
+                `).join('')}
+            </div>`;
+        } else if(currentTab === 'prep') {
+            html = `<div class="card">
+                <div class="card-title">Görüşme Hazırlığı</div>
+                ${state.checklist.map(item => `
+                    <div class="checklist-item">
+                        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck(${item.id})">
+                        <span style="${item.done ? 'text-decoration:line-through;color:var(--muted)' : ''}">${item.text}</span>
+                    </div>
+                `).join('')}
+            </div>
+            <div class="card">
+                <div class="card-title">Doktora Sorulacaklar</div>
+                <div id="qList">
+                    ${state.questions.map((q, i) => `<div class="checklist-item"><span>• ${q}</span></div>`).join('')}
+                </div>
+                <div style="display:flex; gap:8px; margin-top:10px;">
+                    <input type="text" id="newQ" placeholder="Soru ekle...">
+                    <button class="btn" style="width:auto;" onclick="addQuestion()">Ekle</button>
+                </div>
+            </div>`;
+        } else if(currentTab === 'summary') {
+            const summaryText = generateSummary();
+            html = `<div class="card">
+                <div class="card-title">Doktora Göster Özeti</div>
+                <p style="font-size:13px; color:var(--muted);">Bu özet, görüşme sırasında doktorunuza hızlıca bilgi vermeniz için hazırlanmıştır.</p>
+                <div class="summary-box" id="summaryText">${summaryText}</div>
+                <div style="display:flex; gap:10px; margin-top:15px;">
+                    <button class="btn" onclick="bridge.copy(document.getElementById('summaryText').innerText)">Kopyala</button>
+                    <button class="btn btn-outline" onclick="bridge.share(document.getElementById('summaryText').innerText)">Paylaş</button>
+                </div>
+            </div>`;
+        } else if(currentTab === 'recovery') {
+            html = `<div class="card">
+                <div class="card-title">İyileşme & Ağrı Takibi</div>
+                <div class="pain-scale">
+                    ${[1,2,3,4,5,6,7,8,9,10].map(n => `<div class="pain-btn" onclick="addPain(${n})">${n}</div>`).join('')}
+                </div>
+                <p style="text-align:center; font-size:12px; color:var(--muted);">Ağrı seviyenizi seçerek kaydedin (1: Az, 10: Şiddetli)</p>
+                <hr style="border:0; border-top:1px solid #eee; margin:15px 0;">
+                ${state.recovery.map(r => `
+                    <div class="trend-item">
+                        <div class="trend-info">
+                            <div class="trend-label">Ağrı Skoru: ${r.score}/10</div>
+                            <div class="trend-ref">${r.date} ${r.time}</div>
+                        </div>
+                    </div>
+                `).reverse().join('')}
+            </div>`;
+        }
+
+        container.innerHTML = html;
+    }
+
+    function generateSummary() {
+        let txt = `ASCLEPIA SAĞLIK ÖZETİ\n-------------------\n`;
+        txt += `Tarih: ${new Date().toLocaleDateString('tr-TR')}\n\n`;
+        
+        txt += `SON TAHLİLLER:\n`;
+        state.labs.forEach(l => txt += `- ${l.type}: ${l.value} ${l.unit} (${l.ref})\n`);
+        
+        if(state.vitals.length > 0) {
+            const last = state.vitals[0];
+            txt += `\nSON ÖLÇÜMLER:\n- Tansiyon: ${last.sys}/${last.dia}\n- Nabız: ${last.pulse}\n- Şeker: ${last.sugar || 'N/A'}\n`;
+        }
+
+        if(state.questions.length > 0) {
+            txt += `\nSORULARIM:\n`;
+            state.questions.forEach(q => txt += `? ${q}\n`);
+        }
+        
+        return txt;
+    }
+
+    function openAddModal() {
+        const modal = document.getElementById('modal');
+        const body = document.getElementById('modalBody');
+        modal.style.display = 'flex';
+
+        if(currentTab === 'trends') {
+            body.innerHTML = `
+                <h3>Yeni Tahlil Ekle</h3>
+                <div class="input-group"><label>Tahlil Adı (örn: B12)</label><input id="m_type" type="text"></div>
+                <div class="input-group"><label>Değer</label><input id="m_val" type="number"></div>
+                <div class="input-group"><label>Birim</label><input id="m_unit" type="text" placeholder="pg/mL"></div>
+                <div class="input-group"><label>Referans Aralığı</label><input id="m_ref" type="text" placeholder="200-900"></div>
+                <button class="btn" onclick="saveLab()">Kaydet</button>
+            `;
+        } else if(currentTab === 'vitals') {
+            body.innerHTML = `
+                <h3>Yeni Ölçüm Ekle</h3>
+                <div style="display:flex; gap:10px;">
+                    <div class="input-group"><label>Büyük</label><input id="m_sys" type="number"></div>
+                    <div class="input-group"><label>Küçük</label><input id="m_dia" type="number"></div>
+                </div>
+                <div class="input-group"><label>Nabız</label><input id="m_pulse" type="number"></div>
+                <div class="input-group"><label>Şeker (Opsiyonel)</label><input id="m_sugar" type="number"></div>
+                <button class="btn" onclick="saveVital()">Kaydet</button>
+            `;
+        } else {
+            body.innerHTML = `<h3>Bu sekmede manuel ekleme yapılamaz.</h3><button class="btn" onclick="closeModal()">Kapat</button>`;
+        }
+    }
+
+    function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+    function saveLab() {
+        const type = document.getElementById('m_type').value;
+        const val = document.getElementById('m_val').value;
+        if(!type || !val) return;
+        state.labs.unshift({
+            id: Date.now(),
+            type,
+            value: Number(val),
+            unit: document.getElementById('m_unit').value || '',
+            ref: document.getElementById('m_ref').value || '0-100',
+            date: new Date().toISOString().split('T')[0]
+        });
+        save(); render(); closeModal(); bridge.vibrate(25);
+    }
+
+    function saveVital() {
+        const sys = document.getElementById('m_sys').value;
+        const dia = document.getElementById('m_dia').value;
+        if(!sys || !dia) return;
+        state.vitals.unshift({
+            id: Date.now(),
+            sys: Number(sys),
+            dia: Number(dia),
+            pulse: Number(document.getElementById('m_pulse').value || 0),
+            sugar: document.getElementById('m_sugar').value || null,
+            date: new Date().toLocaleDateString('tr-TR'),
+            time: new Date().toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'})
+        });
+        save(); render(); closeModal(); bridge.vibrate(25);
+    }
+
+    function deleteVital(id) {
+        state.vitals = state.vitals.filter(v => v.id !== id);
+        save(); render();
+    }
+
+    function toggleCheck(id) {
+        const item = state.checklist.find(i => i.id === id);
+        if(item) item.done = !item.done;
+        save(); render();
+    }
+
+    function addQuestion() {
+        const q = document.getElementById('newQ').value;
+        if(!q) return;
+        state.questions.push(q);
+        save(); render();
+    }
+
+    function addPain(score) {
+        state.recovery.push({
+            id: Date.now(),
+            score,
+            date: new Date().toLocaleDateString('tr-TR'),
+            time: new Date().toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'})
+        });
+        save(); render(); bridge.vibrate(40);
+    }
+
+    init();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Euphrosyne - Parti Planlayıcı</title>
+    <style>
+        :root {
+            --bg: #141522;
+            --card: #1c1e2d;
+            --coral: #FF7F50;
+            --gold: #FFD700;
+            --turquoise: #40E0D0;
+            --text: #f0f0f0;
+            --muted: #a0a0a0;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg); color: var(--text); overflow-x: hidden;
+        }
+        .safe-area { padding-top: 48px; }
+        .header { padding: 20px; text-align: center; background: linear-gradient(180deg, rgba(255,127,80,0.1) 0%, transparent 100%); }
+        .countdown { font-size: 2rem; font-weight: 800; color: var(--gold); margin: 10px 0; text-shadow: 0 0 10px rgba(255,215,0,0.3); }
+        .subtitle { color: var(--muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        .nav-tabs {
+            display: flex; overflow-x: auto; padding: 0 15px; gap: 10px; margin-bottom: 20px;
+            scrollbar-width: none;
+        }
+        .nav-tabs::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            padding: 10px 20px; border-radius: 20px; background: var(--card); color: var(--muted);
+            border: 1px solid #2a2d3e; white-space: nowrap; font-weight: 600; cursor: pointer;
+        }
+        .tab-btn.active { background: var(--coral); color: white; border-color: var(--coral); }
+
+        .container { padding: 0 15px 100px 15px; }
+        .card {
+            background: var(--card); border-radius: 16px; padding: 20px; margin-bottom: 15px;
+            border: 1px solid #2a2d3e; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .card h3 { margin: 0 0 15px 0; color: var(--turquoise); display: flex; align-items: center; gap: 8px; }
+        
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+        input, select, textarea {
+            width: 100%; background: #0d0e17; border: 1px solid #2a2d3e; color: white;
+            padding: 12px; border-radius: 8px; font-size: 1rem; outline: none;
+        }
+        input:focus { border-color: var(--coral); }
+
+        .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .calc-item { background: #0d0e17; padding: 15px; border-radius: 12px; text-align: center; border: 1px dashed #2a2d3e; }
+        .calc-val { display: block; font-size: 1.4rem; font-weight: bold; color: var(--gold); }
+        .calc-lbl { font-size: 0.7rem; color: var(--muted); }
+
+        .guest-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #2a2d3e; }
+        .guest-info { flex: 1; }
+        .guest-name { font-weight: 600; }
+        .guest-diet { font-size: 0.75rem; color: var(--coral); }
+        .status-pill { padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: bold; }
+        .status-yes { background: rgba(64, 224, 208, 0.2); color: var(--turquoise); }
+        .status-no { background: rgba(255, 127, 80, 0.2); color: var(--coral); }
+
+        .btn {
+            background: var(--coral); color: white; border: none; padding: 12px 20px;
+            border-radius: 10px; font-weight: bold; width: 100%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-outline { background: transparent; border: 1px solid var(--coral); color: var(--coral); }
+        .btn-sm { padding: 6px 12px; font-size: 0.8rem; width: auto; }
+
+        .timeline { position: relative; padding-left: 20px; border-left: 2px solid var(--turquoise); margin-left: 10px; }
+        .timeline-item { position: relative; margin-bottom: 20px; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -27px; top: 5px;
+            width: 12px; height: 12px; border-radius: 50%; background: var(--turquoise);
+        }
+        .timeline-time { font-size: 0.8rem; color: var(--gold); font-weight: bold; }
+
+        #invitation-preview {
+            background: linear-gradient(135deg, #1c1e2d 0%, #2a2d3e 100%);
+            padding: 30px; border-radius: 16px; text-align: center; border: 2px solid var(--gold);
+            position: relative; overflow: hidden;
+        }
+        #invitation-preview::after {
+            content: '✨'; position: absolute; top: 10px; right: 10px; font-size: 1.5rem; opacity: 0.5;
+        }
+
+        .hidden { display: none; }
+        .fab {
+            position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px;
+            border-radius: 28px; background: var(--turquoise); color: var(--bg);
+            display: flex; align-items: center; justify-content: center; font-size: 24px;
+            box-shadow: 0 4px 15px rgba(64,224,208,0.4); z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="safe-area"></div>
+    
+    <header class="header">
+        <div class="subtitle">Euphrosyne • Neşe ve Zarafet</div>
+        <div id="main-countdown" class="countdown">00:00:00</div>
+        <div id="event-title-display" style="font-weight: bold; color: var(--turquoise);">Parti Yükleniyor...</div>
+    </header>
+
+    <nav class="nav-tabs">
+        <div class="tab-btn active" onclick="switchTab('plan')">Planla</div>
+        <div class="tab-btn" onclick="switchTab('guests')">Davetliler</div>
+        <div class="tab-btn" onclick="switchTab('tasks')">Görevler</div>
+        <div class="tab-btn" onclick="switchTab('invite')">Davetiye</div>
+        <div class="tab-btn" onclick="switchTab('games')">Oyunlar</div>
+    </nav>
+
+    <div class="container">
+        <!-- PLAN TAB -->
+        <div id="tab-plan" class="tab-content">
+            <div class="card">
+                <h3>⚙️ Etkinlik Detayları</h3>
+                <div class="input-group">
+                    <label>Etkinlik Adı</label>
+                    <input type="text" id="event-name" placeholder="Örn: Selin'in Doğum Günü" onchange="saveData()">
+                </div>
+                <div class="input-group">
+                    <label>Tarih ve Saat</label>
+                    <input type="datetime-local" id="event-date" onchange="saveData()">
+                </div>
+                <div class="input-group">
+                    <label>Kişi Sayısı</label>
+                    <input type="number" id="guest-count" value="10" oninput="updateCalculations(); saveData()">
+                </div>
+                <div class="input-group">
+                    <label>Süre (Saat)</label>
+                    <input type="number" id="event-duration" value="4" oninput="updateCalculations(); saveData()">
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🍕 Miktar Hesaplayıcı</h3>
+                <div class="calc-grid">
+                    <div class="calc-item">
+                        <span class="calc-val" id="calc-pizza">4</span>
+                        <span class="calc-lbl">Büyük Boy Pizza</span>
+                    </div>
+                    <div class="calc-item">
+                        <span class="calc-val" id="calc-drink">20L</span>
+                        <span class="calc-lbl">İçecek (Su+Meşrubat)</span>
+                    </div>
+                    <div class="calc-item">
+                        <span class="calc-val" id="calc-snack">5kg</span>
+                        <span class="calc-lbl">Atıştırmalık / Çerez</span>
+                    </div>
+                    <div class="calc-item">
+                        <span class="calc-val" id="calc-ice">5kg</span>
+                        <span class="calc-lbl">Buz</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🕒 Akış Planı</h3>
+                <div id="timeline-list" class="timeline">
+                    <!-- Timeline items -->
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="addTimelineItem()">+ Madde Ekle</button>
+            </div>
+        </div>
+
+        <!-- GUESTS TAB -->
+        <div id="tab-guests" class="tab-content hidden">
+            <div class="card">
+                <h3>👥 Davetli Listesi</h3>
+                <div id="guest-list">
+                    <!-- Guests -->
+                </div>
+                <div style="margin-top: 15px; display: flex; gap: 5px;">
+                    <input type="text" id="new-guest-name" placeholder="İsim">
+                    <button class="btn btn-sm" onclick="addGuest()">Ekle</button>
+                </div>
+            </div>
+            <div class="card">
+                <h3>🥗 Diyet Özetleri</h3>
+                <div id="diet-summary" style="font-size: 0.9rem; line-height: 1.6;">
+                    Henüz kısıtlama girilmedi.
+                </div>
+            </div>
+        </div>
+
+        <!-- TASKS TAB -->
+        <div id="tab-tasks" class="tab-content hidden">
+            <div class="card">
+                <h3>📋 Kim Ne Getirecek?</h3>
+                <div id="task-list">
+                    <!-- Tasks -->
+                </div>
+                <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 5px;">
+                    <input type="text" id="new-task-desc" placeholder="Görev/Eşya">
+                    <div style="display: flex; gap: 5px;">
+                        <input type="number" id="new-task-cost" placeholder="Maliyet (₺)">
+                        <button class="btn btn-sm" onclick="addTask()">Ekle</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>💰 Maliyet Bölüşümü</h3>
+                <div id="cost-summary" style="text-align: center;">
+                    <div style="font-size: 1.5rem; color: var(--gold); font-weight: bold;" id="total-cost">0 ₺</div>
+                    <div style="color: var(--muted); font-size: 0.8rem;">Toplam Harcama</div>
+                    <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #2a2d3e;">
+                        Kişi Başı: <span id="per-person-cost" style="color: var(--turquoise); font-weight: bold;">0 ₺</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INVITE TAB -->
+        <div id="tab-invite" class="tab-content hidden">
+            <div class="card">
+                <h3>💌 Dijital Davetiye</h3>
+                <div id="invitation-preview">
+                    <h2 id="inv-title" style="color: var(--gold); margin-bottom: 5px;">Parti Adı</h2>
+                    <p id="inv-date" style="margin: 5px 0; font-weight: bold;">Tarih</p>
+                    <p id="inv-loc" style="color: var(--muted); font-style: italic;">Konum Belirtilmedi</p>
+                    <div style="margin-top: 20px; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;">
+                        "Euphrosyne ile neşelenmeye hazır mısın?"
+                    </div>
+                </div>
+                <div class="input-group" style="margin-top: 15px;">
+                    <label>Konum / Adres</label>
+                    <input type="text" id="event-location" placeholder="Örn: Moda Sahili" oninput="updateInvite(); saveData()">
+                </div>
+                <button class="btn" onclick="shareInvite()">Davetiyeyi Paylaş</button>
+            </div>
+        </div>
+
+        <!-- GAMES TAB -->
+        <div id="tab-games" class="tab-content hidden">
+            <div class="card">
+                <h3>🧊 Buz Kırıcı Oyunlar</h3>
+                <div style="margin-bottom: 15px;">
+                    <strong style="color: var(--gold);">1. İki Doğru Bir Yalan:</strong> Herkes kendisi hakkında 3 bilgi verir, biri yalandır. Diğerleri yalanı bulmaya çalışır.
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong style="color: var(--gold);">2. Kim Daha Çok...:</strong> "Kimin telefonu en eski?", "Kimin cüzdanında en çok bozuk para var?" gibi sorularla küçük ödüller verin.
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong style="color: var(--gold);">3. Sessiz Sinema:</strong> Klasik ama her zaman işe yarar. Takımlara ayrılın ve neşeyi katlayın.
+                </div>
+                <button class="btn btn-outline" onclick="notify('Daha fazla oyun yakında!')">Yeni Oyun Önerisi Al</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const APP_ID = 'euphrosyne';
+        let state = {
+            name: 'Harika Bir Parti',
+            date: '',
+            location: '',
+            guests: 10,
+            duration: 4,
+            guestList: [],
+            tasks: [],
+            timeline: [
+                { time: '20:00', activity: 'Karşılama & İçecekler' },
+                { time: '21:30', activity: 'Yemek Servisi' },
+                { time: '23:00', activity: 'Pasta & Kutlama' }
+            ]
+        };
+
+        const bridge = {
+            storageGet: (k) => {
+                try { return window.MACBridge ? window.MACBridge.storageGet(APP_ID, k) : localStorage.getItem(`${APP_ID}_${k}`); } catch(e) { return null; }
+            },
+            storageSet: (k, v) => {
+                try { if(window.MACBridge) window.MACBridge.storageSet(APP_ID, k, v); else localStorage.setItem(`${APP_ID}_${k}`, v); } catch(e) {}
+            },
+            vibrate: (ms) => { if(window.MACBridge?.vibrate) window.MACBridge.vibrate(ms); },
+            notify: (msg) => { if(window.MACBridge?.notify) window.MACBridge.notify(msg); else alert(msg); },
+            share: (txt) => { if(window.MACBridge?.shareText) window.MACBridge.shareText(txt); else alert("Paylaşım: " + txt); }
+        };
+
+        function init() {
+            const saved = bridge.storageGet('state');
+            if (saved) {
+                try { state = JSON.parse(saved); } catch(e) {}
+            }
+            
+            // Fill inputs
+            document.getElementById('event-name').value = state.name;
+            document.getElementById('event-date').value = state.date;
+            document.getElementById('guest-count').value = state.guests;
+            document.getElementById('event-duration').value = state.duration;
+            document.getElementById('event-location').value = state.location || '';
+
+            updateCalculations();
+            renderGuests();
+            renderTasks();
+            renderTimeline();
+            updateInvite();
+            startCountdown();
+        }
+
+        function saveData() {
+            state.name = document.getElementById('event-name').value;
+            state.date = document.getElementById('event-date').value;
+            state.guests = parseInt(document.getElementById('guest-count').value) || 0;
+            state.duration = parseInt(document.getElementById('event-duration').value) || 0;
+            state.location = document.getElementById('event-location').value;
+            
+            bridge.storageSet('state', JSON.stringify(state));
+            updateInvite();
+            document.getElementById('event-title-display').innerText = state.name || 'İsimsiz Parti';
+        }
+
+        function switchTab(tab) {
+            bridge.vibrate(10);
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+            event.currentTarget.classList.add('active');
+        }
+
+        function updateCalculations() {
+            const g = parseInt(document.getElementById('guest-count').value) || 0;
+            const h = parseInt(document.getElementById('event-duration').value) || 0;
+
+            document.getElementById('calc-pizza').innerText = Math.ceil(g * 0.4);
+            document.getElementById('calc-drink').innerText = (g * h * 0.5).toFixed(1) + 'L';
+            document.getElementById('calc-snack').innerText = (g * 0.2).toFixed(1) + 'kg';
+            document.getElementById('calc-ice').innerText = (g * 0.5).toFixed(1) + 'kg';
+            
+            updateCostSummary();
+        }
+
+        function renderGuests() {
+            const list = document.getElementById('guest-list');
+            list.innerHTML = state.guestList.length ? '' : '<p style="color:var(--muted); font-size:0.8rem;">Henüz kimse eklenmedi.</p>';
+            let diets = [];
+            state.guestList.forEach((g, i) => {
+                if(g.diet) diets.push(`${g.name}: ${g.diet}`);
+                list.innerHTML += `
+                    <div class="guest-row">
+                        <div class="guest-info">
+                            <div class="guest-name">${g.name}</div>
+                            <div class="guest-diet">${g.diet || ''}</div>
+                        </div>
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            <span class="status-pill ${g.rsvp ? 'status-yes' : 'status-no'}" onclick="toggleRSVP(${i})">
+                                ${g.rsvp ? 'GELİYOR' : 'BELİRSİZ'}
+                            </span>
+                            <button class="btn-outline btn-sm" style="border-color:#ff4444; color:#ff4444;" onclick="removeGuest(${i})">×</button>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('diet-summary').innerText = diets.length ? diets.join(', ') : 'Kısıtlama yok.';
+        }
+
+        function addGuest() {
+            const name = document.getElementById('new-guest-name').value;
+            if(!name) return;
+            state.guestList.push({ name, rsvp: true, diet: '' });
+            document.getElementById('new-guest-name').value = '';
+            saveData();
+            renderGuests();
+        }
+
+        function toggleRSVP(i) {
+            state.guestList[i].rsvp = !state.guestList[i].rsvp;
+            saveData();
+            renderGuests();
+        }
+
+        function removeGuest(i) {
+            state.guestList.splice(i, 1);
+            saveData();
+            renderGuests();
+        }
+
+        function renderTasks() {
+            const list = document.getElementById('task-list');
+            list.innerHTML = state.tasks.length ? '' : '<p style="color:var(--muted); font-size:0.8rem;">Görev listesi boş.</p>';
+            state.tasks.forEach((t, i) => {
+                list.innerHTML += `
+                    <div class="guest-row">
+                        <div class="guest-info">
+                            <div class="guest-name">${t.desc}</div>
+                            <div style="font-size:0.7rem; color:var(--gold);">${t.cost} ₺</div>
+                        </div>
+                        <button class="btn-outline btn-sm" style="border-color:#ff4444; color:#ff4444;" onclick="removeTask(${i})">×</button>
+                    </div>
+                `;
+            });
+            updateCostSummary();
+        }
+
+        function addTask() {
+            const desc = document.getElementById('new-task-desc').value;
+            const cost = parseFloat(document.getElementById('new-task-cost').value) || 0;
+            if(!desc) return;
+            state.tasks.push({ desc, cost });
+            document.getElementById('new-task-desc').value = '';
+            document.getElementById('new-task-cost').value = '';
+            saveData();
+            renderTasks();
+        }
+
+        function removeTask(i) {
+            state.tasks.splice(i, 1);
+            saveData();
+            renderTasks();
+        }
+
+        function updateCostSummary() {
+            const total = state.tasks.reduce((sum, t) => sum + t.cost, 0);
+            const perPerson = state.guests > 0 ? (total / state.guests).toFixed(2) : 0;
+            document.getElementById('total-cost').innerText = total + ' ₺';
+            document.getElementById('per-person-cost').innerText = perPerson + ' ₺';
+        }
+
+        function renderTimeline() {
+            const list = document.getElementById('timeline-list');
+            list.innerHTML = '';
+            state.timeline.forEach((item, i) => {
+                list.innerHTML += `
+                    <div class="timeline-item">
+                        <div class="timeline-time">${item.time}</div>
+                        <div style="font-size:0.9rem;">${item.activity}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function addTimelineItem() {
+            const time = prompt("Saat (Örn: 21:00):");
+            const activity = prompt("Etkinlik:");
+            if(time && activity) {
+                state.timeline.push({ time, activity });
+                state.timeline.sort((a,b) => a.time.localeCompare(b.time));
+                saveData();
+                renderTimeline();
+            }
+        }
+
+        function updateInvite() {
+            document.getElementById('inv-title').innerText = state.name || 'Parti Daveti';
+            document.getElementById('inv-date').innerText = state.date ? new Date(state.date).toLocaleString('tr-TR') : 'Tarih Seçilmedi';
+            document.getElementById('inv-loc').innerText = state.location || 'Konum Belirtilmedi';
+        }
+
+        function shareInvite() {
+            const txt = `🎉 ${state.name}\n📅 ${document.getElementById('inv-date').innerText}\n📍 ${state.location || 'Konum Belirtilmedi'}\n\nEuphrosyne ile planlandı!`;
+            bridge.share(txt);
+        }
+
+        function startCountdown() {
+            setInterval(() => {
+                if(!state.date) {
+                    document.getElementById('main-countdown').innerText = "00:00:00";
+                    return;
+                }
+                const target = new Date(state.date).getTime();
+                const now = new Date().getTime();
+                const diff = target - now;
+                if(diff < 0) {
+                    document.getElementById('main-countdown').innerText = "BAŞLADI!";
+                    return;
+                }
+                const h = Math.floor(diff / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById('main-countdown').innerText = 
+                    `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+            }, 1000);
+        }
+
+        window.MACAppBack = function() {
+            const activeTab = document.querySelector('.tab-content:not(.hidden)');
+            if (activeTab && activeTab.id !== 'tab-plan') {
+                switchTab('plan');
+                return true;
+            }
+            return false;
+        };
+
+        function notify(m) { bridge.notify(m); }
+
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hera - Evlilik & Vizyon Rehberi</title>
+    <style>
+        :root {
+            --ivory: #faf7f2;
+            --navy: #172554;
+            --brass: #c5a059;
+            --brass-light: #e2cf9d;
+            --text: #2c3e50;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--ivory); color: var(--navy);
+            display: flex; flex-direction: column; height: 100vh; overflow: hidden;
+        }
+        header {
+            padding: 20px; padding-right: 60px; border-bottom: 1px solid var(--brass-light);
+            background: var(--ivory); z-index: 10;
+        }
+        header h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 1px; color: var(--navy); }
+        header p { margin: 4px 0 0; font-size: 12px; color: var(--brass); text-transform: uppercase; letter-spacing: 2px; }
+
+        #main-nav {
+            display: flex; overflow-x: auto; background: white; border-bottom: 1px solid #eee;
+            scrollbar-width: none; flex-shrink: 0;
+        }
+        #main-nav::-webkit-scrollbar { display: none; }
+        .nav-item {
+            padding: 14px 20px; white-space: nowrap; font-size: 13px; font-weight: 600;
+            color: #888; cursor: pointer; border-bottom: 2px solid transparent;
+        }
+        .nav-item.active { color: var(--navy); border-bottom-color: var(--brass); }
+
+        .content-area { flex: 1; overflow-y: auto; padding: 16px; position: relative; }
+        .view { display: none; animation: fadeIn 0.3s ease; }
+        .view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(23, 37, 84, 0.05); border: 1px solid rgba(197, 160, 89, 0.1);
+        }
+        .card-title { font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; color: var(--navy); }
+        
+        /* Questions */
+        .q-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+        .q-item:last-child { border-bottom: none; }
+        .q-check { width: 22px; height: 22px; border: 2px solid var(--brass); border-radius: 6px; flex-shrink: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .q-check.done { background: var(--brass); color: white; }
+        .q-text { font-size: 14px; line-height: 1.4; }
+
+        /* Matrix */
+        .matrix-row { margin-bottom: 20px; }
+        .matrix-label { font-size: 14px; font-weight: 600; margin-bottom: 8px; display: block; }
+        .matrix-sliders { display: flex; flex-direction: column; gap: 10px; }
+        .slider-group { display: flex; align-items: center; gap: 10px; }
+        .slider-group label { font-size: 11px; width: 40px; color: #666; }
+        input[type=range] { flex: 1; accent-color: var(--brass); }
+        .score-badge { font-size: 12px; font-weight: bold; color: var(--navy); width: 20px; }
+
+        /* Budget */
+        .budget-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .budget-info { flex: 1; }
+        .budget-name { font-size: 14px; font-weight: 600; }
+        .budget-bar { height: 6px; background: #eee; border-radius: 3px; margin-top: 4px; overflow: hidden; }
+        .budget-fill { height: 100%; background: var(--brass); transition: width 0.3s; }
+        .budget-val { font-size: 12px; color: #666; margin-left: 10px; }
+
+        /* Conflict Cards */
+        .conflict-card { background: var(--navy); color: var(--ivory); padding: 24px; border-radius: 16px; text-align: center; min-height: 180px; display: flex; flex-direction: column; justify-content: center; }
+        .conflict-card h3 { margin: 0 0 12px; color: var(--brass-light); }
+        .conflict-card p { margin: 0; font-style: italic; line-height: 1.6; }
+
+        .btn {
+            background: var(--navy); color: white; border: none; padding: 12px 20px;
+            border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 10px;
+        }
+        .btn-outline { background: transparent; border: 1px solid var(--brass); color: var(--navy); }
+        
+        .fab {
+            position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px;
+            background: var(--brass); color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2); cursor: pointer; z-index: 100;
+        }
+
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 200;
+        }
+        .modal-content { background: white; width: 90%; max-width: 400px; padding: 20px; border-radius: 16px; }
+        .modal-content h2 { margin-top: 0; font-size: 18px; }
+        .modal-content input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; }
+
+        .empty-state { text-align: center; padding: 40px 20px; color: #888; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>HERA</h1>
+    <p>Yaşam Ortaklığı Rehberi</p>
+</header>
+
+<nav id="main-nav">
+    <div class="nav-item active" onclick="switchTab('questions')">Sorular</div>
+    <div class="nav-item" onclick="switchTab('matrix')">Uyum</div>
+    <div class="nav-item" onclick="switchTab('notes')">Notlar</div>
+    <div class="nav-item" onclick="switchTab('budget')">Bütçe</div>
+    <div class="nav-item" onclick="switchTab('conflict')">İletişim</div>
+</nav>
+
+<div class="content-area">
+    <!-- Questions View -->
+    <div id="view-questions" class="view active">
+        <div class="card">
+            <div class="card-title">💰 Finans & Kariyer</div>
+            <div id="q-finance"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Yaşam Tarzı & Aile</div>
+            <div id="q-family"></div>
+        </div>
+    </div>
+
+    <!-- Matrix View -->
+    <div id="view-matrix" class="view">
+        <div class="card">
+            <div class="card-title">⚖️ Değerler Uyumu</div>
+            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">Her iki taraf da 1-5 arası puanlasın.</p>
+            <div id="matrix-container"></div>
+            <div style="text-align: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee;">
+                <div style="font-size: 12px; color: #888;">Genel Uyum Skoru</div>
+                <div id="matrix-total" style="font-size: 32px; font-weight: 800; color: var(--brass);">%0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notes View -->
+    <div id="view-notes" class="view">
+        <div id="notes-list"></div>
+        <div class="fab" onclick="openNoteModal()">+</div>
+    </div>
+
+    <!-- Budget View -->
+    <div id="view-budget" class="view">
+        <div class="card">
+            <div class="card-title">📈 Birikim Yol Haritası</div>
+            <div id="budget-list"></div>
+            <button class="btn btn-outline" onclick="openBudgetModal()">Yeni Kalem Ekle</button>
+        </div>
+    </div>
+
+    <!-- Conflict View -->
+    <div id="view-conflict" class="view">
+        <div class="conflict-card" id="conflict-card" onclick="nextConflictTip()">
+            <h3 id="conflict-title">Yükleniyor...</h3>
+            <p id="conflict-text"></p>
+            <div style="margin-top: 20px; font-size: 10px; opacity: 0.7;">Kartı değiştirmek için dokun</div>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <div class="card-title">🛡️ Sağlıklı Tartışma Kuralları</div>
+            <ul style="font-size: 14px; padding-left: 20px; line-height: 1.8;">
+                <li>"Sen" yerine "Ben" dili kullanın.</li>
+                <li>Asla geçmişteki hataları bugüne taşımayın.</li>
+                <li>Ses tonunuzu değil, argümanınızı yükseltin.</li>
+                <li>Mola verme hakkınızı kullanın (20 dk).</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Modals -->
+<div id="note-modal" class="modal">
+    <div class="modal-content">
+        <h2>Yeni Not / Önemli Gün</h2>
+        <input type="text" id="note-title" placeholder="Başlık (örn: Yıldönümü)">
+        <input type="date" id="note-date">
+        <button class="btn" onclick="saveNote()">Kaydet</button>
+        <button class="btn btn-outline" onclick="closeModals()">İptal</button>
+    </div>
+</div>
+
+<div id="budget-modal" class="modal">
+    <div class="modal-content">
+        <h2>Bütçe Kalemi</h2>
+        <input type="text" id="budget-name" placeholder="Kalem adı (örn: Beyaz Eşya)">
+        <input type="number" id="budget-target" placeholder="Hedef Tutar (TL)">
+        <input type="number" id="budget-current" placeholder="Mevcut Birikim (TL)">
+        <button class="btn" onclick="saveBudget()">Kaydet</button>
+        <button class="btn btn-outline" onclick="closeModals()">İptal</button>
+    </div>
+</div>
+
+<script>
+    const APP_ID = 'hera';
+    let state = {
+        questions: {},
+        matrix: {
+            'Çocuk Sahibi Olma': [3, 3],
+            'Dini/Manevi Değerler': [3, 3],
+            'Finansal Risk Alma': [3, 3],
+            'Sosyal Yaşam Hızı': [3, 3],
+            'Kariyer Önceliği': [3, 3]
+        },
+        notes: [],
+        budget: [
+            { name: 'Düğün Fonu', target: 100000, current: 25000 },
+            { name: 'Ev Peşinatı', target: 500000, current: 45000 }
+        ]
+    };
+
+    const conflictTips = [
+        { t: "Mola Verin", d: "Tartışma kızıştığında 20 dakikalık bir mola verin. Nabız düştüğünde mantıklı düşünme geri gelir." },
+        { t: "Aktif Dinleme", d: "Partneriniz konuşurken vereceğiniz cevabı değil, onun ne hissettiğini anlamaya odaklanın." },
+        { t: "Yumuşak Başlangıç", d: "Eleştiri yerine ihtiyacınızı dile getirerek söze başlayın. 'Sen hep...' yerine 'Ben ... hissediyorum' deyin." },
+        { t: "Tamir Girişimleri", d: "Gerginliği azaltmak için ortak bir şaka veya fiziksel temas (el tutma) kullanın." }
+    ];
+    let currentTipIdx = 0;
+
+    const questionsData = {
+        finance: [
+            "Borçlanma konusundaki sınırımız nedir?",
+            "Ortak hesap mı yoksa ayrı hesaplar mı kullanacağız?",
+            "Büyük harcamalarda (örn: 5000 TL+) birbirimize danışacak mıyız?",
+            "Emeklilik ve tasarruf planımız ne?"
+        ],
+        family: [
+            "Bayramlarda aile ziyaretleri nasıl bölüştürülecek?",
+            "Çocuk yetiştirme konusunda temel disiplin anlayışımız ne?",
+            "Ev işleri dağılımı nasıl olacak?",
+            "Kriz anlarında (hastalık vb.) önceliğimiz ne olur?"
+        ]
+    };
+
+    function storageGet(key, fallback) {
+        try {
+            const val = window.MACBridge ? window.MACBridge.storageGet(APP_ID, key) : localStorage.getItem(`${APP_ID}_${key}`);
+            return val ? JSON.parse(val) : fallback;
+        } catch (e) { return fallback; }
+    }
+
+    function storageSet(key, val) {
+        try {
+            const s = JSON.stringify(val);
+            if (window.MACBridge) window.MACBridge.storageSet(APP_ID, key, s);
+            else localStorage.setItem(`${APP_ID}_${key}`, s);
+        } catch (e) {}
+    }
+
+    function init() {
+        state.questions = storageGet('questions', {});
+        state.matrix = storageGet('matrix', state.matrix);
+        state.notes = storageGet('notes', []);
+        state.budget = storageGet('budget', state.budget);
+        
+        renderQuestions();
+        renderMatrix();
+        renderNotes();
+        renderBudget();
+        nextConflictTip();
+    }
+
+    function switchTab(tab) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.getElementById(`view-${tab}`).classList.add('active');
+        document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+        window.MACBridge?.vibrate?.(10);
+    }
+
+    function renderQuestions() {
+        const renderList = (id, data, cat) => {
+            const container = document.getElementById(id);
+            container.innerHTML = data.map((q, i) => {
+                const key = `${cat}_${i}`;
+                const done = state.questions[key] ? 'done' : '';
+                return `
+                    <div class="q-item" onclick="toggleQuestion('${key}')">
+                        <div class="q-check ${done}">${done ? '✓' : ''}</div>
+                        <div class="q-text">${q}</div>
+                    </div>
+                `;
+            }).join('');
+        };
+        renderList('q-finance', questionsData.finance, 'fin');
+        renderList('q-family', questionsData.family, 'fam');
+    }
+
+    function toggleQuestion(key) {
+        state.questions[key] = !state.questions[key];
+        storageSet('questions', state.questions);
+        renderQuestions();
+        window.MACBridge?.vibrate?.(20);
+    }
+
+    function renderMatrix() {
+        const container = document.getElementById('matrix-container');
+        let totalDiff = 0;
+        let count = 0;
+
+        container.innerHTML = Object.keys(state.matrix).map(key => {
+            const vals = state.matrix[key];
+            totalDiff += Math.abs(vals[0] - vals[1]);
+            count++;
+            return `
+                <div class="matrix-row">
+                    <span class="matrix-label">${key}</span>
+                    <div class="matrix-sliders">
+                        <div class="slider-group">
+                            <label>Ben</label>
+                            <input type="range" min="1" max="5" value="${vals[0]}" oninput="updateMatrix('${key}', 0, this.value)">
+                            <span class="score-badge">${vals[0]}</span>
+                        </div>
+                        <div class="slider-group">
+                            <label>Partner</label>
+                            <input type="range" min="1" max="5" value="${vals[1]}" oninput="updateMatrix('${key}', 1, this.value)">
+                            <span class="score-badge">${vals[1]}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        const maxPossibleDiff = count * 4;
+        const matchPercent = Math.round(100 - (totalDiff / maxPossibleDiff * 100));
+        document.getElementById('matrix-total').innerText = `%${matchPercent}`;
+    }
+
+    function updateMatrix(key, idx, val) {
+        state.matrix[key][idx] = parseInt(val);
+        storageSet('matrix', state.matrix);
+        renderMatrix();
+    }
+
+    function renderNotes() {
+        const container = document.getElementById('notes-list');
+        if (state.notes.length === 0) {
+            container.innerHTML = '<div class="empty-state">Henüz not eklenmemiş.</div>';
+            return;
+        }
+        container.innerHTML = state.notes.map((n, i) => `
+            <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <div style="font-weight:700;">${n.title}</div>
+                    <div style="font-size:12px; color:#666;">${n.date}</div>
+                </div>
+                <div style="color:#e74c3c; cursor:pointer;" onclick="deleteNote(${i})">✕</div>
+            </div>
+        `).join('');
+    }
+
+    function openNoteModal() { document.getElementById('note-modal').style.display = 'flex'; }
+    function closeModals() { document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); }
+
+    function saveNote() {
+        const title = document.getElementById('note-title').value;
+        const date = document.getElementById('note-date').value;
+        if (!title || !date) return;
+        state.notes.push({ title, date });
+        storageSet('notes', state.notes);
+        renderNotes();
+        closeModals();
+        document.getElementById('note-title').value = '';
+    }
+
+    function deleteNote(i) {
+        state.notes.splice(i, 1);
+        storageSet('notes', state.notes);
+        renderNotes();
+    }
+
+    function renderBudget() {
+        const container = document.getElementById('budget-list');
+        container.innerHTML = state.budget.map((b, i) => {
+            const perc = Math.min(100, (b.current / b.target) * 100);
+            return `
+                <div class="budget-item">
+                    <div class="budget-info">
+                        <div class="budget-name">${b.name}</div>
+                        <div class="budget-bar"><div class="budget-fill" style="width:${perc}%"></div></div>
+                    </div>
+                    <div class="budget-val">
+                        <b>${b.current.toLocaleString()}</b> / ${b.target.toLocaleString()} TL
+                    </div>
+                    <div style="margin-left:10px; color:#ccc;" onclick="deleteBudget(${i})">✕</div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function openBudgetModal() { document.getElementById('budget-modal').style.display = 'flex'; }
+
+    function saveBudget() {
+        const name = document.getElementById('budget-name').value;
+        const target = parseInt(document.getElementById('budget-target').value);
+        const current = parseInt(document.getElementById('budget-current').value);
+        if (!name || isNaN(target)) return;
+        state.budget.push({ name, target, current: current || 0 });
+        storageSet('budget', state.budget);
+        renderBudget();
+        closeModals();
+        document.getElementById('budget-name').value = '';
+        document.getElementById('budget-target').value = '';
+        document.getElementById('budget-current').value = '';
+    }
+
+    function deleteBudget(i) {
+        state.budget.splice(i, 1);
+        storageSet('budget', state.budget);
+        renderBudget();
+    }
+
+    function nextConflictTip() {
+        const tip = conflictTips[currentTipIdx];
+        document.getElementById('conflict-title').innerText = tip.t;
+        document.getElementById('conflict-text').innerText = tip.d;
+        currentTipIdx = (currentTipIdx + 1) % conflictTips.length;
+        window.MACBridge?.vibrate?.(15);
+    }
+
+    window.MACAppBack = function() {
+        const modals = document.querySelectorAll('.modal');
+        for (let m of modals) {
+            if (m.style.display === 'flex') {
+                m.style.display = 'none';
+                return true;
+            }
+        }
+        const activeTab = document.querySelector('.nav-item.active');
+        if (activeTab && !activeTab.innerText.includes('Sorular')) {
+            switchTab('questions');
+            return true;
+        }
+        return false;
+    };
+
+    init();
+</script>
+
+</body>
+</html>
+<!-- End of Hera Mini-App -->
+<!DOCTYPE html></html>

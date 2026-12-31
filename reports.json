@@ -1,6 +1,41 @@
 {
   "reports": [
     {
+      "batch": "batch-91-94",
+      "timestamp": "2026-12-31T15:07:53Z",
+      "published": [
+        {
+          "number": 91,
+          "id": "plutus-growth",
+          "name": "Plutus Growth",
+          "version": "1.0.0",
+          "status": "done"
+        },
+        {
+          "number": 92,
+          "id": "asclepia",
+          "name": "Asclepia",
+          "version": "1.0.0",
+          "status": "done"
+        },
+        {
+          "number": 93,
+          "id": "hera",
+          "name": "Hera",
+          "version": "1.0.0",
+          "status": "done"
+        },
+        {
+          "number": 94,
+          "id": "euphrosyne",
+          "name": "Euphrosyne",
+          "version": "1.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "batch-87-90",
       "timestamp": "2026-12-31T15:05:17Z",
       "published": [

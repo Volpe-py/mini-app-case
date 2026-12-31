@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Plutus Growth</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#0c1420;
+  --card:#162030;
+  --text:#e0e0e0;
+  --accent:#00c853;
+  --gold:#ffb300;
+  --radius:8px;
+  --gap:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:var(--bg);color:var(--text);padding:16px 16px 48px 16px}
+h2{margin-bottom:8px;font-size:1.2rem;color:var(--gold)}
+section{background:var(--card);border-radius:var(--radius);padding:var(--gap);margin-bottom:var(--gap)}
+label{display:block;margin-top:var(--gap);font-size:.9rem}
+input,select,textarea{width:100%;padding:6px;border:none;border-radius:4px;margin-top:4px;background:#263040;color:#fff}
+button{margin-top:var(--gap);padding:8px 12px;background:var(--accent);color:#fff;border:none;border-radius:4px;cursor:pointer}
+button:active{background:#009624}
+svg{width:100%;height:150px;background:#1a2230;border-radius:4px}
+#host-pill{position:fixed;top:8px;right:48px;background:var(--gold);color:#000;padding:4px 8px;border-radius:12px;font-size:.8rem}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}
+.modal.active{display:flex}
+.modal .content{background:var(--card);padding:var(--gap);border-radius:var(--radius);width:90%;max-width:400px}
+</style>
+</head>
+<body>
+<div id="host-pill">← Kasa</div>
+
+<section id="compound">
+<h2>Bileşik Getiri Makinesi</h2>
+<label>Aylık birikim (₺)</label><input type="number" id="c_monthly" placeholder="500">
+<label>Yıllık getiri (%)</label><input type="number" id="c_rate" placeholder="12">
+<label>Enflasyon (%)</label><input type="number" id="c_infl" placeholder="8">
+<label>Süre (yıl)</label><select id="c_years"><option>5</option><option selected>10</option><option>20</option></select>
+<button id="c_calc">Hesapla</button>
+<svg id="c_chart"></svg>
+<div id="c_result"></div>
+</section>
+
+<section id="rebalance">
+<h2>Varlık Dağılımı & Yeniden Dengeleme</h2>
+<label>Toplam portföy (₺)</label><input type="number" id="r_total" placeholder="100000">
+<label>Mevcut % (Hisse,Fon,Altın,Mevduat) (virgül)</label><input type="text" id="r_current" placeholder="40,30,20,10">
+<label>Hedef % (Hisse,Fon,Altın,Mevduat) (virgül)</label><input type="text" id="r_target" placeholder="35,35,15,15">
+<button id="r_calc">Dengele</button>
+<pre id="r_result"></pre>
+</section>
+
+<section id="real">
+<h2>Reel Getiri Analizörü</h2>
+<label>Nominal yıllık getiri (%)</label><input type="number" id="real_nominal" placeholder="12">
+<label>Enflasyon (%)</label><input type="number" id="real_infl" placeholder="8">
+<button id="real_calc">Analiz Et</button>
+<div id="real_result"></div>
+</section>
+
+<section id="dividend">
+<h2>Temettü & Pasif Gelir Takvimi</h2>
+<label>Aylık temettü (₺)</label><input type="number" id="d_monthly" placeholder="200">
+<label>Aylık ortalama pasif gelir (₺)</label><input type="number" id="d_passive" placeholder="150">
+<button id="d_calc">Göster</button>
+<div id="d_result"></div>
+</section>
+
+<section id="journal">
+<h2>Yatırım Tezi Günlüğü</h2>
+<button id="j_new">Yeni Giriş</button>
+<div id="j_list"></div>
+</section>
+
+<div class="modal" id="j_modal">
+<div class="content">
+<h3>Günlük Girişi</h3>
+<label>Başlık</label><input type="text" id="j_title">
+<label>İçerik</label><textarea id="j_body" rows="4"></textarea>
+<button id="j_save">Kaydet</button>
+<button id="j_cancel">İptal</button>
+</div>
+</div>
+
+<script>
+(function(){
+const APP_ID='plutus-growth';
+function storageGet(k){return (window.MACBridge?.storageGet?.(APP_ID,k)??localStorage.getItem(k))||null}
+function storageSet(k,v){window.MACBridge?.storageSet?.(APP_ID,k,v);localStorage.setItem(k,v)}
+function vibrate(){window.MACBridge?.vibrate?.(25)||navigator.vibrate?.(25)}
+function notify(msg){window.MACBridge?.notify?.(msg)||alert(msg)}
+/* Compound */
+document.getElementById('c_calc').onclick=function(){
+  const p=parseFloat(document.getElementById('c_monthly').value)||0;
+  const r=parseFloat(document.getElementById('c_rate').value)/100||0;
+  const i=parseFloat(document.getElementById('c_infl').value)/100||0;
+  const y=parseInt(document.getElementById('c_years').value);
+  const months=y*12;
+  let nominal=0, real=0;
+  for(let m=1;m<=months;m++){
+    nominal+=p;
+    nominal*=1+r/12;
+    real=nominal/Math.pow(1+i, m/12);
+  }
+  const fmt=n=>n.toLocaleString('tr-TR',{style:'currency',currency:'TRY'});
+  document.getElementById('c_result').innerHTML=
+    `<p>Nominal: ${fmt(nominal.toFixed(2))}</p><p>Reel: ${fmt(real.toFixed(2))}</p>`;
+  drawChart('c_chart',nominal,real);
+  vibrate();
+}
+function drawChart(id,nom,real){
+  const svg=document.getElementById(id);
+  const w=svg.clientWidth||300,h=svg.clientHeight||150;
+  const max=Math.max(nom,real);
+  const pointsNom=Array.from({length:12},(_,i)=>[i*(w/11),h-(nom/max)*(h)*(i/11)]);
+  const pointsReal=Array.from({length:12},(_,i)=>[i*(w/11),h-(real/max)*(h)*(i/11)]);
+  const line=(pts,stroke)=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${stroke}" stroke-width="2"/>`;
+  svg.innerHTML=`<rect width="${w}" height="${h}" fill="none"/>${line(pointsNom,'var(--accent)')}${line(pointsReal,'var(--gold)')}`;
+}
+/* Rebalance */
+document.getElementById('r_calc').onclick=function(){
+  const total=parseFloat(document.getElementById('r_total').value)||0;
+  const cur=document.getElementById('r_current').value.split(',').map(v=>parseFloat(v)||0);
+  const tgt=document.getElementById('r_target').value.split(',').map(v=>parseFloat(v)||0);
+  if(cur.length!==4||tgt.length!==4){notify('Lütfen dört yüzde girin');return}
+  const curAmt=cur.map(p=>total*p/100);
+  const tgtAmt=tgt.map(p=>total*p/100);
+  const diff=tgtAmt.map((t,i)=>t-curAmt[i]);
+  let out='Al/Sat Tutarları (₺):\n';
+  ['Hisse','Fon','Altın','Mevduat'].forEach((n,i)=>out+=`${n}: ${diff[i]>=0?'+':'-'}${Math.abs(diff[i]).toFixed(2)}\n`);
+  document.getElementById('r_result').textContent=out;
+  vibrate();
+}
+/* Real Return */
+document.getElementById('real_calc').onclick=function(){
+  const nom=parseFloat(document.getElementById('real_nominal').value)/100||0;
+  const infl=parseFloat(document.getElementById('real_infl').value)/100||0;
+  const real= (1+nom)/(1+infl)-1;
+  document.getElementById('real_result').textContent=`Reel yıllık getiri: ${(real*100).toFixed(2)}%`;
+  vibrate();
+}
+/* Dividend */
+document.getElementById('d_calc').onclick=function(){
+  const div=parseFloat(document.getElementById('d_monthly').value)||0;
+  const pas=parseFloat(document.getElementById('d_passive').value)||0;
+  const total=div+pas;
+  document.getElementById('d_result').innerHTML=`<p>Aylık toplam pasif gelir: ${total.toLocaleString('tr-TR',{style:'currency',currency:'TRY'})}</p>`;
+  vibrate();
+}
+/* Journal */
+let journal=[];let editIdx=-1;
+function loadJournal(){const data=storageGet('journal');if(data)journal=JSON.parse(data);renderJournal();}
+function saveJournal(){storageSet('journal',JSON.stringify(journal));}
+function renderJournal(){
+  const list=document.getElementById('j_list');
+  list.innerHTML='';
+  journal.forEach((e,i)=>{const div=document.createElement('div');div.style.border='1px solid #263040';div.style.padding='8px';div.style.marginTop='8px';
+    const title=document.createElement('strong');title.textContent=e.title;
+    const body=document.createElement('p');body.textContent=e.body;
+    const btn=document.createElement('button');btn.textContent='Sil';btn.style.background='var(--gold)';btn.style.color='#000';btn.onclick=()=>{journal.splice(i,1);saveJournal();renderJournal();};
+    div.appendChild(title);div.appendChild(body);div.appendChild(btn);
+    list.appendChild(div);
+  });
+}
+document.getElementById('j_new').onclick=function(){editIdx=-1;openModal();}
+document.getElementById('j_save').onclick=function(){
+  const t=document.getElementById('j_title').value.trim();
+  const b=document.getElementById('j_body').value.trim();
+  if(!t||!b){notify('Başlık ve içerik zorunlu');return}
+  if(editIdx>=0){journal[editIdx]={title:t,body:b};}else{journal.push({title:t,body:b});}
+  saveJournal();renderJournal();closeModal();vibrate();
+}
+document.getElementById('j_cancel').onclick=closeModal;
+function openModal(){document.getElementById('j_modal').classList.add('active');document.getElementById('j_title').value='';document.getElementById('j_body').value='';}
+function closeModal(){document.getElementById('j_modal').classList.remove('active');}
+loadJournal();
+/* Back handling */
+let modalStack=0;
+function updateStack(){modalStack=document.querySelectorAll('.modal.active').length}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('transitionend',updateStack));
+window.MACAppBack=function(){
+  const active=document.querySelector('.modal.active');
+  if(active){active.classList.remove('active');return true;}
+  return false;
+};
+})();
+</script>
+</body>
+</html>

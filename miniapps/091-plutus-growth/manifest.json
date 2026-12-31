@@ -1,0 +1,25 @@
+{
+  "id": "plutus-growth",
+  "number": 91,
+  "name": "Plutus Growth",
+  "mythological_meaning": "Uzun vadeli bileşik büyüme ve sabırlı servet yönetimi",
+  "category": "Finans",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Enflasyon arındırmalı bileşik getiri makinesi, portföy rebalancing hesaplayıcı, pasif gelir ve yatırım tezi.",
+  "description": "Hisse, fon, altın ve mevduat yatırımlarında reel alım gücünü ve hedef oran dengelemesini gösteren sakin varlık panosu.",
+  "features": [
+    "Bileşik Getiri Gelecek Makinesi (aylık birikim + yıllık getiri + enflasyon -> 5/10/20 yıl nominal vs. REEL değer SVG grafiği)",
+    "Varlık Dağılımı & Yeniden Dengeleme (Rebalancing) Al/Sat Tutar Hesaplayıcısı",
+    "Enflasyondan Arındırılmış Reel Getiri Analizörü",
+    "Temettü & Aylık Ortalama Pasif Gelir Takvimi",
+    "Varlık Bazlı Yatırım Tezi Günlüğü ('Neden aldım / Hangi şartta satarım?')"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Minimalist varlık yönetimi koyu laciverti (#0c1420), zümrüt/altın alan grafikleri ve sakin tipografi.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 25H27M7 21L13 15L18 18L26 7' stroke='#34d399' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='26' cy='7' r='2' fill='#eef2f8'/></svg>"
+}

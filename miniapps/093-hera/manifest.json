@@ -1,0 +1,25 @@
+{
+  "id": "hera",
+  "number": 93,
+  "name": "Hera",
+  "mythological_meaning": "Evlilik, sadakat ve uzun vadeli hayat ortaklığı tanrıçası",
+  "category": "Sosyal",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "100 kritik yaşam/evlilik sorusu, değer uyumu matrisi, evlilik hazırlık bütçesi ve iletişim rehberi.",
+  "description": "Yüzeysel beğeni yerine derin hayat vizyonu uyumuna odaklanan ciddi ilişki ve evlilik planlama rehberi.",
+  "features": [
+    "Kategorili Kritik Yaşam & Evlilik Soruları Kütüphanesi (Finans, Aile Sınırları, Kariyer, Yaşam Tarzı, Kriz Yönetimi)",
+    "İki Kişilik Değer & Yaşam Vizyonu Uyum Matrisi (1-5 puanlama + uyum yüzdesi)",
+    "Önemli Günler & Ortak Plan Notları Defteri",
+    "Evlilik & Ev Kurma Adım Adım Bütçe Yol Haritası",
+    "Sağlıklı Çatışma Çözme & İletişim Kontrol Kartları"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Zarif fildişi (#faf7f2) ve asil gece laciverti (#172554), sade pirinç çizgiler ve okunaklı soru kartları.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='12.5' cy='16' r='6' stroke='#d4af37' stroke-width='2'/><circle cx='19.5' cy='16' r='6' stroke='#eef2f8' stroke-width='2'/></svg>"
+}
