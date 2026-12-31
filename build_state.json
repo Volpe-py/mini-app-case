@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 79,
+  "completed_count": 83,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -715,7 +715,43 @@
       "sha256": "fe9fe071c4bd150e",
       "size_bytes": 4204,
       "updated_at": "2026-12-31T15:01:26Z"
+    },
+    "cerberus": {
+      "number": 78,
+      "name": "Cerberus",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "1703437e498f1ef4",
+      "size_bytes": 5193,
+      "updated_at": "2026-12-31T15:02:25Z"
+    },
+    "selene": {
+      "number": 79,
+      "name": "Selene",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "621b76ebfc6e8b4c",
+      "size_bytes": 4339,
+      "updated_at": "2026-12-31T15:02:25Z"
+    },
+    "mentor": {
+      "number": 81,
+      "name": "Mentor",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "6b7c8b760a90b8eb",
+      "size_bytes": 4627,
+      "updated_at": "2026-12-31T15:02:25Z"
+    },
+    "prometheus": {
+      "number": 82,
+      "name": "Prometheus",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "ae5b4366ebb4f092",
+      "size_bytes": 5825,
+      "updated_at": "2026-12-31T15:02:25Z"
     }
   },
-  "updated_at": "2026-12-31T15:01:26Z"
+  "updated_at": "2026-12-31T15:02:25Z"
 }

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Mentor Mini‑App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --primary:#14332a;
+  --secondary:#f7f4ec;
+  --accent:#4a7c59;
+  --text:#212121;
+  --radius:8px;
+  --gap:12px;
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:var(--font);
+  background:var(--secondary);
+  color:var(--text);
+  padding:16px;
+  padding-top:48px;
+}
+header{
+  position:fixed;top:0;right:0;left:0;height:48px;
+  background:var(--primary);
+  color:#fff;display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;z-index:10;
+}
+header .pill{
+  background:#fff;color:var(--primary);padding:4px 8px;border-radius:12px;font-size:14px;
+}
+h1{font-size:1.5rem;margin-bottom:var(--gap);}
+section{margin-bottom:calc(var(--gap)*2);}
+.card{
+  background:#fff;border-radius:var(--radius);padding:var(--gap);
+  box-shadow:0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom:var(--gap);
+}
+button{
+  background:var(--primary);color:#fff;border:none;border-radius:var(--radius);
+  padding:8px 12px;cursor:pointer;font-size:14px;
+}
+button:active{background:var(--accent);}
+input,select,textarea{
+  width:100%;padding:8px;margin-top:4px;margin-bottom:var(--gap);
+  border:1px solid #ccc;border-radius:var(--radius);
+  font-size:14px;
+}
+.modal{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;
+  visibility:hidden;opacity:0;transition:opacity .2s;
+}
+.modal.active{visibility:visible;opacity:1;}
+.modal .content{
+  background:#fff;border-radius:var(--radius);padding:var(--gap);
+  max-width:90%;max-height:90%;overflow:auto;
+}
+.close{
+  position:absolute;top:8px;right:8px;background:#eee;border-radius:50%;width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+</style>
+</head>
+<body>
+<header>
+  <div>Mentor</div>
+  <div class="pill">← Kasa</div>
+</header>
+
+<main>
+<h1>Mentor – Akademik Rehberiniz</h1>
+
+<section id="learning-style">
+  <div class="card">
+    <h2>Kısa Öğrenme Stili Testi</h2>
+    <p>Lütfen size en çok uyan öğrenme stilini seçin.</p>
+    <form id="styleForm">
+      <label><input type="radio" name="style" value="Görsel"> Görsel</label><br>
+      <label><input type="radio" name="style" value="Pratik"> Pratik</label><br>
+      <label><input type="radio" name="style" value="Sınav Odaklı"> Sınav Odaklı</label><br>
+      <label><input type="radio" name="style" value="Sohbet"> Sohbet</label><br>
+      <button type="submit">Kaydet</button>
+    </form>
+    <p id="styleResult"></p>
+  </div>
+</section>
+
+<section id="compare-teachers">
+  <div class="card">
+    <h2>Eğitmen Karşılaştırma</h2>
+    <div id="teacherList"></div>
+    <button id="addTeacherBtn">Eğitmen Ekle</button>
+  </div>
+</section>
+
+<section id="rating-form">
+  <div class="card">
+    <h2>İlk Deneme Dersi Puanlama</h2>
+    <form id="ratingForm">
+      <label>İletişim
+        <input type="range" min="1" max="5" name="communication" required>
+      </label>
+      <label>Anlatım Netliği
+        <input type="range" min="1" max="5" name="clarity" required>
+      </label>
+      <label>Motivasyon
+        <input type="range" min="1" max="5" name="motivation" required>
+      </label>
+      <button type="submit">Gönder</button>
+    </form>
+    <p id="ratingResult"></p>
+  </div>
+</section>
+
+<section id="contract">
+  <div class="card">
+    <h2>Müfredat Sözleşmesi Takip Listesi</h2>
+    <ul id="contractList"></ul>
+    <input type="text" id="newGoal" placeholder="Yeni hedef ekle">
+    <button id="addGoalBtn">Ekle</button>
+  </div>
+</section>
+
+<section id="planner">
+  <div class="card">
+    <h2>Ders & Bütçe Planlayıcı</h2>
+    <label>Toplam Ders Sayısı
+      <input type="number" id="totalLessons" min="0">
+    </label>
+    <label>Ders Başına Bütçe (TL)
+      <input type="number" id="budgetPerLesson" min="0" step="0.01">
+    </label>
+    <button id="calcBudgetBtn">Hesapla</button>
+    <p id="budgetResult"></p>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="teacherModal">
+  <div class="content">
+    <div class="close" id="closeTeacherModal">✕</div>
+    <h3>Eğitmen Bilgileri</h3>
+    <form id="teacherForm">
+      <input type="text" name="name" placeholder="İsim" required>
+      <input type="number" name="price" placeholder="Ücret (TL)" required>
+      <input type="number" name="experience" placeholder="Deneyim (yıl)" required>
+      <input type="text" name="availability" placeholder="Müsaitlik" required>
+      <select name="method" required>
+        <option value="">Yöntem</option>
+        <option>Görsel</option>
+        <option>Pratik</option>
+        <option>Sınav Odaklı</option>
+        <option>Sohbet</option>
+      </select>
+      <button type="submit">Kaydet</button>
+    </form>
+  </div>
+</div>
+
+<script>
+/* ---------- Persistence Helper ---------- */
+const APP_ID='mentor';
+const storage = {
+  get(k){
+    if(window.MACBridge?.storageGet){
+      return JSON.parse(window.MACBridge.storageGet(APP_ID,k)||'null');
+    }
+    return JSON.parse(localStorage.getItem(APP_ID+'_'+k)||'null');
+  },
+  set(k,v){
+    const s=JSON.stringify(v);
+    if(window.MACBridge?.storageSet){
+      window.MACBridge.storageSet(APP_ID,k,s);
+    }else{
+      localStorage.setItem(APP_ID+'_'+k,s);
+    }
+  }
+};
+
+/* ---------- Utility ---------- */
+function vibrate(ms=25){
+  if(window.MACBridge?.vibrate){
+    window.MACBridge.vibrate(ms);
+  }else if(navigator.vibrate){
+    navigator.vibrate(ms);
+  }
+}
+function notify(msg){
+  if(window.MACBridge?.notify){
+    window.MACBridge.notify(msg);
+  }else{
+    alert(msg);
+  }
+}
+
+/* ---------- Learning Style ---------- */
+document.getElementById('styleForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const style=document.querySelector('input[name="style"]:checked')?.value;
+  if(style){
+    storage.set('learningStyle',style);
+    document.getElementById('styleResult').textContent='Seçiminiz: '+style;
+    vibrate();
+  }
+});
+(function loadStyle(){
+  const s=storage.get('learningStyle');
+  if(s){
+    document.getElementById('styleResult').textContent='Seçiminiz: '+s;
+    document.querySelector(`input[name="style"][value="${s}"]`).checked=true;
+  }
+})();
+
+/* ---------- Teacher Comparison ---------- */
+let teachers=storage.get('teachers')||[];
+function renderTeachers(){
+  const list=document.getElementById('teacherList');
+  list.innerHTML='';
+  teachers.forEach((t,i)=>{
+    const div=document.createElement('div');
+    div.className='card';
+    div.innerHTML=`
+      <strong>${t.name}</strong><br>
+      Ücret: ${t.price} TL<br>
+      Deneyim: ${t.experience} yıl<br>
+      Müsaitlik: ${t.availability}<br>
+      Yöntem: ${t.method}<br>
+      <button data-idx="${i}" class="editBtn">Düzenle</button>
+      <button data-idx="${i}" class="delBtn">Sil</button>
+    `;
+    list.appendChild(div);
+  });
+}
+document.getElementById('addTeacherBtn').addEventListener('click',()=>openTeacherModal());
+document.getElementById('teacherModal').addEventListener('click',e=>{
+  if(e.target.id==='closeTeacherModal' || e.target===e.currentTarget){
+    closeTeacherModal();
+  }
+});
+document.getElementById('teacherForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const teacher={};
+  f.forEach((v,k)=>teacher[k]=v);
+  const idx=e.target.dataset.editIdx;
+  if(idx!==undefined){
+    teachers[idx]=teacher;
+    delete e.target.dataset.editIdx;
+  }else{
+    teachers.push(teacher);
+  }
+  storage.set('teachers',teachers);
+  renderTeachers();
+  closeTeacherModal();
+  vibrate();
+});
+function openTeacherModal(idx){
+  const modal=document.getElementById('teacherModal');
+  modal.classList.add('active');
+  if(idx!==undefined){
+    const t=teachers[idx];
+    const form=document.getElementById('teacherForm');
+    form.dataset.editIdx=idx;
+    Object.keys(t).forEach(k=>form.elements[k].value=t[k]);
+  }else{
+    document.getElementById('teacherForm').reset();
+  }
+}
+function closeTeacherModal(){
+  document.getElementById('teacherModal').classList.remove('active');
+}
+document.getElementById('teacherList').addEventListener('click',e=>{
+  if(e.target.classList.contains('editBtn')){
+    openTeacherModal(e.target.dataset.idx);
+  }else if(e.target.classList.contains('delBtn')){
+    teachers.splice(e.target.dataset.idx,1);
+    storage.set('teachers',teachers);
+    renderTeachers();
+    vibrate();
+  }
+});
+renderTeachers();
+
+/* ---------- Rating Form ---------- */
+document.getElementById('ratingForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const rating={};
+  f.forEach((v,k)=>rating[k]=Number(v));
+  storage.set('rating',rating);
+  document.getElementById('ratingResult').textContent='Teşekkürler! Puanlar kaydedildi.';
+  vibrate();
+});
+(function loadRating(){
+  const r=storage.get('rating');
+  if(r){
+    Object.keys(r).forEach(k=>document.querySelector(`input[name="${k}"]`).value=r[k]);
+  }
+})();
+
+/* ---------- Contract Tracker ---------- */
+let goals=storage.get('goals')||[];
+function renderGoals(){
+  const ul=document.getElementById('contractList');
+  ul.innerHTML='';
+  goals.forEach((g,i)=>{
+    const li=document.createElement('li');
+    li.textContent=g;
+    const del=document.createElement('button');
+    del.textContent='Sil';
+    del.dataset.idx=i;
+    del.style.marginLeft='8px';
+    li.appendChild(del);
+    ul.appendChild(li);
+  });
+}
+document.getElementById('addGoalBtn').addEventListener('click',()=>{
+  const txt=document.getElementById('newGoal').value.trim();
+  if(txt){
+    goals.push(txt);
+    storage.set('goals',goals);
+    renderGoals();
+    document.getElementById('newGoal').value='';
+    vibrate();
+  }
+});
+document.getElementById('contractList').addEventListener('click',e=>{
+  if(e.target.tagName==='BUTTON'){
+    goals.splice(e.target.dataset.idx,1);
+    storage.set('goals',goals);
+    renderGoals();
+    vibrate();
+  }
+});
+renderGoals();
+
+/* ---------- Lesson & Budget Planner ---------- */
+document.getElementById('calcBudgetBtn').addEventListener('click',()=>{
+  const lessons=Number(document.getElementById('totalLessons').value)||0;
+  const per=Number(document.getElementById('budgetPerLesson').value)||0;
+  const total=lessons*per;
+  document.getElementById('budgetResult').textContent=`Toplam Bütçe: ${total.toFixed(2)} TL`;
+  storage.set('planner',{lessons,per});
+  vibrate();
+});
+(function loadPlanner(){
+  const p=storage.get('planner');
+  if(p){
+    document.getElementById('totalLessons').value=p.lessons;
+    document.getElementById('budgetPerLesson').value=p.per;
+    document.getElementById('budgetResult').textContent=`Toplam Bütçe: ${(p.lessons*p.per).toFixed(2)} TL`;
+  }
+})();
+
+/* ---------- Back Navigation ---------- */
+const modalStack=[];
+function openModal(el){
+  el.classList.add('active');
+  modalStack.push(el);
+}
+function closeModal(){
+  const el=modalStack.pop();
+  if(el) el.classList.remove('active');
+}
+window.MACAppBack=function(){
+  if(modalStack.length){
+    closeModal();
+    return true;
+  }
+  return false;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Selene - Sağlık</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#f8f5f2;
+  --accent:#b4536b;
+  --text:#222;
+  --card:#fff;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;}
+body{background:var(--bg);color:var(--text);padding:16px;padding-top:64px;}
+header{position:fixed;top:0;left:0;right:0;height:48px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:10;}
+header .pill{background:#fff;color:var(--accent);padding:4px 8px;border-radius:8px;font-size:14px;}
+nav{display:flex;gap:8px;margin-bottom:16px;}
+nav button{flex:1;background:var(--card);border:none;padding:8px;border-radius:var(--radius);color:var(--accent);font-weight:bold;cursor:pointer;}
+nav button.active{background:var(--accent);color:#fff;}
+section{display:none;}
+section.active{display:block;}
+.card{background:var(--card);border-radius:var(--radius);padding:12px;margin-bottom:12px;box-shadow:0 2px 4px rgba(0,0,0,0.1);}
+input,select,button{width:100%;padding:8px;margin-top:8px;border:1px solid #ccc;border-radius:var(--radius);}
+button{background:var(--accent);color:#fff;border:none;cursor:pointer;}
+canvas{width:100%;height:auto;background:#fff;border-radius:var(--radius);margin-top:8px;}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:20;display:none;}
+.modal.active{display:flex;}
+.modal .box{background:var(--card);padding:16px;border-radius:var(--radius);max-width:90%;width:300px;}
+.hidden{display:none;}
+</style>
+</head>
+<body>
+<header>
+  <div>Selene</div>
+  <div class="pill">← Kasa</div>
+</header>
+
+<nav>
+  <button data-view="home" class="active">Ana Sayfa</button>
+  <button data-view="calendar">Takvim</button>
+  <button data-view="phases">Fazlar</button>
+  <button data-view="graph">Grafik</button>
+  <button data-view="settings">Ayarlar</button>
+</nav>
+
+<section id="home" class="active">
+  <div class="card">
+    <h2>Hoşgeldiniz</h2>
+    <p>Sağlığınızın ritmini keşfedin.</p>
+    <button id="lockBtn">Uygulamayı Kilitle</button>
+  </div>
+</section>
+
+<section id="calendar">
+  <div class="card">
+    <h3>Döngü Takvimi</h3>
+    <label>Son adet başlangıcı (YYYY-AA-GG)</label>
+    <input type="date" id="lastPeriod">
+    <label>Ortalama döngü uzunluğu (gün)</label>
+    <input type="number" id="cycleLength" min="20" max="45" value="28">
+    <button id="calcBtn">Tahmin Et</button>
+    <div id="prediction" class="hidden"></div>
+  </div>
+</section>
+
+<section id="phases">
+  <div class="card">
+    <h3>4 Faz Rehberi</h3>
+    <select id="phaseSelect">
+      <option value="menstrual">Menstrüel</option>
+      <option value="follicular">Foliküler</option>
+      <option value="ovulation">Ovülasyon</option>
+      <option value="luteal">Luteal</option>
+    </select>
+    <div id="phaseInfo"></div>
+  </div>
+</section>
+
+<section id="graph">
+  <div class="card">
+    <h3>Semptom & Ruh Hali Trendleri</h3>
+    <canvas id="trendChart" width="300" height="200"></canvas>
+  </div>
+</section>
+
+<section id="settings">
+  <div class="card">
+    <h3>Gizlilik & PIN</h3>
+    <label>4 Haneli PIN (boş bırakılırsa devre dışı)</label>
+    <input type="password" id="pinInput" maxlength="4" pattern="\d{4}">
+    <button id="savePin">Kaydet</button>
+  </div>
+</section>
+
+<div class="modal" id="pinModal">
+  <div class="box">
+    <h4>PIN Giriniz</h4>
+    <input type="password" id="pinEntry" maxlength="4" pattern="\d{4}">
+    <button id="unlockBtn">Aç</button>
+    <button id="cancelUnlock">İptal</button>
+  </div>
+</div>
+
+<div class="modal" id="lockScreen">
+  <div class="box">
+    <h4>Uygulama Kilitlendi</h4>
+    <p id="hiddenNote" class="hidden">Gizli Bildirim: Doktor kontrolü önerilir.</p>
+    <button id="unlockFromLock">Aç</button>
+  </div>
+</div>
+
+<script>
+const APP_ID='selene';
+const storage = {
+  get(k){ return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? localStorage.getItem(k); },
+  set(k,v){ if(window.MACBridge?.storageSet) window.MACBridge.storageSet(APP_ID,k,v); else localStorage.setItem(k,v); }
+};
+function vibrate(){ window.MACBridge?.vibrate?.(25); }
+function back(){ return window.MACAppBack?.() ?? false; }
+window.MACAppBack = function(){
+  const openModal = document.querySelector('.modal.active');
+  if(openModal){
+    openModal.classList.remove('active');
+    return true;
+  }
+  const active = document.querySelector('section.active');
+  if(active && active.id!=='home'){
+    document.querySelector('nav button[data-view="home"]').click();
+    return true;
+  }
+  return false;
+};
+
+function initNav(){
+  document.querySelectorAll('nav button').forEach(btn=>{
+    btn.addEventListener('click',()=>{ 
+      document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const view=btn.dataset.view;
+      document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===view));
+    });
+  });
+}
+function loadPin(){
+  return storage.get('pin')||'';
+}
+function savePin(pin){
+  if(pin) storage.set('pin',pin);
+  else storage.set('pin','');
+}
+function checkLock(){
+  const pin=loadPin();
+  if(pin){
+    document.getElementById('lockScreen').classList.add('active');
+    document.getElementById('hiddenNote').classList.remove('hidden');
+  }
+}
+function unlock(){
+  const pin=loadPin();
+  const entry=document.getElementById('pinEntry').value;
+  if(entry===pin){
+    document.getElementById('lockScreen').classList.remove('active');
+    document.getElementById('pinEntry').value='';
+    vibrate();
+  }else{
+    alert('PIN hatalı');
+  }
+}
+function lockApp(){
+  const pin=loadPin();
+  if(pin){
+    document.getElementById('lockScreen').classList.add('active');
+    vibrate();
+  }else{
+    alert('PIN ayarlanmamış');
+  }
+}
+function calcPrediction(){
+  const last = document.getElementById('lastPeriod').value;
+  const len = parseInt(document.getElementById('cycleLength').value,10);
+  if(!last||!len){alert('Tüm alanları doldurun');return;}
+  const start = new Date(last);
+  const ovulation = new Date(start);
+  ovulation.setDate(start.getDate()+len-14);
+  const fertileStart = new Date(ovulation);
+  fertileStart.setDate(ovulation.getDate()-4);
+  const fertileEnd = new Date(ovulation);
+  fertileEnd.setDate(ovulation.getDate()+4);
+  const nextPeriod = new Date(start);
+  nextPeriod.setDate(start.getDate()+len);
+  const out=`<p>Önümüzdeki adet: ${nextPeriod.toLocaleDateString('tr-TR')}</p>
+            <p>Ovülasyon: ${ovulation.toLocaleDateString('tr-TR')}</p>
+            <p>Verimli pencere: ${fertileStart.toLocaleDateString('tr-TR')} - ${fertileEnd.toLocaleDateString('tr-TR')}</p>`;
+  const div=document.getElementById('prediction');
+  div.innerHTML=out;
+  div.classList.remove('hidden');
+  vibrate();
+}
+function loadPhaseInfo(){
+  const data={
+    menstrual:{title:'Menstrüel Faz',text:'Dinlenme, demir takviyesi, hafif egzersiz.'},
+    follicular:{title:'Foliküler Faz',text:'Enerji artar, protein ağırlıklı beslenme.'},
+    ovulation:{title:'Ovülasyon Faz',text:'Yüksek enerji, hafif karbonhidrat, yoga.'},
+    luteal:{title:'Luteal Faz',text:'Magnesium, B6, hafif yürüyüş.'}
+  };
+  const sel=document.getElementById('phaseSelect');
+  const info=document.getElementById('phaseInfo');
+  const key=sel.value;
+  const d=data[key];
+  info.innerHTML=`<h4>${d.title}</h4><p>${d.text}</p>`;
+}
+function drawChart(){
+  const canvas=document.getElementById('trendChart');
+  const ctx=canvas.getContext('2d');
+  const mockData=[{cycle:28,mood:3,symptom:2},{cycle:30,mood:2,symptom:3},{cycle:27,mood:4,symptom:1},{cycle:29,mood:3,symptom:2},{cycle:28,mood:2,symptom:3},{cycle:30,mood:3,symptom:2}];
+  const w=canvas.width, h=canvas.height;
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle=varAccent();
+  ctx.beginPath();
+  mockData.forEach((d,i)=>{
+    const x=i*(w/(mockData.length-1));
+    const y=h-(d.mood/5)*h;
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+  ctx.fillStyle=varAccent();
+  mockData.forEach((d,i)=>{
+    const x=i*(w/(mockData.length-1));
+    const y=h-(d.mood/5)*h;
+    ctx.beginPath();ctx.arc(x,y,3,0,2*Math.PI);ctx.fill();
+  });
+}
+function varAccent(){return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();}
+document.addEventListener('DOMContentLoaded',()=>{
+  initNav();
+  document.getElementById('lockBtn').addEventListener('click',lockApp);
+  document.getElementById('calcBtn').addEventListener('click',calcPrediction);
+  document.getElementById('phaseSelect').addEventListener('change',loadPhaseInfo);
+  loadPhaseInfo();
+  drawChart();
+  document.getElementById('savePin').addEventListener('click',()=>{
+    const pin=document.getElementById('pinInput').value;
+    if(pin && !/^\d{4}$/.test(pin)){alert('4 haneli sayı girin');return;}
+    savePin(pin);
+    alert('PIN kaydedildi');
+  });
+  document.getElementById('unlockBtn').addEventListener('click',unlock);
+  document.getElementById('cancelUnlock').addEventListener('click',()=>{document.getElementById('pinModal').classList.remove('active');});
+  document.getElementById('unlockFromLock').addEventListener('click',()=>{document.getElementById('pinModal').classList.add('active');});
+  checkLock();
+});
+</script>
+</body>
+</html>
