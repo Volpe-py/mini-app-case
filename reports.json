@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-51-54",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Oracle, Bricolage, Apollo, Orpheus)",
+      "timestamp": "2026-12-31T15:59:03Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Oracle, Bricolage, Apollo, Orpheus.",
+      "published": [
+        {
+          "number": 51,
+          "id": "oracle",
+          "name": "Oracle",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 52,
+          "id": "bricolage",
+          "name": "Bricolage",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 53,
+          "id": "apollo",
+          "name": "Apollo",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 54,
+          "id": "orpheus",
+          "name": "Orpheus",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-47-50",
       "title": "v2.0.0 Arayüz Yükseltmesi (Panacea, Pygmalion, Clio, Thoth)",
       "timestamp": "2026-12-31T15:58:23Z",
@@ -1189,7 +1226,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 6,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:59:03Z"
     },
     "bricolage": {
       "passed": true,
@@ -1198,7 +1235,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 6,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:59:03Z"
     },
     "apollo": {
       "passed": true,
@@ -1207,7 +1244,7 @@
       "scroll_width": 324,
       "back_ok": true,
       "buttons": 11,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:59:03Z"
     },
     "orpheus": {
       "passed": true,
@@ -1216,7 +1253,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 10,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:59:03Z"
     },
     "janus-tempo": {
       "passed": true,
@@ -2053,6 +2090,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T15:58:23Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "oracle": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:59:03Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "bricolage": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:59:03Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "apollo": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:59:03Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "orpheus": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:59:03Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

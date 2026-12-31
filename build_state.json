@@ -467,20 +467,20 @@
     "oracle": {
       "number": 51,
       "name": "Oracle",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "a57d8fc7343525ba",
-      "size_bytes": 4791,
-      "updated_at": "2026-12-28T00:08:05Z"
+      "sha256": "84f7fa8b611af192",
+      "size_bytes": 4909,
+      "updated_at": "2026-12-31T15:59:03Z"
     },
     "bricolage": {
       "number": 52,
       "name": "Bricolage",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "7ac6a419b9df98e6",
-      "size_bytes": 5328,
-      "updated_at": "2026-12-28T00:08:05Z"
+      "sha256": "ab8842c05a015a1f",
+      "size_bytes": 5446,
+      "updated_at": "2026-12-31T15:59:03Z"
     },
     "janus-tempo": {
       "number": 55,
@@ -503,20 +503,20 @@
     "apollo": {
       "number": 53,
       "name": "Apollo",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "a377e2506f152235",
-      "size_bytes": 4673,
-      "updated_at": "2026-12-28T00:12:16Z"
+      "sha256": "17d7664a346be733",
+      "size_bytes": 4789,
+      "updated_at": "2026-12-31T15:59:03Z"
     },
     "orpheus": {
       "number": 54,
       "name": "Orpheus",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "5000dec195e3b842",
-      "size_bytes": 5184,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "ff034ca0afe45a1c",
+      "size_bytes": 5280,
+      "updated_at": "2026-12-31T15:59:03Z"
     },
     "kino": {
       "number": 58,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:58:23Z"
+  "updated_at": "2026-12-31T15:59:03Z"
 }

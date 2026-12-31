@@ -4,8 +4,8 @@
   "name": "Apollo",
   "mythological_meaning": "Sanat, kültür, müzik ve ışığın tanrısı",
   "category": "Eğlence",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Birleşik film/dizi/kitap/oyun kuyruğu, bölüm takibi, 4 kriterli eleştirmen puanı ve yıllık Wrapped özeti.",
   "description": "Tüm kültür-sanat tüketimini tek sinematik rafta toplayan kişisel arşiv, ortak izleme kesişimi ve yıllık özet panosu.",
   "features": [
@@ -16,6 +16,7 @@
     "İki Kişilik Ortak İzleme Kesişimi Karşılaştırıcı"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Sinematik antrasit (#101116), sıcak altın (#eab308) puan yıldızları ve rafine poster kartları.",

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:58:23Z",
+  "updated_at": "2026-12-31T15:59:03Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -2001,8 +2001,8 @@
       "name": "Oracle",
       "mythological_meaning": "Delphoi kâhini Pythia — soru, analiz ve diyalog merkezi",
       "category": "Yapay Zeka",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Çoklu API (BYOK: Gemini/Groq/OpenRouter) sohbet, persona kütüphanesi, sohbet dallandırma ve çevrimdışı araç modu.",
       "description": "Kendi API anahtarlarınla veya tamamen çevrimdışı yerel bilgi/hesaplama komutlarıyla çalışan çok yönlü kişisel asistan.",
       "features": [
@@ -2013,15 +2013,16 @@
         "Değişkenli Prompt Şablonları & Tek Tıkla Kod Kopyalama"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Dingin derin lacivert (#0c101a), sol sohbet çekmecesi, net Markdown/kod blokları ve persona rozeti.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#a78bfa' stroke-width='2'/><circle cx='16' cy='16' r='4' stroke='#eef2f8' stroke-width='2'/><path d='M16 3V6M16 26V29M3 16H6M26 16H29' stroke='#a78bfa' stroke-width='1.8' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/oracle.macpkg",
-      "sha256": "a57d8fc7343525baa4cf60d477ba7270a1c123a453f6e85e675dd21b32a6a38d",
-      "size_bytes": 4791,
-      "updated_at": "2026-12-28T00:08:05Z",
+      "sha256": "84f7fa8b611af1929712693cc711ca3e65c09cf348db0edb29dca5e9d0cc61d9",
+      "size_bytes": 4909,
+      "updated_at": "2026-12-31T15:59:03Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2029,7 +2030,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 6,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:59:03Z"
       }
     },
     {
@@ -2038,8 +2039,8 @@
       "name": "Bricolage",
       "mythological_meaning": "Ev onarımı, pratik çözüm ve ustalık sanatı",
       "category": "Yaşam",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Arıza teşhis sihirbazı, mevsimsel bakım takvimi, usta defteri, teklif kıyaslama ve vana/sigorta haritası.",
       "description": "Evdeki tesisat, elektrik ve tadilat işlerini kontrol altına alan teknik bakım rehberi ve güvenilir usta arşivi.",
       "features": [
@@ -2050,15 +2051,16 @@
         "Acil Su/Doğalgaz Vanası & Sigorta Kutusu Etiket Haritası"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Teknik servis mavisi (#1d4ed8) ve temiz açık gri (#f1f5f9) kontrol kartları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M21 7A5 5 0 0 0 14 14L7 21L11 25L18 18A5 5 0 0 0 25 11L22 14L18 10L21 7Z' stroke='#3b82f6' stroke-width='2' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/bricolage.macpkg",
-      "sha256": "7ac6a419b9df98e634ebe81e0530a1464c1385b23fc6c6d71a310a2738715119",
-      "size_bytes": 5328,
-      "updated_at": "2026-12-28T00:08:05Z",
+      "sha256": "ab8842c05a015a1f3f22268ab9edeef2376176ebdeadf25d887149e7f138d158",
+      "size_bytes": 5446,
+      "updated_at": "2026-12-31T15:59:03Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2066,7 +2068,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 6,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:59:03Z"
       }
     },
     {
@@ -2075,8 +2077,8 @@
       "name": "Apollo",
       "mythological_meaning": "Sanat, kültür, müzik ve ışığın tanrısı",
       "category": "Eğlence",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Birleşik film/dizi/kitap/oyun kuyruğu, bölüm takibi, 4 kriterli eleştirmen puanı ve yıllık Wrapped özeti.",
       "description": "Tüm kültür-sanat tüketimini tek sinematik rafta toplayan kişisel arşiv, ortak izleme kesişimi ve yıllık özet panosu.",
       "features": [
@@ -2087,15 +2089,16 @@
         "İki Kişilik Ortak İzleme Kesişimi Karşılaştırıcı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Sinematik antrasit (#101116), sıcak altın (#eab308) puan yıldızları ve rafine poster kartları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='5.5' stroke='#eab308' stroke-width='2'/><path d='M16 4V8M16 24V28M4 16H8M24 16H28M7.5 7.5L10.5 10.5M21.5 21.5L24.5 24.5M24.5 7.5L21.5 10.5M10.5 21.5L7.5 24.5' stroke='#eab308' stroke-width='1.8' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/apollo.macpkg",
-      "sha256": "a377e2506f152235ecc3d261e355299ac14451b5b41c4c5c22e954dc48129e2b",
-      "size_bytes": 4673,
-      "updated_at": "2026-12-28T00:12:16Z",
+      "sha256": "17d7664a346be733cace4010e743e93bd560d37a840bd91f327d3089cbf9bb8a",
+      "size_bytes": 4789,
+      "updated_at": "2026-12-31T15:59:03Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2103,7 +2106,7 @@
         "scroll_width": 324,
         "back_ok": true,
         "buttons": 11,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:59:03Z"
       }
     },
     {
@@ -2112,8 +2115,8 @@
       "name": "Orpheus",
       "mythological_meaning": "Liriyle tüm doğayı büyüleyen efsanevi müzisyen",
       "category": "Müzik",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Yerel ses oynatıcı, gerçek 10-bant Web Audio ekolayzır, A-B döngü/hız kontrolü, akor/söz notu ve uyku sayacı.",
       "description": "Plak/kaset sadeliğinde çalışan, gerçek 10-bant ekolayzırlı ve müzisyenler için A-B döngü destekli yerel müzik oynatıcısı.",
       "features": [
@@ -2124,6 +2127,7 @@
         "Yumuşak Fade-Out Uyku Zamanlayıcısı & Dinleme Sayacı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -2131,9 +2135,9 @@
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M12 22V9L24 6V19' stroke='#f59e0b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='9.5' cy='22' r='2.8' stroke='#eef2f8' stroke-width='2'/><circle cx='21.5' cy='19' r='2.8' stroke='#eef2f8' stroke-width='2'/></svg>",
       "package_path": "dist/packages/orpheus.macpkg",
-      "sha256": "5000dec195e3b842b1f51f36288ace6789dd261cfd054dae140c62edae60bc78",
-      "size_bytes": 5184,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "ff034ca0afe45a1cb567c217ed14a49b453ce45f29d57100736a30042895ae88",
+      "size_bytes": 5280,
+      "updated_at": "2026-12-31T15:59:03Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2141,7 +2145,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 10,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:59:03Z"
       }
     },
     {
