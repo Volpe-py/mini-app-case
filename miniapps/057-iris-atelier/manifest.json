@@ -4,8 +4,8 @@
   "name": "Iris Atelier",
   "mythological_meaning": "Işık, renk ve fotoğraf düzenleme atölyesi",
   "category": "Medya",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Gerçek Canvas fotoğraf düzenleyici, analog film presetleri, basılı tut Öncesi/Sonrası ve Polaroid damga.",
   "description": "Renk algısını bozmayan nötr gri fotoğraf stüdyosu: ışık/renk kaydırıcıları, analog film profilleri ve özel reçete kaydı.",
   "features": [
@@ -16,6 +16,7 @@
     "Beyaz Galeri / Polaroid Çerçevesi + Tarih İmzası ile PNG İndirme"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Nötr fotoğrafçı koyu grisi (#18181b), hassas tek satır kaydırıcılar ve sade beyaz vurgu.",

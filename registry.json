@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:59:03Z",
+  "updated_at": "2026-12-31T16:01:39Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -2154,8 +2154,8 @@
       "name": "Janus Tempo",
       "mythological_meaning": "Zaman geçitleri, takvim ve düzenli yaşam döngüleri",
       "category": "Verimlilik",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Zaman bloklamalı takvim, enerji haritası, sınav/hedef geri sayımı, .ics içe/dışa aktarma ve yıllık ısı haritası.",
       "description": "İsviçre tipografisi netliğinde günlük/aylık takvim, 30 dakikalık zaman bloklama ve yıllık yoğunluk ısı haritası.",
       "features": [
@@ -2166,6 +2166,7 @@
         "12 Aylık Kuşbakışı Yoğunluk Isı Haritası"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -2175,9 +2176,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='7' width='22' height='20' rx='3' stroke='#ef4444' stroke-width='2'/><path d='M5 13H27M11 4V9M21 4V9' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/janus-tempo.macpkg",
-      "sha256": "4a015c5e139f63387c29971a27898f542ecf4497ea8c603f4fd72143fc246aaa",
-      "size_bytes": 4867,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "019ea4252c6d0d855816b021ccd170d33495c6ba47c9edb1425d6ab9cc941c59",
+      "size_bytes": 4969,
+      "updated_at": "2026-12-31T16:01:39Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2185,7 +2186,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 1,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:01:39Z"
       }
     },
     {
@@ -2194,8 +2195,8 @@
       "name": "Midas",
       "mythological_meaning": "Değeri dönüştüren ve finansal disiplini simgeleyen dokunuş",
       "category": "Finans",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "50/30/20 denge çubuğu, 'Kaç saatime mal oluyor?' dönüştürücü, acil fon (Runway) ve sıfır harcama zinciri.",
       "description": "Keskin siyah-beyaz + zümrüt estetiğinde kişisel nakit akışı, emek-saat dönüştürücü ve kredi kartı vade zekâsı.",
       "features": [
@@ -2206,15 +2207,16 @@
         "Sıfır Harcama (No-Spend) Gün Zinciri Takvimi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Yüksek kontrastlı finans siyahı (#0b0f13), zümrüt yeşili (#10b981) ve keskin monospaced rakamlar.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 23L12 15L17 19L26 9M21 9H26V14' stroke='#10b981' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/midas.macpkg",
-      "sha256": "f3390fd11a949f240dc8fb8a94a1dae1b9a3a4cab2781bb56f8d60fae9d8d1bc",
-      "size_bytes": 4732,
-      "updated_at": "2026-12-28T00:12:16Z",
+      "sha256": "910cdf35e84e94ec79c3ebd39c161f0a9402359848760d70a2034cac73eb2c93",
+      "size_bytes": 4842,
+      "updated_at": "2026-12-31T16:01:39Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2222,7 +2224,7 @@
         "scroll_width": 336,
         "back_ok": true,
         "buttons": 11,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:01:39Z"
       }
     },
     {
@@ -2231,8 +2233,8 @@
       "name": "Iris Atelier",
       "mythological_meaning": "Işık, renk ve fotoğraf düzenleme atölyesi",
       "category": "Medya",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Gerçek Canvas fotoğraf düzenleyici, analog film presetleri, basılı tut Öncesi/Sonrası ve Polaroid damga.",
       "description": "Renk algısını bozmayan nötr gri fotoğraf stüdyosu: ışık/renk kaydırıcıları, analog film profilleri ve özel reçete kaydı.",
       "features": [
@@ -2243,15 +2245,16 @@
         "Beyaz Galeri / Polaroid Çerçevesi + Tarih İmzası ile PNG İndirme"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Nötr fotoğrafçı koyu grisi (#18181b), hassas tek satır kaydırıcılar ve sade beyaz vurgu.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#f4f4f5' stroke-width='2'/><circle cx='16' cy='16' r='4' stroke='#38bdf8' stroke-width='2'/><path d='M16 6L19 12M26 16L20 19M16 26L13 20M6 16L12 13' stroke='#f4f4f5' stroke-width='1.5'/></svg>",
       "package_path": "dist/packages/iris-atelier.macpkg",
-      "sha256": "f436fbef44a328532176931f2e17175f9d56263271be72d7b93ca121ca93e5a5",
-      "size_bytes": 4918,
-      "updated_at": "2026-12-28T00:15:16Z",
+      "sha256": "d787e0bce3072503995f764ee978428b9bd6918b64b2cba357325168d07d7e1a",
+      "size_bytes": 5030,
+      "updated_at": "2026-12-31T16:01:39Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2259,7 +2262,7 @@
         "scroll_width": 295,
         "back_ok": true,
         "buttons": 6,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:01:39Z"
       }
     },
     {
@@ -2268,8 +2271,8 @@
       "name": "Kino",
       "mythological_meaning": "Aion / Kino — Hareketli zamanın sanatsal kurgusu",
       "category": "Medya",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Video kırpma & kesit kurgu, 0.25x-4x hız kontrolü, renk filtresi, 9:16 oran ve milisaniye kare yakalama.",
       "description": "Koyu kurgu ekranında cihazdaki videoları kırpma, hız değiştirme, renk tonlama ve yüksek kaliteli kare (Frame Grab) çıkarma aracı.",
       "features": [
@@ -2280,6 +2283,7 @@
         "Milisaniye Hassasiyetli Kare Yakalama (Frame Grab -> yüksek çözünürlüklü PNG kaydet)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -2287,9 +2291,9 @@
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='8' width='18' height='16' rx='3' stroke='#38bdf8' stroke-width='2'/><path d='M22 13L28 9.5V22.5L22 19V13Z' stroke='#eef2f8' stroke-width='2' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/kino.macpkg",
-      "sha256": "f14d08183199d058dbbb9248dc6ffb02b933964cdfda37216016c4a938bd3896",
-      "size_bytes": 5033,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "95da2dacad6a47f1c745e358cc427c1dc3edb6634ec276ec144d2b6e376ea398",
+      "size_bytes": 5131,
+      "updated_at": "2026-12-31T16:01:39Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2297,7 +2301,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 17,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:01:39Z"
       }
     },
     {

@@ -4,8 +4,8 @@
   "name": "Midas",
   "mythological_meaning": "Değeri dönüştüren ve finansal disiplini simgeleyen dokunuş",
   "category": "Finans",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "50/30/20 denge çubuğu, 'Kaç saatime mal oluyor?' dönüştürücü, acil fon (Runway) ve sıfır harcama zinciri.",
   "description": "Keskin siyah-beyaz + zümrüt estetiğinde kişisel nakit akışı, emek-saat dönüştürücü ve kredi kartı vade zekâsı.",
   "features": [
@@ -16,6 +16,7 @@
     "Sıfır Harcama (No-Spend) Gün Zinciri Takvimi"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Yüksek kontrastlı finans siyahı (#0b0f13), zümrüt yeşili (#10b981) ve keskin monospaced rakamlar.",

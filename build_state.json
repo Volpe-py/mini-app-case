@@ -485,20 +485,20 @@
     "janus-tempo": {
       "number": 55,
       "name": "Janus Tempo",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "4a015c5e139f6338",
-      "size_bytes": 4867,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "019ea4252c6d0d85",
+      "size_bytes": 4969,
+      "updated_at": "2026-12-31T16:01:39Z"
     },
     "midas": {
       "number": 56,
       "name": "Midas",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "f3390fd11a949f24",
-      "size_bytes": 4732,
-      "updated_at": "2026-12-28T00:12:16Z"
+      "sha256": "910cdf35e84e94ec",
+      "size_bytes": 4842,
+      "updated_at": "2026-12-31T16:01:39Z"
     },
     "apollo": {
       "number": 53,
@@ -521,20 +521,20 @@
     "kino": {
       "number": 58,
       "name": "Kino",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "f14d08183199d058",
-      "size_bytes": 5033,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "95da2dacad6a47f1",
+      "size_bytes": 5131,
+      "updated_at": "2026-12-31T16:01:39Z"
     },
     "iris-atelier": {
       "number": 57,
       "name": "Iris Atelier",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "f436fbef44a32853",
-      "size_bytes": 4918,
-      "updated_at": "2026-12-28T00:15:16Z"
+      "sha256": "d787e0bce3072503",
+      "size_bytes": 5030,
+      "updated_at": "2026-12-31T16:01:39Z"
     },
     "iris-live": {
       "number": 63,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:59:03Z"
+  "updated_at": "2026-12-31T16:01:39Z"
 }

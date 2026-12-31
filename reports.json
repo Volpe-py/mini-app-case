@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-55-58",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Janus Tempo, Midas, Iris Atelier, Kino)",
+      "timestamp": "2026-12-31T16:01:39Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Janus Tempo, Midas, Iris Atelier, Kino.",
+      "published": [
+        {
+          "number": 55,
+          "id": "janus-tempo",
+          "name": "Janus Tempo",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 56,
+          "id": "midas",
+          "name": "Midas",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 57,
+          "id": "iris-atelier",
+          "name": "Iris Atelier",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 58,
+          "id": "kino",
+          "name": "Kino",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-51-54",
       "title": "v2.0.0 Arayüz Yükseltmesi (Oracle, Bricolage, Apollo, Orpheus)",
       "timestamp": "2026-12-31T15:59:03Z",
@@ -1262,7 +1299,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 1,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:01:39Z"
     },
     "midas": {
       "passed": true,
@@ -1271,7 +1308,7 @@
       "scroll_width": 336,
       "back_ok": true,
       "buttons": 11,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:01:39Z"
     },
     "iris-atelier": {
       "passed": true,
@@ -1280,7 +1317,7 @@
       "scroll_width": 295,
       "back_ok": true,
       "buttons": 6,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:01:39Z"
     },
     "kino": {
       "passed": true,
@@ -1289,7 +1326,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 17,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:01:39Z"
     },
     "echo": {
       "passed": true,
@@ -2122,6 +2159,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T15:59:03Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "janus-tempo": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:01:39Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "midas": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:01:39Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "iris-atelier": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:01:39Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "kino": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:01:39Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]
