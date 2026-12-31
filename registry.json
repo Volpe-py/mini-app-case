@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:41:34Z",
+  "updated_at": "2026-12-31T15:42:14Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -685,8 +685,8 @@
       "name": "Kairos",
       "mythological_meaning": "Yunan mitolojisinde doğru ve kritik anın tanrısı",
       "category": "Verimlilik",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Türkçe doğal dil ayrıştırıcılı hatırlatıcı, bağlam etiketleri, akıllı erteleme ve ısrarcı kritik uyarı.",
       "description": "Sıfır karmaşalı, hızlı girişli akıllı hatırlatma yöneticisi: 'Yarın akşam 8'de...' metnini otomatik çözer ve erteleme alışkanlığını analiz eder.",
       "features": [
@@ -697,6 +697,7 @@
         "Erteleme Alışkanlığı Analiz Grafiği (en çok hangi saat diliminde erteliyorsun)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Keskin minimalist zamansal akış (#0e1116 zemin, buzul beyazı kartlar, mercan #fb7185 kritik zaman çizgisi).",
@@ -705,17 +706,17 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='17' r='9.5' stroke='#fb7185' stroke-width='2'/><path d='M16 12V17L20 19M12 4H20' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/kairos.macpkg",
-      "sha256": "cb225cc817eb2a4db7a0dcd93ef4031bef28b6cc00d251463f47125d9c6c9485",
-      "size_bytes": 4919,
-      "updated_at": "2026-12-27T23:44:38Z",
+      "sha256": "68a6ef5b0a5346ecf4387879fcfa40b7db9ae318a7cfe8ade105facc7d065ae2",
+      "size_bytes": 5863,
+      "updated_at": "2026-12-31T15:42:14Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
         "mobile_ok": true,
-        "scroll_width": 298,
+        "scroll_width": 283,
         "back_ok": true,
-        "buttons": 3,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "buttons": 14,
+        "tested_at": "2026-12-31T15:42:14Z"
       }
     },
     {
@@ -724,8 +725,8 @@
       "name": "Eros",
       "mythological_meaning": "Çekim, sevgi ve anlamlı bağ tanrısı",
       "category": "Sosyal",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Yavaş tanışma (Slow-Reveal), buz kırıcı ikilem kartları, değer uyumu pusulası ve ilk buluşma güvenlik çek-ini.",
       "description": "Yüzeysel kaydırma yerine ortak değerlere ve derin sohbete odaklanan, güvenli buluşma çek-ini ve 3 aktif sohbet kuralı içeren tanışma uygulaması.",
       "features": [
@@ -736,6 +737,7 @@
         "Ghosting Önleyici Bilinçli 3 Aktif Sohbet Limiti"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -743,9 +745,9 @@
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 26#f472b616 26 6 19.8 6 12.5#f472b66 9 8.7 6.5 11.8 6.5#f472b613.7 6.5 15.2 7.5 16 9#f472b616.8 7.5 18.3 6.5 20.2 6.5#f472b623.3 6.5 26 9 26 12.5#f472b626 19.8 16 26 16 26Z' stroke='#f472b6' stroke-width='2' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/eros.macpkg",
-      "sha256": "27942a8738cabb18eb62019c7753484856fa522759b38a154beca43d23b8f00f",
-      "size_bytes": 4962,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "171b7b7abb67c89c410ea194fafa9cf0fabb188585975e4ebb3fcf731b0aad05",
+      "size_bytes": 5058,
+      "updated_at": "2026-12-31T15:42:14Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -753,7 +755,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 10,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "tested_at": "2026-12-31T15:42:14Z"
       }
     },
     {
@@ -762,8 +764,8 @@
       "name": "Symposium",
       "mythological_meaning": "Antik Yunan'da fikir, felsefe ve derin tartışma şöleni",
       "category": "Sosyal",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "İç içe tartışma forumu, Lehte/Aleyhte Çelik Adam sütunları, kaynak rozeti ve 5 sn soğuma sayacı.",
       "description": "Tipografi merkezli, kutuplaşmayı azaltan akıllı tartışma platformu: argümanları kanıt rozetiyle ve iki sütunlu dengeyle sunar.",
       "features": [
@@ -774,15 +776,16 @@
         "Çevrimdışı Okuma Arşivi & İç İçe Dallanan Yorum Ağacı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Akademik taş kağıdı (#f4f2ed) ve kömür mürekkebi (#18181b), serif başlıklar, net ağaç girintileri.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 8H27M5 14H22M9 20H27M9 26H20' stroke='#818cf8' stroke-width='2.2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/symposium.macpkg",
-      "sha256": "bbeb441460b30965363c622ac9d4c03627b189c388c48d9eb57cbe1d14d7bb49",
-      "size_bytes": 5913,
-      "updated_at": "2026-12-27T23:44:38Z",
+      "sha256": "1aa3a2837ee9cd63834b04ea238ac14de20fe286bf6f944f79a86c6110793011",
+      "size_bytes": 6024,
+      "updated_at": "2026-12-31T15:42:14Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -790,7 +793,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 0,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "tested_at": "2026-12-31T15:42:14Z"
       }
     },
     {
@@ -799,8 +802,8 @@
       "name": "Harmonia",
       "mythological_meaning": "Uyum, denge ve birlikte karar tanrıçası",
       "category": "Alışveriş",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "A mı B mi canlı ürün oylaması, ortak hediye kumbarası, fiyat hedefi ve 48 saat pişmanlık rafı.",
       "description": "Arkadaşlarla ortak alışveriş kararları, hediye kumbarası ve dürtüsel harcamayı frenleyen 48 saat soğutma listesi.",
       "features": [
@@ -811,15 +814,16 @@
         "48 Saat Pişmanlık Filtresi (dürtüsel alışverişleri 48 saat geri sayımlı bekleme rafına alma)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Asimetrik galeri kartları, yumuşak taş beyazı (#f6f5f2) ve adaçayı/mürdüm (#6d28d9) vurgu rozetleri.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='12' cy='16' r='6.5' stroke='#c084fc' stroke-width='2'/><circle cx='20' cy='16' r='6.5' stroke='#eef2f8' stroke-width='2'/></svg>",
       "package_path": "dist/packages/harmonia.macpkg",
-      "sha256": "aa5cbaa441948cb332e2d094ce3435c90a05c3973fa01f0453ee6a6ac1a0198e",
-      "size_bytes": 6902,
-      "updated_at": "2026-12-27T23:39:49Z",
+      "sha256": "daebdbcf1755a6d3a0bb9180365f0437ce49cf8908a7c09ea0d10d033bd3f73e",
+      "size_bytes": 7019,
+      "updated_at": "2026-12-31T15:42:14Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -827,7 +831,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 10,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "tested_at": "2026-12-31T15:42:14Z"
       }
     },
     {

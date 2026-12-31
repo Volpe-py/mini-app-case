@@ -4,8 +4,8 @@
   "name": "Symposium",
   "mythological_meaning": "Antik Yunan'da fikir, felsefe ve derin tartışma şöleni",
   "category": "Sosyal",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "İç içe tartışma forumu, Lehte/Aleyhte Çelik Adam sütunları, kaynak rozeti ve 5 sn soğuma sayacı.",
   "description": "Tipografi merkezli, kutuplaşmayı azaltan akıllı tartışma platformu: argümanları kanıt rozetiyle ve iki sütunlu dengeyle sunar.",
   "features": [
@@ -16,6 +16,7 @@
     "Çevrimdışı Okuma Arşivi & İç İçe Dallanan Yorum Ağacı"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Akademik taş kağıdı (#f4f2ed) ve kömür mürekkebi (#18181b), serif başlıklar, net ağaç girintileri.",

@@ -4,8 +4,8 @@
   "name": "Kairos",
   "mythological_meaning": "Yunan mitolojisinde doğru ve kritik anın tanrısı",
   "category": "Verimlilik",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Türkçe doğal dil ayrıştırıcılı hatırlatıcı, bağlam etiketleri, akıllı erteleme ve ısrarcı kritik uyarı.",
   "description": "Sıfır karmaşalı, hızlı girişli akıllı hatırlatma yöneticisi: 'Yarın akşam 8'de...' metnini otomatik çözer ve erteleme alışkanlığını analiz eder.",
   "features": [
@@ -16,6 +16,7 @@
     "Erteleme Alışkanlığı Analiz Grafiği (en çok hangi saat diliminde erteliyorsun)"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Keskin minimalist zamansal akış (#0e1116 zemin, buzul beyazı kartlar, mercan #fb7185 kritik zaman çizgisi).",

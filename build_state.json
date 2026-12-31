@@ -107,20 +107,20 @@
     "harmonia": {
       "number": 20,
       "name": "Harmonia",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "aa5cbaa441948cb3",
-      "size_bytes": 6902,
-      "updated_at": "2026-12-27T23:39:49Z"
+      "sha256": "daebdbcf1755a6d3",
+      "size_bytes": 7019,
+      "updated_at": "2026-12-31T15:42:14Z"
     },
     "eros": {
       "number": 18,
       "name": "Eros",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "27942a8738cabb18",
-      "size_bytes": 4962,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "171b7b7abb67c89c",
+      "size_bytes": 5058,
+      "updated_at": "2026-12-31T15:42:14Z"
     },
     "nike": {
       "number": 21,
@@ -188,20 +188,20 @@
     "symposium": {
       "number": 19,
       "name": "Symposium",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "bbeb441460b30965",
-      "size_bytes": 5913,
-      "updated_at": "2026-12-27T23:44:38Z"
+      "sha256": "1aa3a2837ee9cd63",
+      "size_bytes": 6024,
+      "updated_at": "2026-12-31T15:42:14Z"
     },
     "kairos": {
       "number": 17,
       "name": "Kairos",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "cb225cc817eb2a4d",
-      "size_bytes": 4919,
-      "updated_at": "2026-12-27T23:44:38Z"
+      "sha256": "68a6ef5b0a5346ec",
+      "size_bytes": 5863,
+      "updated_at": "2026-12-31T15:42:14Z"
     },
     "thespis": {
       "number": 22,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:41:34Z"
+  "updated_at": "2026-12-31T15:42:14Z"
 }

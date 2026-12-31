@@ -4,8 +4,8 @@
   "name": "Harmonia",
   "mythological_meaning": "Uyum, denge ve birlikte karar tanrıçası",
   "category": "Alışveriş",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "A mı B mi canlı ürün oylaması, ortak hediye kumbarası, fiyat hedefi ve 48 saat pişmanlık rafı.",
   "description": "Arkadaşlarla ortak alışveriş kararları, hediye kumbarası ve dürtüsel harcamayı frenleyen 48 saat soğutma listesi.",
   "features": [
@@ -16,6 +16,7 @@
     "48 Saat Pişmanlık Filtresi (dürtüsel alışverişleri 48 saat geri sayımlı bekleme rafına alma)"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Asimetrik galeri kartları, yumuşak taş beyazı (#f6f5f2) ve adaçayı/mürdüm (#6d28d9) vurgu rozetleri.",

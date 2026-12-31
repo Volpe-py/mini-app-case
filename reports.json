@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-17-20",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Kairos, Eros, Symposium, Harmonia)",
+      "timestamp": "2026-12-31T15:42:14Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Kairos, Eros, Symposium, Harmonia.",
+      "published": [
+        {
+          "number": 17,
+          "id": "kairos",
+          "name": "Kairos",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 18,
+          "id": "eros",
+          "name": "Eros",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 19,
+          "id": "symposium",
+          "name": "Symposium",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 20,
+          "id": "harmonia",
+          "name": "Harmonia",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-13-16",
       "title": "v2.0.0 Arayüz Yükseltmesi (Plutus, Aether, Arachne, Chiron)",
       "timestamp": "2026-12-31T15:41:34Z",
@@ -552,10 +589,10 @@
       "passed": true,
       "js_errors": 0,
       "mobile_ok": true,
-      "scroll_width": 298,
+      "scroll_width": 283,
       "back_ok": true,
-      "buttons": 3,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "buttons": 14,
+      "tested_at": "2026-12-31T15:42:14Z"
     },
     "eros": {
       "passed": true,
@@ -564,7 +601,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 10,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "tested_at": "2026-12-31T15:42:14Z"
     },
     "symposium": {
       "passed": true,
@@ -573,7 +610,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 0,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "tested_at": "2026-12-31T15:42:14Z"
     },
     "harmonia": {
       "passed": true,
@@ -582,7 +619,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 10,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "tested_at": "2026-12-31T15:42:14Z"
     },
     "nike": {
       "passed": true,
@@ -1445,6 +1482,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T15:41:34Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "kairos": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:42:14Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "eros": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:42:14Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "symposium": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:42:14Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "harmonia": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:42:14Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

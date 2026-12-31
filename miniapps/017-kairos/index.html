@@ -2,297 +2,346 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<title>Kairos – Akıllı Hatırlatıcı</title>
+<title>Kairos – Akıllı Hatırlatma</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <style>
-:root{
-    --bg:#0e1116;
-    --card:#ffffff;
-    --critical:#fb7185;
-    --text:#e5e5e5;
-    --accent:#4fd1c5;
-}
-html,body{margin:0;padding:0;height:100%;font-family:sans-serif;background:var(--bg);color:var(--text);}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(0,0,0,0.3);}
-header h1{margin:0;font-size:1.2rem;}
-#pill{position:absolute;top:12px;right:48px;background:var(--accent);color:#000;padding:4px 8px;border-radius:12px;font-size:0.9rem;}
-main{flex:1;display:flex;flex-direction:column;padding:8px;overflow-y:auto;}
-.tabs{display:flex;gap:8px;margin-bottom:8px;}
-.tab{flex:1;padding:6px;background:rgba(255,255,255,0.1);text-align:center;border-radius:6px;cursor:pointer;}
-.tab.active{background:var(--accent);color:#000;}
-#taskInput{display:flex;gap:4px;margin-bottom:8px;}
-#taskInput input{flex:1;padding:6px;border:none;border-radius:4px;}
-#taskInput button{padding:6px 12px;background:var(--accent);border:none;border-radius:4px;color:#000;cursor:pointer;}
-.card{background:var(--card);color:#000;padding:8px;margin-bottom:8px;border-radius:6px;position:relative;}
-.card .time{font-size:0.85rem;color:#555;}
-.card .critical{color:var(--critical);font-weight:bold;}
-.card .actions{display:flex;gap:4px;margin-top:4px;}
-.card button{flex:1;padding:4px;background:var(--accent);border:none;border-radius:4px;font-size:0.85rem;cursor:pointer;}
-.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;}
-.modal.active{display:flex;}
-.modal .content{background:var(--card);padding:16px;border-radius:8px;width:90%;max-width:400px;}
-.modal input, .modal textarea{width:100%;padding:6px;margin:4px 0;border:1px solid #ccc;border-radius:4px;}
-.modal button{margin-top:8px;padding:6px 12px;background:var(--accent);border:none;border-radius:4px;cursor:pointer;}
-#analysis{margin-top:12px;}
-canvas{background:#fff;border-radius:6px;width:100%;height:150px;}
+*,
+*::before,
+*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;width:100%;overflow-x:hidden;font-family:system-ui,sans-serif;background:#0e1116;color:#fff;}
+header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;height:56px;background:#1a1e24;box-shadow:0 2px 4px rgba(0,0,0,.5);z-index:10;}
+header .icon{font-size:1.4rem;}
+header .kpi{background:#fb7185;color:#fff;padding:2px 8px;border-radius:12px;font-size:0.85rem;}
+header .controls{display:flex;gap:8px;}
+header .controls button{background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;}
+main{padding:12px;}
+section{display:none;}
+section.active{display:block;}
+.card{background:#fff;color:#000;padding:12px;margin-bottom:12px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.card h3{margin:0 0 6px;font-size:1rem;}
+.card p{margin:0;font-size:0.9rem;}
+footer{position:fixed;bottom:0;left:0;width:100%;height:56px;background:#1a1e24;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -2px 4px rgba(0,0,0,.5);}
+footer button{background:none;border:none;color:#fff;font-size:1rem;display:flex;flex-direction:column;align-items:center;cursor:pointer;}
+footer button svg{width:24px;height:24px;margin-bottom:4px;}
+.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#333;padding:8px 16px;border-radius:4px;opacity:0;transition:opacity .3s;}
+.toast.show{opacity:1;}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:flex;justify-content:center;align-items:center;visibility:hidden;opacity:0;transition:opacity .3s;}
+.modal.show{visibility:visible;opacity:1;}
+.modal .content{background:#fff;color:#000;padding:16px;border-radius:8px;width:90%;max-width:340px;}
+.modal input, .modal textarea{width:100%;padding:8px;margin:6px 0;border:1px solid #ccc;border-radius:4px;}
+.modal button{margin-top:8px;padding:8px 12px;background:#fb7185;color:#fff;border:none;border-radius:4px;cursor:pointer;}
+svg.chart{max-width:100%;height:auto;}
 </style>
 </head>
 <body>
 <header>
-    <h1>Kairos</h1>
-    <div id="pill">← Kasa</div>
+  <div class="icon">⏰ Kairos</div>
+  <div class="kpi" id="kpi">0/0</div>
+  <div class="controls">
+    <button id="backBtn" title="← Kasa">←</button>
+    <button id="editBtn" title="✎ Not">✎</button>
+  </div>
 </header>
+
 <main>
-    <div class="tabs" id="tabs">
-        <div class="tab active" data-list="home">Eve Varınca</div>
-        <div class="tab" data-list="market">Markette</div>
-        <div class="tab" data-list="pc">Bilgisayarda</div>
-        <div class="tab" data-list="outside">Dışarıda</div>
+  <section id="tab-reminders" class="active">
+    <div class="card">
+      <h3>Yeni Hatırlatma</h3>
+      <button id="addBtn">+ Ekle</button>
     </div>
-    <div id="taskInput">
-        <input type="text" id="newTask" placeholder="Yeni hatırlatma ekle...">
-        <button id="addBtn">Ekle</button>
+    <div id="reminderList"></div>
+  </section>
+
+  <section id="tab-contexts">
+    <div class="card">
+      <h3>Bağlam Bazlı Listeler</h3>
+      <ul id="contextList">
+        <li data-context="Eve Varınca">Eve Varınca</li>
+        <li data-context="Markette">Markette</li>
+        <li data-context="Bilgisayarda">Bilgisayarda</li>
+        <li data-context="Dışarıda">Dışarıda</li>
+      </ul>
     </div>
-    <div id="listContainer"></div>
-    <div id="analysis">
-        <h3>Erteleme Alışkanlığı</h3>
-        <canvas id="chart"></canvas>
+  </section>
+
+  <section id="tab-analytics">
+    <div class="card">
+      <h3>Erteleme Alışkanlığı Analizi</h3>
+      <svg class="chart" viewBox="0 0 200 200" id="donutChart"></svg>
     </div>
+  </section>
 </main>
 
-<div class="modal" id="editModal">
-    <div class="content">
-        <h3>Görevi Düzenle</h3>
-        <input type="text" id="editText">
-        <label><input type="checkbox" id="editCritical"> Kritik</label>
-        <button id="saveEdit">Kaydet</button>
-        <button id="cancelEdit">İptal</button>
-    </div>
+<footer>
+  <button data-target="tab-reminders">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-7.07 17.07l1.42-1.42A8 8 0 1 1 12 20v-2l4 3-4 3v-2a10 10 0 0 0 0-20z"/></svg>
+    Hatırlatmalar
+  </button>
+  <button data-target="tab-contexts">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 8h14v-2H7v2zm0-4h14v-2H7v2zm0-6v2h14V7H7z"/></svg>
+    Listeler
+  </button>
+  <button data-target="tab-analytics">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-9.95 9h2.02a8 8 0 1 1 7.93 9h-2.02a10 10 0 0 0 0-20z"/></svg>
+    Analiz
+  </button>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal">
+  <div class="content">
+    <h3 id="modalTitle">Yeni Hatırlatma</h3>
+    <textarea id="remText" rows="2" placeholder="Hatırlatma metni"></textarea>
+    <input type="datetime-local" id="remDate">
+    <select id="remContext">
+      <option value="">Bağlam seç</option>
+      <option>Eve Varınca</option>
+      <option>Markette</option>
+      <option>Bilgisayarda</option>
+      <option>Dışarıda</option>
+    </select>
+    <div id="snoozeProfiles"></div>
+    <button id="saveBtn">Kaydet</button>
+    <button id="cancelBtn">İptal</button>
+  </div>
 </div>
 
 <script>
-/* ---------- MACBridge fallback ---------- */
-const MAC = {
-    storageGet(app, key){
-        if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(app,key);
-        const data = localStorage.getItem(app+':'+key);
-        return data ? JSON.parse(data) : null;
-    },
-    storageSet(app,key,val){
-        if(window.MACBridge?.storageSet) return window.MACBridge.storageSet(app,key,val);
-        localStorage.setItem(app+':'+key, JSON.stringify(val));
-    },
-    vibrate(ms){ (window.MACBridge?.vibrate||navigator.vibrate?.bind(navigator))(ms); },
-    notify(msg){ (window.MACBridge?.notify||function(m){alert(m);})(msg); },
-    copyText(txt){ (window.MACBridge?.copyText||navigator.clipboard?.writeText?.bind(navigator.clipboard))(txt); },
-    shareText(txt){ (window.MACBridge?.shareText||function(m){alert('Paylaş: '+m);})(txt); }
-};
-const APP_ID='kairos';
-/* ---------- State ---------- */
-let currentList='home';
-let tasks={}; // {list:[{id,text,time,critical,postpones}]}
-let editTarget=null;
-
-/* ---------- Init ---------- */
-function loadState(){
-    const saved = MAC.storageGet(APP_ID,'tasks');
-    tasks = saved||{
-        home:[],
-        market:[],
-        pc:[],
-        outside:[]
-    };
+/* ---------- Storage ---------- */
+const APP_ID = 'kairos';
+function storageGet(key){
+  if(window.MACBridge && typeof MACBridge.storageGet==='function'){
+    const raw = MACBridge.storageGet(APP_ID,key);
+    try{ return JSON.parse(raw); }catch(e){ return null; }
+  }
+  const raw = localStorage.getItem(APP_ID+':'+key);
+  try{ return JSON.parse(raw); }catch(e){ return null; }
 }
-function saveState(){ MAC.storageSet(APP_ID,'tasks',tasks); }
-loadState();
+function storageSet(key,value){
+  const str = JSON.stringify(value);
+  if(window.MACBridge && typeof MACBridge.storageSet==='function'){
+    MACBridge.storageSet(APP_ID,key,str);
+    return;
+  }
+  localStorage.setItem(APP_ID+':'+key,str);
+}
+
+/* ---------- Data ---------- */
+let reminders = storageGet('reminders')||[];
+if(!Array.isArray(reminders)){
+  reminders=[];
+}
+if(reminders.length===0){
+  reminders=[
+    {id:1,text:'Yarın 20:00 su faturası öde',datetime:new Date().setHours(20,0,0,0)+86400000,context:'Eve Varınca',completed:false},
+    {id:2,text:'2 saat sonra ilaç al',datetime:Date.now()+7200000,context:'Bilgisayarda',completed:false},
+    {id:3,text:'Bu akşam 19:30 film izle',datetime:new Date().setHours(19,30,0,0),context:'Dışarıda',completed:false}
+  ];
+  storageSet('reminders',reminders);
+}
 
 /* ---------- UI Helpers ---------- */
-function renderTabs(){
-    document.querySelectorAll('.tab').forEach(t=>{
-        t.classList.toggle('active', t.dataset.list===currentList);
-    });
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+  if(navigator.vibrate) navigator.vibrate(20);
 }
-function renderList(){
-    const container=document.getElementById('listContainer');
-    container.innerHTML='';
-    const list=tasks[currentList]||[];
-    list.forEach(item=>{
-        const card=document.createElement('div');
-        card.className='card';
-        const timeSpan=document.createElement('div');
-        timeSpan.className='time';
-        timeSpan.textContent=item.time?new Date(item.time).toLocaleString(): 'Zaman yok';
-        const txt=document.createElement('div');
-        txt.textContent=item.text;
-        if(item.critical) txt.classList.add('critical');
-        const actions=document.createElement('div');
-        actions.className='actions';
-        const postponeBtn=document.createElement('button');
-        postponeBtn.textContent='Ertele';
-        postponeBtn.onclick=()=>showPostpone(item.id);
-        const editBtn=document.createElement('button');
-        editBtn.textContent='Düzenle';
-        editBtn.onclick=()=>openEdit(item.id);
-        const delBtn=document.createElement('button');
-        delBtn.textContent='Sil';
-        delBtn.onclick=()=>removeTask(item.id);
-        actions.append(postponeBtn,editBtn,delBtn);
-        card.append(txt,timeSpan,actions);
-        container.appendChild(card);
-    });
-    renderChart();
+function renderKPI(){
+  const pending=reminders.filter(r=>!r.completed).length;
+  const total=reminders.length;
+  document.getElementById('kpi').textContent=`${pending}/${total}`;
 }
-function renderChart(){
-    const ctx=document.getElementById('chart').getContext('2d');
-    const buckets=Array(24).fill(0);
-    Object.values(tasks).flat().forEach(t=>{
-        if(t.postpones){
-            t.postpones.forEach(p=>{ buckets[p.getHours()]++; });
-        }
-    });
-    const data=buckets.map(v=>v);
-    ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);
-    const w=ctx.canvas.width/24;
-    data.forEach((v,i)=>{
-        const h=v*5;
-        ctx.fillStyle=varOr('#fb7185');
-        ctx.fillRect(i*w,ctx.canvas.height-h,w-1,h);
-    });
+function renderReminders(){
+  const list=document.getElementById('reminderList');
+  list.innerHTML='';
+  reminders.sort((a,b)=>a.datetime-b.datetime).forEach(r=>{
+    const div=document.createElement('div');
+    div.className='card';
+    const h3=document.createElement('h3');
+    h3.textContent=r.text;
+    const p=document.createElement('p');
+    const d=new Date(r.datetime);
+    p.textContent=`${d.toLocaleDateString('tr-TR')} ${d.toLocaleTimeString('tr-TR')} – ${r.context||'Genel'}`;
+    const btn=document.createElement('button');
+    btn.textContent=r.completed?'Tamamlandı':'Tamamla';
+    btn.style.background=r.completed?'#4caf50':'#fb7185';
+    btn.style.color='#fff';
+    btn.onclick=()=>{ r.completed=!r.completed; storageSet('reminders',reminders); renderReminders(); renderKPI(); showToast('Durum güncellendi'); };
+    const edit=document.createElement('button');
+    edit.textContent='✎';
+    edit.style.marginLeft='8px';
+    edit.onclick=()=>openModal(r);
+    div.append(h3,p,btn,edit);
+    list.appendChild(div);
+  });
 }
-function varOr(fallback){return getComputedStyle(document.documentElement).getPropertyValue('--critical')||fallback;}
-
-/* ---------- Natural Language Parser ---------- */
-function parseTurkish(text){
-    const now=new Date();
-    let target=null;
-    const lower=text.toLowerCase();
-    // "yarın"
-    if(/yarın/.test(lower)){
-        target=new Date(now);
-        target.setDate(now.getDate()+1);
-    }
-    // "saat sonra"
-    const hourMatch=lower.match(/(\d+)\s*saat\s*sonra/);
-    if(hourMatch){
-        target=new Date(now);
-        target.setHours(now.getHours()+parseInt(hourMatch[1],10));
-    }
-    // "dakika sonra"
-    const minMatch=lower.match(/(\d+)\s*dakika\s*sonra/);
-    if(minMatch){
-        target=new Date(now);
-        target.setMinutes(now.getMinutes()+parseInt(minMatch[1],10));
-    }
-    // explicit time HH:MM
-    const timeMatch=lower.match(/(\d{1,2})[:\.](\d{2})/);
-    if(timeMatch){
-        target=new Date(now);
-        target.setHours(parseInt(timeMatch[1],10),parseInt(timeMatch[2],10),0,0);
-        if(target<now) target.setDate(target.getDate()+1);
-    }
-    return target;
+function openModal(rem=null){
+  document.getElementById('modal').classList.add('show');
+  document.getElementById('modalTitle').textContent=rem?'Hatırlatmayı Düzenle':'Yeni Hatırlatma';
+  document.getElementById('remText').value=rem?rem.text:'';
+  document.getElementById('remDate').value=rem?new Date(rem.datetime).toISOString().slice(0,16):'';
+  document.getElementById('remContext').value=rem?rem.context:'';
+  const profiles=document.getElementById('snoozeProfiles');
+  profiles.innerHTML='<strong>Erteleme Profilleri</strong><br>';
+  const snoozeOptions=[
+    {label:'+15 dk',offset:15},
+    {label:'Bu Akşam',offset:Math.max(0, (new Date().setHours(20,0,0,0)-Date.now())/60000)},
+    {label:'Yarın Sabah',offset:Math.max(0, (new Date(Date.now()+86400000).setHours(9,0,0,0)-Date.now())/60000)},
+    {label:'Hafta Sonu',offset:Math.max(0, (nextWeekend()-Date.now())/60000)}
+  ];
+  snoozeOptions.forEach(opt=>{
+    const btn=document.createElement('button');
+    btn.textContent=opt.label;
+    btn.style.margin='4px';
+    btn.onclick=()=>{
+      const base=rem?new Date(rem.datetime):new Date();
+      base.setMinutes(base.getMinutes()+opt.offset);
+      document.getElementById('remDate').value=base.toISOString().slice(0,16);
+    };
+    profiles.appendChild(btn);
+  });
+  document.getElementById('saveBtn').onclick=()=>saveReminder(rem);
 }
-
-/* ---------- Task Operations ---------- */
-function addTask(){
-    const input=document.getElementById('newTask');
-    const txt=input.value.trim();
-    if(!txt) return;
-    const time=parseTurkish(txt);
-    const task={id:Date.now()+Math.random(),text:txt,time:time?time.toISOString():null,critical:false,postpones:[]};
-    tasks[currentList].push(task);
-    input.value='';
-    saveState();
-    renderList();
+function saveReminder(existing){
+  const text=document.getElementById('remText').value.trim();
+  const datetimeStr=document.getElementById('remDate').value;
+  const context=document.getElementById('remContext').value;
+  if(!text||!datetimeStr){showToast('Metin ve tarih zorunlu');return;}
+  const datetime=new Date(datetimeStr).getTime();
+  if(existing){
+    existing.text=text;
+    existing.datetime=datetime;
+    existing.context=context;
+  }else{
+    const id=Date.now();
+    reminders.push({id,text,datetime,context,completed:false});
+  }
+  storageSet('reminders',reminders);
+  renderReminders();renderKPI();showToast('Kaydedildi');
+  closeModal();
 }
-function removeTask(id){
-    tasks[currentList]=tasks[currentList].filter(t=>t.id!==id);
-    saveState();
-    renderList();
+function closeModal(){
+  document.getElementById('modal').classList.remove('show');
 }
-function openEdit(id){
-    const task=tasks[currentList].find(t=>t.id===id);
-    if(!task) return;
-    editTarget=task;
-    document.getElementById('editText').value=task.text;
-    document.getElementById('editCritical').checked=task.critical;
-    document.getElementById('editModal').classList.add('active');
-}
-function saveEdit(){
-    if(!editTarget) return;
-    editTarget.text=document.getElementById('editText').value;
-    editTarget.critical=document.getElementById('editCritical').checked;
-    editTarget.time=parseTurkish(editTarget.text)?.toISOString()||null;
-    editTarget=null;
-    document.getElementById('editModal').classList.remove('active');
-    saveState();
-    renderList();
-}
-function cancelEdit(){ editTarget=null; document.getElementById('editModal').classList.remove('active'); }
-function showPostpone(id){
-    const task=tasks[currentList].find(t=>t.id===id);
-    if(!task) return;
-    const options=[
-        {label:'+15 dk', offset:15},
-        {label:'Bu Akşam', hour:20},
-        {label:'Yarın Sabah', hour:9, dayOffset:1},
-        {label:'Hafta Sonu', hour:10, dayOffset: (6-now.getDay())%7 }
-    ];
-    const choice=prompt('Erteleme seçin:\n1) +15 dk\n2) Bu Akşam\n3) Yarın Sabah\n4) Hafta Sonu');
-    const idx=parseInt(choice,10)-1;
-    if(isNaN(idx)||idx<0||idx>3) return;
-    const opt=options[idx];
-    const now=new Date();
-    let newTime=new Date(task.time?task.time:now);
-    if(opt.offset) newTime.setMinutes(newTime.getMinutes()+opt.offset);
-    else{
-        if(opt.dayOffset!==undefined) newTime.setDate(newTime.getDate()+opt.dayOffset);
-        newTime.setHours(opt.hour,0,0,0);
-    }
-    task.time=newTime.toISOString();
-    task.postpones.push(newTime);
-    saveState();
-    renderList();
+function nextWeekend(){
+  const now=new Date();
+  const day=now.getDay();
+  const diff=(6-day+7)%7; // Saturday
+  const sat=new Date(now.getFullYear(),now.getMonth(),now.getDate()+diff,10,0,0);
+  return sat.getTime();
 }
 
-/* ---------- Critical Reminder Loop ---------- */
-function startCriticalLoop(){
-    setInterval(()=>{
-        Object.values(tasks).flat().forEach(t=>{
-            if(t.critical && t.time){
-                const diff= new Date(t.time)-new Date();
-                if(diff>0 && diff<60000){ // within next minute
-                    MAC.notify('⚠️ Kritik: '+t.text);
-                    MAC.vibrate(200);
-                }
-            }
-        });
-    },30000);
+/* ---------- Tab Navigation ---------- */
+document.querySelectorAll('footer button').forEach(btn=>{
+  btn.onclick=()=>{
+    const target=btn.getAttribute('data-target');
+    document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===target));
+  };
+});
+
+/* ---------- Modal Controls ---------- */
+document.getElementById('addBtn').onclick=()=>openModal();
+document.getElementById('cancelBtn').onclick=closeModal;
+document.getElementById('backBtn').onclick=()=>MACAppBack();
+document.getElementById('editBtn').onclick=()=>openModal();
+
+/* ---------- Toast Init ---------- */
+renderReminders();renderKPI();renderDonut();
+
+/* ---------- Donut Chart ---------- */
+function renderDonut(){
+  const data=reminders.filter(r=>r.completed).map(r=>new Date(r.datetime).getHours());
+  const bins=Array(24).fill(0);
+  data.forEach(h=>bins[h]++);
+  const total=data.length||1;
+  const svg=document.getElementById('donutChart');
+  const radius=80;
+  const cx=100,cy=100;
+  let startAngle=0;
+  svg.innerHTML='';
+  bins.forEach((cnt,i)=>{
+    if(cnt===0) return;
+    const angle=(cnt/total)*2*Math.PI;
+    const x1=cx+radius*Math.cos(startAngle);
+    const y1=cy+radius*Math.sin(startAngle);
+    const x2=cx+radius*Math.cos(startAngle+angle);
+    const y2=cy+radius*Math.sin(startAngle+angle);
+    const largeArc=angle>Math.PI?1:0;
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    const d=`M ${cx} ${cy} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+    const hue=(i*15)%360;
+    path.setAttribute('d',d);
+    path.setAttribute('fill',`hsl(${hue},70%,60%)`);
+    svg.appendChild(path);
+    startAngle+=angle;
+  });
+  // center label
+  const txt=document.createElementNS('http://www.w3.org/2000/svg','text');
+  txt.setAttribute('x',cx);
+  txt.setAttribute('y',cy+5);
+  txt.setAttribute('text-anchor','middle');
+  txt.setAttribute('font-size','14');
+  txt.setAttribute('fill','#fff');
+  txt.textContent=`${total} tamam`;
+  svg.appendChild(txt);
 }
 
-/* ---------- Event Listeners ---------- */
-document.getElementById('addBtn').onclick=addTask;
-document.getElementById('saveEdit').onclick=saveEdit;
-document.getElementById('cancelEdit').onclick=cancelEdit;
-document.getElementById('pill').onclick=()=>alert('Kasa geri dönüldü');
-document.getElementById('tabs').onclick=e=>{
-    if(e.target.classList.contains('tab')){
-        currentList=e.target.dataset.list;
-        renderTabs();
-        renderList();
-    }
-};
-window.addEventListener('load',()=>{renderTabs();renderList();startCriticalLoop();});
-
-/* ---------- Back Navigation ---------- */
+/* ---------- MACAppBack ---------- */
 window.MACAppBack=function(){
-    const modal=document.getElementById('editModal');
-    if(modal.classList.contains('active')){
-        cancelEdit();
-        return true;
-    }
+  const modal=document.getElementById('modal');
+  if(modal.classList.contains('show')){
+    closeModal();
     return false;
+  }
+  const active=document.querySelector('section.active');
+  if(active && active.id!=='tab-reminders'){
+    document.getElementById('tab-reminders').classList.add('active');
+    active.classList.remove('active');
+    return false;
+  }
+  return false;
 };
+
+/* ---------- Natural Language Parser (simple) ---------- */
+function parseTurkish(text){
+  const now=new Date();
+  const lower=text.toLowerCase();
+  if(lower.includes('yarın')){
+    const timeMatch=lower.match(/(\d{1,2})([:.]\d{2})?\s*(am|pm|öğleden sonra|öğle|sabah|akşam)?/);
+    let hour=9,minute=0;
+    if(timeMatch){
+      hour=parseInt(timeMatch[1],10);
+      if(timeMatch[2]) minute=parseInt(timeMatch[2].replace(/[:.]/,''),10);
+      const suffix=timeMatch[3];
+      if(suffix){
+        if(suffix.includes('pm')||suffix.includes('akşam')) hour+=12;
+        if(suffix.includes('sabah')&&hour>12) hour-=12;
+      }
+    }
+    const target=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,hour,minute,0);
+    return target.getTime();
+  }
+  const afterMatch=lower.match(/(\d+)\s*(saat|dakika)\s*sonra/);
+  if(afterMatch){
+    const num=parseInt(afterMatch[1],10);
+    const unit=afterMatch[2];
+    const ms=unit==='saat'?num*3600000:num*60000;
+    return now.getTime()+ms;
+  }
+  return null;
+}
+
+/* ---------- Auto-fill datetime from text (on blur) ---------- */
+document.getElementById('remText').addEventListener('blur',e=>{
+  const txt=e.target.value;
+  const parsed=parseTurkish(txt);
+  if(parsed){
+    document.getElementById('remDate').value=new Date(parsed).toISOString().slice(0,16);
+  }
+});
 </script>
 </body>
 </html>
