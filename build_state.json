@@ -296,29 +296,29 @@
     "themis": {
       "number": 32,
       "name": "Themis",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "e783b2ad2e79c5de",
-      "size_bytes": 6306,
-      "updated_at": "2026-12-27T23:50:38Z"
+      "sha256": "ca279293b5ba1443",
+      "size_bytes": 6416,
+      "updated_at": "2026-12-31T15:51:50Z"
     },
     "hephaestus": {
       "number": 33,
       "name": "Hephaestus",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "5180cea8f6b3a9b0",
-      "size_bytes": 6293,
-      "updated_at": "2026-12-27T23:50:38Z"
+      "sha256": "aa7b4b9a26d52670",
+      "size_bytes": 6406,
+      "updated_at": "2026-12-31T15:51:50Z"
     },
     "atlas": {
       "number": 34,
       "name": "Atlas",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "9783110da847587b",
-      "size_bytes": 5133,
-      "updated_at": "2026-12-31T15:01:11Z"
+      "sha256": "6ed20d1817318210",
+      "size_bytes": 5237,
+      "updated_at": "2026-12-31T15:51:50Z"
     },
     "minerva": {
       "number": 35,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:48:46Z"
+  "updated_at": "2026-12-31T15:51:50Z"
 }

@@ -1,6 +1,38 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-32-34",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Themis, Hephaestus, Atlas)",
+      "timestamp": "2026-12-31T15:51:50Z",
+      "summary": "3 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Themis, Hephaestus, Atlas.",
+      "published": [
+        {
+          "number": 32,
+          "id": "themis",
+          "name": "Themis",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 33,
+          "id": "hephaestus",
+          "name": "Hephaestus",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 34,
+          "id": "atlas",
+          "name": "Atlas",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": [
+        "031-bacchus"
+      ]
+    },
+    {
       "batch": "v2-upgrade-27-30",
       "title": "v2.0.0 Arayüz Yükseltmesi (Chronos, Dionysos, Asklepios, Aphrodite)",
       "timestamp": "2026-12-31T15:48:46Z",
@@ -838,7 +870,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 7,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:51:50Z"
     },
     "hephaestus": {
       "passed": true,
@@ -847,7 +879,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 11,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:51:50Z"
     },
     "atlas": {
       "passed": true,
@@ -856,7 +888,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 12,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:51:50Z"
     },
     "minerva": {
       "passed": true,
@@ -1721,6 +1753,30 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T15:48:46Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "themis": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:51:50Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "hephaestus": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:51:50Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "atlas": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:51:50Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]
