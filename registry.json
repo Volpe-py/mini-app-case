@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T16:11:27Z",
+  "updated_at": "2026-12-31T16:12:07Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -3135,8 +3135,8 @@
       "name": "Argos",
       "mythological_meaning": "Yüz gözlü kesintisiz iç mekân ve cihaz gözetleyicisi",
       "category": "Güvenlik",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "'Telefonuma Dokunma' hareket/şarj kalkanı, manyetik/IR tarama yardımcısı, oda güvenlik denetçisi ve SOS düdüğü.",
       "description": "Yurt, masa başı ve oda içi fiziksel güvenlik koruyucusu: PIN'siz hareket algılandığında siren çalar ve olay günlüğü tutar.",
       "features": [
@@ -3147,6 +3147,7 @@
         "Saat-Dakika Damgalı Sessiz Sensör Olay Günlüğü"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Gece görüşü mat siyah (#070a09), fosfor yeşili (#22c55e) radar halkaları ve büyük zırh kilidi.",
@@ -3156,9 +3157,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M4 16#22c55e7 10 11 8 16 8#22c55e21 8 25 10 28 16#22c55e25 22 21 24 16 24#22c55e11 24 7 22 4 16Z' stroke='#22c55e' stroke-width='2'/><circle cx='16' cy='16' r='3.5' fill='#eef2f8'/></svg>",
       "package_path": "dist/packages/argos.macpkg",
-      "sha256": "5904ec24069be0ab927147305a698fa39c9773e2a895c4d1a9495309c5c84b26",
-      "size_bytes": 8345,
-      "updated_at": "2026-12-28T00:30:44Z",
+      "sha256": "b7977e32da3d0d39fb0e586bae6d77f8109b9520b7e15b2a33b6a21f603ec5cc",
+      "size_bytes": 8457,
+      "updated_at": "2026-12-31T16:12:07Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3166,7 +3167,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 19,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:12:07Z"
       }
     },
     {
@@ -3175,8 +3176,8 @@
       "name": "Mentor",
       "mythological_meaning": "Odysseus'un oğluna yol gösteren efsanevi bilge rehber",
       "category": "Eğitim",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Öğrenme stili eşleştirme testi, eğitmen kıyaslama kartı, deneme dersi formu ve sınav bütçesi planlayıcısı.",
       "description": "Akademik güven veren koyu yeşil/krem arayüzde doğru eğitmeni seçme, müfredat sözleşmesi ve eğitim bütçesi yönetimi.",
       "features": [
@@ -3187,15 +3188,16 @@
         "Sınav Tarihine Kadar Toplam Ders Sayısı & Bütçe Planlayıcısı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Akademik orman yeşili (#14332a) ve kâğıt kremi (#f7f4ec), net yetkinlik rozetleri.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M4 13L16 7L28 13L16 19L4 13ZM8 15.5V22#34d3998 23.5 11.6 25 16 25#34d39920.4 25 24 23.5 24 22V15.5' stroke='#34d399' stroke-width='2' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/mentor.macpkg",
-      "sha256": "6b7c8b760a90b8eb15283c946769047666f48d8f5bb1ada47237e98259f9d94c",
-      "size_bytes": 4627,
-      "updated_at": "2026-12-31T15:02:25Z",
+      "sha256": "7b31f4d5ef343c6b3724e34e2a2a110e7d4ba8c62627f52ef54f0b7079662453",
+      "size_bytes": 4732,
+      "updated_at": "2026-12-31T16:12:07Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3203,7 +3205,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 6,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:12:07Z"
       }
     },
     {
@@ -3212,8 +3214,8 @@
       "name": "Prometheus",
       "mythological_meaning": "Ateşi ve enerjiyi insanlığa getiren titan",
       "category": "Ulaşım",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Kalan yakıt menzili, 'Uzak Ucuz İstasyon Değer mi?' analizi, EV şarj süresi/maliyeti ve yol yakıt bütçesi.",
       "description": "Endüstriyel turuncu-antrasit yakıt ve EV enerji konsolu: depo menzili, net istasyon kârı ve elektrikli araç dolum hesabı.",
       "features": [
@@ -3224,15 +3226,16 @@
         "Yolculuk Mesafesi & Kişi Başı Yakıt Bütçesi Simülatörü"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Endüstriyel antrasit (#131519) ve enerji turuncusu (#f97316), doluluk çubuğu ve keskin litre rakamları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 26V8#f973167 6.8 8 6 9 6H18#f9731619 6 20 6.8 20 8V26M5 26H22M10 10H17V15H10V10ZM20 12H23L25 15V22A2 2 0 0 1 21 22V17' stroke='#f97316' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/prometheus.macpkg",
-      "sha256": "ae5b4366ebb4f092b9664f33cffccf098b2e9e336d3aaa115c737480f044be94",
-      "size_bytes": 5825,
-      "updated_at": "2026-12-31T15:02:25Z",
+      "sha256": "c437f39d1b7bd26d1f9ba47b1d55a7b9e4a8e31c42e605953ca3ca0332d5f2d0",
+      "size_bytes": 5936,
+      "updated_at": "2026-12-31T16:12:07Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3240,7 +3243,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 2,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:12:07Z"
       }
     },
     {
@@ -3249,8 +3252,8 @@
       "name": "Plouton",
       "mythological_meaning": "Değerli hazinelerin, kartların ve geçişlerin koruyucusu",
       "category": "Finans",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Katmanlı sadakat/barkod kart cüzdanı, hediye çeki SKT alarmı, QR vCard kartvizit ve 2 sn nakit fişi.",
       "description": "Fiziksel deri kartlık hissiyatında üst üste dizilen kart destesi, kasada tam parlaklık barkod/QR ve nakit harcama fişi.",
       "features": [
@@ -3261,15 +3264,16 @@
         "Özelleştirilebilir Kart Renkleri & Kategori Etiketleri"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Fiziksel mat deri siyahı (#0e1015), renkli katmanlı (stacked) kart destesi ve dokununca öne çıkan kartlar.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='7' width='24' height='18' rx='4' stroke='#a78bfa' stroke-width='2'/><path d='M20 14H28V18H20A2 2 0 0 1 20 14Z' stroke='#eef2f8' stroke-width='1.8'/></svg>",
       "package_path": "dist/packages/plouton.macpkg",
-      "sha256": "0fed73ba26706932d0ae582b52c1901af3f7eb4defaf3b8a2f71db9c4f0bf609",
-      "size_bytes": 5304,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "d3035cf73119d0b9292aa855c8c72530bfeab442996213dbeb7fa0abc3629f97",
+      "size_bytes": 5415,
+      "updated_at": "2026-12-31T16:12:07Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3277,7 +3281,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 5,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:12:07Z"
       }
     },
     {

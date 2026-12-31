@@ -647,11 +647,11 @@
     "argos": {
       "number": 80,
       "name": "Argos",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "5904ec24069be0ab",
-      "size_bytes": 8345,
-      "updated_at": "2026-12-28T00:30:44Z"
+      "sha256": "b7977e32da3d0d39",
+      "size_bytes": 8457,
+      "updated_at": "2026-12-31T16:12:07Z"
     },
     "archimedes": {
       "number": 71,
@@ -737,20 +737,20 @@
     "mentor": {
       "number": 81,
       "name": "Mentor",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "6b7c8b760a90b8eb",
-      "size_bytes": 4627,
-      "updated_at": "2026-12-31T15:02:25Z"
+      "sha256": "7b31f4d5ef343c6b",
+      "size_bytes": 4732,
+      "updated_at": "2026-12-31T16:12:07Z"
     },
     "prometheus": {
       "number": 82,
       "name": "Prometheus",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "ae5b4366ebb4f092",
-      "size_bytes": 5825,
-      "updated_at": "2026-12-31T15:02:25Z"
+      "sha256": "c437f39d1b7bd26d",
+      "size_bytes": 5936,
+      "updated_at": "2026-12-31T16:12:07Z"
     },
     "hermes-ledger": {
       "number": 85,
@@ -881,11 +881,11 @@
     "plouton": {
       "number": 83,
       "name": "Plouton",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "0fed73ba26706932",
-      "size_bytes": 5304,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "d3035cf73119d0b9",
+      "size_bytes": 5415,
+      "updated_at": "2026-12-31T16:12:07Z"
     },
     "argus-eye": {
       "number": 84,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T16:11:27Z"
+  "updated_at": "2026-12-31T16:12:07Z"
 }

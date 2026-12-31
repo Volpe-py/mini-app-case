@@ -4,8 +4,8 @@
   "name": "Mentor",
   "mythological_meaning": "Odysseus'un oğluna yol gösteren efsanevi bilge rehber",
   "category": "Eğitim",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Öğrenme stili eşleştirme testi, eğitmen kıyaslama kartı, deneme dersi formu ve sınav bütçesi planlayıcısı.",
   "description": "Akademik güven veren koyu yeşil/krem arayüzde doğru eğitmeni seçme, müfredat sözleşmesi ve eğitim bütçesi yönetimi.",
   "features": [
@@ -16,6 +16,7 @@
     "Sınav Tarihine Kadar Toplam Ders Sayısı & Bütçe Planlayıcısı"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Akademik orman yeşili (#14332a) ve kâğıt kremi (#f7f4ec), net yetkinlik rozetleri.",

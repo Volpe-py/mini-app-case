@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-80-83",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Argos, Mentor, Prometheus, Plouton)",
+      "timestamp": "2026-12-31T16:12:07Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Argos, Mentor, Prometheus, Plouton.",
+      "published": [
+        {
+          "number": 80,
+          "id": "argos",
+          "name": "Argos",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 81,
+          "id": "mentor",
+          "name": "Mentor",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 82,
+          "id": "prometheus",
+          "name": "Prometheus",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 83,
+          "id": "plouton",
+          "name": "Plouton",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-76-79",
       "title": "v2.0.0 Arayüz Yükseltmesi (Rhapsode, Sisyphus Breaker, Cerberus, Selene)",
       "timestamp": "2026-12-31T16:11:27Z",
@@ -1732,7 +1769,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 19,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:12:07Z"
     },
     "mentor": {
       "passed": true,
@@ -1741,7 +1778,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 6,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:12:07Z"
     },
     "prometheus": {
       "passed": true,
@@ -1750,7 +1787,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 2,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:12:07Z"
     },
     "plouton": {
       "passed": true,
@@ -1759,7 +1796,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 5,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:12:07Z"
     },
     "argus-eye": {
       "passed": true,
@@ -2575,6 +2612,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T16:11:27Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "argos": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:12:07Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "mentor": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:12:07Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "prometheus": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:12:07Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "plouton": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:12:07Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]
