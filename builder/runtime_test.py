@@ -64,7 +64,7 @@ PROBE_INJECT = """
         back_fn_ok: backOk,
         scroll_width: sw,
         client_width: cw,
-        overflow_360: sw > (cw + 12),
+        overflow_360: sw > 368,
         buttons: btns,
         inputs: inputs,
         body_len: (document.body.innerText || '').trim().length

@@ -210,7 +210,7 @@ document.getElementById('filterApply').onclick=()=>{
   renderGallery(cat);
   hideModal('filterModal');
 };
-document.getElementById('cleanBtn').onclick()=>{cleanDuplicates();};
+document.getElementById('cleanBtn').onclick = () =>{cleanDuplicates();};
 function cleanDuplicates(){
   const map={}; const dup=[];
   state.items.forEach(it=>{

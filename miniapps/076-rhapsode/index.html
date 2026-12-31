@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Rhapsode – Podcast Stüdyosu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:sans-serif;background:#101218;color:#eee}
+header{position:relative;padding:12px 48px 12px 12px;background:#1a1a2e}
+header h1{font-size:1.2rem}
+#backBtn{position:absolute;top:12px;right:12px;background:#333;border:none;color:#fff;padding:6px 10px;border-radius:4px}
+main{display:flex;flex-direction:column;height:calc(100% - 48px);overflow:hidden}
+section{flex:1;display:flex;flex-direction:column;padding:8px;gap:8px;overflow:hidden}
+#teleprompter{display:flex;flex-direction:column;height:100%;gap:4px}
+#tpInput{flex:0 0 80px;padding:4px;font-size:0.9rem}
+#tpDisplay{flex:1;background:#222;padding:8px;font-size:1rem;line-height:1.4;overflow:hidden;white-space:pre-wrap}
+#tpSpeed{width:100%}
+#soundboard{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sbBtn{background:#333;color:#fff;padding:12px;border:none;border-radius:6px;font-size:0.9rem}
+#flow{display:flex;flex-direction:column;gap:4px}
+.flowItem{background:#222;padding:6px;border-radius:4px;display:flex;justify-content:space-between;align-items:center}
+.flowItem.active{background:#444}
+#record{display:flex;flex-direction:column;gap:6px}
+#vuMeter{height:12px;background:#444;border-radius:6px;overflow:hidden}
+#vuBar{height:100%;width:0;background:#0f0;transition:width .1s}
+#controls button{background:#333;color:#fff;border:none;padding:8px 12px;border-radius:4px;margin-right:4px}
+#archive{flex:1;overflow-y:auto}
+.arcItem{background:#222;padding:6px;margin-bottom:4px;border-radius:4px;display:flex;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+<header>
+<h1>Rhapsode – Podcast Stüdyosu</h1>
+<button id="backBtn">← Kasa</button>
+</header>
+<main>
+<section id="teleprompter">
+<textarea id="tpInput" placeholder="Metni buraya girin..."></textarea>
+<div id="tpDisplay"></div>
+<input type="range" id="tpSpeed" min="30" max="300" value="120">
+</section>
+
+<section id="soundboard">
+<button class="sbBtn" data-freq="440">Intro Jingle</button>
+<button class="sbBtn" data-freq="660">Geçiş Zili</button>
+<button class="sbBtn" data-freq="880">Alkış</button>
+<button class="sbBtn" data-freq="330">Ding</button>
+<button class="sbBtn" data-freq="220">Dramatik Bas</button>
+<button class="sbBtn" data-freq="550">Efekt</button>
+</section>
+
+<section id="flow">
+<div class="flowItem" data-name="Giriş"><span>Giriş</span><span class="timer">00:00</span></div>
+<div class="flowItem" data-name="Ana Konu"><span>Ana Konu</span><span class="timer">00:00</span></div>
+<div class="flowItem" data-name="Örnekler"><span>Örnekler</span><span class="timer">00:00</span></div>
+<div class="flowItem" data-name="Kapanış"><span>Kapanış</span><span class="timer">00:00</span></div>
+</section>
+
+<section id="record">
+<div id="vuMeter"><div id="vuBar"></div></div>
+<div id="controls">
+<button id="recStart">Kaydı Başlat</button>
+<button id="recStop" disabled>Kaydı Durdur</button>
+<button id="recPlay" disabled>Oynat</button>
+<button id="recSave" disabled>Kaydet</button>
+</div>
+</section>
+
+<section id="archive"></section>
+</main>
+
+<script>
+(() => {
+const APP_ID='rhapsode';
+const storageGet = (k)=>{return (window.MACBridge?.storageGet?.(APP_ID,k))||localStorage.getItem(APP_ID+'_'+k);};
+const storageSet = (k,v)=>{window.MACBridge?.storageSet?.(APP_ID,k,v);localStorage.setItem(APP_ID+'_'+k, v);};
+
+function vibrate(ms){window.MACBridge?.vibrate?.(ms)||navigator.vibrate?.(ms);}
+
+//--- Teleprompter ---
+const tpInput=document.getElementById('tpInput');
+const tpDisplay=document.getElementById('tpDisplay');
+const tpSpeed=document.getElementById('tpSpeed');
+let tpPos=0, tpInterval=null;
+
+function startTele(){clearInterval(tpInterval);tpPos=0;tpDisplay.textContent=tpInput.value;}
+function scrollTele(){tpPos+=1;tpDisplay.scrollTop=tpPos;}
+tpInput.addEventListener('input',()=>{storageSet('script',tpInput.value);});
+tpSpeed.addEventListener('input',()=>{clearInterval(tpInterval);tpInterval=setInterval(scrollTele, tpSpeed.value);});
+tpInput.value=storageGet('script')||'';
+startTele();
+tpInterval=setInterval(scrollTele, tpSpeed.value);
+
+//--- Soundboard ---
+const audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+function playTone(freq){
+const osc=audioCtx.createOscillator();
+const gain=audioCtx.createGain();
+osc.frequency.value=freq;
+osc.type='sine';
+gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+1);
+osc.connect(gain).connect(audioCtx.destination);
+osc.start();
+osc.stop(audioCtx.currentTime+1);
+}
+document.querySelectorAll('.sbBtn').forEach(btn=>{
+btn.addEventListener('click',()=>{playTone(parseFloat(btn.dataset.freq));vibrate(25);});
+});
+
+//--- Flow Timer ---
+let flowIdx=0, flowStart=null;
+const flowItems=document.querySelectorAll('.flowItem');
+function updateTimers(){
+if(!flowStart) return;
+const now=Date.now();
+const elapsed=Math.floor((now-flowStart)/1000);
+flowItems[flowIdx].querySelector('.timer').textContent=sec2time(elapsed);
+}
+function sec2time(s){return new Date(s*1000).toISOString().substr(11,8);}
+function startFlow(){
+flowItems[flowIdx].classList.add('active');
+flowStart=Date.now();
+setInterval(updateTimers,1000);
+}
+function nextFlow(){
+if(flowIdx<flowItems.length-1){
+flowItems[flowIdx].classList.remove('active');
+flowIdx++;
+startFlow();
+}
+}
+flowItems.forEach((el,i)=>{el.addEventListener('click',()=>{if(i===flowIdx){nextFlow();}});});
+startFlow();
+
+//--- Recording & VU ---
+let mediaRecorder, chunks=[];
+const vuBar=document.getElementById('vuBar');
+const recStart=document.getElementById('recStart');
+const recStop=document.getElementById('recStop');
+const recPlay=document.getElementById('recPlay');
+const recSave=document.getElementById('recSave');
+let audioBlob=null, audioUrl=null, audioEl=null;
+let analyser, dataArray, sourceNode;
+function initAudio(){
+navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+sourceNode=audioCtx.createMediaStreamSource(stream);
+analyser=audioCtx.createAnalyser();
+analyser.fftSize=256;
+dataArray=new Uint8Array(analyser.frequencyBinCount);
+sourceNode.connect(analyser);
+mediaRecorder=new MediaRecorder(stream);
+mediaRecorder.ondataavailable=e=>chunks.push(e.data);
+mediaRecorder.onstop=saveChunk;
+});
+}
+function saveChunk(){
+audioBlob=new Blob(chunks,{type:'audio/webm'});
+audioUrl=URL.createObjectURL(audioBlob);
+recPlay.disabled=false;
+recSave.disabled=false;
+chunks=[];
+}
+function drawVU(){
+requestAnimationFrame(drawVU);
+if(!analyser) return;
+analyser.getByteFrequencyData(dataArray);
+let sum=0;
+for(let i=0;i<dataArray.length;i++) sum+=dataArray[i];
+let level=sum/dataArray.length;
+vuBar.style.width=Math.min(100, level)+'%';
+vuBar.style.background=level>180?'red':(level>100?'yellow':'#0f0');
+}
+recStart.onclick=()=>{mediaRecorder.start();recStart.disabled=true;recStop.disabled=false;vibrate(25);};
+recStop.onclick=()=>{mediaRecorder.stop();recStart.disabled=false;recStop.disabled=true;vibrate(25);};
+recPlay.onclick=()=>{
+if(audioUrl){
+audioEl=new Audio(audioUrl);
+audioEl.play();
+}
+};
+recSave.onclick=()=>{
+if(audioBlob){
+const name='rhapsode_'+new Date().toISOString()+'.webm';
+const a=document.createElement('a');
+a.href=audioUrl;
+a.download=name;
+a.click();
+addArchiveItem(name,audioUrl);
+}
+};
+function addArchiveItem(name,url){
+const div=document.createElement('div');
+div.className='arcItem';
+div.innerHTML=`<span>${name}</span><button data-url="${url}">Oynat</button>`;
+document.getElementById('archive').appendChild(div);
+div.querySelector('button').onclick=()=>{new Audio(url).play();};
+}
+initAudio();
+drawVU();
+
+//--- Chapter Generation ---
+function generateChapters(){
+let txt='';
+flowItems.forEach(item=>{
+const name=item.dataset.name;
+const time=item.querySelector('.timer').textContent;
+txt+=`${time} ${name}\n`;
+});
+return txt;
+}
+document.getElementById('recSave').addEventListener('click',()=>{
+const chapters=generateChapters();
+if(window.MACBridge?.copyText){window.MACBridge.copyText(chapters);}
+else{navigator.clipboard.writeText(chapters);}
+});
+
+//--- Back handling ---
+window.MACAppBack=function(){
+const modals=document.querySelectorAll('.modal');
+if(modals.length){modals.forEach(m=>m.remove());return true;}
+return false;
+};
+
+//--- Host pill placeholder ---
+document.getElementById('backBtn').onclick=()=>{alert('Kasa geri');};
+
+})();
+</script>
+</body>
+</html>

@@ -373,9 +373,9 @@
     };
 
     // ---------- Koleksiyon ----------
-    collectionBtn.onclick()=>collectionModal.classList.add('show');
-    closeCollBtn.onclick()=>collectionModal.classList.remove('show');
-    addTagBtn.onclick(()=>{
+    collectionBtn.onclick = () =>collectionModal.classList.add('show');
+    closeCollBtn.onclick = () =>collectionModal.classList.remove('show');
+    addTagBtn.onclick = () =>{
         const tag=tagInput.value.trim();
         if(tag && !state.collections[tag]){
             state.collections[tag]=[];

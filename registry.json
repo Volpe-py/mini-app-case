@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T14:57:26Z",
+  "updated_at": "2026-12-31T15:01:11Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -74,8 +74,8 @@
       "name": "Mnemosyne",
       "mythological_meaning": "Yunan mitolojisinde hafıza tanrıçası — anı ve ekranı kayda alan",
       "category": "Araçlar",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Sesli/sessiz ekran ve tuval kaydı, gizlilik maskesi, dokunuş vurgulayıcı, akıllı kırpma ve 30 sn replay tamponu.",
       "description": "Mnemosyne; endüstriyel kayıt stüdyosu estetiğinde çalışan, gizlilik blur bölgesi, eğitim videoları için dokunuş halkası, çift ses kanalı mikseri, geriye dönük 30 saniyelik replay tamponu ve kayıt arşivi/kırpma aracı sunan kapsamlı kayıt uygulamasıdır.",
       "features": [
@@ -86,6 +86,7 @@
         "Geriye Dönük 'Son 30 Saniyeyi Kaydet' (Replay Buffer) Dairesel Tampon Kaydedici"
       ],
       "changelog": [
+        "v1.0.1: Headless Chromium (360px) gerçek çalışma zamanı testi geçildi — JS/taşma düzeltmeleri yapıldı.",
         "v1.0.0: İlk tam sürüm — MediaRecorder / Canvas kayıt stüdyosu, gizlilik maskesi, mikser ve arşiv."
       ],
       "theme_dna": "Endüstriyel mat kömür (#0d0f12) yüzey, tek kırmızı kayıt çekirdeği (#ef4444), hassas monospaced zaman sayacı ve yüzen kontrol barı.",
@@ -94,9 +95,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='6' width='24' height='16' rx='3' stroke='#eef2f8' stroke-width='2'/><circle cx='16' cy='14' r='4' fill='#ef4444'/><path d='M11 26H21' stroke='#8b9ab2' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/mnemosyne.macpkg",
-      "sha256": "4a29df5eab88d912b6ebbcf1d8d0b8e2d5a299f2fd3c69ee82ec9f4634c4c574",
-      "size_bytes": 7559,
-      "updated_at": "2026-12-27T23:33:56Z"
+      "sha256": "1c99d4fb3f7018b78ca816b3c2d21e55a93762cb9d61349be2a33171d96eace1",
+      "size_bytes": 7630,
+      "updated_at": "2026-12-31T15:01:11Z"
     },
     {
       "id": "hermes",
@@ -134,8 +135,8 @@
       "name": "Terminus",
       "mythological_meaning": "Roma mitolojisinde sınırlar ve durak noktaları tanrısı",
       "category": "Ulaşım",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Otopark bulucu, kat/sütun hafızalı 'Arabam Nerede?', kademeli ücret sayacı ve yürüyüş süresi geri sayımı.",
       "description": "Terminus; yüksek kontrastlı trafik tabelası estetiğiyle tek elle sürüş dostu otopark yönetimi, kat/sütun/GPS araç konumu kaydı, kademeli tarife ücret sayacı, topluluk boş yer sinyali ve gölge/güvenlik puanlaması sunar.",
       "features": [
@@ -146,6 +147,7 @@
         "AVM / Havalimanı Kapıdan Araca Yürüyüş Süresi Hesaplayıcı"
       ],
       "changelog": [
+        "v1.0.1: Headless Chromium (360px) gerçek çalışma zamanı testi geçildi — JS/taşma düzeltmeleri yapıldı.",
         "v1.0.0: İlk tam sürüm — araba konumu hafızası, canlı tarife sayacı, topluluk boş yer ve güvenlik puanı."
       ],
       "theme_dna": "Yüksek kontrastlı trafik tabelası estetiği: derin kobalt mavisi (#103778), keskin beyaz (#ffffff), reflektör sarısı (#facc15) uyarılar, büyük tek el butonları.",
@@ -155,9 +157,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='4' width='24' height='24' rx='6' fill='#1d4ed8' stroke='#ffffff' stroke-width='1.8'/><path d='M12 22V10H17.5C19.7 10 21 11.3 21 13.5C21 15.7 19.7 17 17.5 17H12' stroke='#ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/terminus.macpkg",
-      "sha256": "65ec93582c05d046cfaab54fd9dc575ea500f1a4e6c2e99717bcaac6b4a59219",
-      "size_bytes": 5477,
-      "updated_at": "2026-12-27T23:33:56Z"
+      "sha256": "c88de0a1e29bc58ed796eed8df6d218b79e970a223d03448e6c3bcc81925cec6",
+      "size_bytes": 5617,
+      "updated_at": "2026-12-31T15:01:11Z"
     },
     {
       "id": "heimdall",
@@ -454,8 +456,8 @@
       "name": "Arachne",
       "mythological_meaning": "Yunan mitolojisinin efsanevi usta dokumacısı",
       "category": "Alışveriş",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "İkinci el gardırop, giyim başı maliyet hesabı, mezura ölçü kartı, kombin önerici ve su/CO2 tasarrufu.",
       "description": "Moda dergisi zarafetinde gardırop ve ikinci el kıyafet yöneticisi: Cost-Per-Wear analizi, santimetre ölçü kartı ve kumaş bakım çözücü.",
       "features": [
@@ -466,15 +468,16 @@
         "Sürdürülebilirlik Etkisi Sayacı (ikinci el ile kurtarılan litre su ve kg CO2)"
       ],
       "changelog": [
+        "v1.0.1: Headless Chromium (360px) gerçek çalışma zamanı testi geçildi — JS/taşma düzeltmeleri yapıldı.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Editorial dergi beji (#f5f0e8), derin antrasit (#1c1917), klasik serif başlıklar ve temiz ölçü çizelgeleri.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M11 7L16 11L21 7L26 11L23 16L21 15V26H11V15L9 16L6 11L11 7Z' stroke='#d6b28c' stroke-width='1.8' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/arachne.macpkg",
-      "sha256": "37e5f11e9275fd95fb83d4c9ac1116afd2f183b24b46bc62bb00d1e0f2eb82ae",
-      "size_bytes": 5319,
-      "updated_at": "2026-12-27T23:44:38Z"
+      "sha256": "71f005824688de6af4eb142c99a86c0ade8bd9524b214b1e8c4320c0a82af942",
+      "size_bytes": 5444,
+      "updated_at": "2026-12-31T15:01:11Z"
     },
     {
       "id": "chiron",
@@ -624,8 +627,8 @@
       "name": "Nike",
       "mythological_meaning": "Yunan mitolojisinde zaferin kanatlı tanrıçası",
       "category": "Spor",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Fantezi spor kadro kurucu, xPts form analizörü, kaptanlık risk simülatörü ve mini arkadaş ligi.",
       "description": "Stadyum skorbordu estetiğinde bütçeli fantezi kadro yönetimi, beklenen puan (xPts) ve kaptanlık risk simülasyonu.",
       "features": [
@@ -636,15 +639,16 @@
         "Mini Arkadaş Ligi & Haftalık Maç Simülasyon Tablosu"
       ],
       "changelog": [
+        "v1.0.1: Headless Chromium (360px) gerçek çalışma zamanı testi geçildi — JS/taşma düzeltmeleri yapıldı.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Gece stadyumu koyu zemin (#090d12), çim yeşili (#22c55e) ve skorbord kehribarı (#f59e0b) istatistik barları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 24L13 8L18 17L25 10L21 24H7Z' stroke='#22c55e' stroke-width='2' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/nike.macpkg",
-      "sha256": "c4f75fc23f2f96cf70f635f7a1bccc58f6ba68f2162fd63c20691245c01971ba",
-      "size_bytes": 4677,
-      "updated_at": "2026-12-27T23:40:08Z"
+      "sha256": "8a21883fe3984da321dfd9d59d68bdd879de0052b324dfc56b8b98bfd5e919cc",
+      "size_bytes": 4800,
+      "updated_at": "2026-12-31T15:01:11Z"
     },
     {
       "id": "thespis",
@@ -708,8 +712,8 @@
       "name": "Herakles",
       "mythological_meaning": "Güç, dayanıklılık ve 12 görev kahramanı",
       "category": "Spor",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Antrenman & boks raund zamanlayıcısı, kas ısı haritası, 1RM hesaplayıcı, tempo metronomu ve plaka hesabı.",
       "description": "Terli ellerle kolay basılan spor kronometresi estetiğinde ağırlık, vücut ağırlığı ve boks raund antrenman takipçisi.",
       "features": [
@@ -720,15 +724,16 @@
         "Bar Plaka Hesaplayıcısı (hedef kg için her iki yana takılacak 20/15/10/5/2.5 kg plakalar)"
       ],
       "changelog": [
+        "v1.0.1: Headless Chromium (360px) gerçek çalışma zamanı testi geçildi — JS/taşma düzeltmeleri yapıldı.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Yüksek kontrastlı spor siyahı (#0a0c10), elektrik lime (#84cc16) veya ateş turuncusu (#f97316) iri rakamlar.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 12V20M9 10V22M23 10V22M26 12V20M9 16H23' stroke='#f97316' stroke-width='2.4' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/herakles.macpkg",
-      "sha256": "2348b6c54b7c354507463a5d312f21c5586fdd1a27cea147e520369eac4f2cf9",
-      "size_bytes": 5886,
-      "updated_at": "2026-12-27T23:49:06Z"
+      "sha256": "bc23714832d5112ec4f44219f856e095f2acb3d10a675aab56aad98ffc1c7746",
+      "size_bytes": 5689,
+      "updated_at": "2026-12-31T15:01:11Z"
     },
     {
       "id": "nirvana",
@@ -990,8 +995,8 @@
       "name": "Atlas",
       "mythological_meaning": "Dünyayı ve ağır yükleri omuzlayan titan",
       "category": "İş",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Birleşik kargo takip panosu, çoklu teslimat rota sıralayıcı, desi hesaplayıcı ve dijital imza (POD).",
       "description": "Kargo etiketlerinden ilham alan keskin lojistik konsolu: takip panosu, koli desi hesabı ve ekrana parmakla teslimat imzası.",
       "features": [
@@ -1002,15 +1007,16 @@
         "Soğuk Zincir & Hassas Yük Kontrol Formu"
       ],
       "changelog": [
+        "v1.0.1: Headless Chromium (360px) gerçek çalışma zamanı testi geçildi — JS/taşma düzeltmeleri yapıldı.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Kargo etiketi siyah-beyazı (#f8f9fa / #111827) ve turuncu (#ea580c) rota çizgileri, barkod tipografisi.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#fb923c' stroke-width='2'/><path d='M6 16H26M16 6#fb923c19 10 19 22 16 26M16 6#fb923c13 10 13 22 16 26' stroke='#eef2f8' stroke-width='1.5'/></svg>",
       "package_path": "dist/packages/atlas.macpkg",
-      "sha256": "1619c2341a3cbfe7eaa903198891f1a1850667530f296c734f2d3dcc4337178e",
-      "size_bytes": 5010,
-      "updated_at": "2026-12-27T23:51:31Z"
+      "sha256": "9783110da847587bfe4b0754dde32c0d962bbc7f5aa06bc2f7a2586b7bcd1362",
+      "size_bytes": 5133,
+      "updated_at": "2026-12-31T15:01:11Z"
     },
     {
       "id": "minerva",
@@ -1102,8 +1108,8 @@
       "name": "Mercurius",
       "mythological_meaning": "Roma mitolojisinde ticaret ve alışverişin koruyucu tanrısı",
       "category": "Alışveriş",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Akıllı ürün karşılaştırıcı, taksit vade farkı hesaplayıcı, 14 gün iade/2 yıl garanti cüzdanı ve bütçe koruması.",
       "description": "Bilinçli e-ticaret merkezi: yalnızca farklılaşan özellikleri vurgulayan kıyaslama tablosu, gerçek taksit maliyeti ve garanti kasası.",
       "features": [
@@ -1114,15 +1120,16 @@
         "Kişisel Satıcı/Mağaza Güven & Kara Liste Notları"
       ],
       "changelog": [
+        "v1.0.1: Headless Chromium (360px) gerçek çalışma zamanı testi geçildi — JS/taşma düzeltmeleri yapıldı.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Net vitrin beyazı (#ffffff), keskin kömür tipografi ve çivit mavisi (#4f46e5) aksiyon butonları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 8H9L11.5 20H23.5L26 11H10.5' stroke='#6366f1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='13' cy='25' r='1.8' fill='#eef2f8'/><circle cx='22' cy='25' r='1.8' fill='#eef2f8'/></svg>",
       "package_path": "dist/packages/mercurius.macpkg",
-      "sha256": "4014b5b7b6ce6829882059879c90740c9217655bce05e22b4363f4879233db2f",
-      "size_bytes": 4939,
-      "updated_at": "2026-12-27T23:52:16Z"
+      "sha256": "c645d2e5eb9c740563c6d9e0af2cb353d16ce651a9181a3c529a91b13c5b4c35",
+      "size_bytes": 5064,
+      "updated_at": "2026-12-31T15:01:11Z"
     },
     {
       "id": "daedalus",

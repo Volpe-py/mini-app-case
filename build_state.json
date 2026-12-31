@@ -26,11 +26,11 @@
     "mnemosyne": {
       "number": 2,
       "name": "Mnemosyne",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "4a29df5eab88d912",
-      "size_bytes": 7559,
-      "updated_at": "2026-12-27T23:33:56Z"
+      "sha256": "1c99d4fb3f7018b7",
+      "size_bytes": 7630,
+      "updated_at": "2026-12-31T15:01:11Z"
     },
     "hermes": {
       "number": 3,
@@ -44,11 +44,11 @@
     "terminus": {
       "number": 4,
       "name": "Terminus",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "65ec93582c05d046",
-      "size_bytes": 5477,
-      "updated_at": "2026-12-27T23:33:56Z"
+      "sha256": "c88de0a1e29bc58e",
+      "size_bytes": 5617,
+      "updated_at": "2026-12-31T15:01:11Z"
     },
     "heimdall": {
       "number": 5,
@@ -125,11 +125,11 @@
     "nike": {
       "number": 21,
       "name": "Nike",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "c4f75fc23f2f96cf",
-      "size_bytes": 4677,
-      "updated_at": "2026-12-27T23:40:08Z"
+      "sha256": "8a21883fe3984da3",
+      "size_bytes": 4800,
+      "updated_at": "2026-12-31T15:01:11Z"
     },
     "chariot": {
       "number": 10,
@@ -179,11 +179,11 @@
     "arachne": {
       "number": 15,
       "name": "Arachne",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "37e5f11e9275fd95",
-      "size_bytes": 5319,
-      "updated_at": "2026-12-27T23:44:38Z"
+      "sha256": "71f005824688de6a",
+      "size_bytes": 5444,
+      "updated_at": "2026-12-31T15:01:11Z"
     },
     "symposium": {
       "number": 19,
@@ -224,11 +224,11 @@
     "herakles": {
       "number": 24,
       "name": "Herakles",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "2348b6c54b7c3545",
-      "size_bytes": 5886,
-      "updated_at": "2026-12-27T23:49:06Z"
+      "sha256": "bc23714832d5112e",
+      "size_bytes": 5689,
+      "updated_at": "2026-12-31T15:01:11Z"
     },
     "nirvana": {
       "number": 25,
@@ -314,11 +314,11 @@
     "atlas": {
       "number": 34,
       "name": "Atlas",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "1619c2341a3cbfe7",
-      "size_bytes": 5010,
-      "updated_at": "2026-12-27T23:51:31Z"
+      "sha256": "9783110da847587b",
+      "size_bytes": 5133,
+      "updated_at": "2026-12-31T15:01:11Z"
     },
     "minerva": {
       "number": 35,
@@ -350,11 +350,11 @@
     "mercurius": {
       "number": 38,
       "name": "Mercurius",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "4014b5b7b6ce6829",
-      "size_bytes": 4939,
-      "updated_at": "2026-12-27T23:52:16Z"
+      "sha256": "c645d2e5eb9c7405",
+      "size_bytes": 5064,
+      "updated_at": "2026-12-31T15:01:11Z"
     },
     "daedalus": {
       "number": 39,
@@ -681,5 +681,5 @@
       "updated_at": "2026-12-31T14:57:26Z"
     }
   },
-  "updated_at": "2026-12-31T14:57:26Z"
+  "updated_at": "2026-12-31T15:01:11Z"
 }

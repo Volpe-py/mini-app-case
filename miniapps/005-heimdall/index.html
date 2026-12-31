@@ -423,7 +423,7 @@ if('getBattery' in navigator){
 })();
 
 /* ---------- Clear Log ---------- */
-document.getElementById('clearLog').onclick(()=>{
+document.getElementById('clearLog').onclick = () =>{
     document.getElementById('log').textContent='';
     storage.set('log',[]);
     addLog('Log temizlendi');
