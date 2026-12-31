@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-10-09",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Chariot, Iris, Agora, Vesta)",
+      "timestamp": "2026-12-31T15:38:59Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Chariot, Iris, Agora, Vesta.",
+      "published": [
+        {
+          "number": 10,
+          "id": "chariot",
+          "name": "Chariot",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 11,
+          "id": "iris",
+          "name": "Iris",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 12,
+          "id": "agora",
+          "name": "Agora",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 9,
+          "id": "vesta",
+          "name": "Vesta",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-05-08",
       "title": "v2.0.0 Arayüz Yükseltmesi (Heimdall, Demeter, Hestia, Atalanta)",
       "timestamp": "2026-12-31T15:37:45Z",
@@ -406,10 +443,10 @@
       "passed": true,
       "js_errors": 0,
       "mobile_ok": true,
-      "scroll_width": 283,
+      "scroll_width": 298,
       "back_ok": true,
-      "buttons": 7,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "buttons": 15,
+      "tested_at": "2026-12-31T15:38:59Z"
     },
     "chariot": {
       "passed": true,
@@ -417,17 +454,17 @@
       "mobile_ok": true,
       "scroll_width": 298,
       "back_ok": true,
-      "buttons": 15,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "buttons": 14,
+      "tested_at": "2026-12-31T15:38:59Z"
     },
     "iris": {
       "passed": true,
       "js_errors": 0,
       "mobile_ok": true,
-      "scroll_width": 283,
+      "scroll_width": 298,
       "back_ok": true,
-      "buttons": 6,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "buttons": 8,
+      "tested_at": "2026-12-31T15:38:59Z"
     },
     "agora": {
       "passed": true,
@@ -436,7 +473,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 10,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "tested_at": "2026-12-31T15:38:59Z"
     },
     "plutus": {
       "passed": true,
@@ -1307,6 +1344,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T15:37:45Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "chariot": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:38:59Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "iris": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:38:59Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "agora": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:38:59Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "vesta": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:38:59Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

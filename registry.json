@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:37:45Z",
+  "updated_at": "2026-12-31T15:38:59Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -372,8 +372,8 @@
       "name": "Vesta",
       "mythological_meaning": "Roma mitolojisinde yuva ve mekan koruyucusu tanrıça",
       "category": "Emlak",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "AR güneş/cephe pusulası, oda m² hesaplayıcı, ortam gürültü ölçeri ve ev karşılaştırma matrisi.",
       "description": "Mimari çizgili emlak değerlendirme aracı: güneş açısı simülatörü, oda alanı ölçer, ses desibel kaydı, iki evi kıyaslama ve taşınma bütçesi.",
       "features": [
@@ -384,6 +384,7 @@
         "Taşınma & Tadilat Toplam Bütçe Simülatörü (depozito, emlakçı, nakliye, boya)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Mimari ozalit mavisi (#0f2942), ince teknik grid çizgileri, cam efektli HUD ölçüm göstergeleri.",
@@ -393,17 +394,17 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 15L16 6L27 15V26H5V15Z' stroke='#38bdf8' stroke-width='2' stroke-linejoin='round'/><rect x='13' y='18' width='6' height='8' stroke='#eef2f8' stroke-width='1.8'/></svg>",
       "package_path": "dist/packages/vesta.macpkg",
-      "sha256": "09a067fe74ed615514c305dd1eea14d5d4c85016fcdefa1c13dcc7aa88c0df44",
-      "size_bytes": 4869,
-      "updated_at": "2026-12-27T23:37:09Z",
+      "sha256": "a2643e0120dcd180c2aee290448e7abd3cce08eae3793d32ddfd78b32f5701b7",
+      "size_bytes": 5843,
+      "updated_at": "2026-12-31T15:38:59Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
         "mobile_ok": true,
-        "scroll_width": 283,
+        "scroll_width": 298,
         "back_ok": true,
-        "buttons": 7,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "buttons": 15,
+        "tested_at": "2026-12-31T15:38:59Z"
       }
     },
     {
@@ -412,8 +413,8 @@
       "name": "Chariot",
       "mythological_meaning": "Auriga — Gökyüzündeki araba sürücüsü takımyıldızı",
       "category": "Ulaşım",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Canlı paralel taksimetre doğrulayıcı, gece güvenlik kalkanı, çoklu durak sıralayıcı ve unutulan eşya kartı.",
       "description": "Gece sürüşüne uygun yüksek okunabilirlikli taksi asistanı: canlı taksimetre, plaka/rota güvenlik kartı ve çoklu durak maliyet optimizasyonu.",
       "features": [
@@ -424,6 +425,7 @@
         "Unutulan Eşya Hızlı Özet Kartı (son yolculuğun plaka, saat ve güzergâhını tek tıkla kopyala/paylaş)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -433,17 +435,17 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#f59e0b' stroke-width='2'/><path d='M16 6V16L22 20' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/chariot.macpkg",
-      "sha256": "58114ed06f9d299efcbb2cf69544cb69bb87fefc7522c9b9819da3020d9331bd",
-      "size_bytes": 5032,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "3dfb50a29ca551e4fbd8ea91f44c0d20be5f0a2e483694947f9880ce0015de52",
+      "size_bytes": 5818,
+      "updated_at": "2026-12-31T15:38:59Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
         "mobile_ok": true,
         "scroll_width": 298,
         "back_ok": true,
-        "buttons": 15,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "buttons": 14,
+        "tested_at": "2026-12-31T15:38:59Z"
       }
     },
     {
@@ -452,8 +454,8 @@
       "name": "Iris",
       "mythological_meaning": "Gökkuşağı ve ışık taşıyıcı haberci tanrıça",
       "category": "Medya",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "EXIF konum temizleyici, hedef boyuta akıllı görsel sıkıştırma, filigran damgası ve albüm paketleme.",
       "description": "Fotoğraf ve medya paylaşımını gizlilikle birleştiren kenarlıksız stüdyo: EXIF temizleme, tam MB hedefli sıkıştırma ve filigran ekleme.",
       "features": [
@@ -464,23 +466,24 @@
         "Doğrudan İndirme / Paylaşım ve Medya Boyut Tasarruf Sayacı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Nötr galeri grisi (#14161b) üzerinde kenarlıksız medya önizleme, yumuşak prizma geçişli ince çizgiler.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 22#a78bfa6 15.4 10.5 10 16 10#a78bfa21.5 10 26 15.4 26 22' stroke='#a78bfa' stroke-width='2.2' stroke-linecap='round'/><path d='M10 22#a78bfa10 17.6 12.7 14 16 14#a78bfa19.3 14 22 17.6 22 22' stroke='#38bdf8' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/iris.macpkg",
-      "sha256": "f41a7d95dc780b81097bd31e008caf043d56d089d28b3a3187c6c26e56cba29e",
-      "size_bytes": 4573,
-      "updated_at": "2026-12-27T23:43:10Z",
+      "sha256": "d429d4316f792335714c388997e4114deeb10dd0ee9708d40b0eed7a158cc3cb",
+      "size_bytes": 5217,
+      "updated_at": "2026-12-31T15:38:59Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
         "mobile_ok": true,
-        "scroll_width": 283,
+        "scroll_width": 298,
         "back_ok": true,
-        "buttons": 6,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "buttons": 8,
+        "tested_at": "2026-12-31T15:38:59Z"
       }
     },
     {
@@ -489,8 +492,8 @@
       "name": "Agora",
       "mythological_meaning": "Antik Yunan şehir meydanı ve serbest ticaret pazarı",
       "category": "Alışveriş",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "İkinci el vitrin, adil fiyat analizörü, yapılandırılmış pazarlık kartı, cihaz kontrol listesi ve takas eşleştirici.",
       "description": "Keskin fiyat etiketli modern ikinci el pazar yeri: objektif kondisyon fiyatlaması, güvenli alım kontrol listeleri ve takas eşleştirme.",
       "features": [
@@ -501,15 +504,16 @@
         "İlan Fotoğrafı & Açıklama Hazırlayıcı (kopyalanabilir profesyonel ilan metni üretici)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Temiz vitrin beyazı (#f8fafc), keskin siyah (#0f172a) fiyat etiketleri ve zümrüt (#10b981) kondisyon rozetleri.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 12H27M7 12V24M13 12V24M19 12V24M25 12V24M4 24H28M6 12L16 6L26 12' stroke='#10b981' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/agora.macpkg",
-      "sha256": "d594bea561666cdd7b8ad26cd1064e484f754592cdfc20590aad9f6c50787046",
-      "size_bytes": 5696,
-      "updated_at": "2026-12-27T23:43:10Z",
+      "sha256": "758d76505e403967fc86492496130c3eedd01ae6c620fd3a1cfd01be0fc3918d",
+      "size_bytes": 5809,
+      "updated_at": "2026-12-31T15:38:59Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -517,7 +521,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 10,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "tested_at": "2026-12-31T15:38:59Z"
       }
     },
     {

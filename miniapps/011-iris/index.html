@@ -5,337 +5,169 @@
 <title>Iris – Medya Stüdyosu</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <style>
-:root{
-    --bg:#14161b;
-    --txt:#e0e0e0;
-    --accent:#5a9bd4;
-    --line:#2e2f33;
-}
-html,body{
-    margin:0;
-    padding:0;
-    height:100%;
-    background:var(--bg);
-    color:var(--txt);
-    font-family:system-ui,sans-serif;
-    -webkit-tap-highlight-color:transparent;
-}
-#top{
-    position:relative;
-    padding:12px 48px 12px 12px;
-    display:flex;
-    align-items:center;
-    border-bottom:1px solid var(--line);
-}
-#backBtn{
-    position:absolute;
-    right:12px;
-    top:12px;
-    background:var(--accent);
-    color:#fff;
-    border:none;
-    border-radius:20px;
-    padding:6px 12px;
-    font-size:14px;
-    cursor:pointer;
-}
-h1{
-    margin:0;
-    font-size:18px;
-    flex:1;
-}
-#main{
-    padding:12px;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-}
-input[type=file]{
-    display:none;
-}
-label[for=fileInput]{
-    background:var(--accent);
-    color:#fff;
-    padding:8px 12px;
-    border-radius:4px;
-    cursor:pointer;
-    text-align:center;
-}
-canvas{
-    width:100%;
-    max-width:400px;
-    border:1px solid var(--line);
-    background:#000;
-}
-.controlGroup{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    align-items:center;
-}
-.controlGroup > *{
-    flex:1 1 auto;
-}
-select, button{
-    background:#2e2f33;
-    color:#fff;
-    border:none;
-    padding:6px 8px;
-    border-radius:4px;
-    cursor:pointer;
-}
-button:active{
-    background:#3a3b40;
-}
-#sizeInfo{
-    font-size:14px;
-    line-height:1.4;
-}
-#tagList{
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px;
-}
-.tag{
-    background:#5a9bd4;
-    color:#fff;
-    padding:4px 8px;
-    border-radius:12px;
-    font-size:12px;
-}
+*,
+*::before,
+*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;overflow-x:hidden;font-family:sans-serif;background:#14161b;color:#e0e0e0}
+header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;height:56px;background:#21232a;box-shadow:0 2px 4px rgba(0,0,0,.4);z-index:10}
+header .icon{width:32px;height:32px;background:#ff9800;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+header .kpi{background:#ff9800;color:#21232a;padding:4px 8px;border-radius:12px;font-size:0.85rem}
+header .controls{display:flex;gap:8px}
+header .controls button{background:none;border:none;color:#e0e0e0;font-size:1.2rem;cursor:pointer}
+main{padding:12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.gallery img{width:100%;height:auto;border-radius:4px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.bottom-tab{position:fixed;bottom:0;left:0;width:100%;height:56px;background:#21232a;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -2px 4px rgba(0,0,0,.4)}
+.bottom-tab button{background:none;border:none;color:#e0e0e0;font-size:0.9rem;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.bottom-tab button.active{color:#ff9800}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333;padding:8px 16px;border-radius:4px;opacity:0;transition:opacity .3s}
+.toast.show{opacity:1}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}
+.modal.active{display:flex}
+.modal .panel{background:#21232a;padding:16px;border-radius:8px;width:90%;max-width:360px;max-height:90%;overflow:auto}
+input,select,button{margin:4px 0;width:100%;padding:6px;border:none;border-radius:4px}
+button{background:#ff9800;color:#21232a;cursor:pointer}
+canvas{max-width:100%;border:1px solid #444;border-radius:4px}
+svg.icon{width:24px;height:24px;fill:#e0e0e0}
+svg.icon.active{fill:#ff9800}
 </style>
 </head>
 <body>
-<div id="top">
-    <h1>Iris – Medya Stüdyosu</h1>
-    <button id="backBtn">← Kasa</button>
+<header>
+<div class="icon">I</div>
+<div class="kpi" id="mediaCount">0 Medya</div>
+<div class="controls">
+<button id="backBtn" title="← Kasa">←</button>
+<button id="noteBtn" title="✎ Not">✎</button>
 </div>
-<div id="main">
-    <label for="fileInput">Fotoğraf Seç</label>
-    <input type="file" id="fileInput" accept="image/*">
-    <canvas id="preview"></canvas>
+</header>
 
-    <div class="controlGroup">
-        <select id="sizeTarget">
-            <option value="500000">0.5 MB</option>
-            <option value="1000000">1 MB</option>
-            <option value="2000000">2 MB</option>
-            <option value="1500000">WhatsApp HD</option>
-        </select>
-        <button id="compressBtn">Sıkıştır</button>
-    </div>
+<main id="content">
+<div class="gallery" id="gallery"></div>
+</main>
 
-    <div class="controlGroup">
-        <input type="text" id="watermarkText" placeholder="Filigran Metni">
-        <select id="watermarkPos">
-            <option value="bottom-right">Sağ Alt</option>
-            <option value="bottom-left">Sol Alt</option>
-            <option value="top-right">Sağ Üst</option>
-            <option value="top-left">Sol Üst</option>
-            <option value="center">Orta</option>
-        </select>
-        <input type="range" id="watermarkOpacity" min="0" max="1" step="0.1" value="0.5">
-        <button id="watermarkBtn">Filigran Ekle</button>
-    </div>
+<div class="bottom-tab">
+<button data-tab="gallery" class="active"><svg class="icon active" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/></svg>Galeri</button>
+<button data-tab="album"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16v2H4zM4 10h16v2H4zM4 14h10v2H4z"/></svg>Albüm</button>
+<button data-tab="settings"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>Ayarlar</button>
+</div>
 
-    <div class="controlGroup">
-        <input type="text" id="tagInput" placeholder="Albüm Etiketi">
-        <button id="addTagBtn">Ekle</button>
-    </div>
-    <div id="tagList"></div>
+<div class="toast" id="toast"></div>
 
-    <div class="controlGroup">
-        <button id="downloadBtn">İndir</button>
-        <button id="shareBtn">Paylaş</button>
-    </div>
-
-    <div id="sizeInfo"></div>
+<div class="modal" id="editorModal">
+<div class="panel">
+<h2>Medya Düzenle</h2>
+<img id="previewImg" style="max-width:100%;margin-bottom:8px;">
+<canvas id="watermarkCanvas"></canvas>
+<label>Dosya Seç</label>
+<input type="file" id="fileInput" accept="image/*">
+<label>Hedef Boyut (KB)</label>
+<select id="sizeSelect">
+<option value="500">0.5 MB</option>
+<option value="1024">1 MB</option>
+<option value="2048">2 MB</option>
+<option value="1500">WhatsApp HD</option>
+</select>
+<label>Filigran Metni</label>
+<input type="text" id="watermarkText" placeholder="İsim / Tarih">
+<label>Opaklık (%)</label>
+<input type="range" id="opacityRange" min="0" max="100" value="30">
+<div style="display:flex;gap:8px;margin-top:8px;">
+<button id="applyBtn">Uygula</button>
+<button id="downloadBtn">İndir</button>
+<button id="closeBtn">Kapat</button>
+</div>
+</div>
 </div>
 
 <script>
-(() => {
-    const APP_ID = 'iris';
-    const storage = {
-        get(k){ return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? localStorage.getItem(k); },
-        set(k,v){ (window.MACBridge?.storageSet?.(APP_ID,k,v)) ?? localStorage.setItem(k,v); }
-    };
-
-    const fileInput = document.getElementById('fileInput');
-    const preview = document.getElementById('preview');
-    const ctx = preview.getContext('2d');
-    const sizeInfo = document.getElementById('sizeInfo');
-    const tagList = document.getElementById('tagList');
-
-    let originalBlob = null;
-    let processedBlob = null;
-    let currentImage = null; // Image object
-
-    // ---------- UI ----------
-    document.getElementById('backBtn').addEventListener('click',()=>{ if(window.MACAppBack()){} });
-    fileInput.addEventListener('change',handleFile);
-    document.getElementById('compressBtn').addEventListener('click',compressImage);
-    document.getElementById('watermarkBtn').addEventListener('click',addWatermark);
-    document.getElementById('addTagBtn').addEventListener('click',addTag);
-    document.getElementById('downloadBtn').addEventListener('click',downloadImage);
-    document.getElementById('shareBtn').addEventListener('click',shareImage);
-
-    // ---------- Persistence ----------
-    function loadTags(){
-        const raw = storage.get('tags')||'[]';
-        try{ return JSON.parse(raw); }catch(e){ return []; }
+/* ---------- Storage Helper ---------- */
+const APP_ID = 'iris';
+function storageGet(k){try{const raw = (window.MACBridge?.storageGet?.(APP_ID,k)) ?? localStorage.getItem(APP_ID+'_'+k);return raw?JSON.parse(raw):null}catch(e){return null}}
+function storageSet(k,v){const str=JSON.stringify(v);if(window.MACBridge?.storageSet)window.MACBridge.storageSet(APP_ID,k,str);else localStorage.setItem(APP_ID+'_'+k,str)}
+/* ---------- Toast ---------- */
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2000);if(window.MACBridge?.vibrate)window.MACBridge.vibrate(20)}
+/* ---------- Sample Data ---------- */
+function seedSamples(){if(storageGet('media'))return;const samples=[{id:1,src:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhU...','name':'İstanbul Köprüsü','date':'2023-09-12','tags':['gezi'],'album':'Seyahat'},{id:2,src:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhU...','name':'Ankara Manzarası','date':'2023-08-05','tags':['şehir'],'album':'Doğa'},{id:3,src:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhU...','name':'İzmir Günbatımı','date':'2023-07-20','tags':['günbatımı'],'album':'Seyahat'}];storageSet('media',samples);}
+seedSamples();
+/* ---------- Rendering ---------- */
+function renderGallery(){const list=storageGet('media')||[];const container=document.getElementById('gallery');container.innerHTML='';list.forEach(item=>{const img=document.createElement('img');img.src=item.src;img.alt=item.name;img.dataset.id=item.id;img.title=item.name;img.addEventListener('click',()=>openEditor(item.id));container.appendChild(img);});document.getElementById('mediaCount').textContent=`${list.length} Medya`;}
+renderGallery();
+/* ---------- Editor ---------- */
+let currentItem=null;
+const editor=document.getElementById('editorModal');
+const preview=document.getElementById('previewImg');
+const canvas=document.getElementById('watermarkCanvas');
+const ctx=canvas.getContext('2d');
+function openEditor(id){currentItem=(storageGet('media')||[]).find(i=>i.id===id);if(!currentItem)return;preview.src=currentItem.src;document.getElementById('watermarkText').value=currentItem.name+' '+currentItem.date;editor.classList.add('active');drawWatermark();}
+function closeEditor(){editor.classList.remove('active');currentItem=null;}
+document.getElementById('closeBtn').onclick=closeEditor;
+document.getElementById('backBtn').onclick=()=>{if(editor.classList.contains('active'))closeEditor();else MACAppBack();}
+document.getElementById('noteBtn').onclick=()=>toast('Not özelliği henüz hazır değil.');
+/* ---------- Watermark Canvas ---------- */
+function drawWatermark(){canvas.width=preview.naturalWidth||300;canvas.height=preview.naturalHeight||300;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.globalAlpha=document.getElementById('opacityRange').value/100;ctx.font='48px sans-serif';ctx.fillStyle='#fff';ctx.textAlign='right';ctx.textBaseline='bottom';const txt=document.getElementById('watermarkText').value;ctx.fillText(txt,canvas.width-10,canvas.height-10);}
+document.getElementById('opacityRange').oninput=drawWatermark;
+document.getElementById('watermarkText').oninput=drawWatermark;
+/* ---------- File Input ---------- */
+document.getElementById('fileInput').onchange=e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=ev=>{preview.src=ev.target.result;drawWatermark();};reader.readAsDataURL(file);};
+/* ---------- Compression & EXIF Clean ---------- */
+function compressToTarget(base64,targetKB,callback){
+    const img=new Image();img.onload=()=>{
+        const canvas=document.createElement('canvas');canvas.width=img.width;canvas.height=img.height;
+        const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
+        let quality=0.92;function attempt(){canvas.toBlob(blob=>{if(!blob)return;const sizeKB=blob.size/1024;if(sizeKB<=targetKB||quality<=0.1){const reader=new FileReader();reader.onload=()=>callback(reader.result);reader.readAsDataURL(blob);}else{quality-=0.07;attempt();}},'image/jpeg',quality);};
+        attempt();
+    };img.src=base64;
+}
+/* ---------- Apply & Download ---------- */
+document.getElementById('applyBtn').onclick=()=>{
+    if(!currentItem)return;
+    const targetKB=parseInt(document.getElementById('sizeSelect').value);
+    compressToTarget(preview.src,targetKB,compressed=>{
+        // merge watermark
+        const img=new Image();img.onload=()=>{canvas.width=img.width;canvas.height=img.height;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);drawWatermark();canvas.toBlob(blob=>{const reader=new FileReader();reader.onload=()=>{currentItem.src=reader.result;saveMedia();toast('Uygulandı');};reader.readAsDataURL(blob);},'image/jpeg',0.92);};
+        img.src=compressed;
+    });
+};
+document.getElementById('downloadBtn').onclick=()=>{
+    if(!currentItem)return;
+    const a=document.createElement('a');a.href=currentItem.src;a.download=currentItem.name+'.jpg';a.click();toast('İndirildi');
+};
+/* ---------- Save Media ---------- */
+function saveMedia(){const list=storageGet('media')||[];const idx=list.findIndex(i=>i.id===currentItem.id);if(idx>-1)list[idx]=currentItem;storageSet('media',list);renderGallery();}
+ 
+/* ---------- Bottom Tab Navigation ---------- */
+document.querySelectorAll('.bottom-tab button').forEach(btn=>{
+    btn.onclick=()=>{document.querySelectorAll('.bottom-tab button').forEach(b=>b.classList.remove('active'),b.querySelector('svg').classList.remove('active'));btn.classList.add('active');btn.querySelector('svg').classList.add('active');const tab=btn.dataset.tab;switch(tab){case'gallery':document.getElementById('content').innerHTML='<div class="gallery" id="gallery"></div>';renderGallery();break;case'album':renderAlbum();break;case'settings':renderSettings();break;}}
+});
+/* ---------- Album View ---------- */
+function renderAlbum(){
+    const list=storageGet('media')||[];
+    const albums={};list.forEach(i=>{if(!albums[i.album])albums[i.album]=[];albums[i.album].push(i);});
+    let html='<h2>Albümler</h2>';
+    for(const [name,items] of Object.entries(albums)){
+        html+=`<h3>${name}</h3><div class="gallery">`;
+        items.forEach(i=>{html+=`<img src="${i.src}" alt="${i.name}" data-id="${i.id}" title="${i.name}">`;});
+        html+='</div>';
     }
-    function saveTags(arr){
-        storage.set('tags',JSON.stringify(arr));
-    }
-    function renderTags(){
-        tagList.innerHTML='';
-        loadTags().forEach(t=>{ const el=document.createElement('span'); el.className='tag'; el.textContent=t; tagList.appendChild(el); });
-    }
-    renderTags();
-
-    // ---------- Helpers ----------
-    function vibrate(){ window.MACBridge?.vibrate?.(25); }
-    function notify(msg){ window.MACBridge?.notify?.(msg) || alert(msg); }
-
-    function handleFile(){
-        const file = fileInput.files[0];
-        if(!file) return;
-        originalBlob = file;
-        const reader = new FileReader();
-        reader.onload = e=> {
-            const img = new Image();
-            img.onload = ()=> {
-                currentImage = img;
-                preview.width = img.width;
-                preview.height = img.height;
-                ctx.clearRect(0,0,preview.width,preview.height);
-                ctx.drawImage(img,0,0);
-                updateSizeInfo();
-                vibrate();
-            };
-            img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-    }
-
-    function updateSizeInfo(){
-        const origSize = originalBlob ? originalBlob.size : 0;
-        const procSize = processedBlob ? processedBlob.size : 0;
-        sizeInfo.textContent = `Orijinal: ${formatKB(origSize)} | İşlenmiş: ${formatKB(procSize)} ${procSize? '('+Math.round(100*procSize/origSize)+'%)':''}`;
-    }
-    function formatKB(b){ return (b/1024).toFixed(1)+' KB'; }
-
-    // ---------- EXIF & GPS Temizleme ----------
-    function cleanExif(blob,callback){
-        const img = new Image();
-        img.onload = ()=>{
-            const c=document.createElement('canvas');
-            c.width=img.width; c.height=img.height;
-            const ct=c.getContext('2d');
-            ct.drawImage(img,0,0);
-            c.toBlob(b=>callback(b),blob.type,0.92);
-        };
-        img.src = URL.createObjectURL(blob);
-    }
-
-    // ---------- Akıllı Sıkıştırma ----------
-    function compressImage(){
-        if(!currentImage) return notify('Önce bir fotoğraf seçin.');
-        const target = parseInt(document.getElementById('sizeTarget').value);
-        const mime = originalBlob.type;
-        let quality = 0.92;
-        const step = 0.07;
-
-        function attempt(q){
-            preview.toBlob(b=>{
-                if(b.size<=target || q<=0.1){
-                    processedBlob = b;
-                    updateSizeInfo();
-                    notify('Sıkıştırma tamamlandı.');
-                }else{
-                    attempt(q-step);
-                }
-            },mime,q);
-        }
-        attempt(quality);
-    }
-
-    // ---------- Filigran ----------
-    function addWatermark(){
-        if(!currentImage) return notify('Önce bir fotoğraf seçin.');
-        const text = document.getElementById('watermarkText').value.trim();
-        if(!text) return notify('Filigran metni girin.');
-        const pos = document.getElementById('watermarkPos').value;
-        const opacity = parseFloat(document.getElementById('watermarkOpacity').value);
-        ctx.clearRect(0,0,preview.width,preview.height);
-        ctx.drawImage(currentImage,0,0);
-        ctx.globalAlpha = opacity;
-        ctx.fillStyle = '#fff';
-        ctx.font = `${Math.round(preview.width/20)}px sans-serif`;
-        const metrics = ctx.measureText(text);
-        let x=0,y=0;
-        const margin=10;
-        switch(pos){
-            case 'bottom-right': x=preview.width-metrics.width-margin; y=preview.height-margin; break;
-            case 'bottom-left':  x=margin; y=preview.height-margin; break;
-            case 'top-right':    x=preview.width-metrics.width-margin; y=margin+parseInt(ctx.font); break;
-            case 'top-left':     x=margin; y=margin+parseInt(ctx.font); break;
-            case 'center':       x=(preview.width-metrics.width)/2; y=(preview.height+parseInt(ctx.font))/2; break;
-        }
-        ctx.fillText(text,x,y);
-        ctx.globalAlpha = 1;
-        preview.toBlob(b=>{ processedBlob=b; updateSizeInfo(); },originalBlob.type,0.92);
-    }
-
-    // ---------- Albüm Etiketleyici ----------
-    function addTag(){
-        const val=document.getElementById('tagInput').value.trim();
-        if(!val) return;
-        const tags=loadTags();
-        if(!tags.includes(val)){
-            tags.push(val);
-            saveTags(tags);
-            renderTags();
-            vibrate();
-        }
-        document.getElementById('tagInput').value='';
-    }
-
-    // ---------- İndirme & Paylaş ----------
-    function downloadImage(){
-        if(!processedBlob) return notify('İşlenmiş bir fotoğraf yok.');
-        const a=document.createElement('a');
-        a.href=URL.createObjectURL(processedBlob);
-        a.download='iris_'+Date.now()+'.'+processedBlob.type.split('/')[1];
-        a.click();
-        vibrate();
-    }
-    function shareImage(){
-        if(!processedBlob) return notify('İşlenmiş bir fotoğraf yok.');
-        const file = new File([processedBlob], 'iris.jpg', {type: processedBlob.type});
-        if(navigator.canShare && navigator.canShare({files:[file]})){
-            navigator.share({files:[file],title:'Iris Medya'}).catch(()=>{});
-        }else{
-            // fallback: copy to clipboard as dataURL
-            const reader=new FileReader();
-            reader.onload=()=>{ window.MACBridge?.copyText?.(reader.result) || navigator.clipboard.writeText(reader.result); notify('Veri panoya kopyalandı.'); };
-            reader.readAsDataURL(processedBlob);
-        }
-        vibrate();
-    }
-
-    // ---------- Back Handling ----------
-    window.MACAppBack = function(){
-        // No modal stack in this simple UI; always false at root.
-        return false;
-    };
-
-    // ---------- Initial Cleanup ----------
-    // Ensure any previously stored EXIF data is cleared on load
-    if(originalBlob){
-        cleanExif(originalBlob,b=>{ processedBlob=b; updateSizeInfo(); });
-    }
-})();
+    document.getElementById('content').innerHTML=html;
+    document.querySelectorAll('.gallery img').forEach(img=>img.addEventListener('click',()=>openEditor(parseInt(img.dataset.id))));
+}
+/* ---------- Settings ---------- */
+function renderSettings(){
+    const html=`
+<h2>Ayarlar</h2>
+<button id="resetBtn">Örnek Verileri Sıfırla</button>
+`;
+    document.getElementById('content').innerHTML=html;
+    document.getElementById('resetBtn').onclick=()=>{localStorage.clear();if(window.MACBridge?.storageClear)window.MACBridge.storageClear(APP_ID);seedSamples();renderGallery();toast('Veriler sıfırlandı');};
+}
+/* ---------- Back Handling ---------- */
+window.MACAppBack=function(){
+    if(editor.classList.contains('active')){closeEditor();return false;}
+    const active=document.querySelector('.bottom-tab button.active');if(active.dataset.tab!=='gallery'){document.querySelector('.bottom-tab button[data-tab="gallery"]').click();return false;}
+    return false;
+};
 </script>
 </body>
 </html>

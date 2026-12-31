@@ -89,11 +89,11 @@
     "vesta": {
       "number": 9,
       "name": "Vesta",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "09a067fe74ed6155",
-      "size_bytes": 4869,
-      "updated_at": "2026-12-27T23:37:09Z"
+      "sha256": "a2643e0120dcd180",
+      "size_bytes": 5843,
+      "updated_at": "2026-12-31T15:38:59Z"
     },
     "chiron": {
       "number": 16,
@@ -134,29 +134,29 @@
     "chariot": {
       "number": 10,
       "name": "Chariot",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "58114ed06f9d299e",
-      "size_bytes": 5032,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "3dfb50a29ca551e4",
+      "size_bytes": 5818,
+      "updated_at": "2026-12-31T15:38:59Z"
     },
     "iris": {
       "number": 11,
       "name": "Iris",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "f41a7d95dc780b81",
-      "size_bytes": 4573,
-      "updated_at": "2026-12-27T23:43:10Z"
+      "sha256": "d429d4316f792335",
+      "size_bytes": 5217,
+      "updated_at": "2026-12-31T15:38:59Z"
     },
     "agora": {
       "number": 12,
       "name": "Agora",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "d594bea561666cdd",
-      "size_bytes": 5696,
-      "updated_at": "2026-12-27T23:43:10Z"
+      "sha256": "758d76505e403967",
+      "size_bytes": 5809,
+      "updated_at": "2026-12-31T15:38:59Z"
     },
     "plutus": {
       "number": 13,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:37:45Z"
+  "updated_at": "2026-12-31T15:38:59Z"
 }

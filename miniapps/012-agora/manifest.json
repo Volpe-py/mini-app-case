@@ -4,8 +4,8 @@
   "name": "Agora",
   "mythological_meaning": "Antik Yunan şehir meydanı ve serbest ticaret pazarı",
   "category": "Alışveriş",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "İkinci el vitrin, adil fiyat analizörü, yapılandırılmış pazarlık kartı, cihaz kontrol listesi ve takas eşleştirici.",
   "description": "Keskin fiyat etiketli modern ikinci el pazar yeri: objektif kondisyon fiyatlaması, güvenli alım kontrol listeleri ve takas eşleştirme.",
   "features": [
@@ -16,6 +16,7 @@
     "İlan Fotoğrafı & Açıklama Hazırlayıcı (kopyalanabilir profesyonel ilan metni üretici)"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Temiz vitrin beyazı (#f8fafc), keskin siyah (#0f172a) fiyat etiketleri ve zümrüt (#10b981) kondisyon rozetleri.",
