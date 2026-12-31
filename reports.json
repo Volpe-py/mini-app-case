@@ -1,6 +1,29 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-59-60",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Echo, Aureus)",
+      "timestamp": "2026-12-31T16:02:02Z",
+      "summary": "2 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Echo, Aureus.",
+      "published": [
+        {
+          "number": 59,
+          "id": "echo",
+          "name": "Echo",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 60,
+          "id": "aureus",
+          "name": "Aureus",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-55-58",
       "title": "v2.0.0 Arayüz Yükseltmesi (Janus Tempo, Midas, Iris Atelier, Kino)",
       "timestamp": "2026-12-31T16:01:39Z",
@@ -1335,7 +1358,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 4,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:02:02Z"
     },
     "aureus": {
       "passed": true,
@@ -1344,7 +1367,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 1,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:02:02Z"
     },
     "zephyrus": {
       "passed": true,
@@ -2191,6 +2214,22 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T16:01:39Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "echo": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:02:02Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "aureus": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:02:02Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

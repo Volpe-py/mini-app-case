@@ -665,11 +665,11 @@
     "echo": {
       "number": 59,
       "name": "Echo",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "014c4e26a41ecf4c",
-      "size_bytes": 4981,
-      "updated_at": "2026-12-31T14:57:26Z"
+      "sha256": "ecba301bff259413",
+      "size_bytes": 5099,
+      "updated_at": "2026-12-31T16:02:02Z"
     },
     "pinakotheke": {
       "number": 73,
@@ -683,11 +683,11 @@
     "aureus": {
       "number": 60,
       "name": "Aureus",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "5f9b5d56ea4b2211",
-      "size_bytes": 5729,
-      "updated_at": "2026-12-31T15:01:26Z"
+      "sha256": "d662070a303f054b",
+      "size_bytes": 5840,
+      "updated_at": "2026-12-31T16:02:02Z"
     },
     "aoidos": {
       "number": 75,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T16:01:39Z"
+  "updated_at": "2026-12-31T16:02:02Z"
 }
