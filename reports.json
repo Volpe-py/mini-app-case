@@ -1,6 +1,41 @@
 {
   "reports": [
     {
+      "batch": "batch-60-77",
+      "timestamp": "2026-12-31T15:01:26Z",
+      "published": [
+        {
+          "number": 60,
+          "id": "aureus",
+          "name": "Aureus",
+          "version": "1.0.0",
+          "status": "done"
+        },
+        {
+          "number": 75,
+          "id": "aoidos",
+          "name": "Aoidos",
+          "version": "1.0.0",
+          "status": "done"
+        },
+        {
+          "number": 76,
+          "id": "rhapsode",
+          "name": "Rhapsode",
+          "version": "1.0.0",
+          "status": "done"
+        },
+        {
+          "number": 77,
+          "id": "sisyphus-breaker",
+          "name": "Sisyphus Breaker",
+          "version": "1.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "batch-59-73",
       "timestamp": "2026-12-31T14:57:26Z",
       "published": [

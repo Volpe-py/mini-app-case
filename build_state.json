@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 75,
+  "completed_count": 79,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -679,7 +679,43 @@
       "sha256": "d8456bc4b174fa1c",
       "size_bytes": 5335,
       "updated_at": "2026-12-31T14:57:26Z"
+    },
+    "aureus": {
+      "number": 60,
+      "name": "Aureus",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "5f9b5d56ea4b2211",
+      "size_bytes": 5729,
+      "updated_at": "2026-12-31T15:01:26Z"
+    },
+    "aoidos": {
+      "number": 75,
+      "name": "Aoidos",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "e98810488ba17d31",
+      "size_bytes": 4136,
+      "updated_at": "2026-12-31T15:01:26Z"
+    },
+    "rhapsode": {
+      "number": 76,
+      "name": "Rhapsode",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "192a084e4fc7f823",
+      "size_bytes": 4302,
+      "updated_at": "2026-12-31T15:01:26Z"
+    },
+    "sisyphus-breaker": {
+      "number": 77,
+      "name": "Sisyphus Breaker",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "fe9fe071c4bd150e",
+      "size_bytes": 4204,
+      "updated_at": "2026-12-31T15:01:26Z"
     }
   },
-  "updated_at": "2026-12-31T15:01:11Z"
+  "updated_at": "2026-12-31T15:01:26Z"
 }

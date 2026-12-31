@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:01:11Z",
+  "updated_at": "2026-12-31T15:01:26Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1733,6 +1733,34 @@
       "updated_at": "2026-12-31T14:57:26Z"
     },
     {
+      "id": "aureus",
+      "number": 60,
+      "name": "Aureus",
+      "mythological_meaning": "Antik Roma'nın saf altın sikkesi — finansal güven ve disiplin",
+      "category": "Finans",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "IBAN kasası & QR üretici, net varlık panosu, fatura ödeme takvimi ve tek tuşla gizlilik (Blur) modu.",
+      "description": "Özel bankacılık zarafetinde çoklu hesap, IBAN, döviz/altın net varlık ve otomatik ödeme takip konsolu.",
+      "features": [
+        "Tek Dokunuşlu IBAN & Hesap Kasası ('IBAN + Ad Soyad' formatlı tek tık kopyala + TR IBAN doğrulama)",
+        "Net Varlık (Net Worth) Panosu (Vadesiz, Vadeli, Altın, Döviz - Kart Borçları)",
+        "Dekont & Önemli Transfer Not Arşivi",
+        "Otomatik Ödeme & Fatura Takvimi (yaklaşan çekim + bakiye yeterlilik uyarısı)",
+        "Anlık Gizlilik (Blur) Modu (tek dokunuşla tüm tutarları bulanıklaştırma)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Mat siyah (#0a0b0e), şampanya altını (#d4af37) ince çerçeveler ve ferah varlık kartları.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='8' width='24' height='16' rx='3' stroke='#d4af37' stroke-width='2'/><path d='M4 13H28M9 19H15' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/aureus.macpkg",
+      "sha256": "5f9b5d56ea4b2211e282ab174e5f16eb6a9c08116f64c7e5e9dc0aca351cf2c7",
+      "size_bytes": 5729,
+      "updated_at": "2026-12-31T15:01:26Z"
+    },
+    {
       "id": "zephyrus",
       "number": 61,
       "name": "Zephyrus",
@@ -2138,6 +2166,94 @@
       "sha256": "45849c5aa9a0317539624b380b69edf7060e15594b754b44edfa5cf7445f1a7b",
       "size_bytes": 7697,
       "updated_at": "2026-12-28T00:27:38Z"
+    },
+    {
+      "id": "aoidos",
+      "number": 75,
+      "name": "Aoidos",
+      "mythological_meaning": "Antik çağın sesli hikâye anlatıcısı ve destan ozanı",
+      "category": "Müzik",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "RSS & yerel MP3 podcast oynatıcı, ses güçlendirici (Voice Boost), zaman damgalı alıntı ve kaldığın yer hafızası.",
+      "description": "Tek elle erişilen 15 sn ileri/geri tuşlu, her bölümün tam saniyesini hatırlayan ve zaman damgalı not alan podcast oynatıcısı.",
+      "features": [
+        "RSS Feed Ekleme & Cihazdan Yerel MP3/Sesli Kitap/Ders Kaydı Oynatma",
+        "Web Audio Ses Güçlendirici (Voice Boost) & 0.8x–2.5x Hız + 15sn İleri/Geri",
+        "Tek Tuşla Zaman Damgalı Alıntı & Fikir Yakalama Not Defteri",
+        "Çoklu Yayın İçin Otomatik Kaldığın Saniye Hafızası",
+        "Intro/Outro Otomatik Atlama Kuralı & Uyku Zamanlayıcısı"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Sıcak mat koyu tema (#141210), iri kapak kartı ve tek el başparmak kontrol kemeri.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='14' r='4' stroke='#f59e0b' stroke-width='2'/><path d='M10 21#f59e0b11.5 18.5 20.5 18.5 22 21M7 14A9 9 0 0 1 25 14M16 18V27' stroke='#eef2f8' stroke-width='1.9' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/aoidos.macpkg",
+      "sha256": "e98810488ba17d3114cb43f6cc64b017befb49696cee370dc7ad4a3271a83ba0",
+      "size_bytes": 4136,
+      "updated_at": "2026-12-31T15:01:26Z"
+    },
+    {
+      "id": "rhapsode",
+      "number": 76,
+      "name": "Rhapsode",
+      "mythological_meaning": "Sesli anlatı ve yayın yapımcılığının antik ustası",
+      "category": "Müzik",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Kayan teleprompter, canlı soundboard ses panosu, bölüm akış zamanlayıcısı ve Chapter/açıklama üretici.",
+      "description": "Yayın masası sadeliğinde cep podcast stüdyosu: teleprompter okurken kaydet, ses efekti bas ve bölüm zaman damgaları çıkar.",
+      "features": [
+        "Ayarlanabilir Hızlı Kayan Teleprompter (kayıt sırasında konuşma metnini akıtma)",
+        "Canlı Web Audio Soundboard Pedleri (Intro Jingle, Geçiş Zili, Alkış, Ding, Dramatik Bas)",
+        "Bölüm Yapısı Zamanlayıcılı Akış Kartları (Giriş → Ana Konu → Örnekler → Kapanış)",
+        "Gerçek Ses Kayıt + Canlı VU Metre + Bölüm Arşivi",
+        "Otomatik Bölüm Açıklaması & Zaman Damgalı Chapter (00:00...) Metin Üretici"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Yayın masası koyu grisi (#101218), yeşil/sarı/kırmızı VU seviye çubuğu ve büyük ses panosu pedleri.",
+      "permissions": [
+        "audio"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='15' r='5' stroke='#ef4444' stroke-width='2'/><path d='M9 15A7 7 0 0 0 23 15M16 22V27M11 27H21' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/rhapsode.macpkg",
+      "sha256": "192a084e4fc7f823c515b4c3cde70b0088be0c7acd761152789a7e8300b96442",
+      "size_bytes": 4302,
+      "updated_at": "2026-12-31T15:01:26Z"
+    },
+    {
+      "id": "sisyphus-breaker",
+      "number": 77,
+      "name": "Sisyphus Breaker",
+      "mythological_meaning": "Boş döngüyü kıran, somut iş bitirici odak gücü",
+      "category": "Verimlilik",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Eisenhower 4'lü matris, günün en önemli 3 işi (MIT), 'Kurbağayı Ye', alt görevler ve entegre Pomodoro.",
+      "description": "Kâğıt defter sadeliğinde görev yöneticisi: 50 madde arasında boğulmadan günün 3 kritik işine kilitlen ve bitir.",
+      "features": [
+        "Eisenhower Acil/Önemli 4 Kadran Görünümü (Hemen Yap / Planla / Devret / Ele)",
+        "'Günün En Önemli 3 İşi' (MIT) Odak Kilidi",
+        "2 Dakika Kuralı Hızlı Temizleyici & 'Kurbağayı Ye' (En Zor İlk İş) Sabitleyici",
+        "Alt Görev İlerleme Çubuğu & Görev İçi 25 dk Pomodoro Sayacı",
+        "Gece Kapanışı: Bitmeyen İşleri Yarına Devret veya Bilinçli Sil"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Kâğıt defter beyazı (#faf9f5), mürekkep siyahı (#18181b), tatmin edici haptik tik ve ince kırmızı MIT şeridi.",
+      "permissions": [
+        "notifications"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='5' width='22' height='22' rx='5' stroke='#ef4444' stroke-width='2'/><path d='M10 16L14 20L22 11' stroke='#eef2f8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/sisyphus-breaker.macpkg",
+      "sha256": "fe9fe071c4bd150eaa2b695d7f23ab4b7508f1db073643713da39b279c7a1962",
+      "size_bytes": 4204,
+      "updated_at": "2026-12-31T15:01:26Z"
     },
     {
       "id": "argos",

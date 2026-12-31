@@ -1,18 +1,245 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Sisyphus Breaker</title>
-    <style>
-        :root { --bg: #faf9f5; --ink: #18181b; --red: #ef4444; --gray: #71717a; --border: #e4e4e7; }
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); margin: 0; padding: 0; overflow-x: hidden; line-height: 1.4; }
-        .container { padding: 16px; max-width: 100%; margin-bottom: 80px; }
-        header { padding-right: 48px; margin-bottom: 24px; }
-        h1 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
-        .subtitle { font-size: 13px; color: var(--gray); margin-top: 4px; }
-        
-        .mit-section { margin-bottom: 24px; }
-        .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; color: var(--gray); display: flex; align-items: center; }
-        .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); margin-left: 8px; }
+<meta charset="UTF-8">
+<title>Sisyphus Breaker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#faf9f5;
+  --txt:#18181b;
+  --accent:#e63946;
+  --grid:#e0e0e0;
+}
+html,body{margin:0;padding:0;font-family:sans-serif;background:var(--bg);color:var(--txt);height:100%;overflow:hidden;}
+#app{display:flex;flex-direction:column;height:100%;padding:12px;box-sizing:border-box;}
+header{position:relative;padding:8px 0;font-size:1.2rem;font-weight:bold;text-align:center;}
+header .pill{position:absolute;top:8px;right:48px;background:var(--accent);color:#fff;padding:4px 8px;border-radius:12px;cursor:pointer;}
+section{margin-top:12px;}
+h2{margin:8px 0;font-size:1rem;color:var(--accent);}
+.quadrant{border:1px solid var(--grid);flex:1;display:flex;flex-direction:column;padding:4px;overflow:auto;}
+.grid{display:flex;flex-wrap:wrap;height:200px;}
+.grid .col{display:flex;flex-direction:column;width:50%;height:50%;}
+.task{background:#fff;margin:4px 0;padding:4px 6px;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,0.1);display:flex;justify-content:space-between;align-items:center;}
+.task.done{opacity:0.5;text-decoration:line-through;}
+.task button{background:none;border:none;color:var(--accent);font-size:0.9rem;cursor:pointer;}
+button{background:var(--accent);color:#fff;border:none;padding:6px 12px;border-radius:4px;margin:4px 0;cursor:pointer;}
+input{flex:1;margin-right:4px;padding:4px;border:1px solid var(--grid);border-radius:4px;}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);display:flex;justify-content:center;align-items:center;z-index:10;}
+.modal .box{background:#fff;padding:12px;border-radius:6px;width:90%;max-width:300px;box-shadow:0 2px 6px rgba(0,0,0,0.2);}
+.progress{height:6px;background:var(--grid);border-radius:3px;margin-top:4px;overflow:hidden;}
+.progress div{height:100%;background:var(--accent);}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="pill" onclick="nightClose()">← Kasa</div>
+    Sisyphus Breaker
+  </header>
+
+  <!-- MIT -->
+  <section id="mitSection">
+    <h2>Günün En Önemli 3 İş (MIT)</h2>
+    <div id="mitList"></div>
+    <div style="display:flex;">
+      <input id="mitInput" placeholder="MIT ekle">
+      <button onclick="addMIT()">Ekle</button>
+    </div>
+  </section>
+
+  <!-- Eisenhower -->
+  <section>
+    <h2>Eisenhower 4 Kadran</h2>
+    <div class="grid">
+      <div class="col"><div class="quadrant" data-quad="urgentImportant"><strong>Hemen Yap</strong></div></div>
+      <div class="col"><div class="quadrant" data-quad="notUrgentImportant"><strong>Planla</strong></div></div>
+      <div class="col"><div class="quadrant" data-quad="urgentNotImportant"><strong>Devir</strong></div></div>
+      <div class="col"><div class="quadrant" data-quad="notUrgentNotImportant"><strong>Ele</strong></div></div>
+    </div>
+    <div style="display:flex;margin-top:8px;">
+      <input id="taskInput" placeholder="Görev ekle">
+      <button onclick="addTask()">Ekle</button>
+    </div>
+  </section>
+
+  <!-- 2 Dakika Kuralı -->
+  <section>
+    <h2>2 Dakika Kuralı</h2>
+    <button onclick="quickClean()">Temizle</button>
+    <button onclick="eatFrog()">Kurbağayı Ye</button>
+  </section>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="modal" style="display:none;">
+  <div class="box">
+    <h3 id="modalTitle"></h3>
+    <input id="modalInput">
+    <div style="margin-top:8px;text-align:right;">
+      <button onclick="saveModal()">Kaydet</button>
+      <button onclick="closeModal()">İptal</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- Persistence ---------- */
+const APP_ID='sisyphus-breaker';
+const storage = {
+  get(k){ return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? JSON.parse(localStorage.getItem(k)); },
+  set(k,v){ if(window.MACBridge?.storageSet) window.MACBridge.storageSet(APP_ID,k,v); else localStorage.setItem(k,JSON.stringify(v)); }
+};
+
+/* ---------- Data Model ---------- */
+let state = {
+  tasks: [],          // {id,title,urgent,important,done,subTasks:[],pomodoros:0}
+  mit: []             // array of task ids
+};
+
+/* ---------- Load / Save ---------- */
+function load(){ const s=storage.get('state'); if(s){state=s;} renderAll();}
+function save(){ storage.set('state',state);}
+
+/* ---------- Helpers ---------- */
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).substr(2,5);}
+function vibrate(){ if(window.MACBridge?.vibrate) window.MACBridge.vibrate(25); else navigator.vibrate?.(25);}
+
+/* ---------- Rendering ---------- */
+function renderAll(){
+  renderMIT();
+  renderQuadrants();
+}
+function renderMIT(){
+  const list=document.getElementById('mitList');
+  list.innerHTML='';
+  state.mit.slice(0,3).forEach(id=>{
+    const t=state.tasks.find(x=>x.id===id);
+    if(!t) return;
+    const div=document.createElement('div');
+    div.className='task'+(t.done?' done':'');
+    div.textContent=t.title;
+    const btn=document.createElement('button');
+    btn.textContent='Tamam';
+    btn.onclick=()=>{t.done=true;save();renderAll();vibrate();}
+    div.appendChild(btn);
+    list.appendChild(div);
+  });
+}
+function renderQuadrants(){
+  const quads=document.querySelectorAll('.quadrant');
+  quads.forEach(q=>q.innerHTML='');
+  state.tasks.forEach(t=>{
+    const quad=getQuad(t);
+    const container=document.querySelector(`.quadrant[data-quad="${quad}"]`);
+    const div=document.createElement('div');
+    div.className='task'+(t.done?' done':'');
+    const span=document.createElement('span');
+    span.textContent=t.title;
+    div.appendChild(span);
+    const btn=document.createElement('button');
+    btn.textContent=t.done?'✓':'✕';
+    btn.onclick=()=>{t.done=!t.done;save();renderAll();vibrate();}
+    div.appendChild(btn);
+    // subtask progress
+    if(t.subTasks && t.subTasks.length){
+      const prog=document.createElement('div');
+      prog.className='progress';
+      const inner=document.createElement('div');
+      const total=t.subTasks.length;
+      const done=t.subTasks.filter(s=>s.done).length;
+      inner.style.width=(done/total*100)+'%';
+      prog.appendChild(inner);
+      div.appendChild(prog);
+    }
+    // pomodoro counter
+    const pom=document.createElement('small');
+    pom.textContent='🍅 '+t.pomodoros;
+    div.appendChild(pom);
+    // edit
+    div.ondblclick=()=>openEdit(t);
+    container.appendChild(div);
+  });
+}
+function getQuad(t){
+  if(t.urgent && t.important) return 'urgentImportant';
+  if(!t.urgent && t.important) return 'notUrgentImportant';
+  if(t.urgent && !t.important) return 'urgentNotImportant';
+  return 'notUrgentNotImportant';
+}
+
+/* ---------- Task Operations ---------- */
+function addTask(){
+  const inp=document.getElementById('taskInput');
+  const title=inp.value.trim(); if(!title) return;
+  const t={id:uid(),title,urgent:false,important:false,done:false,subTasks:[],pomodoros:0};
+  // simple heuristic: first word "acil" => urgent, "önemli" => important
+  const low=title.toLowerCase();
+  if(low.includes('acil')) t.urgent=true;
+  if(low.includes('önemli')) t.important=true;
+  state.tasks.push(t);
+  inp.value=''; save(); renderAll(); vibrate();
+}
+function addMIT(){
+  const inp=document.getElementById('mitInput');
+  const title=inp.value.trim(); if(!title) return;
+  const t={id:uid(),title,urgent:true,important:true,done:false,subTasks:[],pomodoros:0};
+  state.tasks.push(t);
+  state.mit.unshift(t.id);
+  if(state.mit.length>3) state.mit.pop();
+  inp.value=''; save(); renderAll(); vibrate();
+}
+
+/* ---------- Quick Actions ---------- */
+function quickClean(){
+  const now=Date.now();
+  state.tasks = state.tasks.filter(t=>!t.done && (now-parseInt(t.id,36))<86400000);
+  save(); renderAll(); vibrate();
+}
+function eatFrog(){
+  const hardest=state.tasks.filter(t=>!t.done).sort((a,b)=>b.important-a.important||b.urgent-a.urgent)[0];
+  if(!hardest) return;
+  alert('İlk iş: '+hardest.title);
+  hardest.done=true;
+  save(); renderAll(); vibrate();
+}
+
+/* ---------- Modal Editing ---------- */
+let editTarget=null;
+function openEdit(task){
+  editTarget=task;
+  document.getElementById('modalTitle').textContent='Görev Düzenle';
+  document.getElementById('modalInput').value=task.title;
+  document.getElementById('modal').style.display='flex';
+}
+function closeModal(){ document.getElementById('modal').style.display='none'; editTarget=null;}
+function saveModal(){
+  if(!editTarget) return;
+  const val=document.getElementById('modalInput').value.trim();
+  if(val) editTarget.title=val;
+  closeModal(); save(); renderAll(); vibrate();
+}
+
+/* ---------- Night Closure ---------- */
+function nightClose(){
+  const unfinished=state.tasks.filter(t=>!t.done);
+  unfinished.forEach(t=>t.done=false);
+  state.tasks=unfinished;
+  state.mit=[];
+  save(); renderAll(); vibrate();
+}
+
+/* ---------- Back Handler ---------- */
+window.MACAppBack=function(){
+  const modal=document.getElementById('modal');
+  if(modal.style.display!=='none'){
+    closeModal(); return true;
+  }
+  return false;
+};
+
+/* ---------- Init ---------- */
+load();
+</script>
+</body>
+</html>
