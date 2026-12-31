@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Eos – Şafak Alarmı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --bg:#050608;
+    --accent:#ff6b3c;
+    --text:#ffbbaa;
+    --dim:#331a15;
+    --font:"Arial",sans-serif;
+}
+html,body{
+    margin:0;padding:0;
+    height:100%;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font);
+    overflow:hidden;
+}
+#backBtn{
+    position:absolute;top:12px;right:12px;
+    background:var(--dim);
+    color:#fff;
+    border:none;
+    border-radius:20px;
+    padding:6px 12px;
+    font-size:14px;
+    cursor:pointer;
+}
+header{
+    text-align:center;
+    padding:20px 0;
+    font-size:28px;
+    font-weight:bold;
+    background:linear-gradient(180deg,var(--accent),var(--dim));
+    -webkit-background-clip:text;
+    color:transparent;
+}
+nav{
+    display:flex;justify-content:center;gap:10px;margin:10px 0;
+}
+nav button{
+    flex:1;
+    margin:0 5px;
+    background:var(--dim);
+    border:none;
+    color:var(--text);
+    padding:10px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+section{
+    display:none;
+    padding:10px;
+    height:calc(100% - 120px);
+    overflow-y:auto;
+}
+section.active{display:block;}
+.timer-list{
+    display:flex;flex-direction:column;gap:8px;
+}
+.timer-item{
+    background:var(--dim);
+    padding:8px;
+    border-radius:6px;
+    display:flex;justify-content:space-between;align-items:center;
+}
+.timer-item input{
+    width:60px;
+    background:#000;
+    border:none;
+    color:#fff;
+    text-align:center;
+}
+.modal{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background:rgba(0,0,0,0.8);
+    display:flex;justify-content:center;align-items:center;
+    visibility:hidden;opacity:0;
+    transition:opacity .3s;
+}
+.modal.active{
+    visibility:visible;opacity:1;
+}
+.modal .box{
+    background:var(--dim);
+    padding:20px;
+    border-radius:10px;
+    max-width:90%;
+    text-align:center;
+}
+input[type=number]{
+    background:#000;
+    border:none;
+    color:#fff;
+    width:80px;
+    text-align:center;
+}
+button{
+    background:var(--accent);
+    border:none;
+    color:#fff;
+    padding:8px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+button:disabled{
+    opacity:.5;
+    cursor:default;
+}
+</style>
+</head>
+<body>
+<button id="backBtn" style="display:none;">← Kasa</button>
+<header>Eos – Şafak Alarmı</header>
+<nav>
+    <button data-tab="alarm">Alarm</button>
+    <button data-tab="nap">Power Nap</button>
+    <button data-tab="timers">Zamanlayıcılar</button>
+</nav>
+
+<section id="alarm" class="active">
+    <h2>Alarm Kur</h2>
+    <label>Saati seç:<br>
+        <input type="time" id="alarmTime">
+    </label><br><br>
+    <button id="setAlarmBtn">Alarmı Ayarla</button>
+    <div id="alarmStatus"></div>
+</section>
+
+<section id="nap">
+    <h2>Power Nap</h2>
+    <div class="timer-list">
+        <button class="napBtn" data-min="15">15 dk (Zihin)</button>
+        <button class="napBtn" data-min="26">26 dk (NASA)</button>
+        <button class="napBtn" data-min="90">90 dk (Tam Döngü)</button>
+    </div>
+</section>
+
+<section id="timers">
+    <h2>Paralel Zamanlayıcılar</h2>
+    <div class="timer-list" id="timerContainer"></div>
+    <button id="addTimerBtn">Yeni Zamanlayıcı Ekle</button>
+</section>
+
+<!-- Modals -->
+<div class="modal" id="mathModal">
+    <div class="box">
+        <p id="mathQuestion"></p>
+        <input type="number" id="mathAnswer">
+        <button id="mathSubmit">Gönder</button>
+    </div>
+</div>
+
+<div class="modal" id="wakeCheckModal">
+    <div class="box">
+        <p>Gerçekten uyandın mı?</p>
+        <button id="wakeYes">Evet</button>
+        <button id="wakeNo">Hayır</button>
+    </div>
+</div>
+
+<div class="modal" id="nameTimerModal">
+    <div class="box">
+        <p>Zamanlayıcı adı:</p>
+        <input type="text" id="timerNameInput" placeholder="Örn: Fırın">
+        <p>Süre (dk):</p>
+        <input type="number" id="timerDurationInput" min="1" value="5">
+        <button id="saveTimerBtn">Kaydet</button>
+    </div>
+</div>
+
+<script>
+/* ---------- MACBridge fallback ---------- */
+const MACBridge = window.MACBridge || {};
+if (!MACBridge.storageGet) {
+    MACBridge.storageGet = (appId,key)=> {
+        const data = localStorage.getItem(appId);
+        if (!data) return null;
+        try { return JSON.parse(data)[key]; } catch { return null; }
+    };
+}
+if (!MACBridge.storageSet) {
+    MACBridge.storageSet = (appId,key,value)=> {
+        const raw = localStorage.getItem(appId);
+        const obj = raw ? JSON.parse(raw) : {};
+        obj[key]=value;
+        localStorage.setItem(appId,JSON.stringify(obj));
+    };
+}
+if (!MACBridge.vibrate) MACBridge.vibrate = (ms)=> navigator.vibrate?.(ms);
+
+/* ---------- Constants ---------- */
+const APP_ID = 'eos';
+let alarmTimeout=null;
+let alarmAudio=null;
+let shakeCount=0;
+let requiredShakes=10;
+let mathProblemsNeeded=2;
+let solvedMath=0;
+
+/* ---------- UI Helpers ---------- */
+function $(id){return document.getElementById(id);}
+function showSection(id){
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+    $(id).classList.add('active');
+}
+function openModal(id){
+    $$(id).classList.add('active');
+}
+function closeModal(id){
+    $$(id).classList.remove('active');
+}
+function $$(id){return document.getElementById(id);}
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll('nav button').forEach(btn=>{
+    btn.addEventListener('click',()=>showSection(btn.dataset.tab));
+});
+
+/* ---------- Back Button ---------- */
+let modalStack=[];
+function updateBackBtn(){
+    $('#backBtn').style.display = modalStack.length? 'block':'none';
+}
+$('#backBtn').addEventListener('click',()=>{ window.MACAppBack(); });
+window.MACAppBack = function(){
+    if(modalStack.length){
+        const top=modalStack.pop();
+        closeModal(top);
+        updateBackBtn();
+        return true;
+    }
+    return false;
+};
+
+/* ---------- Alarm Logic ---------- */
+function scheduleAlarm(timeStr){
+    const now=new Date();
+    const [h,m]=timeStr.split(':').map(Number);
+    const alarmDate=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m,0,0);
+    if(alarmDate<=now) alarmDate.setDate(alarmDate.getDate()+1);
+    const diff=alarmDate-now;
+    if(alarmTimeout) clearTimeout(alarmTimeout);
+    alarmTimeout=setTimeout(triggerAlarm, diff);
+    MACBridge.storageSet(APP_ID,'alarmTime',timeStr);
+    $('#alarmStatus').textContent=`Alarm ${alarmDate.toLocaleTimeString()} için ayarlandı.`;
+}
+function triggerAlarm(){
+    // Fade-in screen
+    document.body.style.transition='background 30s';
+    document.body.style.background='linear-gradient(180deg,var(--accent),var(--bg))';
+    // Play audio gradually
+    alarmAudio=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=');
+    alarmAudio.loop=true;
+    alarmAudio.volume=0;
+    alarmAudio.play();
+    let vol=0;
+    const fadeInt=setInterval(()=>{
+        vol+=0.02;
+        if(vol>=1){vol=1;clearInterval(fadeInt);}
+        alarmAudio.volume=vol;
+    },500);
+    // Require math or shake
+    solvedMath=0;
+    shakeCount=0;
+    openMathChallenge();
+}
+function openMathChallenge(){
+    generateMath();
+    modalStack.push('mathModal');
+    updateBackBtn();
+    openModal('mathModal');
+}
+function generateMath(){
+    const a=Math.floor(Math.random()*10)+1;
+    const b=Math.floor(Math.random()*10)+1;
+    $('#mathQuestion').textContent=`${a} + ${b} = ?`;
+    $('#mathAnswer').value='';
+    $('#mathSubmit').onclick=()=>{
+        const ans=Number($('#mathAnswer').value);
+        if(ans===a+b){
+            solvedMath++;
+            if(solvedMath>=mathProblemsNeeded){
+                finishAlarm();
+            }else{
+                generateMath();
+            }
+        }else{
+            // wrong answer vibrate
+            MACBridge.vibrate?.(200);
+        }
+    };
+}
+
+/* ---------- Shake detection (fallback to button) ---------- */
+if ('DeviceMotionEvent' in window){
+    window.addEventListener('devicemotion', e=>{
+        const acc = e.accelerationIncludingGravity;
+        const total = Math.abs(acc.x)+Math.abs(acc.y)+Math.abs(acc.z);
+        if(total>15){
+            shakeCount++;
+            if(shakeCount>=requiredShakes) finishAlarm();
+        }
+    });
+}
+
+/* ---------- Finish Alarm ---------- */
+function finishAlarm(){
+    // stop audio
+    if(alarmAudio){alarmAudio.pause();alarmAudio=null;}
+    document.body.style.transition='background 2s';
+    document.body.style.background='var(--bg)';
+    closeModal('mathModal');
+    modalStack.pop();
+    updateBackBtn();
+    // schedule wake check after 5 min
+    setTimeout(()=>openWakeCheck(),5*60*1000);
+}
+
+/* ---------- Wake Check ---------- */
+function openWakeCheck(){
+    modalStack.push('wakeCheckModal');
+    updateBackBtn();
+    openModal('wakeCheckModal');
+}
+$('#wakeYes').onclick=()=>{ closeModal('wakeCheckModal'); modalStack.pop(); updateBackBtn(); };
+$('#wakeNo').onclick=()=>{ 
+    // repeat alarm
+    closeModal('wakeCheckModal'); modalStack.pop(); updateBackBtn();
+    triggerAlarm();
+};
+
+/* ---------- Power Nap ---------- */
+document.querySelectorAll('.napBtn').forEach(btn=>{
+    btn.onclick=()=>{
+        const mins=Number(btn.dataset.min);
+        startTimer(`Power Nap (${mins} dk)`, mins);
+    };
+});
+
+/* ---------- Parallel Timers ---------- */
+function renderTimers(){
+    const container=$('timerContainer');
+    container.innerHTML='';
+    const timers=MACBridge.storageGet(APP_ID,'timers')||[];
+    timers.forEach((t,i)=>{
+        const div=document.createElement('div');
+        div.className='timer-item';
+        div.innerHTML=`
+            <span>${t.name}</span>
+            <span id="timer${i}">${formatTime(t.remaining)}</span>
+            <button data-idx="${i}" class="delBtn">Sil</button>
+        `;
+        container.appendChild(div);
+    });
+    // attach delete handlers
+    container.querySelectorAll('.delBtn').forEach(b=>{
+        b.onclick=()=>{ deleteTimer(b.dataset.idx); };
+    });
+}
+function startTimer(name, minutes){
+    const timers=MACBridge.storageGet(APP_ID,'timers')||[];
+    const end=Date.now()+minutes*60*1000;
+    timers.push({name, end, remaining:minutes*60});
+    MACBridge.storageSet(APP_ID,'timers',timers);
+    renderTimers();
+}
+function deleteTimer(idx){
+    const timers=MACBridge.storageGet(APP_ID,'timers')||[];
+    timers.splice(idx,1);
+    MACBridge.storageSet(APP_ID,'timers',timers);
+    renderTimers();
+}
+function tickTimers(){
+    const timers=MACBridge.storageGet(APP_ID,'timers')||[];
+    let changed=false;
+    timers.forEach(t=>{
+        const left=Math.max(0, Math.floor((t.end-Date.now())/1000));
+        if(left!==t.remaining){
+            t.remaining=left;
+            changed=true;
+        }
+        if(left===0){
+            // notify
+            MACBridge.notify?.(`Zamanlayıcı "${t.name}" bitti!`);
+            // optional vibrate
+            MACBridge.vibrate?.(300);
+        }
+    });
+    if(changed) MACBridge.storageSet(APP_ID,'timers',timers);
+    renderTimers();
+}
+function formatTime(sec){
+    const m=Math.floor(sec/60).toString().padStart(2,'0');
+    const s=(sec%60).toString().padStart(2,'0');
+    return `${m}:${s}`;
+}
+$('#addTimerBtn').onclick=()=>{
+    modalStack.push('nameTimerModal');
+    updateBackBtn();
+    openModal('nameTimerModal');
+};
+$('#saveTimerBtn').onclick=()=>{
+    const name=$('timerNameInput').value.trim()||'Zamanlayıcı';
+    const mins=Number($('timerDurationInput').value);
+    if(mins>0){
+        startTimer(name, mins);
+        closeModal('nameTimerModal');
+        modalStack.pop();
+        updateBackBtn();
+    }
+};
+
+/* ---------- Alarm UI ---------- */
+$('#setAlarmBtn').onclick=()=>{
+    const t=$('alarmTime').value;
+    if(t){
+        scheduleAlarm(t);
+    }
+};
+
+/* ---------- Init ---------- */
+function loadState(){
+    const savedTime=MACBridge.storageGet(APP_ID,'alarmTime');
+    if(savedTime) $('#alarmTime').value=savedTime;
+    renderTimers();
+}
+loadState();
+setInterval(tickTimers,1000);
+</script>
+</body>
+</html>

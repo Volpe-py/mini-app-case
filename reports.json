@@ -1,6 +1,36 @@
 {
   "reports": [
     {
+      "batch": "batch-95-98",
+      "timestamp": "2026-12-31T15:12:13Z",
+      "published": [
+        {
+          "number": 95,
+          "id": "helios",
+          "name": "Helios",
+          "version": "1.0.0",
+          "status": "done"
+        },
+        {
+          "number": 96,
+          "id": "tabula",
+          "name": "Tabula",
+          "version": "1.0.0",
+          "status": "done"
+        },
+        {
+          "number": 98,
+          "id": "cadmus",
+          "name": "Cadmus",
+          "version": "1.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": [
+        "097-eos"
+      ]
+    },
+    {
       "batch": "batch-91-94",
       "timestamp": "2026-12-31T15:07:53Z",
       "published": [

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cadmus - Yazım Stüdyosu</title>
+    <style>
+        :root {
+            --bg: #15171c;
+            --surface: #1e2128;
+            --key-bg: #2a2d35;
+            --key-shadow: #0d0e12;
+            --accent: #4a9eff;
+            --text: #e0e0e0;
+            --text-dim: #888;
+            --success: #4caf50;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header & Navigation */
+        header {
+            padding: 16px;
+            padding-right: 60px;
+            background: var(--surface);
+            border-bottom: 2px solid var(--key-shadow);
+        }
+        .app-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+        .nav-tabs::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            background: var(--key-bg);
+            border: none;
+            color: var(--text-dim);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            box-shadow: 0 3px 0 var(--key-shadow);
+            transition: all 0.1s;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            color: var(--text);
+            background: var(--accent);
+            box-shadow: 0 3px 0 #2a5a91;
+            transform: translateY(1px);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            position: relative;
+        }
+
+        /* Tactile Elements */
+        .cadmus-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.05);
+        }
+
+        .cadmus-input {
+            width: 100%;
+            background: var(--bg);
+            border: 2px solid var(--key-bg);
+            border-radius: 8px;
+            color: var(--text);
+            padding: 12px;
+            font-size: 1rem;
+            outline: none;
+            margin-bottom: 12px;
+        }
+
+        .cadmus-btn {
+            background: var(--key-bg);
+            border: none;
+            color: var(--text);
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 0 var(--key-shadow);
+            font-weight: bold;
+            width: 100%;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .cadmus-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--key-shadow);
+        }
+
+        /* Modules */
+        .hidden { display: none; }
+
+        /* Clipboard List */
+        .list-item {
+            background: var(--key-bg);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 0 var(--key-shadow);
+        }
+        .list-item-text {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 0.9rem;
+        }
+
+        /* Symbol Grid */
+        .symbol-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+        .symbol-key {
+            aspect-ratio: 1;
+            background: var(--key-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            box-shadow: 0 3px 0 var(--key-shadow);
+        }
+
+        /* WPM Arena */
+        .wpm-display {
+            font-family: monospace;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            min-height: 100px;
+        }
+        .wpm-correct { color: var(--success); }
+        .wpm-wrong { color: #ff5252; text-decoration: underline; }
+        .wpm-current { background: var(--accent); color: white; }
+
+        /* Expander List */
+        .expander-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .expander-row input { flex: 1; margin-bottom: 0; }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="app-title">Cadmus</div>
+        <div class="nav-tabs" id="navTabs">
+            <button class="tab-btn active" onclick="switchTab('expander')">Kısayol</button>
+            <button class="tab-btn" onclick="switchTab('clipboard')">Pano</button>
+            <button class="tab-btn" onclick="switchTab('symbols')">Sembol</button>
+            <button class="tab-btn" onclick="switchTab('wpm')">WPM Test</button>
+            <button class="tab-btn" onclick="switchTab('tools')">Araçlar</button>
+        </div>
+    </header>
+
+    <main id="mainContent">
+        <!-- Expander View -->
+        <div id="view-expander" class="view">
+            <div class="cadmus-card">
+                <h3>Metin Genişletici</h3>
+                <p style="font-size: 0.8rem; color: var(--text-dim);">Aşağıdaki alana yazarken kısayolları deneyin (örn: @mail)</p>
+                <textarea id="expanderArea" class="cadmus-input" rows="4" placeholder="Buraya yazın..." oninput="handleExpander(this)"></textarea>
+                <div id="expanderList"></div>
+                <button class="cadmus-btn" style="background: var(--accent);" onclick="showAddExpander()">+ Yeni Kısayol Ekle</button>
+            </div>
+        </div>
+
+        <!-- Clipboard View -->
+        <div id="view-clipboard" class="view hidden">
+            <input type="text" class="cadmus-input" placeholder="Pano geçmişinde ara..." oninput="filterClipboard(this.value)">
+            <div id="clipboardList"></div>
+        </div>
+
+        <!-- Symbols View -->
+        <div id="view-symbols" class="view hidden">
+            <div class="cadmus-card">
+                <div class="symbol-grid" id="symbolGrid"></div>
+            </div>
+        </div>
+
+        <!-- WPM View -->
+        <div id="view-wpm" class="view hidden">
+            <div class="cadmus-card">
+                <div id="wpmDisplay" class="wpm-display"></div>
+                <input type="text" id="wpmInput" class="cadmus-input" placeholder="Yazmaya başlayın..." oninput="checkWPM(this.value)">
+                <div style="display: flex; justify-content: space-between; font-weight: bold;">
+                    <span id="wpmScore">WPM: 0</span>
+                    <span id="wpmAccuracy">Doğruluk: %100</span>
+                    <span id="wpmTimer">Süre: 60s</span>
+                </div>
+                <button class="cadmus-btn" style="margin-top: 15px;" onclick="resetWPM()">Yeniden Başlat</button>
+            </div>
+        </div>
+
+        <!-- Tools View -->
+        <div id="view-tools" class="view hidden">
+            <textarea id="toolsArea" class="cadmus-input" rows="6" placeholder="Dönüştürülecek metni girin..."></textarea>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button class="cadmus-btn" onclick="transformText('upper')">BÜYÜK HARF</button>
+                <button class="cadmus-btn" onclick="transformText('lower')">küçük harf</button>
+                <button class="cadmus-btn" onclick="transformText('title')">Başlık Düzeni</button>
+                <button class="cadmus-btn" onclick="transformText('clean')">Boşluk Temizle</button>
+            </div>
+            <button class="cadmus-btn" style="background: var(--accent);" onclick="copyToolsText()">Kopyala & Paylaş</button>
+            <div id="toolsStats" style="text-align: center; font-size: 0.85rem; color: var(--text-dim); margin-top: 10px;">
+                Karakter: 0 | Kelime: 0
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="modalContainer" class="modal hidden">
+        <div class="cadmus-card" style="width: 100%; max-width: 400px;">
+            <h3 id="modalTitle">Yeni Kısayol</h3>
+            <input type="text" id="modalTrigger" class="cadmus-input" placeholder="Kısayol (örn: @mail)">
+            <input type="text" id="modalTarget" class="cadmus-input" placeholder="Genişleyecek Metin">
+            <div style="display: flex; gap: 10px;">
+                <button class="cadmus-btn" onclick="closeModal()">İptal</button>
+                <button class="cadmus-btn" style="background: var(--accent);" onclick="saveExpander()">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const APP_ID = 'cadmus';
+        let state = {
+            activeTab: 'expander',
+            expanders: [
+                { trigger: '@mail', text: 'merhaba@ornek.com' },
+                { trigger: '@iban', text: 'TR00 0000 0000 0000 0000 0000 00' },
+                { trigger: '@adres', text: 'Atatürk Mah. Cadmus Sok. No:98 İstanbul' }
+            ],
+            clipboard: [],
+            wpm: {
+                text: "Bilgi güçtür ancak yazı bu gücü kalıcı kılan yegane araçtır. Cadmus alfabeyi getirdiğinde insanlık hafızasını kağıda dökmeyi öğrendi.",
+                currentIndex: 0,
+                startTime: null,
+                timer: null,
+                timeLeft: 60,
+                errors: 0
+            }
+        };
+
+        const SYMBOLS = [
+            '→', '←', '↑', '↓', '↔', '≠', '≈', '±', '≤', '≥', 
+            '°', '™', '©', '®', '•', '—', '¶', '§', '†', '‡',
+            'α', 'β', 'γ', 'Δ', 'π', 'Σ', 'Ω', 'μ', '∞', '√',
+            '¯\\_(ツ)_/¯', '( ͡° ͜ʖ ͡°)', 'ಠ_ಠ', 'ʕ•ᴥ•ʔ', '♥', '★', '✓', '✖', '⚡', '☕'
+        ];
+
+        const WPM_TEXTS = [
+            "Hızlı kahverengi tilki tembel köpeğin üstünden atlar.",
+            "Teknoloji dünyayı değiştirirken biz de bu değişimin bir parçası oluyoruz.",
+            "Mekanik klavyelerin o tok sesi yazma tutkusunu her zaman tetikler.",
+            "Cadmus efsaneye göre Fenike alfabesini Yunanistan'a getiren kahramandır.",
+            "Kod yazmak bir sanattır ve her satır yeni bir fırça darbesidir."
+        ];
+
+        // Persistence
+        function saveState() {
+            const data = JSON.stringify({ expanders: state.expanders, clipboard: state.clipboard });
+            if (window.MACBridge?.storageSet) {
+                window.MACBridge.storageSet(APP_ID, 'state', data);
+            } else {
+                localStorage.setItem(`${APP_ID}_state`, data);
+            }
+        }
+
+        async function loadState() {
+            let data;
+            if (window.MACBridge?.storageGet) {
+                data = await window.MACBridge.storageGet(APP_ID, 'state');
+            } else {
+                data = localStorage.getItem(`${APP_ID}_state`);
+            }
+            if (data) {
+                const parsed = JSON.parse(data);
+                state.expanders = parsed.expanders || state.expanders;
+                state.clipboard = parsed.clipboard || [];
+            }
+            renderExpanders();
+            renderClipboard();
+        }
+
+        // Navigation
+        function switchTab(tab) {
+            state.activeTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.tab-btn[onclick="switchTab('${tab}')"]`).classList.add('active');
+            document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+            document.getElementById(`view-${tab}`).classList.remove('hidden');
+            
+            if (tab === 'symbols') renderSymbols();
+            if (tab === 'wpm') resetWPM();
+            window.MACBridge?.vibrate?.(10);
+        }
+
+        window.MACAppBack = function() {
+            if (!document.getElementById('modalContainer').classList.contains('hidden')) {
+                closeModal();
+                return true;
+            }
+            if (state.activeTab !== 'expander') {
+                switchTab('expander');
+                return true;
+            }
+            return false;
+        };
+
+        // Expander Logic
+        function renderExpanders() {
+            const container = document.getElementById('expanderList');
+            container.innerHTML = state.expanders.map((e, i) => `
+                <div class="list-item">
+                    <div class="list-item-text"><b>${e.trigger}</b> → ${e.text}</div>
+                    <button onclick="deleteExpander(${i})" style="background:none; border:none; color:#ff5252; font-weight:bold;">X</button>
+                </div>
+            `).join('');
+        }
+
+        function handleExpander(el) {
+            const val = el.value;
+            state.expanders.forEach(exp => {
+                if (val.endsWith(exp.trigger + ' ')) {
+                    el.value = val.replace(exp.trigger + ' ', exp.text + ' ');
+                    window.MACBridge?.vibrate?.(30);
+                }
+            });
+        }
+
+        function showAddExpander() {
+            document.getElementById('modalContainer').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modalContainer').classList.add('hidden');
+        }
+
+        function saveExpander() {
+            const trigger = document.getElementById('modalTrigger').value.trim();
+            const target = document.getElementById('modalTarget').value.trim();
+            if (trigger && target) {
+                state.expanders.push({ trigger, text: target });
+                saveState();
+                renderExpanders();
+                closeModal();
+                document.getElementById('modalTrigger').value = '';
+                document.getElementById('modalTarget').value = '';
+            }
+        }
+
+        function deleteExpander(index) {
+            state.expanders.splice(index, 1);
+            saveState();
+            renderExpanders();
+        }
+
+        // Clipboard Logic
+        function renderClipboard(filter = '') {
+            const container = document.getElementById('clipboardList');
+            const filtered = state.clipboard.filter(c => c.toLowerCase().includes(filter.toLowerCase()));
+            container.innerHTML = filtered.length ? filtered.map((c, i) => `
+                <div class="list-item" onclick="copyToClipboard('${c.replace(/'/g, "\\'")}')">
+                    <div class="list-item-text">${c}</div>
+                    <span style="font-size: 0.7rem; color: var(--accent);">KOPYALA</span>
+                </div>
+            `).join('') : '<p style="text-align:center; color:var(--text-dim);">Pano geçmişi boş.</p>';
+        }
+
+        function filterClipboard(val) {
+            renderClipboard(val);
+        }
+
+        function copyToClipboard(text) {
+            if (window.MACBridge?.copyText) {
+                window.MACBridge.copyText(text);
+                window.MACBridge.notify?.("Panoya kopyalandı!");
+            } else {
+                navigator.clipboard.writeText(text);
+                alert("Kopyalandı!");
+            }
+            window.MACBridge?.vibrate?.(20);
+            
+            // Add to history if not duplicate
+            if (state.clipboard[0] !== text) {
+                state.clipboard.unshift(text);
+                if (state.clipboard.length > 50) state.clipboard.pop();
+                saveState();
+                renderClipboard();
+            }
+        }
+
+        // Symbols Logic
+        function renderSymbols() {
+            const grid = document.getElementById('symbolGrid');
+            grid.innerHTML = SYMBOLS.map(s => `
+                <div class="symbol-key" onclick="copyToClipboard('${s}')">${s}</div>
+            `).join('');
+        }
+
+        // WPM Logic
+        function resetWPM() {
+            clearInterval(state.wpm.timer);
+            state.wpm.text = WPM_TEXTS[Math.floor(Math.random() * WPM_TEXTS.length)];
+            state.wpm.currentIndex = 0;
+            state.wpm.startTime = null;
+            state.wpm.timeLeft = 60;
+            state.wpm.errors = 0;
+            document.getElementById('wpmInput').value = '';
+            document.getElementById('wpmInput').disabled = false;
+            updateWPMDisplay();
+            updateWPMMetrics();
+        }
+
+        function updateWPMDisplay() {
+            const display = document.getElementById('wpmDisplay');
+            const text = state.wpm.text;
+            let html = '';
+            for (let i = 0; i < text.length; i++) {
+                if (i < state.wpm.currentIndex) {
+                    html += `<span class="wpm-correct">${text[i]}</span>`;
+                } else if (i === state.wpm.currentIndex) {
+                    html += `<span class="wpm-current">${text[i]}</span>`;
+                } else {
+                    html += `<span>${text[i]}</span>`;
+                }
+            }
+            display.innerHTML = html;
+        }
+
+        function checkWPM(val) {
+            if (!state.wpm.startTime) {
+                state.wpm.startTime = Date.now();
+                state.wpm.timer = setInterval(() => {
+                    state.wpm.timeLeft--;
+                    if (state.wpm.timeLeft <= 0) finishWPM();
+                    updateWPMMetrics();
+                }, 1000);
+            }
+
+            const targetChar = state.wpm.text[state.wpm.currentIndex];
+            const typedChar = val[val.length - 1];
+
+            if (typedChar === targetChar) {
+                state.wpm.currentIndex++;
+                document.getElementById('wpmInput').value = '';
+                if (state.wpm.currentIndex >= state.wpm.text.length) {
+                    finishWPM();
+                }
+            } else {
+                state.wpm.errors++;
+                window.MACBridge?.vibrate?.(50);
+            }
+            updateWPMDisplay();
+            updateWPMMetrics();
+        }
+
+        function updateWPMMetrics() {
+            const elapsed = (Date.now() - state.wpm.startTime) / 60000 || 1/60;
+            const wpm = Math.round((state.wpm.currentIndex / 5) / elapsed) || 0;
+            const acc = Math.max(0, Math.round(((state.wpm.currentIndex - state.wpm.errors) / Math.max(1, state.wpm.currentIndex)) * 100));
+            
+            document.getElementById('wpmScore').innerText = `WPM: ${wpm}`;
+            document.getElementById('wpmAccuracy').innerText = `Doğruluk: %${acc}`;
+            document.getElementById('wpmTimer').innerText = `Süre: ${state.wpm.timeLeft}s`;
+        }
+
+        function finishWPM() {
+            clearInterval(state.wpm.timer);
+            document.getElementById('wpmInput').disabled = true;
+            const finalWpm = document.getElementById('wpmScore').innerText;
+            window.MACBridge?.notify?.(`Test bitti! ${finalWpm}`);
+        }
+
+        // Tools Logic
+        function transformText(type) {
+            const area = document.getElementById('toolsArea');
+            let val = area.value;
+            if (type === 'upper') val = val.toLocaleUpperCase('tr-TR');
+            if (type === 'lower') val = val.toLocaleLowerCase('tr-TR');
+            if (type === 'title') val = val.split(' ').map(w => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1).toLocaleLowerCase('tr-TR')).join(' ');
+            if (type === 'clean') val = val.replace(/\s+/g, ' ').trim();
+            area.value = val;
+            updateToolsStats();
+            window.MACBridge?.vibrate?.(15);
+        }
+
+        function updateToolsStats() {
+            const val = document.getElementById('toolsArea').value;
+            const chars = val.length;
+            const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+            document.getElementById('toolsStats').innerText = `Karakter: ${chars} | Kelime: ${words}`;
+        }
+
+        function copyToolsText() {
+            const val = document.getElementById('toolsArea').value;
+            if (!val) return;
+            copyToClipboard(val);
+            if (window.MACBridge?.shareText) {
+                window.MACBridge.shareText(val);
+            }
+        }
+
+        document.getElementById('toolsArea').addEventListener('input', updateToolsStats);
+
+        // Init
+        loadState();
+        updateWPMDisplay();
+    </script>
+</body>
+</html></html>

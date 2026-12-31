@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 93,
+  "completed_count": 96,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -841,7 +841,34 @@
       "sha256": "3e9eb30afebfae85",
       "size_bytes": 6579,
       "updated_at": "2026-12-31T15:07:53Z"
+    },
+    "cadmus": {
+      "number": 98,
+      "name": "Cadmus",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "9cefeef804417d3f",
+      "size_bytes": 6733,
+      "updated_at": "2026-12-31T15:12:13Z"
+    },
+    "helios": {
+      "number": 95,
+      "name": "Helios",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "7c22c0d8007652a6",
+      "size_bytes": 4349,
+      "updated_at": "2026-12-31T15:12:13Z"
+    },
+    "tabula": {
+      "number": 96,
+      "name": "Tabula",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "80a44f84886d02f4",
+      "size_bytes": 6225,
+      "updated_at": "2026-12-31T15:12:13Z"
     }
   },
-  "updated_at": "2026-12-31T15:07:53Z"
+  "updated_at": "2026-12-31T15:12:13Z"
 }

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Helios – Araçlar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#08090b;
+  --fg:#f0f0f0;
+  --accent:#ff4500;
+  --night:#ff2400;
+  --amber:#ffbf00;
+  --warm:#ffb380;
+  --radius:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;}
+body{background:var(--bg);color:var(--fg);overflow:hidden;}
+header{
+  height:56px;display:flex;align-items:center;justify-content:center;
+  position:relative;padding:0 48px;
+}
+header h1{font-size:1.2rem;font-weight:600;}
+header .pill{position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--accent);
+  border-radius:var(--radius);font-size:0.9rem;cursor:pointer;}
+nav{display:flex;justify-content:center;background:rgba(255,255,255,0.05);}
+nav button{
+  flex:1;padding:12px 0;background:none;border:none;color:var(--fg);
+  font-size:0.9rem;cursor:pointer;transition:background .2s;
+}
+nav button.active,nav button:hover{background:rgba(255,255,255,0.1);}
+section{position:absolute;top:56px;bottom:0;left:0;right:0;padding:12px;display:none;overflow-y:auto;}
+section.active{display:block;}
+button{background:var(--accent);border:none;color:#fff;padding:10px 16px;
+  border-radius:var(--radius);font-size:1rem;cursor:pointer;margin:4px 0;}
+input,select{width:100%;padding:8px;margin:4px 0;border:none;border-radius:var(--radius);
+  background:#222;color:#fff;}
+.slider{width:100%;}
+.overlay{
+  position:fixed;top:0;left:0;width:100%;height:100%;background:#000;opacity:0;
+  pointer-events:none;transition:opacity .2s;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Helios</h1>
+  <div class="pill" onclick="window.MACAppBack()">← Kasa</div>
+</header>
+<nav>
+  <button id="tab-torch" class="active">Fener</button>
+  <button id="tab-morse">Mors</button>
+  <button id="tab-night">Gece</button>
+  <button id="tab-strobe">Strobe</button>
+  <button id="tab-timer">Zamanlayıcı</button>
+</nav>
+
+<section id="sec-torch" class="active">
+  <button id="btn-torch">El Fenerini Aç/Kapat</button>
+  <div id="battery">Pil: --%</div>
+</section>
+
+<section id="sec-morse">
+  <select id="morse-mode">
+    <option value="sos">SOS</option>
+    <option value="custom">Özel Metin</option>
+  </select>
+  <textarea id="morse-input" rows="3" placeholder="Metin giriniz..." style="display:none;"></textarea>
+  <button id="btn-morse-start">Yayınla</button>
+</section>
+
+<section id="sec-night">
+  <select id="night-color">
+    <option value="red">Kırmızı</option>
+    <option value="amber">Kehribar</option>
+    <option value="warm">Sıcak Beyaz</option>
+  </select>
+  <input type="range" id="night-bright" class="slider" min="0.1" max="1" step="0.05" value="0.5">
+  <button id="btn-night-toggle">Aç/Kapat</button>
+</section>
+
+<section id="sec-strobe">
+  <input type="range" id="strobe-freq" class="slider" min="1" max="20" step="1" value="5">
+  <label for="strobe-freq">Frekans (Hz)</label>
+  <button id="btn-strobe-toggle">Strobe Aç/Kapat</button>
+  <button id="btn-bicycle">Bisiklet Modu</button>
+</section>
+
+<section id="sec-timer">
+  <select id="timer-select">
+    <option value="0">Kapat</option>
+    <option value="2">2 Dakika</option>
+    <option value="5">5 Dakika</option>
+    <option value="15">15 Dakika</option>
+  </select>
+  <button id="btn-timer-set">Ayarla</button>
+</section>
+
+<div id="overlay" class="overlay"></div>
+
+<script>
+const APP_ID='helios';
+const storageGet = (k,def)=>{if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID,k)||def;return JSON.parse(localStorage.getItem(APP_ID+'_'+k))||def;};
+const storageSet = (k,v)=>{if(window.MACBridge?.storageSet) return window.MACBridge.storageSet(APP_ID,k,v);localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));};
+
+function vibrate(){window.MACBridge?.vibrate?.(25)||navigator.vibrate?.(25);}
+
+// ---------- Navigation ----------
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.onclick=()=>{switchTab(btn.id.replace('tab-',''));}
+});
+function switchTab(name){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.id==='tab-'+name));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id==='sec-'+name));
+}
+
+// ---------- Torch ----------
+let torchOn=false;
+const btnTorch=document.getElementById('btn-torch');
+btnTorch.onclick=()=>{toggleTorch();};
+function toggleTorch(state){
+  torchOn=typeof state==='boolean'?state:!torchOn;
+  if(window.MACBridge?.setTorch){window.MACBridge.setTorch(torchOn);}
+  else{document.getElementById('overlay').style.opacity=torchOn?'1':'0';}
+  vibrate();
+}
+function updateBattery(){
+  if(navigator.getBattery){
+    navigator.getBattery().then(b=>{document.getElementById('battery').textContent='Pil: '+Math.round(b.level*100)+'%';});
+  }else{document.getElementById('battery').textContent='Pil: --%';}
+}
+setInterval(updateBattery,60000);
+updateBattery();
+
+// ---------- Morse ----------
+const morseMap={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',
+  '0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.',
+  '.':'.-.-.-',',':'--..--','?':'..--..','!':'-.-.--','/':'-..-.','(':'-.--.',')':'-.--.-','&':'.-...',':':'---...',';':'-.-.-.','=':'-...-','+':'.-.-.','-':'-....-','_':'..--.-','"':'.-..-.','$':'...-..-','@':'.--.-.'
+};
+function textToMorse(txt){
+  return txt.toUpperCase().split('').map(c=>morseMap[c]||'').filter(Boolean).join(' ');
+}
+let morseInterval=null;
+document.getElementById('morse-mode').onchange=e=>{
+  const mode=e.target.value;
+  document.getElementById('morse-input').style.display=mode==='custom'?'block':'none';
+};
+document.getElementById('btn-morse-start').onclick=()=>{
+  const mode=document.getElementById('morse-mode').value;
+  const txt=mode==='sos'?'SOS':document.getElementById('morse-input').value;
+  const code=textToMorse(txt);
+  playMorse(code);
+};
+function playMorse(code){
+  clearInterval(morseInterval);
+  const unit=200; // ms
+  let i=0;
+  function step(){
+    if(i>=code.length){toggleTorch(false);clearInterval(morseInterval);return;}
+    const c=code[i++];
+    if(c==='.'){toggleTorch(true);setTimeout(()=>toggleTorch(false),unit);}
+    else if(c==='-'){toggleTorch(true);setTimeout(()=>toggleTorch(false),unit*3);}
+    else{setTimeout(()=>{},unit);} // space
+    setTimeout(step,unit* (c===' ' ? 7 : 3));
+  }
+  step();
+}
+
+// ---------- Night ----------
+let nightOn=false;
+const overlay=document.getElementById('overlay');
+document.getElementById('btn-night-toggle').onclick=()=>{nightOn=!nightOn;applyNight();vibrate();};
+document.getElementById('night-color').onchange=applyNight;
+document.getElementById('night-bright').oninput=applyNight;
+function applyNight(){
+  if(!nightOn){overlay.style.opacity='0';return;}
+  const color=document.getElementById('night-color').value;
+  const bright=document.getElementById('night-bright').value;
+  const colMap={red:'var(--night)',amber:'var(--amber)',warm:'var(--warm)'};
+  overlay.style.background=colMap[color];
+  overlay.style.opacity=bright;
+}
+
+// ---------- Strobe ----------
+let strobeOn=false, strobeInt=null;
+document.getElementById('btn-strobe-toggle').onclick=()=>{strobeOn=!strobeOn;toggleStrobe();vibrate();};
+document.getElementById('btn-bicycle').onclick=()=>{setStrobeFreq(5);strobeOn=true;toggleStrobe();vibrate();};
+function setStrobeFreq(hz){
+  document.getElementById('strobe-freq').value=hz;
+}
+function toggleStrobe(){
+  clearInterval(strobeInt);
+  if(!strobeOn){overlay.style.opacity='0';return;}
+  const hz=document.getElementById('strobe-freq').value;
+  const period=1000/hz;
+  let on=true;
+  strobeInt=setInterval(()=>{
+    overlay.style.opacity=on?'1':'0';
+    on=!on;
+  },period/2);
+}
+
+// ---------- Timer ----------
+let timerId=null;
+document.getElementById('btn-timer-set').onclick=()=>{
+  const mins=parseInt(document.getElementById('timer-select').value);
+  clearTimeout(timerId);
+  if(mins>0){
+    timerId=setTimeout(()=>{toggleTorch(false);toggleStrobe(false);nightOn=false;applyNight();},mins*60000);
+  }
+  vibrate();
+};
+
+// ---------- Back handling ----------
+window.MACAppBack=function(){
+  const openModals=document.querySelectorAll('.modal.show');
+  if(openModals.length){openModals.forEach(m=>m.classList.remove('show'));return true;}
+  // No modal, could implement subview stack; here always false at root
+  return false;
+};
+
+// ---------- Init ----------
+(function(){
+  // restore states
+  torchOn=storageGet('torch',false);
+  nightOn=storageGet('night',false);
+  strobeOn=storageGet('strobe',false);
+  document.getElementById('night-color').value=storageGet('nightColor','red');
+  document.getElementById('night-bright').value=storageGet('nightBright',0.5);
+  document.getElementById('strobe-freq').value=storageGet('strobeFreq',5);
+  applyNight();
+  if(strobeOn) toggleStrobe();
+  if(torchOn) toggleTorch(true);
+})();
+</script>
+</body>
+</html>

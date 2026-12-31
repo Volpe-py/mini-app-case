@@ -1,0 +1,27 @@
+{
+  "id": "eos",
+  "number": 97,
+  "name": "Eos",
+  "mythological_meaning": "Yunan mitolojisinde yeni güne uyandıran şafak tanrıçası",
+  "category": "Verimlilik",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Erteleme savar matematik/sallama görevli alarm, şafak aydınlatma, Power Nap (15/26/90 dk) ve 5'li paralel sayaç.",
+  "description": "OLED başucu saati estetiğinde güvenilir alarm: uyanma görevleri, yumuşak şafak ışığı ve çoklu mutfak/çalışma zamanlayıcısı.",
+  "features": [
+    "Erteleme Savar Uyanma Görevleri (Alarmı kapatmak için 2 matematik sorusu çözme veya 10 kez sallama/dokunma)",
+    "Yumuşak Şafak (Fade-In) Ekran Aydınlatma & Kademeli Artan Web Audio Alarm Melodisi",
+    "Tek Dokunuşlu Power Nap (15 dk Zihin, 26 dk NASA, 90 dk Tam Döngü) Hazır Alarmları",
+    "5 Dakika Sonra 'Gerçekten Uyandın mı?' Wake-Up Check Teyidi",
+    "İsimlendirilebilir 5 Paralel Geri Sayım Zamanlayıcısı (Fırın, Çay, Mola vb.)"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "OLED gece siyahı (#050608), iri kısık kehribar/kırmızı rakamlar ve gün doğumu gradyan uyandırma ekranı.",
+  "permissions": [
+    "notifications"
+  ],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 22H26M9 22A7 7 0 0 1 23 22M16 8V11M8.5 13L10.5 15M23.5 13L21.5 15' stroke='#fb923c' stroke-width='2' stroke-linecap='round'/></svg>"
+}

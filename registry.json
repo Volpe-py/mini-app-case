@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:07:53Z",
+  "updated_at": "2026-12-31T15:12:13Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -2681,6 +2681,92 @@
       "sha256": "b16b27efe73d0ba245faf2b9eebea42fed0738066733d9a51938ca4293f5655d",
       "size_bytes": 6817,
       "updated_at": "2026-12-31T15:07:53Z"
+    },
+    {
+      "id": "helios",
+      "number": 95,
+      "name": "Helios",
+      "mythological_meaning": "Güneş ve saf ışığın titan tanrısı",
+      "category": "Araçlar",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Endüstriyel fener anahtarı, Mors kodu/SOS flaşörü, kırmızı gece ekran feneri, bisiklet strobe ve oto-kapanma.",
+      "description": "Karanlıkta göz almayan endüstriyel mat siyah el feneri: gerçek Camera2 Torch, Mors çevirici ve gece görüşü koruyan ekran ışığı.",
+      "features": [
+        "Tek Dokunuşlu Gerçek El Feneri (MACBridge.setTorch + haptik klik hissi & pil yüzdesi)",
+        "Uluslararası SOS & Serbest Metinden Mors Kodu Işık Yayınlayıcı",
+        "Gece Görüşü Koruyan Kırmızı / Kehribar / Sıcak Beyaz Tam Ekran Feneri (parlaklık kaydırıcılı)",
+        "Ayarlanabilir Strobe Frekansı & Bisiklet Arka Güvenlik Işığı Modu",
+        "Pil Koruyucu 2/5/15 Dakika Otomatik Kapanma Zamanlayıcısı"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Mat siyah endüstriyel gövde (#08090b), dev dokunsal şalter, kehribar/kırmızı gece ekranı ve pil yüzdesi.",
+      "permissions": [
+        "camera"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='6' stroke='#facc15' stroke-width='2.2'/><path d='M16 4V7M16 25V28M4 16H7M25 16H28M7.5 7.5L10 10M22 22L24.5 24.5M24.5 7.5L22 10M10 22L7.5 24.5' stroke='#facc15' stroke-width='2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/helios.macpkg",
+      "sha256": "7c22c0d8007652a6a02de55d5b314fc2d1e0ef552aba631796bf1bc5de6e1462",
+      "size_bytes": 4349,
+      "updated_at": "2026-12-31T15:12:13Z"
+    },
+    {
+      "id": "tabula",
+      "number": 96,
+      "name": "Tabula",
+      "mythological_meaning": "Temiz zihin ve saf yazı levhası (Tabula Rasa)",
+      "category": "Verimlilik",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Markdown not defteri, [[Not]] çift yönlü bağlantı & bilgi grafiği, hızlı yakalama, PIN kilidi ve sürüm geçmişi.",
+      "description": "Obsidian/Zettelkasten ruhunda, sıcak kâğıt ve koyu mürekkep temalı, çift yönlü bağlantılı kişisel bilgi kasası.",
+      "features": [
+        "[[Not Adı]] Çift Yönlü Bağlantılar (Backlinks) & İnteraktif SVG Mini Bilgi Grafiği",
+        "Tek Satırlık Hızlı Fikir Yakalama (Quick Capture) Kutusu",
+        "Canlı Markdown Önizleme (başlık, liste, kod, kontrol listesi) & .md Dışa Aktarma",
+        "PIN Korumalı Gizli Not Kilidi & Sabitleme",
+        "Kelime/Karakter Sayacı, Tahmini Okuma Süresi & Eski Sürüm Geçmişi"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Sıcak kâğıt (#f9f6ef) ve saf koyu mürekkep (#0f1115) çift mod, pürüzsüz tipografi ve SVG bilgi grafiği.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 5H21L25 9V27H7V5ZM11 13H21M11 18H21M11 23H17' stroke='#e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "package_path": "dist/packages/tabula.macpkg",
+      "sha256": "80a44f84886d02f411873e120fa8f4876d604ec151da2c708bbe60a40b85ee87",
+      "size_bytes": 6225,
+      "updated_at": "2026-12-31T15:12:13Z"
+    },
+    {
+      "id": "cadmus",
+      "number": 98,
+      "name": "Cadmus",
+      "mythological_meaning": "Alfabeyi ve yazıyı insanlığa getiren kurucu kahraman",
+      "category": "Araçlar",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Metin genişletici (@mail/@iban), 50 kayıtlı pano yöneticisi, özel sembol klavyesi, WPM hız testi ve metin araçları.",
+      "description": "Mekanik tuş estetiğinde mobil yazım stüdyosu: kısayol şablonları, aranabilir pano geçmişi ve özel Unicode karakter panosu.",
+      "features": [
+        "Kısayol Metin Genişletici (Text Expander: @mail, @iban, @adres yaz -> anında uzun metne dönüşsün)",
+        "50 Kayıtlı Aranabilir & Sabitlenebilir Pano Geçmişi (tek tıkla MACBridge.copyText)",
+        "Özel Tipografi, Matematik, Bilim & Kaomoji Sembol Panosu (→ ≠ ≈ ± ° ™ • —)",
+        "Türkçe/İngilizce Mobil WPM Yazım Hızı & Doğruluk Testi Arenası",
+        "Metin Dönüştürücü Araç Çubuğu (BÜYÜK / küçük / Başlık / Boşluk Temizle / Kelime Say)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Minimalist mekanik klavye grisi (#15171c), dokunsal tuş gölgeleri ve net araç üst şeridi.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='8' width='24' height='16' rx='3' stroke='#94a3b8' stroke-width='2'/><path d='M8 13H10M13 13H15M18 13H20M23 13H24M10 19H22' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/cadmus.macpkg",
+      "sha256": "9cefeef804417d3f3cc5c44e5799b97261ec5985a626904bbcaae0a24597905a",
+      "size_bytes": 6733,
+      "updated_at": "2026-12-31T15:12:13Z"
     }
   ]
 }

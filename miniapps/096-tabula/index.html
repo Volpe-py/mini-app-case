@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tabula - Kişisel Bilgi Kasası</title>
+    <style>
+        :root {
+            --paper: #f9f6ef;
+            --ink: #0f1115;
+            --accent: #d44d2e;
+            --muted: #8c8a82;
+            --border: rgba(15, 17, 21, 0.1);
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { 
+            margin: 0; font-family: 'Georgia', serif; background: var(--paper); color: var(--ink);
+            line-height: 1.6; overflow-x: hidden;
+        }
+        .ui-font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        
+        /* Layout */
+        #app { display: flex; flex-direction: column; min-height: 100vh; padding: 20px; max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 30px; padding-right: 60px; }
+        h1 { font-size: 2.5rem; margin: 0; font-weight: 900; letter-spacing: -1px; }
+        
+        /* Quick Capture */
+        .quick-capture { 
+            background: rgba(15, 17, 21, 0.03); border: 1px solid var(--border);
+            border-radius: 12px; padding: 12px; margin-bottom: 24px; display: flex; gap: 10px;
+        }
+        .quick-capture input { 
+            background: transparent; border: none; outline: none; flex: 1; 
+            font-size: 1rem; color: var(--ink); font-family: inherit;
+        }
+
+        /* Note List */
+        .note-grid { display: grid; gap: 16px; }
+        .note-card { 
+            background: white; border: 1px solid var(--border); border-radius: 12px; 
+            padding: 16px; position: relative; transition: transform 0.2s; cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .note-card:active { transform: scale(0.98); }
+        .note-card h3 { margin: 0 0 8px 0; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+        .note-card p { margin: 0; font-size: 0.9rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .pin-badge { color: var(--accent); font-size: 0.8rem; }
+
+        /* Editor Modal */
+        .modal { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: var(--paper); z-index: 100; display: none; flex-direction: column;
+        }
+        .modal.active { display: flex; }
+        .modal-header { 
+            padding: 16px 20px; border-bottom: 1px solid var(--border); 
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .modal-body { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; }
+        .editor-title { 
+            font-size: 1.8rem; border: none; background: transparent; 
+            outline: none; font-weight: bold; margin-bottom: 16px; width: 100%;
+        }
+        .editor-content { 
+            flex: 1; border: none; background: transparent; outline: none; 
+            font-size: 1.1rem; resize: none; font-family: inherit; width: 100%;
+        }
+        .preview-area { display: none; flex: 1; font-size: 1.1rem; }
+        .preview-area.active { display: block; }
+        .editor-content.hidden { display: none; }
+
+        /* Markdown Styles */
+        .preview-area h1 { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        .preview-area code { background: rgba(0,0,0,0.05); padding: 2px 4px; border-radius: 4px; font-family: monospace; }
+        .wikilink { color: var(--accent); text-decoration: underline; cursor: pointer; }
+
+        /* Stats & Footer */
+        .editor-footer { 
+            padding: 12px 20px; border-top: 1px solid var(--border); 
+            font-size: 0.8rem; color: var(--muted); display: flex; justify-content: space-between;
+        }
+
+        /* Graph View */
+        #graph-container { height: 300px; width: 100%; background: rgba(0,0,0,0.02); border-radius: 12px; margin-top: 20px; overflow: hidden; }
+        .node { fill: var(--ink); cursor: pointer; }
+        .node-label { font-size: 10px; fill: var(--muted); pointer-events: none; }
+        .edge { stroke: var(--border); stroke-width: 1; }
+
+        /* Controls */
+        .btn { 
+            background: var(--ink); color: var(--paper); border: none; 
+            padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;
+        }
+        .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+        .fab { 
+            position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; 
+            border-radius: 28px; background: var(--accent); color: white; 
+            display: flex; align-items: center; justify-content: center; font-size: 24px; 
+            box-shadow: 0 4px 12px rgba(212, 77, 46, 0.3); z-index: 90;
+        }
+
+        /* PIN Overlay */
+        #pin-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--ink); color: var(--paper); z-index: 200;
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <header>
+        <h1 class="ui-font">Tabula</h1>
+        <p class="ui-font" style="color: var(--muted); margin: 0;">Zihnini temize çek.</p>
+    </header>
+
+    <div class="quick-capture">
+        <input type="text" id="quick-input" placeholder="Hızlı bir fikir yakala... (Enter)" class="ui-font">
+        <button class="btn ui-font" onclick="app.quickAdd()">Ekle</button>
+    </div>
+
+    <div id="graph-container"></div>
+
+    <div class="note-grid" id="note-list" style="margin-top: 24px;"></div>
+
+    <div class="fab" onclick="app.openEditor()">+</div>
+</div>
+
+<!-- Editor Modal -->
+<div id="editor-modal" class="modal">
+    <div class="modal-header ui-font">
+        <button class="btn-ghost" onclick="app.closeEditor()">← Kapat</button>
+        <div style="display: flex; gap: 8px;">
+            <button class="btn-ghost" onclick="app.togglePreview()" id="preview-btn">Önizle</button>
+            <button class="btn-ghost" onclick="app.togglePin()" id="pin-btn">📌</button>
+            <button class="btn-ghost" onclick="app.toggleLock()" id="lock-btn">🔒</button>
+            <button class="btn" onclick="app.saveNote()">Kaydet</button>
+        </div>
+    </div>
+    <div class="modal-body">
+        <input type="text" id="edit-title" class="editor-title" placeholder="Başlık...">
+        <textarea id="edit-content" class="editor-content" placeholder="Düşüncelerini buraya dök... [[Bağlantı]] kullanabilirsin."></textarea>
+        <div id="preview-area" class="preview-area"></div>
+        
+        <div id="backlinks-area" style="margin-top: 40px; border-top: 1px solid var(--border); padding-top: 20px;">
+            <h4 class="ui-font">Geri Bağlantılar</h4>
+            <div id="backlinks-list" class="ui-font" style="font-size: 0.9rem; color: var(--muted);"></div>
+        </div>
+    </div>
+    <div class="editor-footer ui-font">
+        <span id="stats-text">0 kelime | 0 dk okuma</span>
+        <span id="history-btn" style="cursor:pointer" onclick="app.showHistory()">Geçmiş</span>
+        <span style="cursor:pointer" onclick="app.exportMD()">.md İndir</span>
+    </div>
+</div>
+
+<div id="pin-overlay">
+    <h2 class="ui-font">PIN Gerekli</h2>
+    <input type="password" id="pin-input" style="background: transparent; border: 1px solid white; color: white; padding: 10px; text-align: center; font-size: 1.5rem; width: 120px; border-radius: 8px;">
+    <button class="btn ui-font" style="margin-top: 20px; background: white; color: var(--ink);" onclick="app.verifyPin()">Giriş</button>
+</div>
+
+<script>
+const APP_ID = 'tabula';
+const store = {
+    get: (k) => {
+        try {
+            const v = window.MACBridge ? window.MACBridge.storageGet(APP_ID, k) : localStorage.getItem(APP_ID + '_' + k);
+            return v ? JSON.parse(v) : null;
+        } catch(e) { return null; }
+    },
+    set: (k, v) => {
+        const val = JSON.stringify(v);
+        if (window.MACBridge) window.MACBridge.storageSet(APP_ID, k, val);
+        else localStorage.setItem(APP_ID + '_' + k, val);
+    }
+};
+
+const app = {
+    notes: store.get('notes') || [],
+    currentId: null,
+    isPreview: false,
+    pin: store.get('pin') || '0000',
+
+    init() {
+        this.renderList();
+        this.renderGraph();
+        document.getElementById('quick-input').addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') this.quickAdd();
+        });
+        document.getElementById('edit-content').addEventListener('input', () => this.updateStats());
+    },
+
+    renderList() {
+        const list = document.getElementById('note-list');
+        list.innerHTML = '';
+        const sorted = [...this.notes].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.updatedAt - a.updatedAt);
+        
+        sorted.forEach(n => {
+            const card = document.createElement('div');
+            card.className = 'note-card';
+            card.onclick = () => this.openNote(n.id);
+            card.innerHTML = `
+                <h3 class="ui-font">${n.pinned ? '<span class="pin-badge">📌</span>' : ''} ${n.locked ? '🔒' : ''} ${n.title || 'Adsız Not'}</h3>
+                <p>${n.locked ? 'Bu not kilitli.' : n.content.substring(0, 100)}</p>
+            `;
+            list.appendChild(card);
+        });
+    },
+
+    quickAdd() {
+        const input = document.getElementById('quick-input');
+        if(!input.value.trim()) return;
+        const newNote = {
+            id: Date.now(),
+            title: 'Hızlı Not',
+            content: input.value,
+            pinned: false,
+            locked: false,
+            history: [],
+            updatedAt: Date.now()
+        };
+        this.notes.push(newNote);
+        this.saveData();
+        input.value = '';
+        this.renderList();
+        this.renderGraph();
+        window.MACBridge?.vibrate?.(25);
+    },
+
+    openEditor(id = null) {
+        this.currentId = id;
+        this.isPreview = false;
+        const modal = document.getElementById('editor-modal');
+        const titleInp = document.getElementById('edit-title');
+        const contentInp = document.getElementById('edit-content');
+        const previewArea = document.getElementById('preview-area');
+        
+        if(id) {
+            const note = this.notes.find(n => n.id === id);
+            if(note.locked) {
+                this.pendingId = id;
+                document.getElementById('pin-overlay').style.display = 'flex';
+                return;
+            }
+            titleInp.value = note.title;
+            contentInp.value = note.content;
+        } else {
+            titleInp.value = '';
+            contentInp.value = '';
+        }
+
+        modal.classList.add('active');
+        previewArea.classList.remove('active');
+        contentInp.classList.remove('hidden');
+        document.getElementById('preview-btn').innerText = 'Önizle';
+        this.updateStats();
+        this.renderBacklinks();
+    },
+
+    openNote(id) {
+        this.openEditor(id);
+    },
+
+    openByTitle(title) {
+        const note = this.notes.find(n => n.title.toLowerCase() === title.toLowerCase());
+        if(note) {
+            this.openNote(note.id);
+        } else {
+            const newNote = {
+                id: Date.now(),
+                title: title,
+                content: '',
+                pinned: false,
+                locked: false,
+                history: [],
+                updatedAt: Date.now()
+            };
+            this.notes.push(newNote);
+            this.saveData();
+            this.openNote(newNote.id);
+        }
+    },
+
+    closeEditor() {
+        document.getElementById('editor-modal').classList.remove('active');
+        this.currentId = null;
+        this.renderList();
+        this.renderGraph();
+    },
+
+    saveNote() {
+        const title = document.getElementById('edit-title').value || 'Adsız Not';
+        const content = document.getElementById('edit-content').value;
+        
+        if(this.currentId) {
+            const idx = this.notes.findIndex(n => n.id === this.currentId);
+            if(this.notes[idx].content !== content) {
+                this.notes[idx].history.unshift({ t: Date.now(), c: this.notes[idx].content });
+                if(this.notes[idx].history.length > 5) this.notes[idx].history.pop();
+            }
+            this.notes[idx].title = title;
+            this.notes[idx].content = content;
+            this.notes[idx].updatedAt = Date.now();
+        } else {
+            this.notes.push({
+                id: Date.now(),
+                title, content,
+                pinned: false, locked: false,
+                history: [], updatedAt: Date.now()
+            });
+        }
+        this.saveData();
+        window.MACBridge?.notify?.("Kaydedildi", "Not başarıyla saklandı.");
+        window.MACBridge?.vibrate?.(25);
+        this.renderList();
+        this.renderGraph();
+    },
+
+    saveData() {
+        store.set('notes', this.notes);
+    },
+
+    togglePreview() {
+        this.isPreview = !this.isPreview;
+        const contentInp = document.getElementById('edit-content');
+        const previewArea = document.getElementById('preview-area');
+        const btn = document.getElementById('preview-btn');
+
+        if(this.isPreview) {
+            previewArea.innerHTML = this.parseMD(contentInp.value);
+            previewArea.classList.add('active');
+            contentInp.classList.add('hidden');
+            btn.innerText = 'Düzenle';
+        } else {
+            previewArea.classList.remove('active');
+            contentInp.classList.remove('hidden');
+            btn.innerText = 'Önizle';
+        }
+    },
+
+    parseMD(t) {
+        return t.replace(/^# (.*$)/gm, '<h1>$1</h1>')
+                .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+                .replace(/^\- (.*$)/gm, '<li>$1</li>')
+                .replace(/\[\[(.*?)\]\]/g, '<span class="wikilink" onclick="app.openByTitle(\'$1\')">$1</span>')
+                .replace(/\n/g, '<br>');
+    },
+
+    updateStats() {
+        const text = document.getElementById('edit-content').value;
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        const time = Math.ceil(words / 200);
+        document.getElementById('stats-text').innerText = `${words} kelime | ~${time} dk okuma`;
+    },
+
+    togglePin() {
+        if(!this.currentId) return;
+        const note = this.notes.find(n => n.id === this.currentId);
+        note.pinned = !note.pinned;
+        this.saveData();
+        window.MACBridge?.vibrate?.(25);
+    },
+
+    toggleLock() {
+        if(!this.currentId) return;
+        const note = this.notes.find(n => n.id === this.currentId);
+        note.locked = !note.locked;
+        this.saveData();
+        window.MACBridge?.vibrate?.(25);
+    },
+
+    verifyPin() {
+        const input = document.getElementById('pin-input');
+        if(input.value === this.pin) {
+            document.getElementById('pin-overlay').style.display = 'none';
+            const id = this.pendingId;
+            this.pendingId = null;
+            input.value = '';
+            const note = this.notes.find(n => n.id === id);
+            document.getElementById('edit-title').value = note.title;
+            document.getElementById('edit-content').value = note.content;
+            document.getElementById('editor-modal').classList.add('active');
+        } else {
+            alert('Hatalı PIN!');
+            input.value = '';
+        }
+    },
+
+    renderBacklinks() {
+        if(!this.currentId) return;
+        const note = this.notes.find(n => n.id === this.currentId);
+        const links = this.notes.filter(n => n.id !== note.id && n.content.includes(`[[${note.title}]]`));
+        const area = document.getElementById('backlinks-list');
+        if(links.length === 0) {
+            area.innerText = 'Bağlantı yok.';
+        } else {
+            area.innerHTML = links.map(l => `<div class="wikilink" onclick="app.openNote(${l.id})">${l.title}</div>`).join('');
+        }
+    },
+
+    renderGraph() {
+        const container = document.getElementById('graph-container');
+        const w = container.clientWidth;
+        const h = 300;
+        if(this.notes.length === 0) {
+            container.innerHTML = '<div style="padding:20px; color:var(--muted); text-align:center;">Henüz grafik oluşturulacak veri yok.</div>';
+            return;
+        }
+
+        let svg = `<svg width="${w}" height="${h}">`;
+        const nodes = this.notes.map((n, i) => {
+            const angle = (i / this.notes.length) * Math.PI * 2;
+            return {
+                id: n.id,
+                title: n.title,
+                x: w/2 + Math.cos(angle) * 80,
+                y: h/2 + Math.sin(angle) * 80
+            };
+        });
+
+        // Edges
+        this.notes.forEach(n => {
+            const source = nodes.find(node => node.id === n.id);
+            this.notes.forEach(targetNote => {
+                if(n.content.includes(`[[${targetNote.title}]]`)) {
+                    const target = nodes.find(node => node.id === targetNote.id);
+                    svg += `<line class="edge" x1="${source.x}" y1="${source.y}" x2="${target.x}" y2="${target.y}" />`;
+                }
+            });
+        });
+
+        // Nodes
+        nodes.forEach(n => {
+            svg += `
+                <circle class="node" cx="${n.x}" cy="${n.y}" r="5" onclick="app.openNote(${n.id})" />
+                <text class="node-label ui-font" x="${n.x + 8}" y="${n.y + 4}">${n.title}</text>
+            `;
+        });
+
+        svg += '</svg>';
+        container.innerHTML = svg;
+    },
+
+    showHistory() {
+        if(!this.currentId) return;
+        const note = this.notes.find(n => n.id === this.currentId);
+        if(!note.history || note.history.length === 0) {
+            alert("Geçmiş sürüm bulunamadı.");
+            return;
+        }
+        const last = note.history[0];
+        if(confirm(`${new Date(last.t).toLocaleString()} tarihindeki sürüme dönülsün mü?`)) {
+            document.getElementById('edit-content').value = last.c;
+            this.updateStats();
+        }
+    },
+
+    exportMD() {
+        const title = document.getElementById('edit-title').value || 'tabula-not';
+        const content = document.getElementById('edit-content').value;
+        const blob = new Blob([content], {type: 'text/markdown'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${title}.md`;
+        a.click();
+    }
+};
+
+window.MACAppBack = () => {
+    if(document.getElementById('pin-overlay').style.display === 'flex') {
+        document.getElementById('pin-overlay').style.display = 'none';
+        return true;
+    }
+    if(document.getElementById('editor-modal').classList.contains('active')) {
+        app.closeEditor();
+        return true;
+    }
+    return false;
+};
+
+app.init();
+</script>
+</body>
+</html>

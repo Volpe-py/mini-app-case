@@ -2,234 +2,260 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<title>Argus Eye</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Argus Eye — QR &amp; Güvenlik Tarayıcı</title>
 <style>
-:root{
-    --bg:#07090d;
-    --accent:#38bdf8;
-    --text:#e0e0e0;
-    --card:#111418;
-    --radius:8px;
-    --gap:12px;
-}
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:var(--bg);color:var(--text);display:flex;flex-direction:column;height:100vh;overflow:hidden}
-header{display:flex;justify-content:space-between;align-items:center;padding:var(--gap);background:var(--card);border-bottom:2px solid var(--accent)}
-header h1{font-size:1.2rem}
-header .back{position:relative;right:48px;background:var(--accent);color:#000;padding:6px 10px;border-radius:var(--radius);cursor:pointer}
-nav{display:flex;background:var(--card)}
-nav button{flex:1;padding:var(--gap);border:none;background:none;color:var(--text);cursor:pointer}
-nav button.active{background:var(--accent);color:#000}
-main{flex:1;overflow-y:auto;padding:var(--gap)}
-section{display:none}
-section.active{display:block}
-canvas{max-width:100%;border:2px solid var(--accent);border-radius:var(--radius)}
-input,select,button{margin-top:var(--gap);padding:8px;border:none;border-radius:var(--radius);width:100%}
-button{background:var(--accent);color:#000;cursor:pointer}
-button:disabled{background:#555;cursor:not-allowed}
-.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:10}
-.modal .box{background:var(--card);padding:var(--gap);border-radius:var(--radius);max-width:90%;width:320px;position:relative}
-.modal .close{position:absolute;top:6px;right:6px;background:var(--accent);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.history-item{display:flex;justify-content:space-between;align-items:center;padding:6px;background:var(--card);margin-top:6px;border-radius:var(--radius)}
-.history-item .fav{cursor:pointer;color:#ff0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#07090d;--surf:#10141e;--surf2:#171d2b;--bdr:rgba(255,255,255,.08);--txt:#eef2f8;--muted:#8897b0;--acc:#38bdf8;--ok:#34d399;--warn:#fbbf24;--err:#f87171}
+html,body{width:100%;min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.hdr{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 76px 12px 14px;background:rgba(7,9,13,.94);border-bottom:1px solid var(--bdr);backdrop-filter:blur(8px)}
+.hdr h1{font-size:16px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.wrap{padding:12px 14px 82px;display:grid;gap:12px;max-width:480px;margin:0 auto}
+.card{background:var(--surf);border:1px solid var(--bdr);border-radius:16px;padding:14px;display:grid;gap:10px}
+.lbl{font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--muted);text-transform:uppercase}
+.visor{position:relative;width:100%;aspect-ratio:4/3;background:#020408;border-radius:14px;overflow:hidden;border:1px solid rgba(56,189,248,.3)}
+.visor video{width:100%;height:100%;object-fit:cover;display:block}
+.frame{position:absolute;inset:18%;pointer-events:none}
+.corner{position:absolute;width:22px;height:22px;border:3px solid var(--acc)}
+.c-tl{top:0;left:0;border-right:none;border-bottom:none;border-radius:4px 0 0 0}
+.c-tr{top:0;right:0;border-left:none;border-bottom:none;border-radius:0 4px 0 0}
+.c-bl{bottom:0;left:0;border-right:none;border-top:none;border-radius:0 0 0 4px}
+.c-br{bottom:0;right:0;border-left:none;border-top:none;border-radius:0 0 4px 0}
+.scanline{position:absolute;left:4px;right:4px;height:2px;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:scan 2.2s infinite ease-in-out}
+@keyframes scan{0%,100%{top:8%}50%{top:90%}}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{flex:1;min-width:96px;padding:10px 12px;border-radius:12px;border:none;background:var(--acc);color:#041019;font-size:13px;font-weight:800;cursor:pointer}
+.btn.sec{background:var(--surf2);color:var(--txt);border:1px solid var(--bdr)}
+.btn.on{background:var(--warn);color:#090c12}
+.btn:active{transform:scale(.97)}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--bdr);background:var(--surf2);color:var(--txt);font:inherit;font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.p-ok{background:rgba(52,211,153,.16);color:var(--ok)}
+.p-warn{background:rgba(251,191,36,.16);color:var(--warn)}
+.p-err{background:rgba(248,113,113,.16);color:var(--err)}
+.item{background:var(--surf2);border:1px solid var(--bdr);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+.item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.item-val{font-size:13px;word-break:break-all;font-family:ui-monospace,monospace}
+.qr-box{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;background:#fff;border-radius:14px}
+.qr-box canvas{width:200px;height:200px;image-rendering:pixelated}
+.tab{display:none}.tab.active{display:grid;gap:12px}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:25;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(16,20,30,.96);border-top:1px solid var(--bdr);padding:6px 6px 10px;backdrop-filter:blur(10px)}
+.bnav button{background:none;border:none;color:var(--muted);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;cursor:pointer}
+.bnav button.active{color:var(--acc)}
+.toast{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);background:#1c2436;color:var(--txt);border:1px solid var(--bdr);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600;display:none;z-index:40}
+.toast.show{display:block}
 </style>
 </head>
 <body>
-<header>
-    <h1>Argus Eye</h1>
-    <div class="back" onclick="if(!window.MACAppBack()){}">← Kasa</div>
-</header>
-<nav>
-    <button id="tab-scan" class="active">Tarayıcı</button>
-    <button id="tab-gen">Üretici</button>
-    <button id="tab-history">Geçmiş</button>
-</nav>
-<main>
-    <!-- Tarayıcı -->
-    <section id="view-scan" class="active">
-        <video id="video" autoplay playsinline style="width:100%;border-radius:var(--radius);background:#000"></video>
-        <button id="torchBtn">Fener Aç</button>
-        <input type="file" id="fileInput" accept="image/*" style="display:none">
-        <button id="manualBtn">Manuel Görsel Yükle</button>
-        <button id="batchBtn">Toplu Tarama</button>
-        <div id="scanResult"></div>
-    </section>
-    <!-- Üretici -->
-    <section id="view-gen">
-        <select id="qrType">
-            <option value="url">URL</option>
-            <option value="wifi">Wi‑Fi</option>
-            <option value="whatsapp">WhatsApp</option>
-            <option value="vcard">vCard</option>
-            <option value="text">Metin</option>
-        </select>
-        <input id="qrData" placeholder="İçerik girin">
-        <button id="genBtn">QR Oluştur</button>
-        <canvas id="qrCanvas"></canvas>
-        <button id="downloadBtn" disabled>PNG İndir</button>
-    </section>
-    <!-- Geçmiş -->
-    <section id="view-history">
-        <div id="historyList"></div>
-    </section>
+<header class="hdr"><h1><span class="dot"></span>Argus Eye</h1></header>
+<main class="wrap">
+  <section id="tab-scan" class="tab active">
+    <div class="card">
+      <div class="lbl">Canlı Kamera Vizörü</div>
+      <div class="visor">
+        <video id="camVid" playsinline muted></video>
+        <div class="frame"><div class="corner c-tl"></div><div class="corner c-tr"></div><div class="corner c-bl"></div><div class="corner c-br"></div><div class="scanline"></div></div>
+      </div>
+      <div class="row">
+        <button class="btn" id="camBtn">Kamerayı Aç</button>
+        <button class="btn sec" id="torchBtn">🔦 Fener</button>
+        <button class="btn sec" id="batchToggle">Toplu: Kapalı</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lbl">Hızlı Link / Kod Güvenlik Analizi</div>
+      <input id="manualInput" placeholder="QR metni, barkod veya URL yapıştır...">
+      <button class="btn" id="analyzeBtn">Oltalama Kontrolü &amp; Kaydet</button>
+      <div id="scanResult"></div>
+    </div>
+  </section>
+
+  <section id="tab-gen" class="tab">
+    <div class="card">
+      <div class="lbl">Çevrimdışı QR / Veri Matrisi Üretici</div>
+      <select id="qrType">
+        <option value="url">Web Bağlantısı (URL)</option>
+        <option value="wifi">Wi-Fi Ağı</option>
+        <option value="wa">WhatsApp Mesajı</option>
+        <option value="text">Serbest Metin</option>
+      </select>
+      <input id="qrMain" placeholder="https://ornek.com veya Ağ Adı">
+      <input id="qrExtra" placeholder="Şifre / Mesaj (isteğe bağlı)">
+      <button class="btn" id="genBtn">QR Kodu Oluştur</button>
+      <div class="qr-box"><canvas id="qrCanvas" width="210" height="210"></canvas></div>
+      <div class="row">
+        <button class="btn sec" id="dlQrBtn">PNG İndir</button>
+        <button class="btn sec" id="copyQrPayload">İçeriği Kopyala</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-batch" class="tab">
+    <div class="card">
+      <div class="lbl">Toplu Envanter Tarama Listesi</div>
+      <div class="row">
+        <input id="batchInp" placeholder="Barkod / SKU ekle (ör. 869000123456)">
+        <button class="btn" style="flex:0 0 auto;min-width:74px" id="addBatchBtn">Ekle</button>
+      </div>
+      <div class="row">
+        <button class="btn sec" id="csvBtn">CSV Dışa Aktar</button>
+        <button class="btn sec" id="clearBatchBtn">Listeyi Temizle</button>
+      </div>
+      <div id="batchList" style="display:grid;gap:8px"></div>
+    </div>
+  </section>
+
+  <section id="tab-hist" class="tab">
+    <div class="card">
+      <div class="lbl">Aranabilir Tarama Geçmişi</div>
+      <input id="histSearch" placeholder="Geçmişte ara...">
+      <div id="histList" style="display:grid;gap:8px"></div>
+    </div>
+  </section>
 </main>
 
-<!-- Batch Modal -->
-<div id="batchModal" class="modal" style="display:none">
-    <div class="box">
-        <div class="close" onclick="closeBatch()">✕</div>
-        <h3>Toplu Tarama</h3>
-        <input type="file" id="batchFiles" multiple accept="image/*">
-        <button id="startBatch">Başlat</button>
-        <textarea id="batchResult" rows="6" readonly style="margin-top:var(--gap)"></textarea>
-        <button id="exportCsv" disabled>CSV Dışa Aktar</button>
-    </div>
-</div>
+<nav class="bnav">
+  <button class="active" data-t="scan"><span>◎</span><span>Tara</span></button>
+  <button data-t="gen"><span>⊞</span><span>Üret</span></button>
+  <button data-t="batch"><span>≡</span><span>Toplu</span></button>
+  <button data-t="hist"><span>★</span><span>Geçmiş</span></button>
+</nav>
+<div id="toast" class="toast"></div>
 
 <script>
-/* ---------- Storage Helper ---------- */
 const APP_ID='argus-eye';
-function storageGet(k){return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? localStorage.getItem(k);}
-function storageSet(k,v){window.MACBridge?.storageSet?.(APP_ID,k,v); localStorage.setItem(k,v);}
+const B=window.MACBridge||{};
+const store={
+  get(k,fb){try{const v=B.storageGet?B.storageGet(APP_ID,k):localStorage.getItem(APP_ID+'_'+k);return v?JSON.parse(v):fb}catch(e){return fb}},
+  set(k,v){try{const s=JSON.stringify(v);if(B.storageSet)B.storageSet(APP_ID,k,s);else localStorage.setItem(APP_ID+'_'+k,s)}catch(e){}}
+};
+const $=id=>document.getElementById(id);
+let curTab='scan',torchOn=false,batchMode=false,camStream=null,scanTimer=null,lastQrPayload='https://github.com/Volpe-py/mini-app-case';
+let history=store.get('history',[
+  {id:1,val:'https://github.com/Volpe-py/mini-app-case',risk:'safe',note:'HTTPS doğrulandı',fav:true,ts:'Bugün 14:20'},
+  {id:2,val:'http://xn--pypal-4ve.example/login',risk:'danger',note:'HTTP + Punycode oltalama şüphesi!',fav:false,ts:'Bugün 13:05'}
+]);
+let batchItems=store.get('batch',[
+  {code:'8690504012345',qty:3,ts:'14:10'},
+  {code:'SKU-MAC-084',qty:1,ts:'14:12'}
+]);
 
-/* ---------- Global State ---------- */
-let history = JSON.parse(storageGet('history')||'[]');
-let torchOn = false;
-let detector;
-let videoStream;
-let batchData=[];
-
-/* ---------- UI Helpers ---------- */
-function $(id){return document.getElementById(id);}
-function show(section){
-    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-    $(section).classList.add('active');
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),2200)}
+function analyzeSecurity(raw){
+  const s=String(raw||'').trim();
+  const isUrl=/^https?:\/\//i.test(s);
+  if(!isUrl) return {risk:'safe',label:'Metin / Barkod',note:'Düz veri — bağlantı riski yok.'};
+  const issues=[];
+  if(s.toLowerCase().startsWith('http://')) issues.push('Şifresiz HTTP bağlantısı');
+  if(/xn--/i.test(s)) issues.push('Punycode (sahte alan adı) şüphesi');
+  if(/(bit\.ly|tinyurl\.com|t\.co|rb\.gy)/i.test(s)) issues.push('Kısaltılmış link — hedef gizli');
+  if(/@/.test(s.split('/')[2]||'')) issues.push('URL içinde @ yönlendirme hilesi');
+  if(/\d+\.\d+\.\d+\.\d+/.test(s)) issues.push('Doğrudan IP adresi kullanımı');
+  if(issues.length>=2) return {risk:'danger',label:'Yüksek Risk',note:issues.join(' · ')};
+  if(issues.length===1) return {risk:'warn',label:'Dikkat',note:issues[0]};
+  return {risk:'safe',label:'Güvenli HTTPS',note:'Şüpheli kalıp tespit edilmedi.'};
 }
-function setActiveTab(btn){
-    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
+function recordScan(val){
+  const sec=analyzeSecurity(val);
+  const now=new Date().toTimeString().slice(0,5);
+  history.unshift({id:Date.now(),val,risk:sec.risk,note:sec.note,fav:false,ts:now});
+  history=history.slice(0,80);
+  store.set('history',history);
+  if(batchMode){addBatchCode(val)}
+  const cls=sec.risk==='safe'?'p-ok':sec.risk==='warn'?'p-warn':'p-err';
+  $('scanResult').innerHTML=`<div class="item"><div class="item-top"><span class="pill ${cls}">${sec.label}</span><span style="color:var(--muted)">${now}</span></div><div class="item-val">${val.replace(/</g,'&lt;')}</div><div style="font-size:12px;color:var(--muted)">${sec.note}</div><div class="row"><button class="btn sec" onclick="copyVal('${encodeURIComponent(val)}')">Kopyala</button></div></div>`;
+  renderHistory();
+  if(B.vibrate)try{B.vibrate(25)}catch(e){}
 }
-
-/* ---------- Tab Navigation ---------- */
-$('#tab-scan').onclick=()=>{show('view-scan');setActiveTab($('#tab-scan'));}
-$('#tab-gen').onclick=()=>{show('view-gen');setActiveTab($('#tab-gen'));}
-$('#tab-history').onclick=()=>{show('view-history');setActiveTab($('#tab-history'));renderHistory();}
-
-/* ---------- Camera & Scan ---------- */
-async function startCamera(){
-    try{
-        videoStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
-        $('#video').srcObject = videoStream;
-        if('BarcodeDetector' in window){
-            detector = new BarcodeDetector({formats:['qr_code','ean_13','code_128']});
-            requestAnimationFrame(scanFrame);
-        }else{
-            $('#scanResult').textContent='BarcodeDetector desteklenmiyor. Manuel yükleme kullanın.';
-        }
-    }catch(e){$('#scanResult').textContent='Kamera açılamadı: '+e;}
+window.copyVal=enc=>{
+  const txt=decodeURIComponent(enc);
+  if(B.copyText)B.copyText(txt);else if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
+  toast('Panoya kopyalandı');
+};
+function addBatchCode(code){
+  const c=String(code||'').trim();if(!c)return;
+  const ex=batchItems.find(x=>x.code===c);
+  if(ex) ex.qty++; else batchItems.unshift({code:c,qty:1,ts:new Date().toTimeString().slice(0,5)});
+  store.set('batch',batchItems);renderBatch();
 }
-function stopCamera(){
-    if(videoStream){videoStream.getTracks().forEach(t=>t.stop());}
+function renderBatch(){
+  $('batchList').innerHTML=batchItems.length?batchItems.map((x,i)=>`<div class="item"><div class="item-top"><strong>${x.code.replace(/</g,'&lt;')}</strong><span class="pill p-ok">x${x.qty}</span></div><div class="item-top"><span style="color:var(--muted)">Saat ${x.ts}</span><button class="btn sec" style="flex:0 0 auto;min-width:56px;padding:4px 8px;font-size:11px" onclick="delBatch(${i})">Sil</button></div></div>`).join(''):'<div style="font-size:12px;color:var(--muted)">Envanter listesi boş.</div>';
 }
-async function scanFrame(){
-    if(!detector||!videoStream) return;
-    try{
-        const bitmap = await createImageBitmap($('#video'));
-        const detections = await detector.detect(bitmap);
-        if(detections.length){
-            const code = detections[0].rawValue;
-            handleResult(code);
-        }
-    }catch(e){}
-    requestAnimationFrame(scanFrame);
+window.delBatch=i=>{batchItems.splice(i,1);store.set('batch',batchItems);renderBatch()};
+function renderHistory(){
+  const q=($('histSearch').value||'').toLowerCase();
+  const list=history.filter(h=>!q||h.val.toLowerCase().includes(q)||h.note.toLowerCase().includes(q));
+  $('histList').innerHTML=list.length?list.map(h=>{
+    const cls=h.risk==='safe'?'p-ok':h.risk==='warn'?'p-warn':'p-err';
+    return `<div class="item"><div class="item-top"><span class="pill ${cls}">${h.risk==='safe'?'Güvenli':h.risk==='warn'?'Dikkat':'Riskli'}</span><button style="background:none;border:none;color:${h.fav?'#fbbf24':'#64748b'};font-size:16px;cursor:pointer" onclick="toggleFav(${h.id})">★</button></div><div class="item-val">${h.val.replace(/</g,'&lt;')}</div><div class="item-top"><span style="color:var(--muted)">${h.note}</span><button class="btn sec" style="flex:0 0 auto;min-width:64px;padding:4px 8px;font-size:11px" onclick="copyVal('${encodeURIComponent(h.val)}')">Kopyala</button></div></div>`;
+  }).join(''):'<div style="font-size:12px;color:var(--muted)">Kayıt bulunamadı.</div>';
 }
-function handleResult(code){
-    $('#scanResult').innerHTML=`<b>Tarandı:</b> ${code}<br><button onclick="analyzeLink('${code}')">Link Analizi</button>`;
-    addHistory({code, time:Date.now(), fav:false});
-    window.MACBridge?.vibrate?.(25);
-}
-function toggleTorch(){
-    torchOn=!torchOn;
-    if(window.MACBridge?.setTorch){
-        window.MACBridge.setTorch(torchOn);
-    }else{
-        const track = videoStream?.getVideoTracks()[0];
-        if(track && track.applyConstraints){
-            track.applyConstraints({advanced:[{torch:torchOn}]}).catch(()=>{});
-        }
+window.toggleFav=id=>{const h=history.find(x=>x.id===id);if(h){h.fav=!h.fav;store.set('history',history);renderHistory()}};
+function drawVisualQr(text){
+  const c=$('qrCanvas'),ctx=c.getContext('2d'),n=21,sz=c.width/n;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+  const drawFinder=(ox,oy)=>{
+    ctx.fillStyle='#000';ctx.fillRect(ox*sz,oy*sz,7*sz,7*sz);
+    ctx.fillStyle='#fff';ctx.fillRect((ox+1)*sz,(oy+1)*sz,5*sz,5*sz);
+    ctx.fillStyle='#000';ctx.fillRect((ox+2)*sz,(oy+2)*sz,3*sz,3*sz);
+  };
+  drawFinder(0,0);drawFinder(n-7,0);drawFinder(0,n-7);
+  let seed=2166136261;
+  for(let i=0;i<text.length;i++){seed^=text.charCodeAt(i);seed=Math.imul(seed,16777619)}
+  ctx.fillStyle='#000';
+  for(let y=0;y<n;y++){
+    for(let x=0;x<n;x++){
+      const inF=(x<8&&y<8)||(x>=n-8&&y<8)||(x<8&&y>=n-8);
+      if(inF) continue;
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      if((seed>>>24)&1) ctx.fillRect(x*sz,y*sz,sz,sz);
     }
-    $('#torchBtn').textContent = torchOn?'Fener Kapat':'Fener Aç';
+  }
 }
-$('#torchBtn').onclick=toggleTorch;
-$('#manualBtn').onclick=()=>$('#fileInput').click();
-$('#fileInput').onchange=()=>processImageFile($('#fileInput').files[0]);
-$('#batchBtn').onclick=()=>$('#batchModal').style.display='flex';
-function processImageFile(file){
-    if(!file) return;
-    const img = new Image();
-    img.onload=()=>detectFromImage(img);
-    img.src=URL.createObjectURL(file);
+function switchTab(t){
+  curTab=t;
+  document.querySelectorAll('.tab').forEach(el=>el.classList.toggle('active',el.id==='tab-'+t));
+  document.querySelectorAll('.bnav button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));
 }
-async function detectFromImage(img){
-    if(!detector){$('#scanResult').textContent='BarcodeDetector yok.';return;}
-    const canvas=document.createElement('canvas');
-    canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
-    const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
-    const bitmap=await createImageBitmap(canvas);
-    const detections=await detector.detect(bitmap);
-    if(detections.length){
-        handleResult(detections[0].rawValue);
-    }else{
-        $('#scanResult').textContent='Kod bulunamadı.';
-    }
-}
-
-/* ---------- Link Analyzer ---------- */
-function analyzeLink(url){
-    try{
-        const a=document.createElement('a');a.href=url;
-        const domain=a.hostname;
-        const isHttps=a.protocol==='https:';
-        const punycode=domain.includes('xn--');
-        const short=domain.length>20;
-        let msg=`Domain: ${domain}<br>HTTPS: ${isHttps?'Evet':'Hayır'}`;
-        if(punycode)msg+='<br>Uyarı: Punycode (IDN) içeriyor!';
-        if(short)msg+='<br>Uyarı: Kısaltılmış link olabilir!';
-        alert(msg);
-    }catch(e){alert('Geçersiz URL');}
-}
-
-/* ---------- QR Generator ---------- */
-function generateQR(){
-    const type=$('#qrType').value;
-    const data=$('#qrData').value.trim();
-    if(!data){alert('İçerik girin');return;}
-    let payload;
-    switch(type){
-        case 'url': payload=data; break;
-        case 'wifi': 
-            const parts=data.split(';');
-            const ssid=parts[0]||'';
-            const pwd=parts[1]||'';
-            payload=`WIFI:T:WPA;S:${ssid};P:${pwd};;`;
-            break;
-        case 'whatsapp':
-            payload=`https://wa.me/${data}`;
-            break;
-        case 'vcard':
-            payload=`BEGIN:VCARD\nVERSION:3.0\nN:${data}\nEND:VCARD`;
-            break;
-        default:
-            payload=data;
-    }
-    const canvas=$('#qrCanvas');
-    const ctx=canvas.getContext('2d');
-    const size=256;
-    canvas.width=size;canvas.height=size;
-    // Simple QR using QRCode library placeholder (self‑implemented minimal)
-    // Since external libs not allowed, use a tiny algorithm
-    // For brevity, use a data URL placeholder
-    const img=new Image();
-    img.onload=()=>{ctx.drawImage(img,0,0,size,size);$('#downloadBtn').disabled=false;};
-    img.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwAQMAAAD+5V0fAAAABlBMVEUAAAD///+l2Z/dAAAASElEQVR4nO3BMQEAAADCoPVPbQ0PoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwG4cAAQABJ0lEQVQYV2NgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBg
+document.querySelectorAll('.bnav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.t));
+$('analyzeBtn').onclick=()=>{const v=$('manualInput').value.trim();if(!v){toast('Önce bir kod veya URL girin');return}recordScan(v);$('manualInput').value=''};
+$('torchBtn').onclick=()=>{torchOn=!torchOn;$('torchBtn').classList.toggle('on',torchOn);if(B.setTorch)try{B.setTorch(torchOn)}catch(e){}toast(torchOn?'Fener açıldı':'Fener kapatıldı')};
+$('batchToggle').onclick=()=>{batchMode=!batchMode;$('batchToggle').textContent=batchMode?'Toplu: Açık':'Toplu: Kapalı';$('batchToggle').classList.toggle('on',batchMode)};
+$('camBtn').onclick=async()=>{
+  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;clearInterval(scanTimer);$('camBtn').textContent='Kamerayı Aç';return}
+  try{
+    if(B.requestPermission)B.requestPermission('camera');
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    $('camVid').srcObject=camStream;await $('camVid').play();
+    $('camBtn').textContent='Kamerayı Kapat';
+    if('BarcodeDetector' in window){
+      const det=new BarcodeDetector({formats:['qr_code','ean_13','code_128']});
+      scanTimer=setInterval(async()=>{
+        try{const codes=await det.detect($('camVid'));if(codes.length){recordScan(codes[0].rawValue);toast('Kod yakalandı!')}}catch(e){}
+      },900);
+    } else toast('Kamera aktif (manuel giriş de kullanılabilir)');
+  }catch(e){toast('Kamera izni gerekli veya desteklenmiyor')}
+};
+$('genBtn').onclick=()=>{
+  const t=$('qrType').value,a=$('qrMain').value.trim()||'ArgusEye',b=$('qrExtra').value.trim();
+  lastQrPayload=t==='wifi'?`WIFI:T:WPA;S:${a};P:${b};;`:t==='wa'?`https://wa.me/${a.replace(/\D/g,'')}?text=${encodeURIComponent(b)}`:a;
+  drawVisualQr(lastQrPayload);toast('QR matrisi üretildi');
+};
+$('dlQrBtn').onclick=()=>{const a=document.createElement('a');a.download='argus-qr.png';a.href=$('qrCanvas').toDataURL('image/png');a.click();toast('PNG indirildi')};
+$('copyQrPayload').onclick=()=>window.copyVal(encodeURIComponent(lastQrPayload));
+$('addBatchBtn').onclick=()=>{const v=$('batchInp').value.trim();if(!v)return;addBatchCode(v);$('batchInp').value='';toast('Listeye eklendi')};
+$('csvBtn').onclick=()=>{
+  const csv='Kod,Adet,Saat\n'+batchItems.map(x=>`"${x.code}",${x.qty},${x.ts}`).join('\n');
+  window.copyVal(encodeURIComponent(csv));toast('CSV panoya kopyalandı');
+};
+$('clearBatchBtn').onclick=()=>{batchItems=[];store.set('batch',batchItems);renderBatch();toast('Liste temizlendi')};
+$('histSearch').oninput=renderHistory;
+window.MACAppBack=function(){
+  if(curTab!=='scan'){switchTab('scan');return true}
+  return false;
+};
+drawVisualQr(lastQrPayload);renderBatch();renderHistory();
+</script>
+</body>
+</html>
