@@ -1,6 +1,14 @@
 {
   "reports": [
     {
+      "batch": "milestone-100-v2.0.0",
+      "title": "100/100 Mini Uygulama v2.0.0 Stüdyo Arayüzü Tamamlandı!",
+      "timestamp": "2026-12-31T16:21:23Z",
+      "summary": "Tüm 100/100 mini uygulama v2.0.0 stüdyo arayüzüne yükseltildi, gerçek tarayıcıda doğrulandı ve OTA .macpkg olarak GitHub'a basıldı. Yeni APK kurmadan Kasa içinden ↻ > Tümünü Güncelle ile indirebilirsiniz.",
+      "published": [],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-100-100",
       "title": "v2.0.0 Arayüz Yükseltmesi (Ludus)",
       "timestamp": "2026-12-31T16:21:00Z",
@@ -1202,8 +1210,8 @@
     "total": 101,
     "failed": 0,
     "js_errors": 0,
-    "tested_at": "2026-12-31T15:20:20Z",
-    "note": "Headless Chromium (360x800 mobil viewport) ile gerçek tarayıcı runtime testi yapıldı."
+    "tested_at": "2026-12-31T16:21:23Z",
+    "note": "100/100 mini uygulama v2.0.0 + 000 Tanı modülü gerçek Headless Chromium (360x800) runtime testinden 0 JS hatasıyla geçti."
   },
   "app_tests": {
     "mac-diagnostic": {
@@ -2141,9 +2149,9 @@
     {
       "id": "req-v2-ui",
       "title": "v2.0.0 Stüdyo Arayüz & Derinlik Yükseltmeleri (OTA)",
-      "status": "in_progress",
-      "updated_at": "2026-12-31T15:20:41Z",
-      "summary": "Tüm mini uygulamalar sırayla 4'erli paketler halinde v2.0.0 stüdyo arayüzüne (alt gezinme çubuğu, özel SVG grafikler, hazır Türkçe veriler) yükseltiliyor ve OTA .macpkg olarak yayınlanıyor."
+      "status": "done",
+      "updated_at": "2026-12-31T16:21:23Z",
+      "summary": "100/100 mini uygulama v2.0.0 Stüdyo Arayüzüne yükseltildi, gerçek Headless Chromium (360px) testinden 0 JS hatasıyla geçti ve OTA .macpkg olarak yayınlandı."
     }
   ],
   "app_responses": {
