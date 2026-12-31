@@ -323,38 +323,38 @@
     "minerva": {
       "number": 35,
       "name": "Minerva",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "7f51fe57faf085b3",
-      "size_bytes": 4861,
-      "updated_at": "2026-12-27T23:51:31Z"
+      "sha256": "42ccc9d20c24b328",
+      "size_bytes": 4972,
+      "updated_at": "2026-12-31T15:52:31Z"
     },
     "janus": {
       "number": 36,
       "name": "Janus",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "9ebd52c8a010e4ce",
-      "size_bytes": 8107,
-      "updated_at": "2026-12-27T23:51:31Z"
+      "sha256": "fe0c7ec3abdf4138",
+      "size_bytes": 8222,
+      "updated_at": "2026-12-31T15:52:31Z"
     },
     "koinonia": {
       "number": 37,
       "name": "Koinonia",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "6860b9dc0250f45f",
-      "size_bytes": 6327,
-      "updated_at": "2026-12-27T23:51:31Z"
+      "sha256": "46a2c043ad0d6089",
+      "size_bytes": 6443,
+      "updated_at": "2026-12-31T15:52:31Z"
     },
     "mercurius": {
       "number": 38,
       "name": "Mercurius",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "c645d2e5eb9c7405",
-      "size_bytes": 5064,
-      "updated_at": "2026-12-31T15:01:11Z"
+      "sha256": "724eccce39beac5c",
+      "size_bytes": 5169,
+      "updated_at": "2026-12-31T15:52:31Z"
     },
     "daedalus": {
       "number": 39,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:51:50Z"
+  "updated_at": "2026-12-31T15:52:31Z"
 }

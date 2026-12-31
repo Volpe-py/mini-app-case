@@ -4,8 +4,8 @@
   "name": "Mercurius",
   "mythological_meaning": "Roma mitolojisinde ticaret ve alışverişin koruyucu tanrısı",
   "category": "Alışveriş",
-  "version": "1.0.1",
-  "build": 2,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Akıllı ürün karşılaştırıcı, taksit vade farkı hesaplayıcı, 14 gün iade/2 yıl garanti cüzdanı ve bütçe koruması.",
   "description": "Bilinçli e-ticaret merkezi: yalnızca farklılaşan özellikleri vurgulayan kıyaslama tablosu, gerçek taksit maliyeti ve garanti kasası.",
   "features": [
@@ -16,6 +16,7 @@
     "Kişisel Satıcı/Mağaza Güven & Kara Liste Notları"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.1: Headless Chromium (360px) gerçek çalışma zamanı testi geçildi — JS/taşma düzeltmeleri yapıldı.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],

@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-35-38",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Minerva, Janus, Koinonia, Mercurius)",
+      "timestamp": "2026-12-31T15:52:31Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Minerva, Janus, Koinonia, Mercurius.",
+      "published": [
+        {
+          "number": 35,
+          "id": "minerva",
+          "name": "Minerva",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 36,
+          "id": "janus",
+          "name": "Janus",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 37,
+          "id": "koinonia",
+          "name": "Koinonia",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 38,
+          "id": "mercurius",
+          "name": "Mercurius",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-32-34",
       "title": "v2.0.0 Arayüz Yükseltmesi (Themis, Hephaestus, Atlas)",
       "timestamp": "2026-12-31T15:51:50Z",
@@ -897,7 +934,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 8,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:52:31Z"
     },
     "janus": {
       "passed": true,
@@ -906,7 +943,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 16,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:52:31Z"
     },
     "koinonia": {
       "passed": true,
@@ -915,7 +952,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 10,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:52:31Z"
     },
     "mercurius": {
       "passed": true,
@@ -924,7 +961,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 10,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:52:31Z"
     },
     "daedalus": {
       "passed": true,
@@ -1777,6 +1814,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T15:51:50Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "minerva": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:52:31Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "janus": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:52:31Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "koinonia": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:52:31Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "mercurius": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:52:31Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]
