@@ -5,334 +5,307 @@
 <title>Odysseus – Seyahat Yöneticisi</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <style>
-:root{
-  --cream:#f6f1e7;
-  --blue:#155e75;
-  --orange:#c2410c;
-  --text:#222;
-}
-body{margin:0;font-family:sans-serif;background:var(--cream);color:var(--text);}
-header{
-  display:flex;justify-content:space-between;align-items:center;
-  background:var(--blue);color:#fff;padding:12px 16px;
-}
-header h1{margin:0;font-size:1.2rem;}
-header .pill{
-  position:relative;top:0;right:0;
-  background:#fff;color:var(--blue);padding:4px 8px;border-radius:12px;
-  font-size:0.9rem;cursor:pointer;
-}
-nav{display:flex;background:var(--orange);}
-nav button{
-  flex:1;padding:10px;border:none;background:transparent;color:#fff;
-  font-weight:bold;cursor:pointer;
-}
-nav button.active{background:#fff;color:var(--orange);}
+/* Global reset & layout */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;overflow-x:hidden;font-family:system-ui,sans-serif;background:#f6f1e7;color:#222;}
+#app{max-width:430px;margin:0 auto;position:relative;padding-bottom:80px;}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:#fff;padding:12px 16px 12px 12px;display:flex;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.08);}
+header .icon{width:32px;height:32px;margin-right:8px;}
+header .title{flex:1;font-size:1.2rem;font-weight:600;color:#155e75;}
+header .kpi{background:#c2410c;color:#fff;padding:4px 8px;border-radius:12px;font-size:.85rem;}
+
+/* Bottom Tab Bar */
+nav{position:fixed;bottom:0;left:0;width:100%;max-width:430px;background:#fff;border-top:1px solid #ddd;display:flex;height:56px;z-index:10;}
+nav button{flex:1;background:none;border:none;color:#555;font-size:.85rem;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+nav button.active{color:#155e75;}
+nav svg{width:20px;height:20px;margin-bottom:2px;fill:currentColor;}
+
+/* Main sections */
 section{display:none;padding:16px;}
 section.active{display:block;}
-input,select,textarea{
-  width:100%;padding:8px;margin:4px 0;border:1px solid #ccc;border-radius:4px;
-  box-sizing:border-box;font-size:1rem;
-}
-button.action{
-  background:var(--blue);color:#fff;border:none;padding:10px;margin:8px 0;
-  width:100%;border-radius:4px;cursor:pointer;font-size:1rem;
-}
-button.action:active{background:#0e4c5c;}
-.list{list-style:none;padding:0;margin:0;}
-.list li{padding:6px 0;border-bottom:1px solid #ddd;}
-.card{
-  background:#fff;padding:12px;margin:8px 0;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,0.1);
-}
-.modal{
-  position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);
-  display:flex;justify-content:center;align-items:center;z-index:1000;
-}
-.modal .content{
-  background:#fff;padding:16px;border-radius:8px;width:90%;max-width:400px;
-}
-.close{
-  text-align:right;font-size:1.2rem;cursor:pointer;color:#555;
-}
+
+/* Lists & cards */
+.list{list-style:none;margin-top:8px;}
+.list li{background:#fff;padding:10px 12px;margin-bottom:8px;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;justify-content:space-between;align-items:center;}
+.list li .title{font-weight:500;}
+.list li .action{background:#c2410c;color:#fff;border:none;padding:4px 8px;border-radius:4px;font-size:.75rem;cursor:pointer;}
+
+/* Forms */
+form{margin-top:12px;}
+input,select,button{width:100%;padding:8px;margin-top:8px;border:1px solid #ccc;border-radius:4px;font-size:1rem;}
+button{background:#155e75;color:#fff;border:none;cursor:pointer;}
+button:active{opacity:.9;}
+
+/* Toast */
+#toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 16px;border-radius:20px;opacity:0;transition:opacity .3s;}
+#toast.show{opacity:.9;}
+
+/* Custom SVG Donut (Expense Chart) */
+#expenseChart{width:200px;height:200px;margin:0 auto;display:block;}
 </style>
 </head>
 <body>
+<div id="app">
 <header>
-  <h1>Odysseus</h1>
-  <div class="pill" onclick="window.MACAppBack()">← Kasa</div>
+<svg class="icon" viewBox="0 0 64 64"><path d="M32 4a28 28 0 1028 28A28 28 0 0032 4zm0 52a24 24 0 1124-24 24 24 0 01-24 24z"/></svg>
+<div class="title">Odysseus</div>
+<div class="kpi" id="kpiDays">0 Gün</div>
 </header>
+
+<main>
+<section id="tab-route" class="active">
+<h2>Gün Gün Rota</h2>
+<ul class="list" id="routeList"></ul>
+<button id="addRouteBtn">Yeni Durak Ekle</button>
+</section>
+
+<section id="tab-bag">
+<h2>Akıllı Valiz Checklist'i</h2>
+<ul class="list" id="bagList"></ul>
+<button id="addBagItemBtn">Öğe Ekle</button>
+</section>
+
+<section id="tab-expense">
+<h2>Para Birimi Harcama Defteri</h2>
+<canvas id="expenseChart"></canvas>
+<ul class="list" id="expenseList"></ul>
+<button id="addExpenseBtn">Yeni Harcama</button>
+</section>
+
+<section id="tab-emergency">
+<h2>Acil Seyahat Kartı</h2>
+<div style="background:#fff;padding:12px;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.05);">
+<p style="font-size:1.2rem;font-weight:600;margin-bottom:4px;">Oteller</p>
+<p id="hotelInfo" style="font-size:1rem;line-height:1.4;"></p>
+<p style="margin-top:8px;font-weight:600;">Acil Numaralar</p>
+<p id="emergencyNumbers" style="font-size:.9rem;line-height:1.4;"></p>
+</div>
+</section>
+</main>
+
 <nav>
-  <button data-tab="checklist" class="active">Valiz</button>
-  <button data-tab="expenses">Harcamalar</button>
-  <button data-tab="emergency">Acil</button>
-  <button data-tab="itinerary">Rota</button>
-  <button data-tab="diary">Günlük</button>
+<button class="active" data-target="tab-route"><svg viewBox="0 0 24 24"><path d="M12 2l9 7-1.5 9.5-7.5 5-7.5-5L3 9z"/></svg>Rota</button>
+<button data-target="tab-bag"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zM4 10h16v2H4zM4 14h10v2H4z"/></svg>Valiz</button>
+<button data-target="tab-expense"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>Harcamalar</button>
+<button data-target="tab-emergency"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-10 10v6l2 4h16l2-4v-6a10 10 0 00-10-10z"/></svg>Acil</button>
 </nav>
 
-<section id="checklist" class="active">
-  <h2>Akıllı Valiz Listesi</h2>
-  <label>İklim</label>
-  <select id="climate">
-    <option value="sıcak">Sıcak</option>
-    <option value="ılımlı">Ilımlı</option>
-    <option value="soğuk">Soğuk</option>
-  </select>
-  <label>Gün Sayısı</label>
-  <input type="number" id="days" min="1" value="1">
-  <label>Aktivite</label>
-  <select id="activity">
-    <option value="dinlenme">Dinlenme</option>
-    <option value="macera">Macera</option>
-    <option value="iş">İş</option>
-  </select>
-  <button class="action" onclick="generateChecklist()">Listeyi Oluştur</button>
-  <ul class="list" id="checklistResult"></ul>
-</section>
-
-<section id="expenses">
-  <h2>Harcamalar</h2>
-  <label>Miktar</label>
-  <input type="number" id="expAmount" step="0.01">
-  <label>Para Birimi</label>
-  <select id="expCurrency">
-    <option value="TRY">TL</option>
-    <option value="EUR">EUR</option>
-    <option value="USD">USD</option>
-    <option value="GBP">GBP</option>
-  </select>
-  <label>Açıklama</label>
-  <input type="text" id="expDesc">
-  <button class="action" onclick="addExpense()">Ekle</button>
-  <ul class="list" id="expenseList"></ul>
-  <div class="card"><strong>Toplam TL:</strong> <span id="totalTL">0</span></div>
-</section>
-
-<section id="emergency">
-  <h2>Acil Bilgiler</h2>
-  <div class="card">
-    <strong>Otel:</strong>
-    <p id="hotelInfo" style="font-size:1.2rem;">XYZ Otel, 123 Ana Cadde, İstanbul</p>
-    <button class="action" onclick="copyText('#hotelInfo')">Kopyala</button>
-  </div>
-  <div class="card">
-    <strong>Acil Numaralar</strong>
-    <ul class="list">
-      <li>Polis: 155</li>
-      <li>Ambulans: 112</li>
-      <li>İstanbul Havalimanı: +90 212 444 0 555</li>
-    </ul>
-  </div>
-</section>
-
-<section id="itinerary">
-  <h2>Gün Gün Rota</h2>
-  <label>Gün</label>
-  <input type="number" id="itDay" min="1" value="1">
-  <label>Durak</label>
-  <input type="text" id="itStop">
-  <label>Zaman</label>
-  <input type="time" id="itTime">
-  <button class="action" onclick="addItinerary()">Ekle</button>
-  <ul class="list" id="itineraryList"></ul>
-</section>
-
-<section id="diary">
-  <h2>Günlük & Şehir İstatistikleri</h2>
-  <label>Şehir</label>
-  <input type="text" id="cityName">
-  <label>Not</label>
-  <textarea id="cityNote" rows="3"></textarea>
-  <button class="action" onclick="addCity()">Kaydet</button>
-  <ul class="list" id="cityList"></ul>
-</section>
-
-<div id="modal" class="modal" style="display:none;">
-  <div class="content"><div class="close" onclick="closeModal()">✖</div><div id="modalBody"></div></div>
+<div id="toast"></div>
 </div>
 
 <script>
-/* ---------- Persistence Helper ---------- */
+// ---------- Storage Helper ----------
 const APP_ID = 'odysseus';
-const storage = {
-  get(k){ return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? localStorage.getItem(k); },
-  set(k,v){ if(window.MACBridge?.storageSet) window.MACBridge.storageSet(APP_ID,k,v); else localStorage.setItem(k,v); }
-};
-
-/* ---------- State ---------- */
-let state = {
-  checklist:[],
-  expenses:[],
-  itinerary:[],
-  cities:[]
-};
-
-/* ---------- Load / Save ---------- */
-function loadState(){
-  const raw = storage.get('state');
-  if(raw){ try{ state = JSON.parse(raw); }catch(e){} }
-  renderAll();
+function storageGet(key){
+  const raw = (window.MACBridge && MACBridge.storageGet) ? MACBridge.storageGet(APP_ID,key) : localStorage.getItem(`${APP_ID}_${key}`);
+  if(!raw) return null;
+  try{ const val = JSON.parse(raw); return val; }catch(e){return null;}
 }
-function saveState(){
-  storage.set('state',JSON.stringify(state));
+function storageSet(key,value){
+  const str = JSON.stringify(value);
+  if(window.MACBridge && MACBridge.storageSet) MACBridge.storageSet(APP_ID,key,str);
+  else localStorage.setItem(`${APP_ID}_${key}`,str);
 }
 
-/* ---------- UI Helpers ---------- */
-function $(id){return document.getElementById(id&&id.startsWith('#')?id.slice(1):id);}
-function renderAll(){
-  renderChecklist();
-  renderExpenses();
-  renderItinerary();
-  renderCities();
+// ---------- Toast ----------
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+  if(window.MACBridge && MACBridge.vibrate) MACBridge.vibrate(20);
 }
 
-/* ---------- Checklist ---------- */
-function generateChecklist(){
-  const climate = $('#climate').value;
-  const days = parseInt($('#days').value)||1;
-  const activity = $('#activity').value;
-  const base = ['Pasaport','Bilet','Cüzdan','Telefon','Şarj Aleti'];
-  const climateMap = {
-    sıcak:['Şapka','Güneş Gözlüğü','Kısa Kollu Giyim'],
-    ılımlı:['Ceket','Hafif Giyim'],
-    soğuk:['Kaban','Eldiven','Bere','Kalın Giyim']
-  };
-  const activityMap = {
-    dinlenme:['Kitap','Kulaklık'],
-    macera:['Su Geçirmez Çanta','İlk Yardım Seti'],
-    iş:['Dizüstü','Şarj Hub']
-  };
-  const list = [...base,
-    ...climateMap[climate],
-    ...activityMap[activity],
-    `İç Çamaşırı (${days} adet)`,
-    `Çorap (${days} adet)`,
-    `Diş Fırçası`
-  ];
-  state.checklist = list;
-  saveState();
-  renderChecklist();
-}
-function renderChecklist(){
-  const ul = $('#checklistResult');
-  if(!ul) return;
-  ul.innerHTML='';
-  state.checklist.forEach(item=>{ ul.innerHTML+=`<li>${item}</li>`; });
-}
-
-/* ---------- Expenses ---------- */
-const rates = {EUR:10.5,USD:9.8,GBP:11.2,TRY:1};
-function addExpense(){
-  const amount = parseFloat($('#expAmount').value);
-  const cur = $('#expCurrency').value;
-  const desc = $('#expDesc').value.trim();
-  if(isNaN(amount)||!desc){ alert('Lütfen tüm alanları doldurun'); return; }
-  state.expenses.push({amount,cur,desc});
-  $('#expAmount').value='';$('#expDesc').value='';
-  saveState();renderExpenses();
-}
-function renderExpenses(){
-  const ul = $('#expenseList');
-  ul.innerHTML='';
-  let total = 0;
-  state.expenses.forEach((e,i)=>{
-    const tl = e.amount * rates[e.cur];
-    total+=tl;
-    ul.innerHTML+=`<li>${e.desc}: ${e.amount} ${e.cur} (${tl.toFixed(2)} TL)
-      <button style="float:right;" onclick="removeExpense(${i})">✖</button></li>`;
-  });
-  $('#totalTL').textContent=total.toFixed(2);
-}
-function removeExpense(idx){
-  state.expenses.splice(idx,1);
-  saveState();renderExpenses();
-}
-
-/* ---------- Itinerary ---------- */
-function addItinerary(){
-  const day = parseInt($('#itDay').value);
-  const stop = $('#itStop').value.trim();
-  const time = $('#itTime').value;
-  if(!stop||!time){ alert('Durak ve zaman girin'); return; }
-  state.itinerary.push({day,stop,time});
-  $('#itStop').value='';$('#itTime').value='';
-  saveState();renderItinerary();
-}
-function renderItinerary(){
-  const ul = $('#itineraryList');
-  ul.innerHTML='';
-  state.itinerary.sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time))
-    .forEach((i,idx)=>{ ul.innerHTML+=`<li>Gün ${i.day}: ${i.time} – ${i.stop}
-      <button style="float:right;" onclick="removeItinerary(${idx})">✖</button></li>`; });
-}
-function removeItinerary(idx){
-  state.itinerary.splice(idx,1);
-  saveState();renderItinerary();
-}
-
-/* ---------- Cities / Diary ---------- */
-function addCity(){
-  const name = $('#cityName').value.trim();
-  const note = $('#cityNote').value.trim();
-  if(!name){ alert('Şehir adı girin'); return; }
-  state.cities.push({name,note,ts:Date.now()});
-  $('#cityName').value='';$('#cityNote').value='';
-  saveState();renderCities();
-}
-function renderCities(){
-  const ul = $('#cityList');
-  ul.innerHTML='';
-  state.cities.forEach((c,i)=>{ ul.innerHTML+=`<li><strong>${c.name}</strong> – ${c.note}
-    <button style="float:right;" onclick="removeCity(${i})">✖</button></li>`; });
-}
-function removeCity(idx){
-  state.cities.splice(idx,1);
-  saveState();renderCities();
-}
-
-/* ---------- Modal & Back ---------- */
-let modalStack = [];
-function openModal(content){
-  $('#modalBody').innerHTML=content;
-  $('#modal').style.display='flex';
-  modalStack.push(true);
-}
-function closeModal(){
-  $('#modal').style.display='none';
-  modalStack.pop();
-}
-function MACAppBack(){
-  if(modalStack.length){ closeModal(); return true; }
-  // no modal, could implement tab back logic if needed
-  return false;
-}
-
-/* ---------- Clipboard Helper ---------- */
-function copyText(selector){
-  const el = document.querySelector(selector);
-  if(!el) return;
-  const txt = el.textContent;
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(txt).then(()=>alert('Kopyalandı'));
-  }else{
-    const ta=document.createElement('textarea');
-    ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
-    alert('Kopyalandı');
+// ---------- Sample Data ----------
+function seedIfEmpty(){
+  if(!storageGet('routes')){
+    storageSet('routes',[
+      {day:1,city:'İstanbul',note:'Ayasofya ziyareti'},
+      {day:2,city:'Kapadokya',note:'Balon turu'},
+      {day:3,city:'Antalya',note:'Kaleiçi keşfi'}
+    ]);
+  }
+  if(!storageGet('bag')){
+    storageSet('bag',[
+      {item:'Pasaport',checked:true},
+      {item:'Güneş kremi',checked:false},
+      {item:'Şarj cihazı',checked:true}
+    ]);
+  }
+  if(!storageGet('expenses')){
+    storageSet('expenses',[
+      {currency:'EUR',amount:120,desc:'Uçak'},
+      {currency:'USD',amount:80,desc:'Otel'},
+      {currency:'GBP',amount:50,desc:'Araç kiralama'}
+    ]);
+  }
+  if(!storageGet('emergency')){
+    storageSet('emergency',{
+      hotel:{name:'Hotel Marmara',address:'İstiklal Cad. No:12, Beyoğlu, İstanbul'},
+      numbers:['112 - Acil','155 - Polis','156 - Jandarma']
+    });
   }
 }
+seedIfEmpty();
 
-/* ---------- Navigation ---------- */
+// ---------- Rendering ----------
+function renderRoutes(){
+  const list=document.getElementById('routeList');
+  list.innerHTML='';
+  const routes=storageGet('routes')||[];
+  routes.forEach((r,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<span class="title">Gün ${r.day}: ${r.city}</span><button class="action" data-idx="${i}">Sil</button>`;
+    list.appendChild(li);
+  });
+}
+function renderBag(){
+  const list=document.getElementById('bagList');
+  list.innerHTML='';
+  const bag=storageGet('bag')||[];
+  bag.forEach((b,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<span class="title">${b.item}</span><input type="checkbox" ${b.checked?'checked':''} data-idx="${i}" class="check">`;
+    list.appendChild(li);
+  });
+}
+function renderExpenses(){
+  const list=document.getElementById('expenseList');
+  list.innerHTML='';
+  const exp=storageGet('expenses')||[];
+  let totalTL=0;
+  exp.forEach((e,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<span class="title">${e.amount} ${e.currency} - ${e.desc}</span><button class="action" data-idx="${i}">Sil</button>`;
+    list.appendChild(li);
+    // Simple conversion rates (hardcoded)
+    const rates={EUR:20,USD:18,GBP:22};
+    totalTL+=e.amount*(rates[e.currency]||0);
+  });
+  document.getElementById('kpiDays').textContent=`${totalTL.toFixed(0)} TL`;
+  drawExpenseChart(exp);
+}
+function renderEmergency(){
+  const data=storageGet('emergency')||{hotel:{},numbers:[]};
+  document.getElementById('hotelInfo').textContent=`${data.hotel.name}, ${data.hotel.address}`;
+  document.getElementById('emergencyNumbers').innerHTML=data.numbers.map(n=>`• ${n}`).join('<br>');
+}
+
+// ---------- Chart ----------
+function drawExpenseChart(expenses){
+  const canvas=document.getElementById('expenseChart');
+  const ctx=canvas.getContext('2d');
+  const size=200;
+  canvas.width=size;canvas.height=size;
+  const total=expenses.reduce((s,e)=>s+e.amount,0);
+  let start=0;
+  const colors={EUR:'#155e75',USD:'#c2410c',GBP:'#f6f1e7'};
+  expenses.forEach(e=>{
+    const slice=e.amount/total*Math.PI*2;
+    ctx.beginPath();
+    ctx.moveTo(size/2,size/2);
+    ctx.arc(size/2,size/2,size/2,start,start+slice);
+    ctx.closePath();
+    ctx.fillStyle=colors[e.currency]||'#999';
+    ctx.fill();
+    start+=slice;
+  });
+}
+
+// ---------- Event Handlers ----------
 document.querySelectorAll('nav button').forEach(btn=>{
-  btn.addEventListener('click',()=>{ 
+  btn.addEventListener('click',()=>{
     document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
-    const target=btn.dataset.tab;
+    const target=btn.dataset.target;
     document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-    $(target).classList.add('active');
+    document.getElementById(target).classList.add('active');
   });
 });
 
-/* ---------- Init ---------- */
-loadState();
+document.getElementById('addRouteBtn').addEventListener('click',()=>{
+  const day=prompt('Gün numarası:');
+  const city=prompt('Şehir:');
+  const note=prompt('Not:');
+  if(day && city){
+    const routes=storageGet('routes')||[];
+    routes.push({day:+day,city,note});
+    storageSet('routes',routes);
+    renderRoutes();showToast('Durak eklendi');
+  }
+});
+document.getElementById('routeList').addEventListener('click',e=>{
+  if(e.target.classList.contains('action')){
+    const idx=e.target.dataset.idx;
+    const routes=storageGet('routes')||[];
+    routes.splice(idx,1);
+    storageSet('routes',routes);
+    renderRoutes();showToast('Durak silindi');
+  }
+});
+
+document.getElementById('addBagItemBtn').addEventListener('click',()=>{
+  const item=prompt('Valiz öğesi:');
+  if(item){
+    const bag=storageGet('bag')||[];
+    bag.push({item,checked:false});
+    storageSet('bag',bag);
+    renderBag();showToast('Öğe eklendi');
+  }
+});
+document.getElementById('bagList').addEventListener('change',e=>{
+  if(e.target.classList.contains('check')){
+    const idx=e.target.dataset.idx;
+    const bag=storageGet('bag')||[];
+    bag[idx].checked=e.target.checked;
+    storageSet('bag',bag);
+    showToast('Güncellendi');
+  }
+});
+
+document.getElementById('addExpenseBtn').addEventListener('click',()=>{
+  const currency=prompt('Para birimi (EUR/USD/GBP):');
+  const amount=prompt('Tutar:');
+  const desc=prompt('Açıklama:');
+  if(currency && amount && desc){
+    const expenses=storageGet('expenses')||[];
+    expenses.push({currency:currency.toUpperCase(),amount:+amount,desc});
+    storageSet('expenses',expenses);
+    renderExpenses();showToast('Harcama eklendi');
+  }
+});
+document.getElementById('expenseList').addEventListener('click',e=>{
+  if(e.target.classList.contains('action')){
+    const idx=e.target.dataset.idx;
+    const expenses=storageGet('expenses')||[];
+    expenses.splice(idx,1);
+    storageSet('expenses',expenses);
+    renderExpenses();showToast('Harcama silindi');
+  }
+});
+
+// ---------- Init ----------
+renderRoutes();
+renderBag();
+renderExpenses();
+renderEmergency();
+
+// ---------- Back Handler ----------
+window.MACAppBack=function(){
+  const openModals=document.querySelectorAll('.modal.show');
+  if(openModals.length){
+    openModals.forEach(m=>m.classList.remove('show'));
+    return false;
+  }
+  const activeTab=document.querySelector('nav button.active');
+  if(activeTab && activeTab.dataset.target!=='tab-route'){
+    document.querySelector('nav button[data-target="tab-route"]').click();
+    return false;
+  }
+  return false;
+};
 </script>
 </body>
 </html>

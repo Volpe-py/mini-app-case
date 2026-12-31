@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:45:26Z",
+  "updated_at": "2026-12-31T15:46:05Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -919,8 +919,8 @@
       "name": "Odysseus",
       "mythological_meaning": "Destansı yolculukların bilge gezgini ve rota ustası",
       "category": "Seyahat",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Seyahat planlayıcı, iklim bazlı akıllı valiz listesi, çoklu döviz defteri ve acil taksici kartı.",
       "description": "Pasaport damgaları ve harita konturlarından ilham alan eksiksiz gezi yöneticisi: gün gün rota, valiz listesi ve döviz harcama takibi.",
       "features": [
@@ -931,6 +931,7 @@
         "Gezi Günlüğü & Ziyaret Edilen Şehirler İstatistik Pasaportu"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -938,17 +939,17 @@
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='11' stroke='#0e7490' stroke-width='2'/><polygon points='16,8 19,16 16,24 13,16' fill='#eef2f8'/></svg>",
       "package_path": "dist/packages/odysseus.macpkg",
-      "sha256": "daf7137f26c22a44df699697b5f66fd99c4059b0abbbe5d78202fc81aa0fe088",
-      "size_bytes": 4998,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "3daec4b8d1991729b36a0d091b11ea0a594507e4ecef14bc191c851db2d80403",
+      "size_bytes": 5144,
+      "updated_at": "2026-12-31T15:46:05Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
         "mobile_ok": true,
-        "scroll_width": 302,
+        "scroll_width": 298,
         "back_ok": true,
-        "buttons": 10,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "buttons": 13,
+        "tested_at": "2026-12-31T15:46:05Z"
       }
     },
     {
@@ -957,8 +958,8 @@
       "name": "Herakles",
       "mythological_meaning": "Güç, dayanıklılık ve 12 görev kahramanı",
       "category": "Spor",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Antrenman & boks raund zamanlayıcısı, kas ısı haritası, 1RM hesaplayıcı, tempo metronomu ve plaka hesabı.",
       "description": "Terli ellerle kolay basılan spor kronometresi estetiğinde ağırlık, vücut ağırlığı ve boks raund antrenman takipçisi.",
       "features": [
@@ -969,6 +970,7 @@
         "Bar Plaka Hesaplayıcısı (hedef kg için her iki yana takılacak 20/15/10/5/2.5 kg plakalar)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Headless Chromium (360px) gerçek çalışma zamanı testi geçildi — JS/taşma düzeltmeleri yapıldı.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -976,9 +978,9 @@
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 12V20M9 10V22M23 10V22M26 12V20M9 16H23' stroke='#f97316' stroke-width='2.4' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/herakles.macpkg",
-      "sha256": "bc23714832d5112ec4f44219f856e095f2acb3d10a675aab56aad98ffc1c7746",
-      "size_bytes": 5689,
-      "updated_at": "2026-12-31T15:01:11Z",
+      "sha256": "0589090c735ad5b504359bd68b1a25126d70c1a1043dfd46db53178806d409a0",
+      "size_bytes": 5798,
+      "updated_at": "2026-12-31T15:46:05Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -986,7 +988,7 @@
         "scroll_width": 315,
         "back_ok": true,
         "buttons": 8,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:46:05Z"
       }
     },
     {
@@ -995,8 +997,8 @@
       "name": "Nirvana",
       "mythological_meaning": "Shanti / Nirvana — Derin dinginlik, nefes ve iç huzur",
       "category": "Sağlık",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Çoklu nefes ritmi çemberi, gerçek Web Audio ortam sesi mikseri, zihin boşaltma ve esneme akışları.",
       "description": "Organik formlar ve nefesle genişleyen çember eşliğinde haptik nefes rehberi, katmanlı doğa/gürültü ses mikseri ve yoga esneme akışları.",
       "features": [
@@ -1007,15 +1009,16 @@
         "Öncesi/Sonrası Stres Nabzı & Haftalık Dinginlik Eğrisi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Organik adaçayı (#3d5a4c), sıcak kum (#f3efe8) ve yumuşak lavanta geçişleri, dingin nefes çemberi.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#6ee7b7' stroke-width='1.8' stroke-dasharray='4 3'/><circle cx='16' cy='16' r='5' fill='#6ee7b7' opacity='0.35'/><circle cx='16' cy='16' r='2.5' fill='#eef2f8'/></svg>",
       "package_path": "dist/packages/nirvana.macpkg",
-      "sha256": "260ba4dbca268d662ef53e756e118a47a5e05d13043761e38bc9802ad6c79eec",
-      "size_bytes": 4844,
-      "updated_at": "2026-12-27T23:49:06Z",
+      "sha256": "bc6cac3589f8fab7d522af034fc0a4f059c1a8052f4acff315081eec9f9fe153",
+      "size_bytes": 4962,
+      "updated_at": "2026-12-31T15:46:05Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1023,7 +1026,7 @@
         "scroll_width": 349,
         "back_ok": true,
         "buttons": 12,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:46:05Z"
       }
     },
     {
@@ -1032,8 +1035,8 @@
       "name": "Hebe",
       "mythological_meaning": "Yunan mitolojisinde gençlik, zindelik ve metabolik denge tanrıçası",
       "category": "Sağlık",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Türk mutfağı kalori/makro takibi, hareketli ortalama kilo grafiği, aralıklı oruç (16:8) ve esnek bütçe.",
       "description": "Temiz nane ve beyaz halka göstergeli beslenme koçu: porsiyon veritabanı, su/kilo trendi ve kalan makroya göre öğün önerici.",
       "features": [
@@ -1044,15 +1047,16 @@
         "Esnek Haftalık Kalori Bütçesi & Su Bardak Takibi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Ferah nane (#10b981) ve klinik beyaz (#f7faf9), SVG halka makro göstergeleri ve temiz yemek kartları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#263238' stroke-width='2.5'/><path d='M16 6A10 10 0 1 1 7.5 21' stroke='#10b981' stroke-width='2.8' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/hebe.macpkg",
-      "sha256": "976963f4eb283db8968f2a5e25c563cffeab26d29d498e92cbfca28675c97adb",
-      "size_bytes": 4592,
-      "updated_at": "2026-12-27T23:49:50Z",
+      "sha256": "55be714bcaae3abf1789b39b8534d521f4062190d4b62048db3199b8759baefa",
+      "size_bytes": 4704,
+      "updated_at": "2026-12-31T15:46:05Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1060,7 +1064,7 @@
         "scroll_width": 324,
         "back_ok": true,
         "buttons": 12,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:46:05Z"
       }
     },
     {

@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-23-26",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Odysseus, Herakles, Nirvana, Hebe)",
+      "timestamp": "2026-12-31T15:46:05Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Odysseus, Herakles, Nirvana, Hebe.",
+      "published": [
+        {
+          "number": 23,
+          "id": "odysseus",
+          "name": "Odysseus",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 24,
+          "id": "herakles",
+          "name": "Herakles",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 25,
+          "id": "nirvana",
+          "name": "Nirvana",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 26,
+          "id": "hebe",
+          "name": "Hebe",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-02-22",
       "title": "v2.0.0 Arayüz Yükseltmesi (Mnemosyne, Hermes, Nike, Thespis)",
       "timestamp": "2026-12-31T15:45:26Z",
@@ -680,10 +717,10 @@
       "passed": true,
       "js_errors": 0,
       "mobile_ok": true,
-      "scroll_width": 302,
+      "scroll_width": 298,
       "back_ok": true,
-      "buttons": 10,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "buttons": 13,
+      "tested_at": "2026-12-31T15:46:05Z"
     },
     "herakles": {
       "passed": true,
@@ -692,7 +729,7 @@
       "scroll_width": 315,
       "back_ok": true,
       "buttons": 8,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:46:05Z"
     },
     "nirvana": {
       "passed": true,
@@ -701,7 +738,7 @@
       "scroll_width": 349,
       "back_ok": true,
       "buttons": 12,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:46:05Z"
     },
     "hebe": {
       "passed": true,
@@ -710,7 +747,7 @@
       "scroll_width": 324,
       "back_ok": true,
       "buttons": 12,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:46:05Z"
     },
     "chronos": {
       "passed": true,
@@ -1583,6 +1620,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T15:45:26Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "odysseus": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:46:05Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "herakles": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:46:05Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "nirvana": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:46:05Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "hebe": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:46:05Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

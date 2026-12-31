@@ -215,38 +215,38 @@
     "odysseus": {
       "number": 23,
       "name": "Odysseus",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "daf7137f26c22a44",
-      "size_bytes": 4998,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "3daec4b8d1991729",
+      "size_bytes": 5144,
+      "updated_at": "2026-12-31T15:46:05Z"
     },
     "herakles": {
       "number": 24,
       "name": "Herakles",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "bc23714832d5112e",
-      "size_bytes": 5689,
-      "updated_at": "2026-12-31T15:01:11Z"
+      "sha256": "0589090c735ad5b5",
+      "size_bytes": 5798,
+      "updated_at": "2026-12-31T15:46:05Z"
     },
     "nirvana": {
       "number": 25,
       "name": "Nirvana",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "260ba4dbca268d66",
-      "size_bytes": 4844,
-      "updated_at": "2026-12-27T23:49:06Z"
+      "sha256": "bc6cac3589f8fab7",
+      "size_bytes": 4962,
+      "updated_at": "2026-12-31T15:46:05Z"
     },
     "hebe": {
       "number": 26,
       "name": "Hebe",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "976963f4eb283db8",
-      "size_bytes": 4592,
-      "updated_at": "2026-12-27T23:49:50Z"
+      "sha256": "55be714bcaae3abf",
+      "size_bytes": 4704,
+      "updated_at": "2026-12-31T15:46:05Z"
     },
     "chronos": {
       "number": 27,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:45:26Z"
+  "updated_at": "2026-12-31T15:46:05Z"
 }
