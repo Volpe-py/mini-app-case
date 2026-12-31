@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-05-08",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Heimdall, Demeter, Hestia, Atalanta)",
+      "timestamp": "2026-12-31T15:37:45Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Heimdall, Demeter, Hestia, Atalanta.",
+      "published": [
+        {
+          "number": 5,
+          "id": "heimdall",
+          "name": "Heimdall",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 6,
+          "id": "demeter",
+          "name": "Demeter",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 7,
+          "id": "hestia",
+          "name": "Hestia",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 8,
+          "id": "atalanta",
+          "name": "Atalanta",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-01-04",
       "title": "v2.0.0 Arayüz Yükseltmesi (Phaethon, Terminus)",
       "timestamp": "2026-12-31T15:35:10Z",
@@ -336,7 +373,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 13,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "tested_at": "2026-12-31T15:37:45Z"
     },
     "demeter": {
       "passed": true,
@@ -345,7 +382,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 11,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "tested_at": "2026-12-31T15:37:45Z"
     },
     "hestia": {
       "passed": true,
@@ -354,7 +391,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 12,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "tested_at": "2026-12-31T15:37:45Z"
     },
     "atalanta": {
       "passed": true,
@@ -363,7 +400,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 8,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "tested_at": "2026-12-31T15:37:45Z"
     },
     "vesta": {
       "passed": true,
@@ -1238,6 +1275,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T15:35:10Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "heimdall": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:37:45Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "demeter": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:37:45Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "hestia": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:37:45Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "atalanta": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:37:45Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

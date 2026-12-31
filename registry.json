@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:35:10Z",
+  "updated_at": "2026-12-31T15:37:45Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -214,8 +214,8 @@
       "name": "Heimdall",
       "mythological_meaning": "İskandinav mitolojisinde her şeyi gören ve duyan gök köprüsü nöbetçisi",
       "category": "Güvenlik",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Hareket algılamalı nöbetçi kamera, ses desibel tetikleyicisi, ivmeölçer tuzağı ve caydırıcı siren.",
       "description": "Eski veya mevcut telefonu hareket, ses ve ivmeölçer sensörleriyle akıllı dış çevre güvenlik nöbetçisine dönüştüren komuta paneli.",
       "features": [
@@ -226,6 +226,7 @@
         "Olay Zaman Çizelgesi & OLED Pil Koruma (Karartmalı Nöbet) Modu"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -237,9 +238,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 4L27 9V16#34d39927 22.5 22 27 16 29#34d39910 27 5 22.5 5 16V9L16 4Z' stroke='#34d399' stroke-width='2'/><circle cx='16' cy='16' r='3.5' fill='#eef2f8'/></svg>",
       "package_path": "dist/packages/heimdall.macpkg",
-      "sha256": "2fc8945afbfd066dd446a81cabf9509dc187fe56d5ae8a16799d40c4e1d09109",
-      "size_bytes": 5739,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "17e59f255e2dcf7b9e5384c2b9873e2609a04f175a735e1cb5efc2e11c1727dc",
+      "size_bytes": 5842,
+      "updated_at": "2026-12-31T15:37:45Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -247,7 +248,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 13,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "tested_at": "2026-12-31T15:37:45Z"
       }
     },
     {
@@ -256,8 +257,8 @@
       "name": "Demeter",
       "mythological_meaning": "Yunan mitolojisinde bereket, tarım ve hasat tanrıçası",
       "category": "Alışveriş",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Market sepeti, kg/lt birim fiyat dedektifi, tarife göre sepet doldurucu ve bütçe tavan kilidi.",
       "description": "Organik pazar estetiğinde market alışverişi planlama, gizli gramaj oyunlarını yakalayan birim fiyat analizörü ve ev stoğu takipçisi.",
       "features": [
@@ -268,15 +269,16 @@
         "Bütçe Tavan Kilidi: TL limiti aşıldığında lüks kalemleri işaretleyip alternatif önerme"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Doğal krem (#f7f4ec), zeytin yeşili (#3f6212) ve taze yaprak kartları, ferah manav/pazar tipografisi.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 27V7M16 12#65a30d12 12 9 9 9 6#65a30d12 6 15 8 16 12ZM16 17#65a30d20 17 23 14 23 11#65a30d20 11 17 13 16 17Z' stroke='#65a30d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/demeter.macpkg",
-      "sha256": "3bfa80623bf86b084134faded9c246984146de2ec75ee90142ecbaf8e5507efd",
-      "size_bytes": 4774,
-      "updated_at": "2026-12-27T23:36:48Z",
+      "sha256": "5f8a8e5d1692f7f3614dbfd00abb9e1097f4ae201a1cd6070d67f719af535b4c",
+      "size_bytes": 4883,
+      "updated_at": "2026-12-31T15:37:45Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -284,7 +286,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 11,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "tested_at": "2026-12-31T15:37:45Z"
       }
     },
     {
@@ -293,8 +295,8 @@
       "name": "Hestia",
       "mythological_meaning": "Yunan mitolojisinde ocak, yuva ve sıcak ev yemeği tanrıçası",
       "category": "Yemek",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Yemek siparişi, 'Ne Yesem?' karar çarkı, alerjen kalkanı, grup hesap bölücü ve makro şeffaflığı.",
       "description": "Sıcak toprak/terakota tonlarında restoran keşfi, alerjen kalkanı, grup siparişi bölücüsü ve net gerçek maliyet karşılaştırıcısı.",
       "features": [
@@ -305,6 +307,7 @@
         "Gerçek Maliyet Sıralayıcı (ürün + getirme ücreti - kupon sonrası net tutar)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -312,9 +315,9 @@
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 5#ea580c12 10 10 13 10 17#ea580c10 20.8 12.7 24 16 24#ea580c19.3 24 22 20.8 22 17#ea580c22 13 19.5 9.5 16 5Z' stroke='#ea580c' stroke-width='2'/><path d='M9 27H23' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/hestia.macpkg",
-      "sha256": "0b309061100be46fc6f0348c1e0d8f6363ab7decf799ff1cbeabfa5f5003f6c2",
-      "size_bytes": 5739,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "3239de4b6178720711bd159a0b25ab9d5c4fc7807709826b66bdb1438c695cad",
+      "size_bytes": 5840,
+      "updated_at": "2026-12-31T15:37:45Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -322,7 +325,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 12,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "tested_at": "2026-12-31T15:37:45Z"
       }
     },
     {
@@ -331,8 +334,8 @@
       "name": "Atalanta",
       "mythological_meaning": "Yunan mitolojisinin en hızlı koşucusu — beklemeden al-git ruhu",
       "category": "Yemek",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Sıra beklemeden ön sipariş, tam vaktinde pişirme sayacı, sabah rutini ve sıfır atık termos indirimi.",
       "description": "Kafelerden ve restoranlardan yürüyüş mesafene göre tam vaktinde hazır ön sipariş, yüksek parlaklık QR teslimat kartı ve sabah rutini.",
       "features": [
@@ -343,15 +346,16 @@
         "Saatlik Yoğunluk Tahmin Barı ve En Hızlı Kafe Filtresi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Dinamik sarı (#eab308) ve mat siyah (#111214) minimal hız şeritleri, büyük teslimat geri sayımı.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 22L15 8L19 15H25L17 26L14 19H7Z' stroke='#eab308' stroke-width='2' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/atalanta.macpkg",
-      "sha256": "f3524514bfabdf58ce138c41def56d7d069dd448bfb010d19ccb610056470892",
-      "size_bytes": 4533,
-      "updated_at": "2026-12-27T23:36:48Z",
+      "sha256": "81f886aa6444663b4663c2c83caea2bc81ceb6cae3193589d79ebde14a24a857",
+      "size_bytes": 4646,
+      "updated_at": "2026-12-31T15:37:45Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -359,7 +363,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 8,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "tested_at": "2026-12-31T15:37:45Z"
       }
     },
     {

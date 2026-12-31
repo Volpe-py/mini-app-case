@@ -53,38 +53,38 @@
     "heimdall": {
       "number": 5,
       "name": "Heimdall",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "2fc8945afbfd066d",
-      "size_bytes": 5739,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "17e59f255e2dcf7b",
+      "size_bytes": 5842,
+      "updated_at": "2026-12-31T15:37:45Z"
     },
     "demeter": {
       "number": 6,
       "name": "Demeter",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "3bfa80623bf86b08",
-      "size_bytes": 4774,
-      "updated_at": "2026-12-27T23:36:48Z"
+      "sha256": "5f8a8e5d1692f7f3",
+      "size_bytes": 4883,
+      "updated_at": "2026-12-31T15:37:45Z"
     },
     "hestia": {
       "number": 7,
       "name": "Hestia",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "0b309061100be46f",
-      "size_bytes": 5739,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "3239de4b61787207",
+      "size_bytes": 5840,
+      "updated_at": "2026-12-31T15:37:45Z"
     },
     "atalanta": {
       "number": 8,
       "name": "Atalanta",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "f3524514bfabdf58",
-      "size_bytes": 4533,
-      "updated_at": "2026-12-27T23:36:48Z"
+      "sha256": "81f886aa6444663b",
+      "size_bytes": 4646,
+      "updated_at": "2026-12-31T15:37:45Z"
     },
     "vesta": {
       "number": 9,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:35:10Z"
+  "updated_at": "2026-12-31T15:37:45Z"
 }
