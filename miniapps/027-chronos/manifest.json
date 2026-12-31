@@ -4,8 +4,8 @@
   "name": "Chronos",
   "mythological_meaning": "Zamanın, düzenin ve tarihsel kayıtların efendisi",
   "category": "Verimlilik",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Çok amaçlı seyir defteri, otomatik tüketim/birim maliyet hesabı, bakım eşikleri ve CSV/JSON dışa aktarma.",
   "description": "Araç yakıt/km, iş vardiyası, mutfak reçetesi veya 3D baskı deneyleri için özelleştirilebilir teknik seyir defteri.",
   "features": [
@@ -16,6 +16,7 @@
     "Sayaç Bazlı Periyodik Bakım Eşiği Uyarıları (ör. her 10.000 km yağ değişimi)"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Klasik mühendislik kayıt çizelgesi (#111418 zemin, kehribar sütun başlıkları, monospaced sayısal hizalama).",

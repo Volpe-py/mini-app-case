@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:46:05Z",
+  "updated_at": "2026-12-31T15:48:46Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1073,8 +1073,8 @@
       "name": "Chronos",
       "mythological_meaning": "Zamanın, düzenin ve tarihsel kayıtların efendisi",
       "category": "Verimlilik",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Çok amaçlı seyir defteri, otomatik tüketim/birim maliyet hesabı, bakım eşikleri ve CSV/JSON dışa aktarma.",
       "description": "Araç yakıt/km, iş vardiyası, mutfak reçetesi veya 3D baskı deneyleri için özelleştirilebilir teknik seyir defteri.",
       "features": [
@@ -1085,23 +1085,24 @@
         "Sayaç Bazlı Periyodik Bakım Eşiği Uyarıları (ör. her 10.000 km yağ değişimi)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Klasik mühendislik kayıt çizelgesi (#111418 zemin, kehribar sütun başlıkları, monospaced sayısal hizalama).",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='6' y='5' width='20' height='22' rx='3' stroke='#f59e0b' stroke-width='2'/><path d='M10 11H22M10 16H22M10 21H17' stroke='#eef2f8' stroke-width='1.8' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/chronos.macpkg",
-      "sha256": "470ebb161c46e44039c5b35b993436eceab4a74c1b4168cae85003856c07b229",
-      "size_bytes": 6336,
-      "updated_at": "2026-12-27T23:49:50Z",
+      "sha256": "37fd16dbd8a4ab4a2537bfe2f095ef600a8338174e88b947ebfad1ac9df1e394",
+      "size_bytes": 5174,
+      "updated_at": "2026-12-31T15:48:46Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
         "mobile_ok": true,
-        "scroll_width": 298,
+        "scroll_width": 283,
         "back_ok": true,
-        "buttons": 8,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "buttons": 9,
+        "tested_at": "2026-12-31T15:48:46Z"
       }
     },
     {
@@ -1110,8 +1111,8 @@
       "name": "Dionysos",
       "mythological_meaning": "Ziyafet, gastronomi ve misafirperverlik tanrısı",
       "category": "Yemek",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Restoran masa rezervasyonu, interaktif masa konumu seçici, grup RSVP ve gastronomi tadım defteri.",
       "description": "Fine-dining menü zarafetinde masa rezervasyonu, özel gün/alerji kartı, grup katılım onayı ve kişisel tadım günlüğü.",
       "features": [
@@ -1122,15 +1123,16 @@
         "Esnek Saat (+-30 dk) Boş Masa Alternatif Önerici"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Krem menü kâğıdı (#f8f3eb), derin şarap bordosu (#7f1d1d), ince pirinç çizgiler ve klasik serif başlıklar.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M10 6H22L20.5 14#b91c1c20 17 18.2 19 16 19#b91c1c13.8 19 12 17 11.5 14L10 6ZM16 19V26M12 26H20' stroke='#b91c1c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/dionysos.macpkg",
-      "sha256": "7a68779cd3e2fcc05caadd35a30e8fba5b0deb51e135bdced2e0eec4e64ca01f",
-      "size_bytes": 6364,
-      "updated_at": "2026-12-27T23:49:50Z",
+      "sha256": "40cb76be630c72a56bbce582e351f1ce6ebb718010fd68b3292450e6d32bb6e7",
+      "size_bytes": 6477,
+      "updated_at": "2026-12-31T15:48:46Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1138,7 +1140,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 8,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:48:46Z"
       }
     },
     {
@@ -1147,8 +1149,8 @@
       "name": "Asklepios",
       "mythological_meaning": "Antik Yunan tıp ve şifa tanrısı",
       "category": "Sağlık",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Doktora hazırlık semptom kartı, acil sağlık kimliği (ICE), branş rehberi ve muayene soru defteri.",
       "description": "Klinik netlikte sağlık görüşmesi hazırlık asistanı (bilgilendirme amaçlıdır, tıbbi teşhis yerine geçmez).",
       "features": [
@@ -1159,15 +1161,16 @@
         "Muayene Soruları & Doktor Tavsiyeleri Not Defteri"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Steril klinik beyaz (#f5f9fc) ve güven veren tıbbi mavi (#0369a1), net acil durum kırmızı şeridi.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='5' width='22' height='22' rx='6' stroke='#0ea5e9' stroke-width='2'/><path d='M16 10V22M10 16H22' stroke='#eef2f8' stroke-width='2.6' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/asklepios.macpkg",
-      "sha256": "45610c12b3329d9c025a15f50c9c8b6485d9cced7fe40e287bfc790ce1a2439e",
-      "size_bytes": 6206,
-      "updated_at": "2026-12-27T23:49:50Z",
+      "sha256": "77c244092249be4a201e2f544773a262eec1a51849642b4e194275bac4ba108e",
+      "size_bytes": 6318,
+      "updated_at": "2026-12-31T15:48:46Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1175,7 +1178,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 4,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:48:46Z"
       }
     },
     {
@@ -1184,8 +1187,8 @@
       "name": "Aphrodite",
       "mythological_meaning": "Güzellik, zarafet ve kişisel bakım tanrıçası",
       "category": "Yaşam",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Saç/bakım geçmişi günlüğü, sabah-akşam rutin & içerik çakışma uyarısı, ürün PAO (6M/12M) sayacı.",
       "description": "Minimalist spa estetiğinde kişisel bakım asistanı: kesim/boya kodları, kozmetik ömrü takibi ve hizmet bütçe hesaplayıcısı.",
       "features": [
@@ -1196,6 +1199,7 @@
         "Periyodik Bakım Randevu Hatırlatıcı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -1203,9 +1207,9 @@
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='13' r='6.5' stroke='#ec4899' stroke-width='2'/><path d='M16 19.5V27M12.5 23.5H19.5' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/aphrodite.macpkg",
-      "sha256": "a7fd1b05a904ca1b388a84992a3dc68ada8eace5d7cf93e597b7c5b9c3b66fe7",
-      "size_bytes": 5817,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "41acd10259939362c51415d87b94f56099e4fce56a0ab9e31858bf64afbdd361",
+      "size_bytes": 5919,
+      "updated_at": "2026-12-31T15:48:46Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1213,7 +1217,7 @@
         "scroll_width": 336,
         "back_ok": true,
         "buttons": 8,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:48:46Z"
       }
     },
     {

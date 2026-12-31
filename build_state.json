@@ -251,38 +251,38 @@
     "chronos": {
       "number": 27,
       "name": "Chronos",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "470ebb161c46e440",
-      "size_bytes": 6336,
-      "updated_at": "2026-12-27T23:49:50Z"
+      "sha256": "37fd16dbd8a4ab4a",
+      "size_bytes": 5174,
+      "updated_at": "2026-12-31T15:48:46Z"
     },
     "dionysos": {
       "number": 28,
       "name": "Dionysos",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "7a68779cd3e2fcc0",
-      "size_bytes": 6364,
-      "updated_at": "2026-12-27T23:49:50Z"
+      "sha256": "40cb76be630c72a5",
+      "size_bytes": 6477,
+      "updated_at": "2026-12-31T15:48:46Z"
     },
     "asklepios": {
       "number": 29,
       "name": "Asklepios",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "45610c12b3329d9c",
-      "size_bytes": 6206,
-      "updated_at": "2026-12-27T23:49:50Z"
+      "sha256": "77c244092249be4a",
+      "size_bytes": 6318,
+      "updated_at": "2026-12-31T15:48:46Z"
     },
     "aphrodite": {
       "number": 30,
       "name": "Aphrodite",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "a7fd1b05a904ca1b",
-      "size_bytes": 5817,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "41acd10259939362",
+      "size_bytes": 5919,
+      "updated_at": "2026-12-31T15:48:46Z"
     },
     "bacchus": {
       "number": 31,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:46:05Z"
+  "updated_at": "2026-12-31T15:48:46Z"
 }

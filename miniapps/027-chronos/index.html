@@ -1,558 +1,136 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Chronos - Teknik Seyir Defteri</title>
-    <style>
-        :root {
-            --bg: #111418;
-            --amber: #FFBF00;
-            --amber-dim: #CC9900;
-            --text: #E0E0E0;
-            --border: #2A2D32;
-            --surface: #1A1D23;
-        }
-
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            font-size: 14px;
-            line-height: 1.4;
-            overflow-x: hidden;
-        }
-
-        .mono { font-family: 'Courier New', Courier, monospace; font-weight: bold; }
-
-        /* Layout */
-        header {
-            padding: 20px;
-            border-bottom: 2px solid var(--amber);
-            background: var(--surface);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-title {
-            font-size: 1.5rem;
-            color: var(--amber);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin: 0;
-        }
-
-        .container { padding: 15px; padding-bottom: 80px; }
-
-        /* Cards & Lists */
-        .log-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--amber);
-            padding: 15px;
-            margin-bottom: 12px;
-            border-radius: 2px;
-            cursor: pointer;
-        }
-
-        .log-card:active { background: #252830; }
-
-        .entry-row {
-            display: grid;
-            grid-template-columns: 80px 1fr 80px;
-            gap: 10px;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--border);
-            align-items: center;
-        }
-
-        .entry-row:last-child { border-bottom: none; }
-
-        /* Engineering Table Style */
-        .ledger-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-
-        .ledger-table th {
-            text-align: left;
-            color: var(--amber);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            padding: 8px 4px;
-            border-bottom: 1px solid var(--amber);
-        }
-
-        .ledger-table td {
-            padding: 10px 4px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        /* Forms */
-        .form-group { margin-bottom: 15px; }
-        label { display: block; color: var(--amber); font-size: 0.8rem; margin-bottom: 5px; text-transform: uppercase; }
-        input, select, textarea {
-            width: 100%;
-            background: #000;
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 10px;
-            border-radius: 0;
-            font-family: inherit;
-        }
-        input:focus { border-color: var(--amber); outline: none; }
-
-        /* Buttons */
-        .btn {
-            background: var(--amber);
-            color: #000;
-            border: none;
-            padding: 12px 20px;
-            font-weight: bold;
-            text-transform: uppercase;
-            cursor: pointer;
-            display: inline-block;
-            width: 100%;
-            text-align: center;
-            margin-top: 10px;
-        }
-        .btn-outline { background: transparent; border: 1px solid var(--amber); color: var(--amber); }
-        .btn-sm { padding: 5px 10px; font-size: 0.7rem; width: auto; }
-
-        /* FAB */
-        .fab {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 56px;
-            height: 56px;
-            background: var(--amber);
-            color: #000;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-            z-index: 90;
-        }
-
-        /* Modals */
-        .modal {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: var(--bg);
-            z-index: 200;
-            display: none;
-            flex-direction: column;
-        }
-        .modal.active { display: flex; }
-        .modal-header {
-            padding: 20px;
-            border-bottom: 1px solid var(--amber);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .modal-body { padding: 20px; overflow-y: auto; flex: 1; }
-
-        /* Stats */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .stat-box {
-            background: #000;
-            padding: 10px;
-            border: 1px solid var(--border);
-        }
-        .stat-val { font-size: 1.2rem; color: var(--amber); }
-        .stat-label { font-size: 0.7rem; opacity: 0.7; }
-
-        .maintenance-alert {
-            background: #442200;
-            border: 1px solid var(--amber);
-            padding: 10px;
-            margin-bottom: 15px;
-            color: var(--amber);
-            font-size: 0.85rem;
-        }
-
-        .top-right-gap { height: 48px; width: 48px; position: absolute; top: 0; right: 0; }
-    </style>
+<meta charset="UTF-8">
+<title>Chronos – Teknik Seyir Defteri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+*,
+*::before,
+*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;width:100%;overflow-x:hidden;font-family:system-ui,sans-serif;background:#f5f5f5;color:#222;}
+header{position:sticky;top:0;z-index:10;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:56px;border-bottom:1px solid #e0e0e0;}
+header .icon{width:32px;height:32px;background:#0066cc;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;}
+header .title{font-size:1.1rem;font-weight:600;}
+header .kpi{background:#0066cc;color:#fff;padding:4px 8px;border-radius:12px;font-size:0.85rem;}
+main{padding:16px;padding-bottom:80px;}
+.tab-bar{position:fixed;bottom:0;left:0;width:100%;height:64px;background:#fff;border-top:1px solid #e0e0e0;display:flex;justify-content:space-around;align-items:center;z-index:10;}
+.tab-bar button{background:none;border:none;padding:0;margin:0;flex:1;display:flex;flex-direction:column;align-items:center;font-size:0.75rem;color:#555;}
+.tab-bar button.active{color:#0066cc;}
+.tab-bar svg{width:24px;height:24px;margin-bottom:4px;}
+.list{list-style:none;margin:0;padding:0;}
+.list li{background:#fff;margin-bottom:8px;padding:12px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,0.1);}
+.list .meta{font-size:0.75rem;color:#777;margin-top:4px;}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 16px;border-radius:4px;opacity:0;transition:opacity .3s;}
+.toast.show{opacity:1;}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;transition:opacity .3s;}
+.modal.show{visibility:visible;opacity:1;}
+.modal .panel{background:#fff;padding:16px;width:90%;max-width:360px;border-radius:8px;max-height:80vh;overflow-y:auto;}
+input,select,textarea{width:100%;padding:8px;margin:4px 0 12px;border:1px solid #ccc;border-radius:4px;font-size:0.9rem;}
+button.action{background:#0066cc;color:#fff;border:none;padding:10px 16px;border-radius:4px;font-size:0.9rem;cursor:pointer;}
+button.action:disabled{background:#aaa;cursor:not-allowed;}
+svg.gauge{width:120px;height:120px;}
+</style>
 </head>
 <body>
-    <div class="top-right-gap"></div>
+<header>
+<div class="icon">C</div>
+<div class="title">Chronos</div>
+<div class="kpi" id="kpi">0 km</div>
+</header>
 
-    <header id="mainHeader">
-        <h1 class="header-title">CHRONOS</h1>
-        <div style="font-size: 0.7rem; opacity: 0.6;">TEKNİK SEYİR DEFTERİ</div>
-    </header>
+<main id="content">
+<!-- Dynamic content injected by script -->
+</main>
 
-    <div id="app" class="container">
-        <!-- Content injected by JS -->
-    </div>
+<div class="tab-bar">
+<button id="tab-vehicle" class="active" data-tab="vehicle">
+<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3,13H5V11H3V13M3,17H5V15H3V17M7,13H9V11H7V13M7,17H9V15H7V17M11,13H13V11H11V13M11,17H13V15H11V17M17,13H19V11H17V13M17,17H19V15H17V17M21,9H3V7H21V9M21,19H3V11H21V19Z"/></svg>
+Araç
+</button>
+<button id="tab-shift" data-tab="shift">
+<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12,2A10,10 0 0,0 2,12C2,16.42 5.58,20 10,20V22L13,19L10,16V18C6.69,18 4,15.31 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12C20,15.31 17.31,18 14,18V16L11,19L14,22V20C18.42,20 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg>
+Vardiya
+</button>
+<button id="tab-recipe" data-tab="recipe">
+<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12,2A10,10 0 0,0 2,12C2,16.42 5.58,20 10,20V22L13,19L10,16V18C6.69,18 4,15.31 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12C20,15.31 17.31,18 14,18V16L11,19L14,22V20C18.42,20 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg>
+Reçete
+</button>
+</div>
 
-    <!-- Modals -->
-    <div id="modalLog" class="modal">
-        <div class="modal-header">
-            <h2 id="modalLogTitle" style="margin:0; color: var(--amber);">YENİ DEFTER</h2>
-            <button class="btn btn-sm btn-outline" onclick="closeModal('modalLog')">KAPAT</button>
-        </div>
-        <div class="modal-body">
-            <div class="form-group">
-                <label>Defter Adı</label>
-                <input type="text" id="logName" placeholder="Örn: 34 ABC 123 Yakıt">
-            </div>
-            <div class="form-group">
-                <label>Şablon</label>
-                <select id="logTemplate">
-                    <option value="FUEL">Araç Yakıt / KM</option>
-                    <option value="SHIFT">Vardiya / Çalışma</option>
-                    <option value="RECIPE">Mutfak / Reçete</option>
-                    <option value="CUSTOM">Özel Kayıt</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Bakım Eşiği (Opsiyonel)</label>
-                <input type="number" id="logThreshold" placeholder="Örn: 10000 (km/saat)">
-            </div>
-            <button class="btn" onclick="saveLog()">DEFTERİ OLUŞTUR</button>
-        </div>
-    </div>
+<div class="toast" id="toast"></div>
 
-    <div id="modalEntry" class="modal">
-        <div class="modal-header">
-            <h2 id="modalEntryTitle" style="margin:0; color: var(--amber);">YENİ KAYIT</h2>
-            <button class="btn btn-sm btn-outline" onclick="closeModal('modalEntry')">İPTAL</button>
-        </div>
-        <div class="modal-body" id="entryFields">
-            <!-- Dynamic fields based on template -->
-        </div>
-        <div style="padding: 20px;">
-            <button class="btn" onclick="saveEntry()">KAYDET</button>
-        </div>
-    </div>
+<div class="modal" id="modal-form">
+<div class="panel" id="form-panel">
+<h2 id="form-title"></h2>
+<form id="entry-form"></form>
+</div>
+</div>
 
-    <div id="modalExport" class="modal">
-        <div class="modal-header">
-            <h2 style="margin:0; color: var(--amber);">RAPOR AL</h2>
-            <button class="btn btn-sm btn-outline" onclick="closeModal('modalExport')">KAPAT</button>
-        </div>
-        <div class="modal-body">
-            <p>Aktif defter verilerini dışa aktarmak için format seçin:</p>
-            <button class="btn btn-outline" onclick="exportData('csv')">CSV OLARAK İNDİR</button>
-            <button class="btn btn-outline" onclick="exportData('json')">JSON OLARAK İNDİR</button>
-            <button class="btn btn-outline" onclick="exportData('md')">MARKDOWN TABLO</button>
-        </div>
-    </div>
-
-    <div id="fab" class="fab" onclick="openNewLogModal()">+</div>
-
-    <script>
-        const APP_ID = 'chronos';
-        let state = {
-            view: 'home', // home, detail
-            logs: [],
-            entries: [],
-            activeLogId: null
-        };
-
-        // Persistence
-        const storage = {
-            get: (k) => {
-                if (window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID, k);
-                return localStorage.getItem(`${APP_ID}_${k}`);
-            },
-            set: (k, v) => {
-                if (window.MACBridge?.storageSet) window.MACBridge.storageSet(APP_ID, k, v);
-                else localStorage.setItem(`${APP_ID}_${k}`, v);
-            }
-        };
-
-        function init() {
-            const savedLogs = storage.get('logs');
-            const savedEntries = storage.get('entries');
-            if (savedLogs) state.logs = JSON.parse(savedLogs);
-            if (savedEntries) state.entries = JSON.parse(savedEntries);
-            render();
-        }
-
-        function saveData() {
-            storage.set('logs', JSON.stringify(state.logs));
-            storage.set('entries', JSON.stringify(state.entries));
-        }
-
-        // Navigation
-        window.MACAppBack = function() {
-            const activeModal = document.querySelector('.modal.active');
-            if (activeModal) {
-                closeModal(activeModal.id);
-                return true;
-            }
-            if (state.view === 'detail') {
-                state.view = 'home';
-                state.activeLogId = null;
-                render();
-                return true;
-            }
-            return false;
-        };
-
-        function render() {
-            const app = document.getElementById('app');
-            const fab = document.getElementById('fab');
-            
-            if (state.view === 'home') {
-                fab.style.display = 'flex';
-                fab.onclick = openNewLogModal;
-                renderHome(app);
-            } else {
-                fab.style.display = 'flex';
-                fab.onclick = openNewEntryModal;
-                renderDetail(app);
-            }
-        }
-
-        function renderHome(container) {
-            if (state.logs.length === 0) {
-                container.innerHTML = `
-                    <div style="text-align:center; margin-top: 50px; opacity: 0.5;">
-                        <p>Henüz bir defter oluşturulmadı.</p>
-                        <p>Başlamak için + butonuna dokunun.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            let html = `<h3 style="color: var(--amber); border-bottom: 1px solid var(--border); padding-bottom: 5px;">DEFTERLERİM</h3>`;
-            state.logs.forEach(log => {
-                const logEntries = state.entries.filter(e => e.logId === log.id);
-                const lastEntry = logEntries[logEntries.length - 1];
-                html += `
-                    <div class="log-card" onclick="viewLog('${log.id}')">
-                        <div style="display:flex; justify-content:space-between;">
-                            <span style="font-weight:bold;">${log.name}</span>
-                            <span class="mono" style="font-size:0.7rem; color:var(--amber)">${log.template}</span>
-                        </div>
-                        <div style="font-size:0.8rem; opacity:0.7; margin-top:5px;">
-                            ${logEntries.length} Kayıt ${lastEntry ? '| Son: ' + new Date(lastEntry.date).toLocaleDateString('tr-TR') : ''}
-                        </div>
-                    </div>
-                `;
-            });
-            container.innerHTML = html;
-        }
-
-        function renderDetail(container) {
-            const log = state.logs.find(l => l.id === state.activeLogId);
-            const entries = state.entries.filter(e => e.logId === log.id).sort((a,b) => b.date - a.date);
-            
-            let statsHtml = '';
-            if (log.template === 'FUEL' && entries.length >= 2) {
-                const totalKm = entries[0].val1 - entries[entries.length-1].val1;
-                const totalLitre = entries.slice(0, -1).reduce((sum, e) => sum + parseFloat(e.val2 || 0), 0);
-                const avg = totalKm > 0 ? (totalLitre / totalKm) * 100 : 0;
-                statsHtml = `
-                    <div class="stats-grid">
-                        <div class="stat-box"><div class="stat-label">ORT. TÜKETİM</div><div class="stat-val mono">${avg.toFixed(2)} <small>L/100</small></div></div>
-                        <div class="stat-box"><div class="stat-label">TOPLAM KM</div><div class="stat-val mono">${totalKm} <small>KM</small></div></div>
-                    </div>
-                `;
-                if (log.threshold && entries[0].val1 % log.threshold < entries[1]?.val1 % log.threshold) {
-                    statsHtml += `<div class="maintenance-alert">⚠️ BAKIM ZAMANI GELDİ! (${log.threshold} km eşiği aşıldı)</div>`;
-                }
-            } else if (log.template === 'SHIFT') {
-                const totalHours = entries.reduce((sum, e) => sum + parseFloat(e.val1 || 0), 0);
-                const totalEarn = entries.reduce((sum, e) => sum + (parseFloat(e.val1 || 0) * parseFloat(e.val2 || 0)), 0);
-                statsHtml = `
-                    <div class="stats-grid">
-                        <div class="stat-box"><div class="stat-label">TOPLAM SAAT</div><div class="stat-val mono">${totalHours.toFixed(1)}</div></div>
-                        <div class="stat-box"><div class="stat-label">TOPLAM KAZANÇ</div><div class="stat-val mono">${totalEarn.toLocaleString('tr-TR')} <small>TL</small></div></div>
-                    </div>
-                `;
-            }
-
-            let tableHtml = `
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                    <h2 style="margin:0; color:var(--amber); font-size:1.1rem;">${log.name}</h2>
-                    <button class="btn btn-sm btn-outline" onclick="openExportModal()">RAPOR</button>
-                </div>
-                ${statsHtml}
-                <table class="ledger-table">
-                    <thead>
-                        <tr>
-                            <th>TARİH</th>
-                            <th>${getLabel(log.template, 1)}</th>
-                            <th>${getLabel(log.template, 2)}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${entries.map(e => `
-                            <tr>
-                                <td style="font-size:0.7rem;">${new Date(e.date).toLocaleDateString('tr-TR')}<br><small style="opacity:0.5">${e.note || ''}</small></td>
-                                <td class="mono">${e.val1}</td>
-                                <td class="mono">${e.val2 || '-'}</td>
-                            </tr>
-                        `).join('')}
-                    </tbody>
-                </table>
-                <button class="btn btn-outline btn-sm" style="margin-top:30px; border-color:#ff4444; color:#ff4444;" onclick="deleteLog('${log.id}')">DEFTERİ SİL</button>
-            `;
-            container.innerHTML = tableHtml;
-        }
-
-        function getLabel(template, fieldNum) {
-            const labels = {
-                FUEL: ['KM', 'LİTRE'],
-                SHIFT: ['SAAT', 'ÜCRET/S'],
-                RECIPE: ['MALZEME', 'MİKTAR'],
-                CUSTOM: ['DEĞER', 'BİRİM']
-            };
-            return labels[template][fieldNum - 1];
-        }
-
-        // Actions
-        function openNewLogModal() {
-            document.getElementById('modalLog').classList.add('active');
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('active');
-        }
-
-        function saveLog() {
-            const name = document.getElementById('logName').value;
-            const template = document.getElementById('logTemplate').value;
-            const threshold = document.getElementById('logThreshold').value;
-            if (!name) return;
-
-            const newLog = {
-                id: 'log_' + Date.now(),
-                name,
-                template,
-                threshold: threshold ? parseFloat(threshold) : null
-            };
-
-            state.logs.push(newLog);
-            saveData();
-            closeModal('modalLog');
-            viewLog(newLog.id);
-            window.MACBridge?.vibrate?.(25);
-        }
-
-        function viewLog(id) {
-            state.activeLogId = id;
-            state.view = 'detail';
-            render();
-        }
-
-        function openNewEntryModal() {
-            const log = state.logs.find(l => l.id === state.activeLogId);
-            const fields = document.getElementById('entryFields');
-            
-            let html = `
-                <div class="form-group">
-                    <label>${getLabel(log.template, 1)}</label>
-                    <input type="${log.template === 'RECIPE' ? 'text' : 'number'}" id="entryVal1" step="any">
-                </div>
-                <div class="form-group">
-                    <label>${getLabel(log.template, 2)}</label>
-                    <input type="${log.template === 'CUSTOM' || log.template === 'RECIPE' ? 'text' : 'number'}" id="entryVal2" step="any">
-                </div>
-                <div class="form-group">
-                    <label>NOT / ETİKET</label>
-                    <textarea id="entryNote" rows="2"></textarea>
-                </div>
-            `;
-            fields.innerHTML = html;
-            document.getElementById('modalEntry').classList.add('active');
-        }
-
-        function saveEntry() {
-            const val1 = document.getElementById('entryVal1').value;
-            const val2 = document.getElementById('entryVal2').value;
-            const note = document.getElementById('entryNote').value;
-
-            if (!val1) return;
-
-            const entry = {
-                id: 'ent_' + Date.now(),
-                logId: state.activeLogId,
-                date: Date.now(),
-                val1,
-                val2,
-                note
-            };
-
-            state.entries.push(entry);
-            saveData();
-            closeModal('modalEntry');
-            render();
-            window.MACBridge?.vibrate?.(25);
-        }
-
-        function deleteLog(id) {
-            if (confirm('Bu defteri ve tüm kayıtlarını silmek istediğinize emin misiniz?')) {
-                state.logs = state.logs.filter(l => l.id !== id);
-                state.entries = state.entries.filter(e => e.logId !== id);
-                saveData();
-                state.view = 'home';
-                render();
-            }
-        }
-
-        function openExportModal() {
-            document.getElementById('modalExport').classList.add('active');
-        }
-
-        function exportData(format) {
-            const log = state.logs.find(l => l.id === state.activeLogId);
-            const entries = state.entries.filter(e => e.logId === log.id);
-            let content = '';
-            let filename = `chronos_${log.name.replace(/\s/g, '_')}`;
-
-            if (format === 'csv') {
-                content = `Tarih,${getLabel(log.template, 1)},${getLabel(log.template, 2)},Not\n`;
-                entries.forEach(e => {
-                    content += `${new Date(e.date).toLocaleDateString('tr-TR')},${e.val1},${e.val2},${e.note}\n`;
-                });
-                filename += '.csv';
-            } else if (format === 'json') {
-                content = JSON.stringify({ log, entries }, null, 2);
-                filename += '.json';
-            } else if (format === 'md') {
-                content = `### ${log.name} Raporu\n\n`;
-                content += `| Tarih | ${getLabel(log.template, 1)} | ${getLabel(log.template, 2)} | Not |\n`;
-                content += `|---|---|---|---|\n`;
-                entries.forEach(e => {
-                    content += `| ${new Date(e.date).toLocaleDateString('tr-TR')} | ${e.val1} | ${e.val2} | ${e.note} |\n`;
-                });
-                filename += '.md';
-            }
-
-            const blob = new Blob([content], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            a.click();
-            URL.revokeObjectURL(url);
-            
-            if (window.MACBridge?.notify) {
-                window.MACBridge.notify("Rapor oluşturuldu ve indiriliyor.");
-            }
-        }
-
-        // Start
-        init();
-    </script>
+<script>
+(() => {
+const APP_ID = 'chronos';
+const STORAGE_KEY = `${APP_ID}_data`;
+const DEFAULT_DATA = [
+{type:'vehicle',date:'2024-01-10',km:12000,fuel:55,cost:750,notes:'Tam dolu, uzun yol'},
+{type:'shift',date:'2024-01-12',hours:8,notes:'Üretim hattı'},
+{type:'recipe',date:'2024-01-15',ingredients:'Un,Su,Mayalı',result:'Ekşi ekmek',notes:'Deneme 1'}
+];
+function storageGet(){try{const raw=window.MACBridge?.storageGet(APP_ID, STORAGE_KEY)||localStorage.getItem(STORAGE_KEY);return raw?JSON.parse(raw):null;}catch(e){return null;}}
+function storageSet(v){const str=JSON.stringify(v);if(window.MACBridge?.storageSet)window.MACBridge.storageSet(APP_ID, STORAGE_KEY, str);else localStorage.setItem(STORAGE_KEY,str);}
+let entries = storageGet();
+if(!Array.isArray(entries)){entries=DEFAULT_DATA;storageSet(entries);}
+const content=document.getElementById('content');
+const toast=document.getElementById('toast');
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2000);if(window.MACBridge?.vibrate)window.MACBridge.vibrate(20);}
+function renderHeaderKPI(){const km=entries.filter(e=>e.type==='vehicle').reduce((s,e)=>s+ (e.km||0),0);document.getElementById('kpi').textContent=`${km} km`;}
+function openForm(type,editIdx=null){const modal=document.getElementById('modal-form');const form=document.getElementById('entry-form');form.innerHTML='';document.getElementById('form-title').textContent=editIdx!==null?'Düzenle':'Yeni Kayıt';
+let data=editIdx!==null?entries[editIdx]:{type,date:new Date().toISOString().split('T')[0]};
+function addField(label, name, value=''){const wrapper=document.createElement('div');const lbl=document.createElement('label');lbl.textContent=label;const inp=document.createElement('input');inp.name=name;inp.value=value;wrapper.appendChild(lbl);wrapper.appendChild(inp);form.appendChild(wrapper);}
+if(type==='vehicle'){
+addField('Tarih','date',data.date);
+addField('Km','km',data.km||'');
+addField('Litre','fuel',data.fuel||'');
+addField('Maliyet (TL)','cost',data.cost||'');
+addField('Notlar','notes',data.notes||'');
+}
+if(type==='shift'){
+addField('Tarih','date',data.date);
+addField('Saat','hours',data.hours||'');
+addField('Notlar','notes',data.notes||'');
+}
+if(type==='recipe'){
+addField('Tarih','date',data.date);
+addField('Malzemeler','ingredients',data.ingredients||'');
+addField('Sonuç','result',data.result||'');
+addField('Notlar','notes',data.notes||'');
+}
+const submit=document.createElement('button');submit.type='submit';submit.className='action';submit.textContent='Kaydet';form.appendChild(submit);
+form.onsubmit=e=>{e.preventDefault();const fd=new FormData(form);const obj={type};for(const [k,v] of fd.entries()){if(k==='km'||k==='fuel'||k==='cost'||k==='hours')obj[k]=Number(v)||0;else obj[k]=v.trim();}
+if(editIdx!==null){entries[editIdx]=obj;}else{entries.push(obj);}
+storageSet(entries);closeModal();renderCurrentTab();renderHeaderKPI();showToast('Kayıt kaydedildi');};
+modal.classList.add('show');}
+function closeModal(){document.getElementById('modal-form').classList.remove('show');}
+function deleteEntry(idx){if(confirm('Silinsin mi?')){entries.splice(idx,1);storageSet(entries);renderCurrentTab();renderHeaderKPI();showToast('Silindi');}}
+function exportData(format){let output='';if(format==='json'){output=JSON.stringify(entries,null,2);}else if(format==='csv'){const headers=new Set();entries.forEach(e=>Object.keys(e).forEach(k=>headers.add(k)));output=[...headers].join(',')+`\n`+entries.map(e=>[...headers].map(k=>e[k]??'').join(',')).join('\n');}else if(format==='md'){output='| '+[...new Set(entries.flatMap(e=>Object.keys(e)))].join(' | ')+' |\n';output+='|'+[...new Set(entries.flatMap(e=>Object.keys(e)))].map(()=>'---').join('|')+'|\n';output+=entries.map(e=>`| ${[...new Set(entries.flatMap(e=>Object.keys(e)))].map(k=>e[k]??'').join(' | ')} |`).join('\n');}
+const blob=new Blob([output],{type:'text/plain'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`chronos_${format}.${format==='json'?'json':format==='csv'?'csv':'md'}`;a.click();URL.revokeObjectURL(url);showToast(`${format.toUpperCase()} dışa aktarıldı`);}
+function renderVehicle(){let html=`<button class="action" onclick="openForm('vehicle')">+ Yeni Kayıt</button>`;html+=`<ul class="list">`;entries.filter(e=>e.type==='vehicle').sort((a,b)=>new Date(b.date)-new Date(a.date)).forEach((e,i)=>{html+=`<li><strong>${e.date}</strong> - ${e.km} km<br>Yakıt: ${e.fuel} L, Maliyet: ${e.cost} TL${e.notes?`<div class="meta">${e.notes}</div>`:''}<div class="meta"><button onclick="openForm('vehicle',${i})">Düzenle</button> <button onclick="deleteEntry(${i})">Sil</button></div></li>`;});html+=`</ul>`;html+=`<div style="margin-top:16px;"><button class="action" onclick="exportData('csv')">CSV</button> <button class="action" onclick="exportData('json')">JSON</button> <button class="action" onclick="exportData('md')">MD</button></div>`;
+html+=`<div style="margin-top:24px;display:flex;justify-content:center;"><svg class="gauge" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="#e0e0e0" stroke-width="10" fill="none"/><circle cx="60" cy="60" r="50" stroke="#0066cc" stroke-width="10" fill="none" stroke-dasharray="${Math.min(totalKm/200000,1)*314}" stroke-dashoffset="0" transform="rotate(-90 60 60)"/></svg></div>`;
+content.innerHTML=html;
+function totalKm(){return entries.filter(e=>e.type==='vehicle').reduce((s,e)=>s+ (e.km||0),0);}
+}
+function renderShift(){let html=`<button class="action" onclick="openForm('shift')">+ Yeni Vardiya</button>`;html+=`<ul class="list">`;entries.filter(e=>e.type==='shift').sort((a,b)=>new Date(b.date)-new Date(a.date)).forEach((e,i)=>{html+=`<li><strong>${e.date}</strong> - ${e.hours} saat${e.notes?`<div class="meta">${e.notes}</div>`:''}<div class="meta"><button onclick="openForm('shift',${i})">Düzenle</button> <button onclick="deleteEntry(${i})">Sil</button></div></li>`;});html+=`</ul>`;html+=`<div style="margin-top:16px;"><button class="action" onclick="exportData('csv')">CSV</button> <button class="action" onclick="exportData('json')">JSON</button> <button class="action" onclick="exportData('md')">MD</button></div>`;content.innerHTML=html;}
+function renderRecipe(){let html=`<button class="action" onclick="openForm('recipe')">+ Yeni Deneme</button>`;html+=`<ul class="list">`;entries.filter(e=>e.type==='recipe').sort((a,b)=>new Date(b.date)-new Date(a.date)).forEach((e,i)=>{html+=`<li><strong>${e.date}</strong> - ${e.result}<br>Malzemeler: ${e.ingredients}${e.notes?`<div class="meta">${e.notes}</div>`:''}<div class="meta"><button onclick="openForm('recipe',${i})">Düzenle</button> <button onclick="deleteEntry(${i})">Sil</button></div></li>`;});html+=`</ul>`;html+=`<div style="margin-top:16px;"><button class="action" onclick="exportData('csv')">CSV</button> <button class="action" onclick="exportData('json')">JSON</button> <button class="action" onclick="exportData('md')">MD</button></div>`;content.innerHTML=html;}
+let currentTab='vehicle';
+function renderCurrentTab(){if(currentTab==='vehicle')renderVehicle();else if(currentTab==='shift')renderShift();else if(currentTab==='recipe')renderRecipe();}
+document.querySelectorAll('.tab-bar button').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.tab-bar button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentTab=btn.dataset.tab;renderCurrentTab();});});
+window.openForm=openForm;
+window.deleteEntry=deleteEntry;
+window.exportData=exportData;
+renderHeaderKPI();
+renderCurrentTab();
+window.MACAppBack=function(){const modal=document.getElementById('modal-form');if(modal.classList.contains('show')){closeModal();return false;}if(currentTab!=='vehicle'){document.getElementById('tab-vehicle').click();return false;}return false;};
+})();
+</script>
 </body>
 </html>
