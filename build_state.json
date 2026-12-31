@@ -782,38 +782,38 @@
     "athena": {
       "number": 88,
       "name": "Athena",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "b859190f120f6684",
-      "size_bytes": 6560,
-      "updated_at": "2026-12-31T15:05:18Z"
+      "sha256": "4ca82f5afe0402fa",
+      "size_bytes": 6670,
+      "updated_at": "2026-12-31T16:15:25Z"
     },
     "arete": {
       "number": 89,
       "name": "Arete",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "706d824966076166",
-      "size_bytes": 6040,
-      "updated_at": "2026-12-31T15:05:18Z"
+      "sha256": "3d7ceea586462a04",
+      "size_bytes": 6155,
+      "updated_at": "2026-12-31T16:15:25Z"
     },
     "libra": {
       "number": 90,
       "name": "Libra",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "2b041fb0133dc4dd",
-      "size_bytes": 6648,
-      "updated_at": "2026-12-31T15:05:18Z"
+      "sha256": "ea3ae82fe16c9385",
+      "size_bytes": 6763,
+      "updated_at": "2026-12-31T16:15:25Z"
     },
     "plutus-growth": {
       "number": 91,
       "name": "Plutus Growth",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "657101f321b413bc",
-      "size_bytes": 4393,
-      "updated_at": "2026-12-31T15:07:53Z"
+      "sha256": "f73b0a596a40dcc3",
+      "size_bytes": 4508,
+      "updated_at": "2026-12-31T16:15:25Z"
     },
     "asclepia": {
       "number": 92,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T16:14:45Z"
+  "updated_at": "2026-12-31T16:15:25Z"
 }

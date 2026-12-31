@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-88-91",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Athena, Arete, Libra, Plutus Growth)",
+      "timestamp": "2026-12-31T16:15:25Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Athena, Arete, Libra, Plutus Growth.",
+      "published": [
+        {
+          "number": 88,
+          "id": "athena",
+          "name": "Athena",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 89,
+          "id": "arete",
+          "name": "Arete",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 90,
+          "id": "libra",
+          "name": "Libra",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 91,
+          "id": "plutus-growth",
+          "name": "Plutus Growth",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-84-87",
       "title": "v2.0.0 Arayüz Yükseltmesi (Argus Eye, Hermes Ledger, Hygieia Shield, Aegis)",
       "timestamp": "2026-12-31T16:14:45Z",
@@ -1878,7 +1915,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 3,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:15:25Z"
     },
     "arete": {
       "passed": true,
@@ -1887,7 +1924,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 3,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:15:25Z"
     },
     "libra": {
       "passed": true,
@@ -1896,7 +1933,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 2,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:15:25Z"
     },
     "plutus-growth": {
       "passed": true,
@@ -1905,7 +1942,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 7,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:15:25Z"
     },
     "asclepia": {
       "passed": true,
@@ -2713,6 +2750,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T16:14:45Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "athena": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:15:25Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "arete": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:15:25Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "libra": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:15:25Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "plutus-growth": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:15:25Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

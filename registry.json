@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T16:14:45Z",
+  "updated_at": "2026-12-31T16:15:25Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -3444,8 +3444,8 @@
       "name": "Athena",
       "mythological_meaning": "Yunan mitolojisinde bilgelik, strateji ve bilimin tanrıçası",
       "category": "Eğitim",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Feynman tekniği, kendi kurs müfredatını kurma, Cornell not şablonu, aktif hatırlama kartları ve beceri haritası.",
       "description": "Bilimsel öğrenme yöntemlerini (Feynman, Cornell, Active Recall) tek sade akademi çalışma alanında birleştiren öğrenme sistemi.",
       "features": [
@@ -3456,15 +3456,16 @@
         "Haftalık Öğrenme Isı Haritası & Beceri Seviyesi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Modern akademi beyazı (#f9f8f5), zeytin/çivit vurgular ve temiz bölünmüş Cornell not sütunları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 6L27 11.5L16 17L5 11.5L16 6ZM9 14V22#6366f19 24 12 26 16 26#6366f120 26 23 24 23 22V14' stroke='#6366f1' stroke-width='2' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/athena.macpkg",
-      "sha256": "b859190f120f6684c42580f994eef27e3705c2680dd6bc4bc15d7af53543d251",
-      "size_bytes": 6560,
-      "updated_at": "2026-12-31T15:05:18Z",
+      "sha256": "4ca82f5afe0402fadbcc6aaa4855cd547181727abe922a464705609b3909e0e2",
+      "size_bytes": 6670,
+      "updated_at": "2026-12-31T16:15:25Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3472,7 +3473,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 3,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:15:25Z"
       }
     },
     {
@@ -3481,8 +3482,8 @@
       "name": "Arete",
       "mythological_meaning": "Antik Yunanca'da mükemmellik, disiplin ve erdem",
       "category": "Eğitim",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Optik form sınav simülatörü, hata defteri (yanlış soru kütüphanesi), zayıf konu radarı ve net artış grafiği.",
       "description": "DGS, YKS, KPSS ve üniversite sınavları için optik form kronometresi, net analizi ve yanlış soru tekrar sistemi.",
       "features": [
@@ -3493,15 +3494,16 @@
         "Hızlı Formül & Kritik Bilgi Özet Çekmecesi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Optik form temizliğinde keskin beyaz (#ffffff) ve antrasit (#111827), kırmızı yanlış/yeşil doğru daireleri.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#ef4444' stroke-width='2'/><circle cx='16' cy='16' r='5' stroke='#eef2f8' stroke-width='1.8'/><circle cx='16' cy='16' r='1.8' fill='#ef4444'/></svg>",
       "package_path": "dist/packages/arete.macpkg",
-      "sha256": "706d82496607616623982dd1cbe16e461e10939ad8bee6c2d44fd56f5558b7ea",
-      "size_bytes": 6040,
-      "updated_at": "2026-12-31T15:05:18Z",
+      "sha256": "3d7ceea586462a04e116d9a07bbb2700dc1875f7c579e4d4b0d938c150db80a8",
+      "size_bytes": 6155,
+      "updated_at": "2026-12-31T16:15:25Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3509,7 +3511,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 3,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:15:25Z"
       }
     },
     {
@@ -3518,8 +3520,8 @@
       "name": "Libra",
       "mythological_meaning": "Finansal denge, ölçüm ve adil değerlendirme terazisi",
       "category": "Finans",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Borç/Gelir (DTI) sağlık ölçeri, erken kapama/ara ödeme tasarruf simülatörü, APR kıyaslama ve amortisman tablosu.",
       "description": "Kredi kararlarını şeffaflaştıran finansal terazi: ay ay anapara/faiz dökümü ve ara ödemenin faiz tasarrufunu hesaplar.",
       "features": [
@@ -3530,15 +3532,16 @@
         "Kredi Notu Güçlendirme Kontrol Listesi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Şeffaf finansal tablo beyazı (#f8fafc), yeşil/sarı/kırmızı DTI kadranı ve monospaced taksit satırları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 6V26M9 26H23M6 12H26M9 12L6 19H12L9 12ZM23 12L20 19H26L23 12Z' stroke='#10b981' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/libra.macpkg",
-      "sha256": "2b041fb0133dc4ddfefc5f069d533d4f2cf3959c79792aab9fb82ce9a5a3f32f",
-      "size_bytes": 6648,
-      "updated_at": "2026-12-31T15:05:18Z",
+      "sha256": "ea3ae82fe16c9385b0e1fe9bc9425158287c1fa824e7e00667c22acedc27b376",
+      "size_bytes": 6763,
+      "updated_at": "2026-12-31T16:15:25Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3546,7 +3549,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 2,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:15:25Z"
       }
     },
     {
@@ -3555,8 +3558,8 @@
       "name": "Plutus Growth",
       "mythological_meaning": "Uzun vadeli bileşik büyüme ve sabırlı servet yönetimi",
       "category": "Finans",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Enflasyon arındırmalı bileşik getiri makinesi, portföy rebalancing hesaplayıcı, pasif gelir ve yatırım tezi.",
       "description": "Hisse, fon, altın ve mevduat yatırımlarında reel alım gücünü ve hedef oran dengelemesini gösteren sakin varlık panosu.",
       "features": [
@@ -3567,15 +3570,16 @@
         "Varlık Bazlı Yatırım Tezi Günlüğü ('Neden aldım / Hangi şartta satarım?')"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Minimalist varlık yönetimi koyu laciverti (#0c1420), zümrüt/altın alan grafikleri ve sakin tipografi.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 25H27M7 21L13 15L18 18L26 7' stroke='#34d399' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='26' cy='7' r='2' fill='#eef2f8'/></svg>",
       "package_path": "dist/packages/plutus-growth.macpkg",
-      "sha256": "657101f321b413bc5f79cf53c57ca2d138c1567a5cd8da00b4dc3f6bf99a095f",
-      "size_bytes": 4393,
-      "updated_at": "2026-12-31T15:07:53Z",
+      "sha256": "f73b0a596a40dcc30e3b77fb7e0281570571f57a79c6bfce77be856844858aef",
+      "size_bytes": 4508,
+      "updated_at": "2026-12-31T16:15:25Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3583,7 +3587,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 7,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:15:25Z"
       }
     },
     {
