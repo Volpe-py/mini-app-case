@@ -35,9 +35,9 @@ The user found v1 too barebones. Build a genuinely impressive, flagship-quality 
 3. ROCK-SOLID MOBILE ENGINEERING:
    - <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
    - Strict box-sizing: border-box; html, body { width: 100%; overflow-x: hidden; } — ZERO horizontal overflow at 360px width!
-   - Isolated persistence via window.MACBridge?.storageGet(APP_ID, k) / storageSet(APP_ID, k, v) with localStorage fallback.
+   - Isolated persistence via window.MACBridge?.storageGet(APP_ID, k) / storageSet(APP_ID, k, v) with localStorage fallback. IMPORTANT: MACBridge.storageGet ALWAYS returns a string or null — always JSON.parse inside try/catch and validate Array.isArray() before calling .forEach/.map/.filter!
    - Clean window.MACAppBack = function() { ... } closing open modal/sheet first, then returning to home tab, then returning false at root.
-   - Carefully avoid duplicate const/let declarations, null DOM queries, or syntax bugs. Always test IDs match HTML.
+   - Carefully avoid duplicate const/let declarations, null DOM queries, or calling document.getElementById('#id') with a leading '#'. Always verify IDs match HTML.
    - Output ONLY complete valid HTML starting with <!DOCTYPE html> and ending with </script></body></html>.
 """
 

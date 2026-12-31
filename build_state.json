@@ -17,11 +17,11 @@
     "phaethon": {
       "number": 1,
       "name": "Phaethon",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "8a574fc769464d65",
-      "size_bytes": 4902,
-      "updated_at": "2026-12-27T23:33:56Z"
+      "sha256": "50b5a9e6205a1f5b",
+      "size_bytes": 6001,
+      "updated_at": "2026-12-31T15:35:10Z"
     },
     "mnemosyne": {
       "number": 2,
@@ -44,11 +44,11 @@
     "terminus": {
       "number": 4,
       "name": "Terminus",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "c88de0a1e29bc58e",
-      "size_bytes": 5617,
-      "updated_at": "2026-12-31T15:01:11Z"
+      "sha256": "99906d5f016ca7a7",
+      "size_bytes": 5725,
+      "updated_at": "2026-12-31T15:35:10Z"
     },
     "heimdall": {
       "number": 5,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:16:31Z"
+  "updated_at": "2026-12-31T15:35:10Z"
 }

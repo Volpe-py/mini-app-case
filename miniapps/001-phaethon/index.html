@@ -2,158 +2,369 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
+<title>Phaethon – Adil Yolculuk</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Phaethon</title>
 <style>
-:root{--bg:#f4f7fa;--dark:#1c232d;--amber:#d97706;}
-body{margin:0;font-family:sans-serif;background:var(--bg);color:#333;overflow:hidden;}
-header{height:56px;background:var(--dark);color:#fff;display:flex;align-items:center;padding:0 16px;position:relative;}
-header .spacer{position:absolute;right:0;top:0;width:44px;height:56px;}
-main{height:calc(100vh-56px);overflow:auto;padding:8px;}
-nav button{background:none;border:none;color:#fff;margin-right:8px;cursor:pointer;}
-nav button:hover{color:var(--amber);}
-.tab{display:none;}
-.tab.active{display:block;}
-.chip{display:inline-block;padding:4px 8px;margin:2px;background:var(--dark);color:#fff;border-radius:12px;cursor:pointer;}
-.chip.active{background:var(--amber);}
-button{background:var(--amber);border:none;color:#fff;padding:8px 12px;margin:4px 0;border-radius:4px;cursor:pointer;}
-button:hover{opacity:.9;}
-.modal{position:fixed;bottom:0;left:0;right:0;background:#fff;max-height:80%;border-top-left-radius:12px;border-top-right-radius:12px;box-shadow:0 -2px 8px rgba(0,0,0,.2);transform:translateY(100%);transition:transform .3s;}
-.modal.open{transform:translateY(0);}
-.modal .close{position:absolute;top:8px;right:8px;background:none;color:#333;font-size:20px;cursor:pointer;}
-.list{list-style:none;padding:0;margin:0;}
-.list li{padding:8px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;}
+*,
+*::before,
+*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;overflow-x:hidden;font-family:system-ui,sans-serif;background:#f4f7fa;color:#1b222c}
+header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#fff;padding:0 12px;height:56px;box-shadow:0 2px 4px rgba(0,0,0,.1);z-index:10}
+header .badge{display:flex;align-items:center;font-weight:bold;color:#e08e26}
+header .badge svg{width:24px;height:24px;margin-right:4px}
+header .status{background:#e08e26;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px}
+header .controls{position:absolute;right:12px;top:12px;display:flex;gap:8px}
+header .controls button{background:none;border:none;font-size:18px;cursor:pointer}
+main{padding:12px}
+section{display:none}
+section.active{display:block}
+.tab-bar{position:fixed;bottom:0;left:0;width:100%;height:56px;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;z-index:10}
+.tab-bar button{background:none;border:none flex:1;padding:4px 0;font-size:12px;color:#1b222c;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.tab-bar button.active{color:#e08e26}
+.tab-bar svg{width:24px;height:24px;margin-bottom:2px}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 16px;border-radius:4px;opacity:0;transition:opacity .3s}
+.toast.show{opacity:1}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;visibility:hidden}
+.modal.active{visibility:visible}
+.modal .content{background:#fff;padding:16px;border-radius:8px;width:90%;max-width:320px}
+input,select,button{width:100%;padding:8px;margin-top:8px;border:1px solid #ccc;border-radius:4px;font-size:14px}
+button{background:#e08e26;color:#fff;border:none;cursor:pointer}
+button:active{background:#c77a1f}
+svg.donut{width:120px;height:120px;margin:auto;display:block}
 </style>
 </head>
 <body>
 <header>
-<span>Phaethon</span>
-<div class="spacer"></div>
+<div class="badge">
+<svg viewBox="0 0 24 24"><path fill="#e08e26" d="M12 2L2 7v9c0 5 5 9 10 9s10-4 10-9V7z"/></svg>Phaethon
+</div>
+<div class="status" id="statusPill">Hazır</div>
+<div class="controls">
+<button id="backBtn">← Kasa</button>
+<button id="noteBtn">✎ Not</button>
+</div>
 </header>
+
 <main>
-<nav>
-<button data-tab="pool">Ride Pool</button>
-<button data-tab="calc">Yakıt/CO₂</button>
-<button data-tab="guard">Güvenlik</button>
-<button data-tab="playlist">Playlist</button>
-<button data-tab="schedule">Program</button>
-</nav>
+<section id="tabTravel" class="active">
+<h2>Yolculuk Hesaplayıcı</h2>
+<label>Araç tüketimi (L/100km)</label>
+<input type="number" id="fuelCons" placeholder="12" min="0">
+<label>Gidilecek mesafe (km)</label>
+<input type="number" id="distance" placeholder="150" min="0">
+<label>Yolcu sayısı</label>
+<input type="number" id="passengers" placeholder="3" min="1">
+<label>Yakıt fiyatı (₺/L)</label>
+<input type="number" id="fuelPrice" placeholder="22" min="0" step="0.01">
+<label>CO₂ faktörü (kg/L)</label>
+<input type="number" id="co2Factor" placeholder="2.31" min="0" step="0.01">
+<button id="calcBtn">Hesapla</button>
 
-<div id="pool" class="tab active">
-<h2>Ride Pool</h2>
-<div id="filterChips"></div>
-<ul id="rideList" class="list"></ul>
-<button id="createRideBtn">Yeni Yolculuk Oluştur</button>
-</div>
-
-<div id="calc" class="tab">
-<h2>Yakıt & CO₂ Hesaplayıcı</h2>
-<form id="calcForm">
-<label>Mesafe (km): <input type="number" id="dist" required></label><br>
-<label>Yakıt tüketimi (L/100km): <input type="number" step="0.1" id="cons" required></label><br>
-<label>Yakıt fiyatı (TL/L): <input type="number" step="0.01" id="price" required></label><br>
-<label>Yolcu sayısı: <input type="number" id="passengers" min="1" value="1" required></label><br>
-<label>İniş km (virgül): <input type="text" id="drops" placeholder="örnek: 5,12"></label><br>
-<button type="submit">Hesapla</button>
-</form>
-<div id="calcResult"></div>
+<div id="calcResult" style="margin-top:12px;text-align:center;display:none">
+<svg class="donut" viewBox="0 0 36 36">
+<path class="bg" stroke="#eee" stroke-width="3.6" fill="none" d="M18 2.0845a15.9155 15.9155 0 1 1 0 31.831"/>
+<path class="fg" stroke="#e08e26" stroke-width="3.6" fill="none" d=""/>
+<text x="18" y="20.35" font-size="5" text-anchor="middle" fill="#1b222c" id="donutLabel"></text>
+</svg>
+<p id="costSplit"></p>
+<p id="co2Split"></p>
 </div>
 
-<div id="guard" class="tab">
-<h2>Güvenlik</h2>
-<label>Yol dışı metre: <input type="number" id="offDist" value="0"></label>
-<button id="simulateOff">Simüle Et</button>
-<div id="alertCard" style="display:none;background:#ffe5e5;padding:8px;margin-top:8px;border:1px solid #f00;">
-<strong>Uyarı!</strong> Yol dışına çıktınız.<br>
-<button id="shareAlert">Paylaş</button>
-<button id="notifyAlert">Bildirim Gönder</button>
-</div>
-</div>
+<h3 style="margin-top:16px">Vibe Eşleştiricisi</h3>
+<label>Ses</label>
+<select id="vibeSound">
+<option value="sessiz">Sessiz</option>
+<option value="muzik">Müzik</option>
+<option value="sohbet">Sohbet</option>
+</select>
+<label>Klima</label>
+<select id="vibeAirc">
+<option value="kapali">Kapalı</option>
+<option value="acik">Açık</option>
+</select>
+<label>Mola Sıklığı (dk)</label>
+<input type="number" id="vibeStopFreq" placeholder="30" min="5">
+<button id="vibeApply">Uygula</button>
+<p id="vibeResult" style="margin-top:8px"></p>
+</section>
 
-<div id="playlist" class="tab">
-<h2>Playlist & Dinlenme Noktası Oylaması</h2>
-<input type="text" id="songInput" placeholder="Şarkı ekle">
-<button id="addSong">Ekle</button>
-<ul id="songList" class="list"></ul>
-<h3>Dinlenme Noktası Oylama</h3>
-<input type="text" id="stopInput" placeholder="Nokta ekle">
-<button id="addStop">Ekle</button>
-<ul id="stopList" class="list"></ul>
-</div>
+<section id="tabStop">
+<h2>Mola & Oylama</h2>
+<ul id="stopList" style="list-style:none;margin-top:8px"></ul>
+<input type="text" id="newStop" placeholder="Yeni mola noktası">
+<button id="addStopBtn">Ekle</button>
+</section>
 
-<div id="schedule" class="tab">
-<h2>Haftalık Program</h2>
-<div id="scheduleList"></div>
-<button id="addSchedule">Yeni Program Ekle</button>
-</div>
+<section id="tabPlaylist">
+<h2>Ortak Çalma Listesi</h2>
+<ul id="songList" style="list-style:none;margin-top:8px"></ul>
+<input type="text" id="newSong" placeholder="Şarkı adı - Sanatçı">
+<button id="addSongBtn">Ekle</button>
+</section>
+
+<section id="tabCalendar">
+<h2>Haftalık Servis Havuzu</h2>
+<div id="calendar"></div>
+</section>
 </main>
 
-<div id="modal" class="modal">
-<span class="close" onclick="closeModal()">&times;</span>
-<div id="modalContent"></div>
+<div class="tab-bar">
+<button class="active" data-target="tabTravel">
+<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2L2 7v9c0 5 5 9 10 9s10-4 10-9V7z"/></svg>Yolculuk</button>
+<button data-target="tabStop">
+<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12l8-5v10l-8 5-8-5V7z"/></svg>Mola</button>
+<button data-target="tabPlaylist">
+<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>Çalma</button>
+<button data-target="tabCalendar">
+<svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>Takvim</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modalNote">
+<div class="content">
+<h3>Notlar</h3>
+<textarea id="noteArea" rows="4" style="width:100%;margin-top:8px"></textarea>
+<button id="saveNoteBtn">Kaydet</button>
+</div>
 </div>
 
 <script>
-(function(){
+/* ---------- MACBridge & Storage ---------- */
+window.MACBridge = window.MACBridge || {};
+window.MACBridge.storageGet = function(appId,key){
+    try{
+        const raw = localStorage.getItem(appId+'_'+key);
+        return raw===null?null:raw;
+    }catch(e){return null;}
+};
+window.MACBridge.storageSet = function(appId,key,value){
+    try{localStorage.setItem(appId+'_'+key,JSON.stringify(value));}catch(e){}
+};
 const APP_ID='phaethon';
-function storageGet(k){return (window.MACBridge&&window.MACBridge.storageGet?window.MACBridge.storageGet(APP_ID,k):localStorage.getItem(APP_ID+'_'+k));}
-function storageSet(k,v){if(window.MACBridge&&window.MACBridge.storageSet)window.MACBridge.storageSet(APP_ID,k,v);else localStorage.setItem(APP_ID+'_'+k,v);}
-function vibrate(){if(window.MACBridge&&window.MACBridge.vibrate)window.MACBridge.vibrate(30);}
-function copyText(t){if(window.MACBridge&&window.MACBridge.copyText)window.MACBridge.copyText(t);else navigator.clipboard.writeText(t);}
-function shareText(t){if(window.MACBridge&&window.MACBridge.shareText)window.MACBridge.shareText(t);else if(navigator.share)navigator.share({text:t});}
-function notify(t){if(window.MACBridge&&window.MACBridge.notify)window.MACBridge.notify(t);else alert(t);}
-function getLocation(cb){if(window.MACBridge&&window.MACBridge.getLocation)window.MACBridge.getLocation(cb);else navigator.geolocation.getCurrentPosition(p=>cb(p.coords),()=>cb(null));}
-window.MACAppBack=function(){if(document.getElementById('modal').classList.contains('open')){closeModal();return true;}return false;};
+function getData(k,def){
+    const raw = window.MACBridge.storageGet(APP_ID,k);
+    if(!raw) return def;
+    try{
+        const parsed = JSON.parse(raw);
+        return parsed;
+    }catch(e){return def;}
+}
+function setData(k,v){window.MACBridge.storageSet(APP_ID,k,v);}
 
-/* Tabs */
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(b.dataset.tab).classList.add('active');}));
+/* ---------- Toast ---------- */
+function showToast(msg){
+    const t=document.getElementById('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2000);
+    if(window.MACBridge && typeof window.MACBridge.vibrate==='function'){
+        window.MACBridge.vibrate(20);
+    }
+}
 
-/* Ride Pool */
-const chips=['Sessiz','Müzik/Sohbet','Klima','Hızlı Mola'];
-const filterDiv=document.getElementById('filterChips');
-chips.forEach(c=>{const el=document.createElement('span');el.className='chip';el.textContent=c;el.addEventListener('click',()=>{el.classList.toggle('active');renderRides();});filterDiv.appendChild(el);});
-function loadRides(){return JSON.parse(storageGet('rides')||'[]');}
-function saveRides(r){storageSet('rides',JSON.stringify(r));}
-function renderRides(){const list=document.getElementById('rideList');list.innerHTML='';const rides=loadRides();const activeFilters=[...filterDiv.querySelectorAll('.chip.active')].map(c=>c.textContent);
-rides.forEach((r,i)=>{if(activeFilters.length && !activeFilters.every(f=>r.tags.includes(f)))return;const li=document.createElement('li');li.textContent=`${r.title} (${r.seats} boş)`;const btn=document.createElement('button');btn.textContent='Rezervasyon';btn.onclick=()=>{if(r.seats>0){r.seats--;saveRides(rides);renderRides();notify('Koltuk rezerve edildi');vibrate();}else notify('Koltuk yok');};li.appendChild(btn);list.appendChild(li);});}
-document.getElementById('createRideBtn').onclick=()=>{openModal('Yeni Yolculuk',`<label>Başlık: <input id="rideTitle"></label><br><label>Koltuk: <input type="number" id="rideSeats" min="1"></label><br><label>Etiketler (virgül): <input id="rideTags"></label><br><button id="saveRide">Kaydet</button>`);document.getElementById('saveRide').onclick=()=>{const title=document.getElementById('rideTitle').value;const seats=parseInt(document.getElementById('rideSeats').value);const tags=document.getElementById('rideTags').value.split(',').map(t=>t.trim()).filter(Boolean);if(title&&seats){const rides=loadRides();rides.push({title,seats,tags});saveRides(rides);renderRides();closeModal();}else alert('Eksik bilgi');};};
-renderRides();
+/* ---------- Initial Seed ---------- */
+function seedIfEmpty(){
+    if(!getData('trips',null)){
+        setData('trips',[
+            {id:1,from:'Ankara',to:'İstanbul',distance:450,passengers:3,fuelCons:8,fuelPrice:22,co2Factor:2.31},
+            {id:2,from:'İzmir',to:'Bodrum',distance:230,passengers:2,fuelCons:9,fuelPrice:21,co2Factor:2.31}
+        ]);
+    }
+    if(!getData('stops',null)){
+        setData('stops',[
+            {id:1,name:'Kavaklıdere Mola',votes:2},
+            {id:2,name:'Saraybosna Çay Bahçesi',votes:5}
+        ]);
+    }
+    if(!getData('songs',null)){
+        setData('songs',[
+            {id:1,title:'Yolun Sonu - Sezen Aksu'},
+            {id:2,title:'Güneşin Oğlu - Duman'}
+        ]);
+    }
+    if(!getData('schedule',null)){
+        setData('schedule',[
+            {day:'Pazartesi',route:'Kampüs → Şehir Merkezi',time:'08:00'},
+            {day:'Salı',route:'Şehir Merkezi → Kampüs',time:'17:30'}
+        ]);
+    }
+    if(!getData('note','')){
+        setData('note','');
+    }
+}
+seedIfEmpty();
 
-/* Calculator */
-document.getElementById('calcForm').onsubmit=e=>{e.preventDefault();const km=parseFloat(document.getElementById('dist').value);const cons=parseFloat(document.getElementById('cons').value);const price=parseFloat(document.getElementById('price').value);const pax=parseInt(document.getElementById('passengers').value);const drops=document.getElementById('drops').value.split(',').map(v=>parseFloat(v)||0);
-let totalFuel=km*cons/100;let totalCost=totalFuel*price;let perPerson=totalCost/pax;let totalCO2=totalFuel*2.31;
-let result=`Toplam maliyet: ${totalCost.toFixed(2)} TL<br>Kişi başı: ${perPerson.toFixed(2)} TL<br>Toplam CO₂: ${totalCO2.toFixed(2)} kg`;
-document.getElementById('calcResult').innerHTML=result;storageSet('lastCalc',result);};
+/* ---------- Tab Navigation ---------- */
+document.querySelectorAll('.tab-bar button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.tab-bar button').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const target=btn.getAttribute('data-target');
+        document.querySelectorAll('section').forEach(sec=>sec.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+    });
+});
 
-/* Guard */
-document.getElementById('simulateOff').onclick=()=>{const off=parseInt(document.getElementById('offDist').value)||0;if(off>0){document.getElementById('alertCard').style.display='block';vibrate();}else document.getElementById('alertCard').style.display='none';};
-document.getElementById('shareAlert').onclick=()=>{shareText('Yol dışına çıktım!');};
-document.getElementById('notifyAlert').onclick=()=>{notify('Yol dışı uyarısı gönderildi');};
+/* ---------- Calculator ---------- */
+document.getElementById('calcBtn').addEventListener('click',()=>{
+    const fuelCons=parseFloat(document.getElementById('fuelCons').value)||0;
+    const distance=parseFloat(document.getElementById('distance').value)||0;
+    const passengers=parseInt(document.getElementById('passengers').value)||1;
+    const fuelPrice=parseFloat(document.getElementById('fuelPrice').value)||0;
+    const co2Factor=parseFloat(document.getElementById('co2Factor').value)||0;
+    const totalFuel=(fuelCons/100)*distance;
+    const totalCost=totalFuel*fuelPrice;
+    const costPer=totalCost/passengers;
+    const totalCO2=totalFuel*co2Factor;
+    const co2Per=totalCO2/passengers;
+    // Donut
+    const fg=document.querySelector('.donut .fg');
+    const perc=(costPer/totalCost)*100;
+    const dash=perc*2.25; // 100% = 360deg => 2.25 per %
+    fg.setAttribute('d',`M18 2.0845a15.9155 15.9155 0 0 1 0 31.831`);
+    fg.setAttribute('stroke-dasharray',`${dash} 100`);
+    document.getElementById('donutLabel').textContent=`%${perc.toFixed(0)}`;
+    document.getElementById('costSplit').textContent=`Kişi başı maliyet: ${costPer.toFixed(2)}₺`;
+    document.getElementById('co2Split').textContent=`Kişi başı CO₂: ${co2Per.toFixed(2)}kg`;
+    document.getElementById('calcResult').style.display='block';
+    showToast('Hesaplama tamamlandı');
+});
 
-/* Playlist */
-function loadSongs(){return JSON.parse(storageGet('songs')||'[]');}
-function saveSongs(s){storageSet('songs',JSON.stringify(s));}
-function renderSongs(){const ul=document.getElementById('songList');ul.innerHTML='';loadSongs().forEach(s=>{const li=document.createElement('li');li.textContent=s.title;const up=document.createElement('button');up.textContent='👍 '+s.votes;up.onclick=()=>{s.votes++;saveSongs(loadSongs());renderSongs();};li.appendChild(up);ul.appendChild(li);});}
-document.getElementById('addSong').onclick=()=>{const txt=document.getElementById('songInput').value.trim();if(txt){const songs=loadSongs();songs.push({title:txt,votes:0});saveSongs(songs);renderSongs();document.getElementById('songInput').value='';}};
-renderSongs();
+/* ---------- Vibe Matcher ---------- */
+document.getElementById('vibeApply').addEventListener('click',()=>{
+    const sound=document.getElementById('vibeSound').value;
+    const airc=document.getElementById('vibeAirc').value;
+    const freq=document.getElementById('vibeStopFreq').value;
+    const txt=`Ses: ${sound}, Klima: ${airc}, Mola sıklığı: ${freq} dk`;
+    document.getElementById('vibeResult').textContent=txt;
+    showToast('Vibe ayarları kaydedildi');
+});
 
-function loadStops(){return JSON.parse(storageGet('stops')||'[]');}
-function saveStops(s){storageSet('stops',JSON.stringify(s));}
-function renderStops(){const ul=document.getElementById('stopList');ul.innerHTML='';loadStops().forEach(s=>{const li=document.createElement('li');li.textContent=s.name;const up=document.createElement('button');up.textContent='👍 '+s.votes;up.onclick=()=>{s.votes++;saveStops(loadStops());renderStops();};li.appendChild(up);ul.appendChild(li);});}
-document.getElementById('addStop').onclick=()=>{const txt=document.getElementById('stopInput').value.trim();if(txt){const stops=loadStops();stops.push({name:txt,votes:0});saveStops(stops);renderStops();document.getElementById('stopInput').value='';}};
+/* ---------- Stops & Voting ---------- */
+function renderStops(){
+    const list=document.getElementById('stopList');
+    list.innerHTML='';
+    const stops=getData('stops',[]);
+    stops.forEach(s=>{
+        const li=document.createElement('li');
+        li.style.display='flex';
+        li.style.justifyContent='space-between';
+        li.style.alignItems='center';
+        li.style.padding='4px 0';
+        li.textContent=s.name;
+        const voteBtn=document.createElement('button');
+        voteBtn.textContent=`👍 ${s.votes}`;
+        voteBtn.style.flexShrink='0';
+        voteBtn.addEventListener('click',()=>{
+            s.votes+=1;
+            setData('stops',stops);
+            renderStops();
+            showToast('Oy verildi');
+        });
+        li.appendChild(voteBtn);
+        list.appendChild(li);
+    });
+}
+document.getElementById('addStopBtn').addEventListener('click',()=>{
+    const name=document.getElementById('newStop').value.trim();
+    if(!name)return;
+    const stops=getData('stops',[]);
+    stops.push({id:Date.now(),name, votes:0});
+    setData('stops',stops);
+    document.getElementById('newStop').value='';
+    renderStops();
+    showToast('Mola noktası eklendi');
+});
 renderStops();
 
-/* Schedule */
-function loadSchedule(){return JSON.parse(storageGet('schedule')||'[]');}
-function saveSchedule(s){storageSet('schedule',JSON.stringify(s));}
-function renderSchedule(){const div=document.getElementById('scheduleList');div.innerHTML='';loadSchedule().forEach(item=>{const p=document.createElement('p');p.textContent=`${item.day}: ${item.time}`;div.appendChild(p);});}
-document.getElementById('addSchedule').onclick=()=>{openModal('Yeni Program',`<label>Gün (Mon-Fri): <input id="schDay"></label><br><label>Saat: <input id="schTime" type="time"></label><br><button id="saveSch">Kaydet</button>`);document.getElementById('saveSch').onclick=()=>{const day=document.getElementById('schDay').value.trim();const time=document.getElementById('schTime').value;if(day&&time){const sch=loadSchedule();sch.push({day,time});saveSchedule(sch);renderSchedule();closeModal();}else alert('Eksik');};};
-renderSchedule();
+/* ---------- Playlist ---------- */
+function renderSongs(){
+    const list=document.getElementById('songList');
+    list.innerHTML='';
+    const songs=getData('songs',[]);
+    songs.forEach(s=>{
+        const li=document.createElement('li');
+        li.style.display='flex';
+        li.style.justifyContent='space-between';
+        li.style.alignItems='center';
+        li.style.padding='4px 0';
+        li.textContent=s.title;
+        const delBtn=document.createElement('button');
+        delBtn.textContent='🗑';
+        delBtn.style.flexShrink='0';
+        delBtn.addEventListener('click',()=>{
+            const idx=songs.findIndex(x=>x.id===s.id);
+            if(idx>-1){songs.splice(idx,1);setData('songs',songs);renderSongs();showToast('Şarkı silindi');}
+        });
+        li.appendChild(delBtn);
+        list.appendChild(li);
+    });
+}
+document.getElementById('addSongBtn').addEventListener('click',()=>{
+    const title=document.getElementById('newSong').value.trim();
+    if(!title)return;
+    const songs=getData('songs',[]);
+    songs.push({id:Date.now(),title});
+    setData('songs',songs);
+    document.getElementById('newSong').value='';
+    renderSongs();
+    showToast('Şarkı eklendi');
+});
+renderSongs();
 
-/* Modal helpers */
-function openModal(title,html){document.getElementById('modalContent').innerHTML=`<h3>${title}</h3>`+html;document.getElementById('modal').classList.add('open');}
-function closeModal(){document.getElementById('modal').classList.remove('open');}
-})();
+/* ---------- Calendar ---------- */
+function renderCalendar(){
+    const container=document.getElementById('calendar');
+    container.innerHTML='';
+    const schedule=getData('schedule',[]);
+    schedule.forEach(item=>{
+        const div=document.createElement('div');
+        div.style.border='1px solid #ddd';
+        div.style.borderRadius='4px';
+        div.style.padding='8px';
+        div.style.marginBottom='8px';
+        div.innerHTML=`<strong>${item.day}</strong><br>${item.route}<br><em>${item.time}</em>`;
+        container.appendChild(div);
+    });
+}
+renderCalendar();
+
+/* ---------- Header Controls ---------- */
+document.getElementById('backBtn').addEventListener('click',()=>{window.history.back();});
+document.getElementById('noteBtn').addEventListener('click',()=>{
+    const modal=document.getElementById('modalNote');
+    modal.classList.add('active');
+    document.getElementById('noteArea').value=getData('note','');
+});
+document.getElementById('saveNoteBtn').addEventListener('click',()=>{
+    const txt=document.getElementById('noteArea').value;
+    setData('note',txt);
+    document.getElementById('modalNote').classList.remove('active');
+    showToast('Not kaydedildi');
+});
+document.getElementById('modalNote').addEventListener('click',e=>{
+    if(e.target===e.currentTarget) e.currentTarget.classList.remove('active');
+});
+
+/* ---------- MACAppBack ---------- */
+window.MACAppBack = function(){
+    const modal=document.querySelector('.modal.active');
+    if(modal){modal.classList.remove('active');return false;}
+    const activeTab=document.querySelector('.tab-bar button.active');
+    if(activeTab && activeTab.getAttribute('data-target')!=='tabTravel'){
+        document.querySelector('.tab-bar button[data-target="tabTravel"]').click();
+        return false;
+    }
+    return false;
+};
+
+/* ---------- Safe Route Deviation Alarm (Mock) ---------- */
+function simulateDeviation(){
+    showToast('Rota sapması tespit edildi! Güvenlik kalkanı devrede.');
+}
+setTimeout(simulateDeviation, 30000); // mock after 30s
+
 </script>
 </body>
 </html>

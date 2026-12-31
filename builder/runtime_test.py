@@ -124,23 +124,21 @@ def start_server() -> tuple[socketserver.TCPServer, int]:
 def run_runtime_test(folder: str, port: int) -> dict:
     url = f"http://127.0.0.1:{port}/{folder}/index.html"
     try:
-        with tempfile.TemporaryDirectory(prefix="mac_opera_") as udir:
-            proc = subprocess.run(
-                [
-                    "opera",
-                    "--headless=new",
-                    "--no-sandbox",
-                    "--disable-gpu",
-                    f"--user-data-dir={udir}",
-                    "--window-size=360,800",
-                    "--virtual-time-budget=2000",
-                    "--dump-dom",
-                    url,
-                ],
-                capture_output=True,
-                text=True,
-                timeout=18,
-            )
+        proc = subprocess.run(
+            [
+                "opera",
+                "--headless=new",
+                "--no-sandbox",
+                "--disable-gpu",
+                "--window-size=360,800",
+                "--virtual-time-budget=2000",
+                "--dump-dom",
+                url,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
         m = re.search(
             r'<script id="__MAC_TEST_RESULT__" type="application/json">(.*?)</script>',
             proc.stdout,

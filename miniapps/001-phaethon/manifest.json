@@ -4,8 +4,8 @@
   "name": "Phaethon",
   "mythological_meaning": "Yunan mitolojisinde güneş arabasını süren figür — yolculuk ve paylaşım",
   "category": "Ulaşım",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Gerçek zamanlı araç/koltuk paylaşımı, adil yakıt bölüşümü, vibe eşleştirme ve güvenli rota takibi.",
   "description": "Phaethon; kampüs, iş ve şehirler arası yolculuklarda adil maliyet paylaşımı, yolculuk atmosferi (vibe) filtreleri, rota sapma güvenlik kalkanı, ortak mola oylaması ve haftalık düzenli servis havuzu sunan tam teşekküllü araç paylaşım uygulamasıdır.",
   "features": [
@@ -16,6 +16,7 @@
     "Düzenli Kampüs / İş Haftalık Servis Havuzu Takvimi"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün araç paylaşım modülü, yerel kalıcı depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Harita çizgili buz beyazı (#f4f7fa) ve koyu asfalt grisi (#1b222c) zemin, keskin kehribar (#e08e26) aksiyon vurguları, alt çekmeceli hızlı rezervasyon.",

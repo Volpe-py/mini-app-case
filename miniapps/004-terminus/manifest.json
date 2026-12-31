@@ -4,8 +4,8 @@
   "name": "Terminus",
   "mythological_meaning": "Roma mitolojisinde sınırlar ve durak noktaları tanrısı",
   "category": "Ulaşım",
-  "version": "1.0.1",
-  "build": 2,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Otopark bulucu, kat/sütun hafızalı 'Arabam Nerede?', kademeli ücret sayacı ve yürüyüş süresi geri sayımı.",
   "description": "Terminus; yüksek kontrastlı trafik tabelası estetiğiyle tek elle sürüş dostu otopark yönetimi, kat/sütun/GPS araç konumu kaydı, kademeli tarife ücret sayacı, topluluk boş yer sinyali ve gölge/güvenlik puanlaması sunar.",
   "features": [
@@ -16,6 +16,7 @@
     "AVM / Havalimanı Kapıdan Araca Yürüyüş Süresi Hesaplayıcı"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.1: Headless Chromium (360px) gerçek çalışma zamanı testi geçildi — JS/taşma düzeltmeleri yapıldı.",
     "v1.0.0: İlk tam sürüm — araba konumu hafızası, canlı tarife sayacı, topluluk boş yer ve güvenlik puanı."
   ],

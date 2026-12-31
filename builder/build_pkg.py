@@ -149,8 +149,21 @@ def update_registry_and_state(entries: list[dict]) -> None:
             "apps": [],
         }
 
+    reports_path = PROJECT_ROOT / "reports.json"
+    app_tests = {}
+    if reports_path.exists():
+        try:
+            app_tests = json.loads(reports_path.read_text(encoding="utf-8")).get("app_tests", {})
+        except Exception:
+            app_tests = {}
+
     by_id = {a["id"]: a for a in reg.get("apps", [])}
     for e in entries:
+        prev = by_id.get(e["id"], {})
+        if e["id"] in app_tests:
+            e["test_report"] = app_tests[e["id"]]
+        elif "test_report" in prev:
+            e["test_report"] = prev["test_report"]
         by_id[e["id"]] = e
 
     sorted_apps = sorted(by_id.values(), key=lambda x: (int(x.get("number", 999)), x["id"]))
