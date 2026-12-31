@@ -4,8 +4,8 @@
   "name": "Panacea",
   "mythological_meaning": "Yunan mitolojisinde her derde deva şifa tanrıçası",
   "category": "Sağlık",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Ev ecza dolabı & SKT alarmı, görsel dozaj takvimi, bitmeden temin uyarısı ve aile profilleri.",
   "description": "Steril eczane düzeninde ilaç stoğu, son kullanma tarihi kontrolü ve sabah-öğle-akşam dozaj takipçisi.",
   "features": [
@@ -16,6 +16,7 @@
     "Çoklu Aile Üyesi Profili (Kendim / Anne-Baba / Çocuk ayrı takvim)"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Steril beyaz (#f6fbf9), eczane yeşili (#059669) ve net dozaj zaman kapsülleri.",

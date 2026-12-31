@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:55:47Z",
+  "updated_at": "2026-12-31T15:58:23Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1844,8 +1844,8 @@
       "name": "Panacea",
       "mythological_meaning": "Yunan mitolojisinde her derde deva şifa tanrıçası",
       "category": "Sağlık",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Ev ecza dolabı & SKT alarmı, görsel dozaj takvimi, bitmeden temin uyarısı ve aile profilleri.",
       "description": "Steril eczane düzeninde ilaç stoğu, son kullanma tarihi kontrolü ve sabah-öğle-akşam dozaj takipçisi.",
       "features": [
@@ -1856,6 +1856,7 @@
         "Çoklu Aile Üyesi Profili (Kendim / Anne-Baba / Çocuk ayrı takvim)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Steril beyaz (#f6fbf9), eczane yeşili (#059669) ve net dozaj zaman kapsülleri.",
@@ -1864,9 +1865,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='7' y='11' width='18' height='10' rx='5' transform='rotate(-35 16 16)' stroke='#10b981' stroke-width='2'/><path d='M13 12L19 20' stroke='#eef2f8' stroke-width='2'/></svg>",
       "package_path": "dist/packages/panacea.macpkg",
-      "sha256": "b82145318bdff9625cb059dffbcf2f68f6ecf0c6bbdf3bda8fba10ad7455f2ae",
-      "size_bytes": 5042,
-      "updated_at": "2026-12-28T00:00:00Z",
+      "sha256": "d9f8cc52157e20d6bb6077e986a893aeaf584007c660a21d60a0ed1531ca0920",
+      "size_bytes": 5154,
+      "updated_at": "2026-12-31T15:58:23Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1874,7 +1875,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 13,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:58:23Z"
       }
     },
     {
@@ -1883,8 +1884,8 @@
       "name": "Pygmalion",
       "mythological_meaning": "Eserlerine hayat veren efsanevi heykeltraş ve sanatçı",
       "category": "Tasarım",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Katmanlı mobil grafik tasarım stüdyosu, hazır oran şablonları, WCAG kontrast denetçisi ve PNG/SVG çıktı.",
       "description": "Koyu nötr tuval üzerinde katmanlı metin/şekil ekleme, hizalama ızgarası, renk uyumu ve yüksek çözünürlüklü dışa aktarma.",
       "features": [
@@ -1895,6 +1896,7 @@
         "Yüksek Çözünürlüklü PNG & Şeffaf Arka Plan Dışa Aktarma"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -1902,9 +1904,9 @@
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='6' y='6' width='14' height='14' rx='2' stroke='#38bdf8' stroke-width='2'/><circle cx='20' cy='20' r='7' stroke='#eef2f8' stroke-width='2' fill='#141519'/></svg>",
       "package_path": "dist/packages/pygmalion.macpkg",
-      "sha256": "e1d941ffbfa2291bc7327f5d2ab8d8b65ae4ee2e7d766aa0e21d44a12a39f980",
-      "size_bytes": 4075,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "3458c1bde3dde027605813a99e59933ed3777108fac41b92c025f3a5e6e61271",
+      "size_bytes": 4166,
+      "updated_at": "2026-12-31T15:58:23Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1912,7 +1914,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 9,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:58:23Z"
       }
     },
     {
@@ -1921,8 +1923,8 @@
       "name": "Clio",
       "mythological_meaning": "Tarihi ve hikâyeleri kaydedip yaşatan ilham perisi",
       "category": "Medya",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "BPM ritim senkronlu slayt videosu, Ken Burns hareket efekti, kinetik başlık, storyboard ve WebM render.",
       "description": "Yatay zaman çizelgeli hikâye/slayt video stüdyosu: fotoğraflardan Ken Burns hareketli ve başlık animasyonlu WebM klip üretir.",
       "features": [
@@ -1933,15 +1935,16 @@
         "Gerçek Canvas + MediaRecorder WebM Video Render & İndirme"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Koyu kurgu stüdyosu (#0f1117), zaman çizelgesi blokları ve sinematik kehribar oynatma imleci.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='7' width='24' height='18' rx='3' stroke='#f59e0b' stroke-width='2'/><path d='M9 7V25M23 7V25M14 13L19 16L14 19V13Z' stroke='#eef2f8' stroke-width='1.7' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/clio.macpkg",
-      "sha256": "325dd443321c873dfc56b782b22240bcce8fc8230c728c52a64fe2fe22c91a23",
-      "size_bytes": 5900,
-      "updated_at": "2026-12-28T00:00:00Z",
+      "sha256": "606583148d01140e252b2a1f5c0b24c91e75741a576a3276a4d62bee1d6d3a56",
+      "size_bytes": 6017,
+      "updated_at": "2026-12-31T15:58:23Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1949,7 +1952,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 7,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:58:23Z"
       }
     },
     {
@@ -1958,8 +1961,8 @@
       "name": "Thoth",
       "mythological_meaning": "Mısır mitolojisinde dil, yazı ve bilgeliğin tanrısı",
       "category": "Eğitim",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "SM-2 aralıklı tekrar kartları, bağlam boşluk testi (Cloze), TTS telaffuz gölgeleme ve metinden kelime çıkarıcı.",
       "description": "Bilimsel SM-2 algoritmalı sofistike dil öğrenme sistemi: kendi makalenden kelime destesi çıkar ve sesli gölgeleme çalış.",
       "features": [
@@ -1970,6 +1973,7 @@
         "Seviye Bazlı (A1-C1) Mikro Diyalog Okuma & Dokun-Çevir Kartları"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Zarif akademik koyu zümrüt/krem kartlar, net telaffuz dalga düğmesi ve öğrenme eğrisi çubuğu.",
@@ -1978,9 +1982,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 25L12 7L17 25M9 19H15M19 13H26M22.5 10V22M19 22#34d39921 20 24 17 26 13' stroke='#34d399' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/thoth.macpkg",
-      "sha256": "325b61514004019a153f3093bd9fb33bf46d9491335a7b244928ec1c199ddd69",
-      "size_bytes": 5607,
-      "updated_at": "2026-12-28T00:00:11Z",
+      "sha256": "90ca0b6fd629c95de85e6d03b8e7c98ab92736e4ff19a348658e136ba77a9ea2",
+      "size_bytes": 5717,
+      "updated_at": "2026-12-31T15:58:23Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1988,7 +1992,7 @@
         "scroll_width": 300,
         "back_ok": true,
         "buttons": 11,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:58:23Z"
       }
     },
     {

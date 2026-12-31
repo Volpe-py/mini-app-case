@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-47-50",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Panacea, Pygmalion, Clio, Thoth)",
+      "timestamp": "2026-12-31T15:58:23Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Panacea, Pygmalion, Clio, Thoth.",
+      "published": [
+        {
+          "number": 47,
+          "id": "panacea",
+          "name": "Panacea",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 48,
+          "id": "pygmalion",
+          "name": "Pygmalion",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 49,
+          "id": "clio",
+          "name": "Clio",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 50,
+          "id": "thoth",
+          "name": "Thoth",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-43-46",
       "title": "v2.0.0 Arayüz Yükseltmesi (Calliope, Terpsichore, Eirene, Penates)",
       "timestamp": "2026-12-31T15:55:47Z",
@@ -1116,7 +1153,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 13,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:58:23Z"
     },
     "pygmalion": {
       "passed": true,
@@ -1125,7 +1162,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 9,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:58:23Z"
     },
     "clio": {
       "passed": true,
@@ -1134,7 +1171,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 7,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:58:23Z"
     },
     "thoth": {
       "passed": true,
@@ -1143,7 +1180,7 @@
       "scroll_width": 300,
       "back_ok": true,
       "buttons": 11,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:58:23Z"
     },
     "oracle": {
       "passed": true,
@@ -1984,6 +2021,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T15:55:47Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "panacea": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:58:23Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "pygmalion": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:58:23Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "clio": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:58:23Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "thoth": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:58:23Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

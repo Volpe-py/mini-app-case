@@ -431,38 +431,38 @@
     "pygmalion": {
       "number": 48,
       "name": "Pygmalion",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "e1d941ffbfa2291b",
-      "size_bytes": 4075,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "3458c1bde3dde027",
+      "size_bytes": 4166,
+      "updated_at": "2026-12-31T15:58:23Z"
     },
     "panacea": {
       "number": 47,
       "name": "Panacea",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "b82145318bdff962",
-      "size_bytes": 5042,
-      "updated_at": "2026-12-28T00:00:00Z"
+      "sha256": "d9f8cc52157e20d6",
+      "size_bytes": 5154,
+      "updated_at": "2026-12-31T15:58:23Z"
     },
     "clio": {
       "number": 49,
       "name": "Clio",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "325dd443321c873d",
-      "size_bytes": 5900,
-      "updated_at": "2026-12-28T00:00:00Z"
+      "sha256": "606583148d01140e",
+      "size_bytes": 6017,
+      "updated_at": "2026-12-31T15:58:23Z"
     },
     "thoth": {
       "number": 50,
       "name": "Thoth",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "325b61514004019a",
-      "size_bytes": 5607,
-      "updated_at": "2026-12-28T00:00:11Z"
+      "sha256": "90ca0b6fd629c95d",
+      "size_bytes": 5717,
+      "updated_at": "2026-12-31T15:58:23Z"
     },
     "oracle": {
       "number": 51,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:55:47Z"
+  "updated_at": "2026-12-31T15:58:23Z"
 }
