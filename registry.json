@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T16:18:49Z",
+  "updated_at": "2026-12-31T16:21:00Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -3904,8 +3904,8 @@
       "name": "Ludus",
       "mythological_meaning": "Latince'de oyun, strateji, ustalık ve saf keyif meydanı",
       "category": "Oyun",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "5'li tam oynanabilir 60 FPS mini oyun koleksiyonu: Aegis Reflex, Chrono Grid (2048), Sözcük Labirenti, Orbital Bounce ve Gölge Kararları.",
       "description": "Web Audio prosedürel ses efektli, yüksek skorlu, 100% çevrimdışı 5 farklı tam oynanabilir mobil arcade ve strateji oyunu tek çatıda!",
       "features": [
@@ -3917,15 +3917,16 @@
         "Ortak Sistem: Web Audio prosedürel ses efektleri (aç/kapa), yerel yüksek skor tablosu ve haptik geri bildirim"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 6 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Modern indie arcade koyu zemin (#090b12), keskin geometrik neon-dengeli 60 FPS Canvas ve tatmin edici haptik ses efektleri.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='9' width='24' height='14' rx='7' stroke='#38bdf8' stroke-width='2'/><path d='M10 13V19M7 16H13' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/><circle cx='20' cy='14.5' r='1.3' fill='#f43f5e'/><circle cx='23' cy='17.5' r='1.3' fill='#34d399'/></svg>",
       "package_path": "dist/packages/ludus.macpkg",
-      "sha256": "0515c7ead5a127232d58a46d0f782242c685d0ae375c469ae5eb4fdbe4ee9e5c",
-      "size_bytes": 6311,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "de9e92695a85213ec4d6ad2fc3c99ebe2951c055a11fd218c04cbf75d10d74c4",
+      "size_bytes": 6422,
+      "updated_at": "2026-12-31T16:21:00Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3933,7 +3934,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 9,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:21:00Z"
       }
     }
   ]

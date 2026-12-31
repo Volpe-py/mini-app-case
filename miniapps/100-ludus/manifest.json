@@ -4,8 +4,8 @@
   "name": "Ludus",
   "mythological_meaning": "Latince'de oyun, strateji, ustalık ve saf keyif meydanı",
   "category": "Oyun",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "5'li tam oynanabilir 60 FPS mini oyun koleksiyonu: Aegis Reflex, Chrono Grid (2048), Sözcük Labirenti, Orbital Bounce ve Gölge Kararları.",
   "description": "Web Audio prosedürel ses efektli, yüksek skorlu, 100% çevrimdışı 5 farklı tam oynanabilir mobil arcade ve strateji oyunu tek çatıda!",
   "features": [
@@ -17,6 +17,7 @@
     "Ortak Sistem: Web Audio prosedürel ses efektleri (aç/kapa), yerel yüksek skor tablosu ve haptik geri bildirim"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 6 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Modern indie arcade koyu zemin (#090b12), keskin geometrik neon-dengeli 60 FPS Canvas ve tatmin edici haptik ses efektleri.",

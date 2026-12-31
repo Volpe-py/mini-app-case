@@ -908,12 +908,12 @@
     "ludus": {
       "number": 100,
       "name": "Ludus",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "0515c7ead5a12723",
-      "size_bytes": 6311,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "de9e92695a85213e",
+      "size_bytes": 6422,
+      "updated_at": "2026-12-31T16:21:00Z"
     }
   },
-  "updated_at": "2026-12-31T16:18:49Z"
+  "updated_at": "2026-12-31T16:21:00Z"
 }

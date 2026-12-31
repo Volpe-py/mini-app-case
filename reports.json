@@ -1,6 +1,22 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-100-100",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Ludus)",
+      "timestamp": "2026-12-31T16:21:00Z",
+      "summary": "1 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Ludus.",
+      "published": [
+        {
+          "number": 100,
+          "id": "ludus",
+          "name": "Ludus",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-96-99",
       "title": "v2.0.0 Arayüz Yükseltmesi (Tabula, Eos, Cadmus, Fama)",
       "timestamp": "2026-12-31T16:18:49Z",
@@ -2097,7 +2113,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 9,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:21:00Z"
     }
   },
   "request_updates": [
@@ -2920,6 +2936,14 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T16:18:49Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "ludus": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:21:00Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]
