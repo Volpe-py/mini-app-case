@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Echo - Ses Kayıt ve Not Defteri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:sans-serif;background:#141518;color:#e0e0e0}
+header{position:relative;padding:12px 48px 12px 12px;background:#1a1a1a;display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:1.2rem}
+.back-pill{position:absolute;right:12px;top:12px;background:#f97316;color:#fff;padding:4px 8px;border-radius:12px;font-size:0.9rem;cursor:pointer}
+section{padding:12px}
+button{background:#f97316;color:#fff;border:none;padding:8px 12px;border-radius:4px;font-size:1rem;cursor:pointer}
+button:disabled{opacity:0.5;cursor:default}
+.toggle-group{display:flex;gap:8px;margin-top:8px}
+.toggle-group label{display:flex;align-items:center;gap:4px}
+canvas{width:100%;height:120px;background:#222;border-radius:4px;margin-top:8px}
+.list{max-height:120px;overflow-y:auto;margin-top:8px;border:1px solid #333;border-radius:4px}
+.list div{padding:6px 8px;border-bottom:1px solid #333;cursor:pointer}
+.list div:hover{background:#333}
+input[type=range]{width:100%}
+.search{display:flex;gap:4px;margin-bottom:8px}
+.search input{flex:1;padding:6px;border:1px solid #333;border-radius:4px;background:#222;color:#e0e0e0}
+.note-item{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-bottom:1px solid #333}
+.note-item button{background:#555;padding:4px 6px;border-radius:4px;font-size:0.8rem}
+</style>
+</head>
+<body>
+<header>
+<h1>Echo</h1>
+<div class="back-pill" onclick="if(window.MACAppBack&&MACAppBack()){}">← Kasa</div>
+</header>
+
+<section id="rec-section">
+<h2>Kayıt</h2>
+<div class="toggle-group">
+<label><input type="checkbox" id="profile-vocal" checked>Vokal</label>
+<label><input type="checkbox" id="profile-lesson">Ders</label>
+<label><input type="checkbox" id="profile-music">Müzik</label>
+</div>
+<button id="rec-btn">Kaydı Başlat</button>
+<button id="bookmark-btn" disabled>Yer İşareti</button>
+<canvas id="wave-canvas"></canvas>
+<div id="bookmark-list" class="list"></div>
+</section>
+
+<section id="play-section" style="display:none">
+<h2>Oynat</h2>
+<audio id="audio-player" controls></audio>
+<div class="toggle-group">
+<label>Hız: <input type="range" id="speed-range" min="0.8" max="2.0" step="0.1" value="1"></label>
+<span id="speed-val">1.0x</span>
+</div>
+<div class="toggle-group">
+<label>Başlangıç: <input type="range" id="trim-start" min="0" max="0" step="0.1" value="0"></label>
+<label>Bitiş: <input type="range" id="trim-end" min="0" max="0" step="0.1" value="0"></label>
+</div>
+<button id="save-note-btn">Not Kaydet</button>
+</section>
+
+<section id="archive-section">
+<h2>Arşiv</h2>
+<div class="search">
+<input type="text" id="search-input" placeholder="Arama...">
+<button id="clear-search">Temizle</button>
+</div>
+<div id="note-list" class="list"></div>
+</section>
+
+<script>
+(() => {
+  const APP_ID = 'echo';
+  const storage = {
+    get(k){ return (window.MACBridge?.storageGet?.(APP_ID,k)) ?? JSON.parse(localStorage.getItem(k)||'null'); },
+    set(k,v){ window.MACBridge?.storageSet?.(APP_ID,k,v); localStorage.setItem(k,JSON.stringify(v)); }
+  };
+  const state = {
+    mediaRecorder:null,
+    audioChunks:[],
+    audioBlob:null,
+    audioUrl:null,
+    analyser:null,
+    animationId:null,
+    bookmarks:[],
+    notes:storage.get('notes')||[],
+    profile:{echoCancellation:true,noiseSuppression:true}
+  };
+  const ui = {
+    recBtn:document.getElementById('rec-btn'),
+    bookmarkBtn:document.getElementById('bookmark-btn'),
+    waveCanvas:document.getElementById('wave-canvas'),
+    bookmarkList:document.getElementById('bookmark-list'),
+    audioPlayer:document.getElementById('audio-player'),
+    playSection:document.getElementById('play-section'),
+    speedRange:document.getElementById('speed-range'),
+    speedVal:document.getElementById('speed-val'),
+    trimStart:document.getElementById('trim-start'),
+    trimEnd:document.getElementById('trim-end'),
+    saveNoteBtn:document.getElementById('save-note-btn'),
+    noteList:document.getElementById('note-list'),
+    searchInput:document.getElementById('search-input'),
+    clearSearch:document.getElementById('clear-search'),
+    profileVocal:document.getElementById('profile-vocal'),
+    profileLesson:document.getElementById('profile-lesson'),
+    profileMusic:document.getElementById('profile-music')
+  };
+
+  // ---------- Media & Waveform ----------
+  async function startRecording(){
+    const constraints = {
+      audio:{
+        echoCancellation: ui.profileVocal.checked,
+        noiseSuppression: ui.profileLesson.checked,
+        autoGainControl: ui.profileMusic.checked
+      }
+    };
+    const stream = await navigator.mediaDevices.getUserMedia(constraints);
+    state.mediaRecorder = new MediaRecorder(stream);
+    state.audioChunks=[];
+    state.mediaRecorder.ondataavailable=e=>state.audioChunks.push(e.data);
+    state.mediaRecorder.onstop=onRecordingStop;
+    state.mediaRecorder.start();
+
+    const audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    const source = audioCtx.createMediaStreamSource(stream);
+    state.analyser = audioCtx.createAnalyser();
+    state.analyser.fftSize=256;
+    source.connect(state.analyser);
+    drawWaveform();
+
+    ui.recBtn.textContent='Kaydı Durdur';
+    ui.bookmarkBtn.disabled=false;
+    window.MACBridge?.vibrate?.(25);
+  }
+
+  function stopRecording(){
+    state.mediaRecorder.stop();
+    state.analyser.disconnect();
+    cancelAnimationFrame(state.animationId);
+    ui.recBtn.textContent='Kaydı Başlat';
+    ui.bookmarkBtn.disabled=true;
+    window.MACBridge?.vibrate?.(25);
+  }
+
+  function onRecordingStop(){
+    state.audioBlob = new Blob(state.audioChunks,{type:'audio/webm'});
+    state.audioUrl = URL.createObjectURL(state.audioBlob);
+    ui.audioPlayer.src = state.audioUrl;
+    ui.playSection.style.display='block';
+    ui.trimStart.max = ui.trimEnd.max = (state.audioPlayer.duration||0).toFixed(1);
+    ui.trimEnd.value = ui.trimStart.max;
+    renderBookmarks();
+    saveState();
+  }
+
+  function drawWaveform(){
+    const canvas=ui.waveCanvas;
+    const ctx=canvas.getContext('2d');
+    const bufferLength=state.analyser.frequencyBinCount;
+    const dataArray=new Uint8Array(bufferLength);
+    function draw(){
+      state.animationId=requestAnimationFrame(draw);
+      state.analyser.getByteTimeDomainData(dataArray);
+      ctx.fillStyle='#222';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.lineWidth=2;
+      ctx.strokeStyle='#f97316';
+      ctx.beginPath();
+      const sliceWidth=canvas.width/bufferLength;
+      let x=0;
+      for(let i=0;i<bufferLength;i++){
+        const v=dataArray[i]/128;
+        const y=v*canvas.height/2;
+        if(i===0) ctx.moveTo(x,y);
+        else ctx.lineTo(x,y);
+        x+=sliceWidth;
+      }
+      ctx.lineTo(canvas.width,canvas.height/2);
+      ctx.stroke();
+    }
+    draw();
+  }
+
+  // ---------- Bookmarks ----------
+  function addBookmark(){
+    const time=ui.audioPlayer.currentTime.toFixed(1);
+    state.bookmarks.push({time});
+    renderBookmarks();
+    window.MACBridge?.notify?.(`Yer işareti ${time}s eklendi`);
+    window.MACBridge?.vibrate?.(25);
+    saveState();
+  }
+
+  function renderBookmarks(){
+    ui.bookmarkList.innerHTML='';
+    state.bookmarks.forEach((b,i)=>{
+      const div=document.createElement('div');
+      div.textContent=`${i+1}. ${b.time}s`;
+      div.onclick=()=>{ ui.audioPlayer.currentTime=parseFloat(b.time); };
+      ui.bookmarkList.appendChild(div);
+    });
+  }
+
+  // ---------- Playback ----------
+  ui.speedRange.oninput=()=>{ 
+    const val=parseFloat(ui.speedRange.value);
+    ui.audioPlayer.playbackRate=val;
+    ui.speedVal.textContent=`${val.toFixed(1)}x`;
+  };
+  ui.trimStart.oninput=()=>{ ui.audioPlayer.currentTime=parseFloat(ui.trimStart.value); };
+  ui.trimEnd.oninput=()=>{ ui.audioPlayer.currentTime=parseFloat(ui.trimEnd.value); };
+
+  // ---------- Notes ----------
+  function saveNote(){
+    const label=prompt('Not başlığı girin:');
+    if(!label) return;
+    const reader=new FileReader();
+    reader.onload=()=>{ 
+      const base64=reader.result;
+      const note={id:Date.now(),label,blob:base64,bookmarks:state.bookmarks.slice(),profile:{vocal:ui.profileVocal.checked,lesson:ui.profileLesson.checked,music:ui.profileMusic.checked}};
+      state.notes.push(note);
+      renderNotes();
+      storage.set('notes',state.notes);
+      window.MACBridge?.notify?.('Not kaydedildi');
+    };
+    reader.readAsDataURL(state.audioBlob);
+  }
+
+  function renderNotes(filter=''){
+    ui.noteList.innerHTML='';
+    const filtered=state.notes.filter(n=>n.label.toLowerCase().includes(filter.toLowerCase()));
+    filtered.forEach(n=>{
+      const div=document.createElement('div');
+      div.className='note-item';
+      const span=document.createElement('span');
+      span.textContent=n.label;
+      const btn=document.createElement('button');
+      btn.textContent='Oynat';
+      btn.onclick=()=>playNote(n);
+      div.appendChild(span);
+      div.appendChild(btn);
+      ui.noteList.appendChild(div);
+    });
+  }
+
+  function playNote(note){
+    const audio=new Audio(note.blob);
+    audio.controls=true;
+    audio.playbackRate=1;
+    const modal=document.createElement('div');
+    modal.style.position='fixed';
+    modal.style.top='0';modal.style.left='0';
+    modal.style.width='100%';modal.style.height='100%';
+    modal.style.background='rgba(0,0,0,0.8)';
+    modal.style.display='flex';
+    modal.style.alignItems='center';
+    modal.style.justifyContent='center';
+    modal.style.zIndex='1000';
+    const container=document.createElement('div');
+    container.style.background='#1a1a1a';
+    container.style.padding='12px';
+    container.style.borderRadius='8px';
+    const title=document.createElement('h3');
+    title.textContent=note.label;
+    const close=document.createElement('button');
+    close.textContent='Kapat';
+    close.style.marginTop='8px';
+    close.onclick=()=>{ document.body.removeChild(modal); };
+    container.appendChild(title);
+    container.appendChild(audio);
+    container.appendChild(close);
+    modal.appendChild(container);
+    document.body.appendChild(modal);
+  }
+
+  // ---------- Search ----------
+  ui.searchInput.oninput=()=>renderNotes(ui.searchInput.value);
+  ui.clearSearch.onclick=()=>{ ui.searchInput.value=''; renderNotes(); };
+
+  // ---------- Profile ----------
+  function updateProfile(){
+    // No extra logic needed; constraints read on startRecording
+  }
+  ui.profileVocal.onchange=updateProfile;
+  ui.profileLesson.onchange=updateProfile;
+  ui.profileMusic.onchange=updateProfile;
+
+  // ---------- Persistence ----------
+  function saveState(){
+    storage.set('bookmarks',state.bookmarks);
+    storage.set('profile',{vocal:ui.profileVocal.checked,lesson:ui.profileLesson.checked,music:ui.profileMusic.checked});
+  }
+  function loadState(){
+    const bm=storage.get('bookmarks');
+    if(bm) state.bookmarks=bm;
+    const pf=storage.get('profile');
+    if(pf){
+      ui.profileVocal.checked=pf.vocal;
+      ui.profileLesson.checked=pf.lesson;
+      ui.profileMusic.checked=pf.music;
+    }
+    renderBookmarks();
+    renderNotes();
+  }
+
+  // ---------- Event Listeners ----------
+  ui.recBtn.onclick=()=>{ if(state.mediaRecorder && state.mediaRecorder.state==='recording'){ stopRecording(); } else { startRecording(); } };
+  ui.bookmarkBtn.onclick=addBookmark;
+  ui.saveNoteBtn.onclick=saveNote;
+
+  // ---------- Back Handling ----------
+  window.MACAppBack = function(){
+    const modals=document.querySelectorAll('.modal');
+    if(modals.length){
+      modals[modals.length-1].remove();
+      return true;
+    }
+    return false;
+  };
+
+  // ---------- Init ----------
+  loadState();
+})();
+</script>
+</body>
+</html>

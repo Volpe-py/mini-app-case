@@ -104,9 +104,22 @@ def build_prompt(app: dict) -> str:
 def verify_folder(folder: str) -> tuple[bool, list[str]]:
     sys.path.insert(0, str(PROJECT_ROOT / "builder"))
     import verify_batch
+    import runtime_test
 
     ok, issues, _ = verify_batch.verify_app(folder)
-    return ok, issues
+    if not ok:
+        return False, issues
+    httpd, port = runtime_test.start_server()
+    try:
+        rt = runtime_test.run_runtime_test(folder, port)
+    finally:
+        httpd.shutdown()
+    if not rt.get("ok"):
+        errs = rt.get("js_errors") or [rt.get("error", "runtime test failed")]
+        return False, [f"Runtime JS error: {e}" for e in errs]
+    if rt.get("overflow_360"):
+        return False, [f"Mobile 360px horizontal overflow (scrollWidth={rt.get('scroll_width')} > 360)"]
+    return True, []
 
 
 def run_single_batch(apps: list[dict], batch_label: str) -> tuple[list[str], list[str]]:
@@ -190,21 +203,29 @@ def run_single_batch(apps: list[dict], batch_label: str) -> tuple[list[str], lis
         nums = [f"{int(a['number']):02d}" for a in apps if f"{int(a['number']):03d}-{a['id']}" in passed]
         names = [a["name"] for a in apps if f"{int(a['number']):03d}-{a['id']}" in passed]
         commit_msg = f"feat({batch_label}): add apps {','.join(nums)} ({', '.join(names)})"
+        # Record structured in-app batch report into reports.json (no Telegram spam per batch)
+        rep_path = PROJECT_ROOT / "reports.json"
+        rep_data = json.loads(rep_path.read_text(encoding="utf-8")) if rep_path.exists() else {"reports": []}
+        rep_data["reports"].insert(
+            0,
+            {
+                "batch": batch_label,
+                "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "published": [
+                    {"number": int(a["number"]), "id": a["id"], "name": a["name"], "version": "1.0.0", "status": "done"}
+                    for a in apps
+                    if f"{int(a['number']):03d}-{a['id']}" in passed
+                ],
+                "failed": failed,
+            },
+        )
+        rep_data["reports"] = rep_data["reports"][:120]
+        rep_path.write_text(json.dumps(rep_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        subprocess.run(["git", "add", "reports.json"], cwd=PROJECT_ROOT, check=False)
         subprocess.run(
             [sys.executable, str(PROJECT_ROOT / "builder" / "build_pkg.py"), *passed, "--push", "--message", commit_msg],
             cwd=PROJECT_ROOT,
             check=True,
-        )
-        lines = [
-            f"• [{int(a['number']):02d}/100] {a['name']} ({a['category']}) — v1.0.0 ✅"
-            for a in apps
-            if f"{int(a['number']):03d}-{a['id']}" in passed
-        ]
-        fail_note = f"\n⚠️ İnceleme bekleyen: {', '.join(failed)}" if failed else ""
-        tg_send(
-            f"✅ [Nokta Raporu] {batch_label} Yayında & GitHub'a Yüklendi!\n"
-            + "\n".join(lines)
-            + fail_note
         )
     return passed, failed
 

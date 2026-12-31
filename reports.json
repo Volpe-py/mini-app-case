@@ -1,0 +1,34 @@
+{
+  "reports": [
+    {
+      "batch": "batch-59-73",
+      "timestamp": "2026-12-31T14:57:26Z",
+      "published": [
+        {
+          "number": 59,
+          "id": "echo",
+          "name": "Echo",
+          "version": "1.0.0",
+          "status": "done"
+        },
+        {
+          "number": 71,
+          "id": "archimedes",
+          "name": "Archimedes",
+          "version": "1.0.0",
+          "status": "done"
+        },
+        {
+          "number": 73,
+          "id": "pinakotheke",
+          "name": "Pinakotheke",
+          "version": "1.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": [
+        "060-aureus"
+      ]
+    }
+  ]
+}

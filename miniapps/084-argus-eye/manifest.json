@@ -1,0 +1,27 @@
+{
+  "id": "argus-eye",
+  "number": 84,
+  "name": "Argus Eye",
+  "mythological_meaning": "Anında gören ve her kodu çözen keskin göz",
+  "category": "Araçlar",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Canlı QR/barkod tarayıcı (BarcodeDetector), oltalama link kontrolü, SVG/PNG QR üretici ve toplu tarama CSV.",
+  "description": "Sıfır gecikmeli kamera vizörü ve güçlü çok amaçlı QR üreticisi: şüpheli URL'leri açmadan alan adını analiz eder.",
+  "features": [
+    "Canlı Kamera QR/Barkod Tarayıcı (BarcodeDetector + manuel/görsel giriş & fener anahtarı MACBridge.setTorch)",
+    "Güvenli Link & Oltalama (Phishing) Ön Denetleyici (alan adı, HTTP/HTTPS, punycode/kısaltma uyarısı)",
+    "Tam Çevrimdışı Saf JS QR Kod Üretici (Link, Wi-Fi, WhatsApp, vCard, Metin -> PNG indir)",
+    "Toplu Envanter Tarama (Batch Scan) & Tek Tıkla CSV Dışa Aktarma",
+    "Aranabilir, Favorilenebilir Tarama Geçmişi"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Saf siyah vizör (#07090d), keskin köşe tarama çerçevesi (#38bdf8), tek dokunuş fener ve üretici sekmesi.",
+  "permissions": [
+    "camera"
+  ],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 11V6H10M22 6H27V11M27 21V26H22M10 26H5V21' stroke='#38bdf8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/><rect x='11' y='11' width='4' height='4' fill='#eef2f8'/><rect x='17' y='11' width='4' height='4' fill='#38bdf8'/><rect x='11' y='17' width='4' height='4' fill='#38bdf8'/><rect x='17' y='17' width='4' height='4' fill='#eef2f8'/></svg>"
+}

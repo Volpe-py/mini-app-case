@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Archimedes</title>
+    <style>
+        :root {
+            --bg: #1b1d20;
+            --lcd-bg: #a3b18a;
+            --lcd-text: #1a1c18;
+            --btn-num: #333538;
+            --btn-op: #4a4c4f;
+            --btn-accent: #eab308;
+            --btn-clear: #c2410c;
+            --text: #ffffff;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
+        
+        /* Header & Layout */
+        header { padding: 16px; display: flex; justify-content: space-between; align-items: center; height: 60px; }
+        .app-title { font-weight: 700; letter-spacing: 1px; font-size: 14px; color: #888; text-transform: uppercase; }
+        .safe-area { width: 48px; }
+
+        /* LCD Display */
+        #display-container {
+            background: var(--lcd-bg);
+            margin: 0 16px 16px 16px;
+            padding: 12px;
+            border-radius: 4px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-end;
+            color: var(--lcd-text);
+            position: relative;
+        }
+        #display-history { font-size: 14px; opacity: 0.7; font-family: 'Courier New', monospace; }
+        #display-main { font-size: 32px; font-weight: bold; font-family: 'Courier New', monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; text-align: right; }
+
+        /* Tabs */
+        nav { display: flex; background: #111; padding: 4px; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+        nav::-webkit-scrollbar { display: none; }
+        .tab-btn { 
+            padding: 8px 16px; border: none; background: transparent; color: #666; 
+            font-size: 12px; font-weight: 600; white-space: nowrap; border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .tab-btn.active { background: #2a2c2f; color: var(--btn-accent); }
+
+        /* Content Areas */
+        .view { flex: 1; display: none; overflow-y: auto; padding: 16px; }
+        .view.active { display: flex; flex-direction: column; }
+
+        /* Calculator Grid */
+        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 400px; margin: 0 auto; width: 100%; }
+        .btn {
+            aspect-ratio: 1; border-radius: 50%; border: none; font-size: 20px; font-weight: 500;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            box-shadow: 0 4px 0 #000; transition: transform 0.05s, box-shadow 0.05s;
+            color: white;
+        }
+        .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #000; }
+        .btn-num { background: var(--btn-num); }
+        .btn-op { background: var(--btn-op); }
+        .btn-eq { background: var(--btn-accent); color: #000; }
+        .btn-clr { background: var(--btn-clear); }
+        .btn-wide { grid-column: span 2; aspect-ratio: auto; border-radius: 40px; }
+
+        /* Notebook View */
+        #notebook-area { background: #222; border: 1px solid #333; border-radius: 8px; padding: 12px; flex: 1; color: #ccc; font-family: monospace; font-size: 16px; outline: none; resize: none; }
+        .notebook-res { margin-top: 12px; padding: 12px; background: #2a2c2f; border-radius: 8px; border-left: 4px solid var(--btn-accent); }
+
+        /* Kitchen & Finance Forms */
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-size: 12px; color: #888; margin-bottom: 4px; text-transform: uppercase; }
+        select, input { width: 100%; background: #2a2c2f; border: 1px solid #444; color: white; padding: 12px; border-radius: 8px; font-size: 16px; }
+        .result-card { background: #2a2c2f; padding: 16px; border-radius: 8px; margin-top: 16px; text-align: center; }
+        .result-val { font-size: 24px; font-weight: bold; color: var(--btn-accent); }
+
+        /* Graph */
+        #graph-canvas { background: #000; border-radius: 8px; width: 100%; height: 200px; }
+
+        /* Programmer */
+        .prog-row { display: flex; justify-content: space-between; padding: 8px; border-bottom: 1px solid #333; font-family: monospace; }
+        .prog-label { color: #888; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="app-title">Archimedes</div>
+    <div class="safe-area"></div>
+</header>
+
+<div id="display-container">
+    <div id="display-history"></div>
+    <div id="display-main">0</div>
+</div>
+
+<nav id="main-nav">
+    <button class="tab-btn active" onclick="setView('calc')">HESAPLA</button>
+    <button class="tab-btn" onclick="setView('notebook')">DEFTER</button>
+    <button class="tab-btn" onclick="setView('kitchen')">MUTFAK</button>
+    <button class="tab-btn" onclick="setView('graph')">GRAFİK</button>
+    <button class="tab-btn" onclick="setView('finance')">FİNANS</button>
+    <button class="tab-btn" onclick="setView('prog')">PROG</button>
+</nav>
+
+<!-- Calculator View -->
+<div id="view-calc" class="view active">
+    <div class="calc-grid">
+        <button class="btn btn-clr" onclick="calcInput('C')">C</button>
+        <button class="btn btn-op" onclick="calcInput('±')">±</button>
+        <button class="btn btn-op" onclick="calcInput('%')">%</button>
+        <button class="btn btn-op" onclick="calcInput('/')">÷</button>
+        
+        <button class="btn btn-num" onclick="calcInput('7')">7</button>
+        <button class="btn btn-num" onclick="calcInput('8')">8</button>
+        <button class="btn btn-num" onclick="calcInput('9')">9</button>
+        <button class="btn btn-op" onclick="calcInput('*')">×</button>
+        
+        <button class="btn btn-num" onclick="calcInput('4')">4</button>
+        <button class="btn btn-num" onclick="calcInput('5')">5</button>
+        <button class="btn btn-num" onclick="calcInput('6')">6</button>
+        <button class="btn btn-op" onclick="calcInput('-')">-</button>
+        
+        <button class="btn btn-num" onclick="calcInput('1')">1</button>
+        <button class="btn btn-num" onclick="calcInput('2')">2</button>
+        <button class="btn btn-num" onclick="calcInput('3')">3</button>
+        <button class="btn btn-op" onclick="calcInput('+')">+</button>
+        
+        <button class="btn btn-num btn-wide" onclick="calcInput('0')">0</button>
+        <button class="btn btn-num" onclick="calcInput('.')">,</button>
+        <button class="btn btn-eq" onclick="calcInput('=')">=</button>
+    </div>
+</div>
+
+<!-- Notebook View -->
+<div id="view-notebook" class="view">
+    <textarea id="notebook-area" placeholder="Örn: Kira 12000&#10;Aidat 800&#10;%20 Vergi" oninput="processNotebook()"></textarea>
+    <div class="notebook-res" id="notebook-res">Toplam: 0</div>
+</div>
+
+<!-- Kitchen View -->
+<div id="view-kitchen" class="view">
+    <div class="form-group">
+        <label>Malzeme</label>
+        <select id="k-mat" onchange="calcKitchen()">
+            <option value="1">Su / Süt (1g/ml)</option>
+            <option value="0.5">Un (0.5g/ml)</option>
+            <option value="0.85">Şeker (0.85g/ml)</option>
+            <option value="0.9">Sıvı Yağ (0.9g/ml)</option>
+            <option value="0.6">Pirinç (0.6g/ml)</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Miktar (Su Bardağı - 200ml)</label>
+        <input type="number" id="k-qty" value="1" oninput="calcKitchen()">
+    </div>
+    <div class="result-card">
+        <div id="k-res" class="result-val">200 g</div>
+        <div style="font-size:12px; color:#888; margin-top:4px;">Yaklaşık Ağırlık</div>
+    </div>
+</div>
+
+<!-- Graph View -->
+<div id="view-graph" class="view">
+    <div class="form-group">
+        <label>Fonksiyon y = f(x)</label>
+        <input type="text" id="graph-input" value="Math.sin(x) * 5" oninput="drawGraph()">
+    </div>
+    <canvas id="graph-canvas"></canvas>
+    <div style="font-size:10px; color:#666; margin-top:8px;">İpucu: Math.sin(x), x*x, Math.sqrt(x)</div>
+</div>
+
+<!-- Finance View -->
+<div id="view-finance" class="view">
+    <div class="form-group">
+        <label>Anapara (₺)</label>
+        <input type="number" id="f-p" value="10000" oninput="calcFinance()">
+    </div>
+    <div class="form-group">
+        <label>Yıllık Faiz (%)</label>
+        <input type="number" id="f-r" value="45" oninput="calcFinance()">
+    </div>
+    <div class="form-group">
+        <label>Vade (Ay)</label>
+        <input type="number" id="f-t" value="12" oninput="calcFinance()">
+    </div>
+    <div class="result-card">
+        <div id="f-res" class="result-val">14.500 ₺</div>
+        <div style="font-size:12px; color:#888; margin-top:4px;">Vade Sonu Toplam</div>
+    </div>
+</div>
+
+<!-- Programmer View -->
+<div id="view-prog" class="view">
+    <div class="form-group">
+        <label>Decimal Değer</label>
+        <input type="number" id="p-val" value="255" oninput="calcProg()">
+    </div>
+    <div class="prog-row"><span class="prog-label">HEX</span><span id="p-hex">FF</span></div>
+    <div class="prog-row"><span class="prog-label">BIN</span><span id="p-bin">11111111</span></div>
+    <div class="prog-row"><span class="prog-label">OCT</span><span id="p-oct">377</span></div>
+</div>
+
+<script>
+    const APP_ID = 'archimedes';
+    let currentInput = '0';
+    let history = '';
+    let lastOp = null;
+    let resetOnNext = false;
+
+    // Storage Helper
+    const store = {
+        get: (k) => window.MACBridge?.storageGet ? window.MACBridge.storageGet(APP_ID, k) : localStorage.getItem(`${APP_ID}_${k}`),
+        set: (k, v) => window.MACBridge?.storageSet ? window.MACBridge.storageSet(APP_ID, k, v) : localStorage.setItem(`${APP_ID}_${k}`, v)
+    };
+
+    function haptic() { window.MACBridge?.vibrate?.(25); }
+
+    function setView(viewId) {
+        haptic();
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(`view-${viewId}`).classList.add('active');
+        event?.target?.classList?.add('active');
+        
+        if(viewId === 'graph') setTimeout(drawGraph, 100);
+    }
+
+    window.MACAppBack = function() {
+        const activeView = document.querySelector('.view.active');
+        if (activeView.id !== 'view-calc') {
+            setView('calc');
+            document.querySelector('.tab-btn[onclick="setView(\'calc\')"]').classList.add('active');
+            return true;
+        }
+        return false;
+    };
+
+    // Calculator Logic
+    function updateDisplay() {
+        document.getElementById('display-main').innerText = currentInput.replace('.', ',');
+        document.getElementById('display-history').innerText = history;
+    }
+
+    function calcInput(val) {
+        haptic();
+        if (val === 'C') {
+            currentInput = '0';
+            history = '';
+            lastOp = null;
+        } else if (val === '=') {
+            try {
+                let expr = history + currentInput;
+                expr = expr.replace(/×/g, '*').replace(/÷/g, '/');
+                let res = eval(expr);
+                history = '';
+                currentInput = String(Number(res.toFixed(8)));
+                resetOnNext = true;
+            } catch(e) { currentInput = 'Hata'; }
+        } else if (['+', '-', '*', '/'].includes(val)) {
+            let opChar = val === '*' ? '×' : val === '/' ? '÷' : val;
+            history = currentInput + ' ' + opChar + ' ';
+            resetOnNext = true;
+        } else if (val === '±') {
+            currentInput = String(parseFloat(currentInput) * -1);
+        } else if (val === '%') {
+            currentInput = String(parseFloat(currentInput) / 100);
+        } else {
+            if (currentInput === '0' || resetOnNext) {
+                currentInput = val;
+                resetOnNext = false;
+            } else {
+                currentInput += val;
+            }
+        }
+        updateDisplay();
+    }
+
+    // Notebook Logic
+    function processNotebook() {
+        const text = document.getElementById('notebook-area').value;
+        const lines = text.split('\n');
+        let total = 0;
+        lines.forEach(line => {
+            const nums = line.match(/-?\d+(\.\d+)?/g);
+            if (nums) {
+                let lineVal = nums.reduce((a, b) => parseFloat(a) + parseFloat(b), 0);
+                if (line.includes('%')) {
+                    total += (total * (lineVal / 100));
+                } else {
+                    total += lineVal;
+                }
+            }
+        });
+        document.getElementById('notebook-res').innerText = `Toplam: ${total.toLocaleString('tr-TR')} ₺`;
+        store.set('notebook', text);
+    }
+
+    // Kitchen Logic
+    function calcKitchen() {
+        const density = parseFloat(document.getElementById('k-mat').value);
+        const qty = parseFloat(document.getElementById('k-qty').value) || 0;
+        const grams = qty * 200 * density;
+        document.getElementById('k-res').innerText = `${Math.round(grams)} g`;
+    }
+
+    // Finance Logic
+    function calcFinance() {
+        const p = parseFloat(document.getElementById('f-p').value) || 0;
+        const r = parseFloat(document.getElementById('f-r').value) || 0;
+        const t = parseFloat(document.getElementById('f-t').value) || 0;
+        const total = p * (1 + (r/100) * (t/12));
+        document.getElementById('f-res').innerText = `${total.toLocaleString('tr-TR', {maximumFractionDigits:2})} ₺`;
+    }
+
+    // Programmer Logic
+    function calcProg() {
+        const val = parseInt(document.getElementById('p-val').value) || 0;
+        document.getElementById('p-hex').innerText = val.toString(16).toUpperCase();
+        document.getElementById('p-bin').innerText = val.toString(2);
+        document.getElementById('p-oct').innerText = val.toString(8);
+    }
+
+    // Graph Logic
+    function drawGraph() {
+        const canvas = document.getElementById('graph-canvas');
+        const ctx = canvas.getContext('2d');
+        const expr = document.getElementById('graph-input').value;
+        
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = '#444';
+        ctx.beginPath();
+        ctx.moveTo(0, canvas.height/2); ctx.lineTo(canvas.width, canvas.height/2);
+        ctx.moveTo(canvas.width/2, 0); ctx.lineTo(canvas.width/2, canvas.height);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#eab308';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        
+        const scale = 20;
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+
+        for (let px = 0; px < canvas.width; px++) {
+            const x = (px - centerX) / scale;
+            try {
+                const y = eval(expr.replace(/x/g, `(${x})`));
+                const py = centerY - (y * scale);
+                if (px === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            } catch(e) {}
+        }
+        ctx.stroke();
+    }
+
+    // Init
+    window.onload = () => {
+        const savedNote = store.get('notebook');
+        if(savedNote) {
+            document.getElementById('notebook-area').value = savedNote;
+            processNotebook();
+        }
+        calcKitchen();
+        calcFinance();
+        calcProg();
+    };
+</script>
+</body>
+</html></html>

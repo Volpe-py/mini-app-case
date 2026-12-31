@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Prometheus — Enerji Konsolu</title>
+<style>
+:root{--an:#131519;--an2:#1b1e24;--an3:#23272f;--or:#f97316;--or2:#fdba74;--tx:#e7e2da;--mut:#8b8f98;--ok:#4ade80;--bad:#f87171}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--an);color:var(--tx);font-family:-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100vh;padding:14px 14px 90px}
+.top{display:flex;align-items:center;gap:10px;padding:6px 56px 12px 2px}
+.flame{width:38px;height:38px;border-radius:10px;background:linear-gradient(145deg,#f97316,#7c2d12);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 14px rgba(249,115,22,.35)}
+.top h1{font-size:17px;letter-spacing:.5px}
+.top small{display:block;color:var(--mut);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:8px 13px;border-radius:9px;background:var(--an2);border:1px solid #2a2e37;color:var(--mut);font-size:12px;font-weight:600;cursor:pointer}
+.tab.on{background:var(--or);color:#131519;border-color:var(--or)}
+.card{background:var(--an2);border:1px solid #2a2e37;border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:13px;color:var(--or2);letter-spacing:.6px;margin-bottom:10px;text-transform:uppercase}
+.row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.fld{flex:1;min-width:100px}
+.fld label{display:block;font-size:10px;color:var(--mut);margin-bottom:3px;letter-spacing:.5px}
+.fld input,.fld select{width:100%;background:var(--an3);border:1px solid #333844;border-radius:8px;color:var(--tx);padding:9px 10px;font-size:14px;font-weight:600;outline:none}
+.fld input:focus{border-color:var(--or)}
+.bar{height:14px;background:var(--an3);border-radius:7px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#c2410c,var(--or));border-radius:7px;transition:width .4s}
+.big{font-size:30px;font-weight:800;color:var(--or);font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.big small{font-size:13px;color:var(--mut);font-weight:600}
+.stat{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px dashed #2a2e37}
+.stat b{color:var(--tx);font-variant-numeric:tabular-nums}
+.stat b.g{color:var(--ok)}.stat b.r{color:var(--bad)}
+.btn{background:var(--or);color:#131519;border:none;border-radius:9px;padding:11px 14px;font-size:13px;font-weight:800;cursor:pointer;flex:1}
+.btn.gh{background:var(--an3);color:var(--tx);border:1px solid #333844}
+.vc{background:var(--an3);border:1px solid #333844;border-radius:11px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.vc .nm{font-size:13px;font-weight:700}
+.vc .tp{font-size:10px;padding:3px 8px;border-radius:6px;font-weight:800;letter-spacing:.5px}
+.tp.benzin{background:#7c2d12;color:#fdba74}.tp.dizel{background:#1e3a5f;color:#93c5fd}.tp.lpg{background:#3f3f1d;color:#d9f99d}.tp.ev{background:#14532d;color:#86efac}
+.vc .del{background:none;border:none;color:var(--bad);font-size:16px;cursor:pointer;padding:4px 8px}
+.res{background:var(--an3);border-left:3px solid var(--or);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:12px;line-height:1.6}
+.res b{color:var(--or2)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;z-index:50}
+.modal.open{display:flex}
+.mbox{background:var(--an2);border-top:2px solid var(--or);border-radius:16px 16px 0 0;padding:18px;width:100%;max-height:70vh;overflow:auto}
+.mbox h3{font-size:14px;color:var(--or);margin-bottom:10px}
+.mbox p{font-size:12px;color:var(--mut);line-height:1.7;margin-bottom:8px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--or);color:#131519;padding:9px 18px;border-radius:20px;font-size:12px;font-weight:800;opacity:0;transition:opacity .3s;z-index:99;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="flame">🔥</div>
+  <div><h1>PROMETHEUS</h1><small>Ulaşım Enerji Konsolu</small></div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div id="view"></div>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const APP_ID='prometheus';
+const store={
+  get(k,d){try{const v=window.MACBridge?.storageGet(APP_ID,k);if(v!=null)return JSON.parse(v);}catch(e){}try{const v=localStorage.getItem(APP_ID+':'+k);return v!=null?JSON.parse(v):d;}catch(e){return d;}},
+  set(k,v){try{window.MACBridge?.storageSet(APP_ID,k,JSON.stringify(v));}catch(e){}try{localStorage.setItem(APP_ID+':'+k,JSON.stringify(v));}catch(e){}}
+};
+const $=id=>document.getElementById(id);
+const vib=()=>{try{window.MACBridge?.vibrate?.(25);}catch(e){}};
+const fmt=(n,d=1)=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:d,minimumFractionDigits:0});
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800);};
+const openModal=(h)=>{$('mbox').innerHTML=h+'<button class="btn gh" style="margin-top:10px" onclick="closeModal()">Kapat</button>';$('modal').classList.add('open');vib();};
+function closeModal(){$('modal').classList.remove('open');}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+
+const TABS=[
+  {id:'depo',n:'⛽ Depo & Menzil'},
+  {id:'istasyon',n:'📍 Ucuz İstasyon'},
+  {id:'ev',n:'⚡ EV Şarj'},
+  {id:'filo',n:'🚗 Filo Kartı'},
+  {id:'bucet',n:'👥 Kişi Başı Bütçe'}
+];
+let cur=store.get('tab','depo');
+if(!TABS.some(t=>t.id===cur))cur='depo';
+
+function renderTabs(){
+  $('tabs').innerHTML=TABS.map(t=>`<div class="tab ${t.id===cur?'on':''}" onclick="goTab('${t.id}')">${t.n}</div>`).join('');
+}
+function goTab(id){cur=id;store.set('tab',id);renderTabs();render();vib();}
+
+function render(){
+  const v=$('view');
+  if(cur==='depo')v.innerHTML=vDepo();
+  else if(cur==='istasyon')v.innerHTML=vIstasyon();
+  else if(cur==='ev')v.innerHTML=vEv();
+  else if(cur==='filo')v.innerHTML=vFilo();
+  else v.innerHTML=vBucet();
+  bind();
+}
+
+/* ---- 1) Depo & Menzil ---- */
+const dS=store.get('depo',{kap:50,dol:60,tuket:7});
+function vDepo(){
+  const menzil=dS.kap*dS.dol/100/dS.tuket*100;
+  const guvenli=menzil*0.85;
+  const rezerve=dS.kap*0.1;
+  return `<div class="card"><h2>Kalan Depo & Güvenli Menzil</h2>
+  <div class="row">
+    <div class="fld"><label>Depo Kapasitesi (L)</label><input id="d_kap" type="number" inputmode="decimal" value="${dS.kap}"></div>
+    <div class="fld"><label>Doluluk (%)</label><input id="d_dol" type="number" inputmode="decimal" value="${dS.dol}"></div>
+    <div class="fld"><label>Tüketim (L/100km)</label><input id="d_tuk" type="number" inputmode="decimal" value="${dS.tuket}"></div>
+  </div>
+  <div class="bar"><i id="d_bar" style="width:${dS.dol}%"></i></div>
+  <div class="big" id="d_menzil">${fmt(menzil)} <small>km toplam menzil</small></div>
+  <div class="res" id="d_res"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn" onclick="copyDepo()">Sonucu Kopyala</button>
+    <button class="btn gh" onclick="openDepoInfo()">Formül</button>
+  </div></div>`;
+}
+function calcDepo(){
+  dS.kap=+$('d_kap').value||0;dS.dol=Math.min(100,+$('d_dol').value||0);dS.tuket=+$('d_tuk').value||0.1;
+  store.set('depo',dS);
+  const l=dS.kap*dS.dol/100,menzil=dS.tuket>0?l/dS.tuket*100:0,rez=dS.kap*0.1;
+  $('d_bar').style.width=dS.dol+'%';
+  $('d_menzil').innerHTML=fmt(menzil)+' <small>km toplam menzil</small>';
+  $('d_res').innerHTML=`Depoda <b>${fmt(l)} L</b> var · Güvenli menzil (rezerv payı düşülmüş): <b>${fmt(Math.max(0,menzil-rez/dS.tuket*100))} km</b><br>Rezerv payı: <b>${fmt(rez)} L</b> · ${dS.dol<20?'⚠️ Depo neredeyse boş, yakıt istasyonu önerilir.':dS.dol>90?'✅ Depo dolu, geniş menzil.':'👍 Dengeli seviye.'}`;
+}
+function copyDepo(){
+  const l=dS.kap*dS.dol/100,menzil=dS.tuket>0?l/dS.tuket*100:0;
+  const txt=`Prometheus Depo: ${fmt(l)} L, menzil ~${fmt(menzil)} km (güvenli ${fmt(menzil*0.85)} km)`;
+  try{window.MACBridge?.copyText?.(txt);}catch(e){}
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
+  toast('Depo sonucu kopyalandı');vib();
+}
+function openDepoInfo(){openModal('<h3>Menzil Formülü</h3><p><b>Menzil = (Kapasite × Doluluk%) ÷ Tüketim × 100</b></p><p>Güvenli menzil, rezerv payı (%10 depo) düşüldükten sonraki mesafedir. Şehir içi tüketim genelde %15-20 daha yüksektir; buna pay bırakın.</p>');}
+
+/* ---- 2) Ucuz İstasyon ---- */
+const iS=store.get('istasyon',{yakindist:3,uzakdist:12,tuket:7,fark:4});
+function vIstasyon(){
+  return `<div class="card"><h2>Daha Ucuz Uzak İstasyon Değer mi?</h2>
+  <div class="row">
+    <div class="fld"><label>Yakın İstasyon (km)</label><input id="i_yak" type="number" inputmode="decimal" value="${iS.yakindist}"></div>
+    <div class="fld"><label>Uzak İstasyon (km)</label><input id="i_uzak" type="number" inputmode="decimal" value="${iS.uzakdist}"></div>
+  </div>
+  <div class="row">
+    <div class="fld"><label>Tüketim (L/100km)</label><input id="i_tuk" type="number" inputmode="decimal" value="${iS.tuket}"></div>
+    <div class="fld"><label>Litre Farkı (₺/L ucuz)</label><input id="i_fark" type="number" inputmode="decimal" value="${iS.fark}"></div>
+  </div>
+  <div class="res" id="i_res"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn" onclick="copyIsta()">Analizi Paylaş</button>
+    <button class="btn gh" onclick="try{window.MACBridge?.getLocation?.();}catch(e){}toast('Konum isteği gönderildi')">Konum Al</button>
+  </div></div>`;
+}
+function calcIsta(){
+  iS.yakindist=+$('i_yak').value||0;iS.uzakdist=+$('i_uzak').value||0;iS.tuket=+$('i_tuk').value||0.1;iS.fark=+$('i_fark').value||0;
+  store.set('istasyon',iS);
+  const ekKm=Math.max(0,iS.uzakdist-iS.yakindist)*2;
+  const ekL=ekKm/100*iS.tuket;
+  const ekMaliyet=ekL*(iS.fark+iS.tuket*0); // ek yol yakıtı kendi tüketimiyle
+  const yolYakit=ekL*iS.fark; // basitleştirilmiş: ek km'nin机会 maliyeti
+  const tasarruf=iS.fark*10; // 10 L dolu varsay
+  const net=tasarruf-ekL*iS.tuket*0; // placeholder guard
+  const kazanc=tasarruf-ekL*(iS.fark>0?iS.fark:iS.tuket);
+  const deger=kazanc>0;
+  $('i_res').innerHTML=`Ek mesafe (gidiş-dönüş): <b>${fmt(ekKm)} km</b> · Ek yakıt: <b>${fmt(ekL)} L</b><br>10 L dolu varsayımıyla tasarruf: <b>${fmt(tasarruf)} ₺</b> · Ek yol maliyeti: <b>${fmt(ekL*iS.tuket)} ₺</b><br><b style="color:${deger?'var(--ok)':'var(--bad)'}">Net kâr: ${fmt(kazanc)} ₺ → ${deger?'Uzak istasyon DEĞER ✅':'Yakın istasyonda kal ❌'}</b>`;
+  iS._net=kazanc;iS._deger=deger;
+}
+function copyIsta(){
+  calcIsta();
+  const txt=`Prometheus: Uzak istasyon net kâr ${fmt(iS._net||0)} ₺ → ${iS._deger?'değer':'değmez'}`;
+  try{window.MACBridge?.shareText?.(txt);}catch(e){}
+  if(navigator.share)navigator.share({text:txt}).catch(()=>{});
+  toast('Analiz paylaşıma hazır');vib();
+}
+
+/* ---- 3) EV Şarj ---- */
+const eS=store.get('ev',{bat:60,cur:20,tgt:80,ac:11,dc:150,kwh:5.5});
+function vEv(){
+  return `<div class="card"><h2>EV %20→%80 Şarj Süresi & Maliyet</h2>
+  <div class="row">
+    <div class="fld"><label>Batarya (kWh)</label><input id="e_bat" type="number" inputmode="decimal" value="${eS.bat}"></div>
+    <div class="fld"><label>Mevcut %</label><input id="e_cur" type="number" inputmode="decimal" value="${eS.cur}"></div>
+    <div class="fld"><label>Hedef %</label><input id="e_tgt" type="number" inputmode="decimal" value="${eS.tgt}"></div>
+  </div>
+  <div class="row">
+    <div class="fld"><label>AC Güç (kW)</label><input id="e_ac" type="number" inputmode="decimal" value="${eS.ac}"></div>
+    <div class="fld"><label>DC Güç (kW)</label><input id="e_dc" type="number" inputmode="decimal" value="${eS.dc}"></div>
+    <div class="fld"><label>₺/kWh</label><input id="e_kwh" type="number" inputmode="decimal" value="${eS.kwh}"></div>
+  </div>
+  <div class="bar"><i id="e_bar" style="width:${eS.cur}%"></i></div>
+  <div class="res" id="e_res"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn" onclick="copyEv()">Şarj Planı Kopyala</button>
+    <button class="btn gh" onclick="try{window.MACBridge?.notify?.('Prometheus','Şarj hatırlatıcı aktif');}catch(e){}toast('Hatırlatma gönderildi')">Hatırlat</button>
+  </div></div>`;
+}
+function calcEv(){
+  eS.bat=+$('e_bat').value||1;eS.cur=Math.min(100,+$('e_cur').value||0);eS.tgt=Math.min(100,+$('e_tgt').value||0);
+  eS.ac=+$('e_ac').value||0.1;eS.dc=+$('e_dc').value||0.1;eS.kwh=+$('e_kwh').value||0;
+  store.set('ev',eS);
+  const dkwh=Math.max(0,eS.bat*(eS.tgt-eS.cur)/100);
+  const tAc=dkwh/eS.ac,tDc=dkwh/eS.dc*0.8; // DC verim kaybı
+  const maliyet=dkwh*eS.kwh;
+  $('e_bar').style.width=eS.cur+'%';
+  $('e_res').innerHTML=`Şarj edilecek enerji: <b>${fmt(dkwh)} kWh</b><br>AC (${eS.ac} kW): <b>${fmt(tAc)} saat</b> · DC (${eS.dc} kW): <b>~${fmt(tDc)} saat</b><br>Maliyet: <b>${fmt(maliyet)} ₺</b> · ${eS.tgt<=80?'✅ %80 altı DC hızlı bölgede optimum.':'⚠️ %80 sonrası DC hızı düşer, AC önerilir.'}`;
+  eS._dkwh=dkwh;eS._m=maliyet;
+}
+function copyEv(){
+  calcEv();
+  const txt=`Prometheus EV şarj: %${eS.cur}→%${eS.tgt} = ${fmt(eS._dkwh)} kWh, ~${fmt(eS._dkwh/eS.dc*0.8)} saat DC, ${fmt(eS._m)} ₺`;
+  try{window.MACBridge?.copyText?.(txt);}catch(e){}
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
+  toast('Şarj planı kopyalandı');vib();
+}
+
+/* ---- 4) Filo Kartı ---- */
+let filo=store.get('filo',[{ad:'Aile Aracı',tur:'benzin'},{ad:'SUV',tur:'dizel'}]);
+const TURLER=['benzin','dizel','lpg','ev'];
+function vFilo(){
+  return `<div class="card"><h2>Çoklu Araç Yakıt Türü Kartı</h2>
+  <div id="f_list">${filo.map((v,i)=>`<div class="vc"><div><div class="nm">${v.ad}</div><span class="tp ${v.tur}">${v.tur.toUpperCase()}</span></div><button class="del" onclick="delFilo(${i})">✕</button></div>`).join('')||'<p style="color:var(--mut);font-size:12px">Henüz araç yok — aşağıdan ekleyin.</p>'}</div>
+  <div class="row">
+    <div class="fld"><label>Araç Adı</label><input id="f_ad" placeholder="örn. Hatchback"></div>
+    <div class="fld"><label>Tür</label><select id="f_tur">${TURLER.map(t=>`<option>${t}</option>`).join('')}</select></div>
+  </div>
+  <button class="btn" onclick="addFilo()">Araç Ekle</button></div>`;
+}
+function addFilo(){
+  const ad=$('f_ad').value.trim();
+  if(!ad){toast('Araç adı girin');return;}
+  filo.push({ad,tur:$('f_tur').value});
+  store.set('filo',filo);$('f_ad').value='';render();vib();toast('Araç eklendi');
+}
+function delFilo(i){filo.splice(i,1);store.set('filo',filo);render();vib();}
+
+/* ---- 5) Kişi Başı Bütçe ---- */
+const bS=store.get('bucet',{km:320,tuket:7,ltr:44,ks:4});
+function vBucet(){
+  return `<div class="card"><h2>Yolculuk & Kişi Başı Yakıt Bütçesi</h2>
+  <div class="row">
+    <div class="fld"><label>Mesafe (km)</label><input id="b_km" type="number" inputmode="decimal" value="${bS.km}"></div>
+    <div class="fld"><label>Tüketim (L/100km)</label><input id="b_tuk" type="number" inputmode="decimal" value="${bS.tuket}"></div>
+  </div>
+  <div class="row">
+    <div class="fld"><label>Litre Fiyatı (₺)</label><input id="b_ltr" type="number" inputmode="decimal" value="${bS.ltr}"></div>
+    <div class="fld"><label>Kişi Sayısı</label><input id="b_ks" type="number" inputmode="decimal" value="${bS.ks}"></div>
+  </div>
+  <div class="res" id="b_res"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn" onclick="copyBucet()">Bütçeyi Kopyala</button>
+    <button class="btn gh" onclick="try{window.MACBridge?.setTorch?.(true);}catch(e){}toast('Fener durumu sorgulandı')">Fener</button>
+  </div></div>`;
+}
+function calcBucet(){
+  bS.km=+$('b_km').value||0;bS.tuket=+$('b_tuk').value||0.1;bS.ltr=+$('b_ltr').value||0;bS.ks=Math.max(1,+$('b_ks').value||1);
+  store.set('bucet',bS);
+  const l=bS.km/100*bS.tuket,top=l*bS.ltr,pp=top/bS.ks;
+  $('b_res').innerHTML=`Gerekli yakıt: <b>${fmt(l)} L</b> · Toplam: <b>${fmt(top)} ₺</b><br>Kişi başı: <b>${fmt(pp)} ₺</b> (${bS.ks} kişi) · km başı maliyet: <b>${fmt(top/Math.max(1,bS.km),2)} ₺</b>`;
+  bS._top=top;bS._pp=pp;
+}
+function copyBucet(){
+  calcBucet();
+  const txt=`Prometheus bütçe: ${fmt(bS.km)} km yolculuk, toplam ${fmt(bS._top)} ₺, kişi başı ${fmt(bS._pp)} ₺`;
+  try{window.MACBridge?.copyText?.(txt);}catch(e){}
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
+  toast('Bütçe kopyalandı');vib();
+}
+
+function bind(){
+  const map={depo:['d_kap','d_dol','d_tuk',calcDepo],istasyon:['i_yak','i_uzak','i_tuk','i_fark',calcIsta],ev:['e_bat','e_cur','e_tgt','e_ac','e_dc','e_kwh',calcEv],bucet:['b_km','b_tuk','b_ltr','b_ks',calcBucet]};
+  const m=map[cur];if(!m)return;
+  const fn=m.pop();
+  m.forEach(id=>{const el=$(id);if(el)el.addEventListener('input',fn);});
+  fn();
+}
+
+window.MACAppBack=function(){
+  if($('modal').classList.contains('open')){closeModal();return true;}
+  if(cur!==TABS[0].id){goTab(TABS[0].id);return true;}
+  return false;
+};
+renderTabs();render();
+</script>
+</body>
+</html>

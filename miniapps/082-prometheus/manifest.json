@@ -1,0 +1,25 @@
+{
+  "id": "prometheus",
+  "number": 82,
+  "name": "Prometheus",
+  "mythological_meaning": "Ateşi ve enerjiyi insanlığa getiren titan",
+  "category": "Ulaşım",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Kalan yakıt menzili, 'Uzak Ucuz İstasyon Değer mi?' analizi, EV şarj süresi/maliyeti ve yol yakıt bütçesi.",
+  "description": "Endüstriyel turuncu-antrasit yakıt ve EV enerji konsolu: depo menzili, net istasyon kârı ve elektrikli araç dolum hesabı.",
+  "features": [
+    "Kalan Depo Litresi & Güvenli Ulaşım Menzili Hesaplayıcısı",
+    "'Daha Ucuz Uzak İstasyon Değer mi?' Net Kâr Analizörü (gidiş-dönüş yakıt maliyetini düşer)",
+    "Elektrikli Araç (EV) %20→%80 AC/DC Şarj Süresi & kWh Maliyet Hesaplayıcısı",
+    "Aile/Filo Çoklu Araç Yakıt Türü Hızlı Kartı (Benzin/Dizel/LPG/EV karışıklığını önler)",
+    "Yolculuk Mesafesi & Kişi Başı Yakıt Bütçesi Simülatörü"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Endüstriyel antrasit (#131519) ve enerji turuncusu (#f97316), doluluk çubuğu ve keskin litre rakamları.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 26V8#f973167 6.8 8 6 9 6H18#f9731619 6 20 6.8 20 8V26M5 26H22M10 10H17V15H10V10ZM20 12H23L25 15V22A2 2 0 0 1 21 22V17' stroke='#f97316' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+}

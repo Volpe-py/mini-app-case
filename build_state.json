@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 72,
+  "completed_count": 75,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -652,7 +652,34 @@
       "sha256": "5904ec24069be0ab",
       "size_bytes": 8345,
       "updated_at": "2026-12-28T00:30:44Z"
+    },
+    "archimedes": {
+      "number": 71,
+      "name": "Archimedes",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "99dc93e25808f39b",
+      "size_bytes": 5616,
+      "updated_at": "2026-12-31T14:57:26Z"
+    },
+    "echo": {
+      "number": 59,
+      "name": "Echo",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "014c4e26a41ecf4c",
+      "size_bytes": 4981,
+      "updated_at": "2026-12-31T14:57:26Z"
+    },
+    "pinakotheke": {
+      "number": 73,
+      "name": "Pinakotheke",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "d8456bc4b174fa1c",
+      "size_bytes": 5335,
+      "updated_at": "2026-12-31T14:57:26Z"
     }
   },
-  "updated_at": "2026-12-28T00:30:44Z"
+  "updated_at": "2026-12-31T14:57:26Z"
 }

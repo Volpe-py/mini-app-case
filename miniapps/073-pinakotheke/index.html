@@ -1,33 +1,348 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Pinakotheke</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#07080a;--ink:#eceae5;--dim:#868c96;--line:#171a1f;--card:#0c0e12;--gold:#c8a35a}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overscroll-behavior:none;
-font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-#app{display:flex;flex-direction:column;height:100%}
-header{padding:14px 56px 10px 16px;border-bottom:1px solid var(--line)}
-header h1{margin:0;font-size:14px;letter-spacing:.36em;text-transform:uppercase;font-weight:600}
-header p{margin:4px 0 0;font-size:11px;color:var(--dim);letter-spacing:.06em}
-main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.view{display:none;padding:10px 10px 96px}
-.view.on{display:block}
-.bar input,.newal input{width:100%;background:#0b0d11;border:1px solid var(--line);color:var(--ink);
-padding:10px 12px;font-size:13px;outline:none;border-radius:2px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 0;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;background:#0b0d11;border:1px solid var(--line);color:var(--dim);padding:6px 11px;
-font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:2px}
-.chip.on{background:var(--gold);border-color:var(--gold);color:#0a0a0a;font-weight:600}
-.meta{display:flex;align-items:center;gap:8px;justify-content:space-between;color:var(--dim);
-font-size:11px;letter-spacing:.07em;text-transform:uppercase;padding:12px 2px 8px}
-.mini{background:#0b0d11;border:1px solid var(--line);color:var(--ink);padding:6px 10px;font-size:11px;
-letter-spacing:.06em;text-transform:uppercase;border-radius:2px}
-.mini.hot{border-color:var(--gold);color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.grid.small{grid-template-columns:repeat(4,1fr)}
-.gi{position:relative;aspect-ratio:
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pinakotheke</title>
+    <style>
+        :root { --bg: #07080a; --accent: #ffffff; --gray: #1a1c20; --red: #ff4444; --green: #00c851; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--accent); overflow: hidden; height: 100vh; }
+        
+        header { height: 60px; display: flex; align-items: center; padding: 0 16px; background: rgba(7, 8, 10, 0.9); position: fixed; top: 0; left: 0; right: 0; z-index: 100; }
+        .header-title { font-size: 18px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+        .safe-gap { width: 48px; }
+
+        main { height: calc(100vh - 120px); margin-top: 60px; overflow-y: auto; position: relative; }
+        
+        .nav-bar { height: 60px; display: flex; justify-content: space-around; align-items: center; background: var(--gray); position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 10px; opacity: 0.5; transition: 0.2s; cursor: pointer; }
+        .nav-item.active { opacity: 1; }
+        .nav-icon { font-size: 20px; margin-bottom: 4px; }
+
+        /* Gallery Grid */
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px; }
+        .grid-item { aspect-ratio: 1; background: #111; position: relative; overflow: hidden; }
+        .grid-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Swipe Mode */
+        .swipe-container { height: 100%; display: flex; align-items: center; justify-content: center; perspective: 1000px; overflow: hidden; }
+        .swipe-card { width: 85%; height: 70%; background: var(--gray); border-radius: 12px; position: absolute; transition: transform 0.3s ease, opacity 0.3s; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .swipe-card img { width: 100%; height: 100%; object-fit: cover; }
+        .swipe-hint { position: absolute; top: 20px; padding: 10px 20px; border-radius: 8px; font-weight: bold; font-size: 24px; opacity: 0; pointer-events: none; }
+        .hint-keep { right: 20px; border: 4px solid var(--green); color: var(--green); transform: rotate(15deg); }
+        .hint-trash { left: 20px; border: 4px solid var(--red); color: var(--red); transform: rotate(-15deg); }
+
+        /* Detail View */
+        .detail-view { position: fixed; inset: 0; background: var(--bg); z-index: 200; display: none; flex-direction: column; }
+        .detail-img { flex: 1; object-fit: contain; width: 100%; }
+        .detail-info { padding: 20px; background: rgba(0,0,0,0.8); font-size: 12px; }
+        .histogram-canvas { width: 100%; height: 60px; background: #000; margin-top: 10px; }
+
+        /* Compare Mode */
+        .compare-view { display: none; height: 100%; flex-direction: row; }
+        .compare-pane { flex: 1; border: 1px solid #333; overflow: hidden; position: relative; }
+        .compare-pane img { width: 100%; height: 100%; object-fit: contain; }
+
+        /* UI Elements */
+        .btn-add { position: fixed; bottom: 80px; right: 20px; width: 56px; height: 56px; border-radius: 28px; background: var(--accent); color: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); z-index: 90; }
+        .empty-state { text-align: center; padding: 40px; opacity: 0.5; }
+        .tag { display: inline-block; padding: 4px 8px; background: #333; border-radius: 4px; margin: 2px; font-size: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-title" id="viewTitle">PİNAKOTHEKE</div>
+    <div style="flex:1"></div>
+    <div class="safe-gap"></div>
+</header>
+
+<main id="app">
+    <!-- Content injected by JS -->
+</main>
+
+<div class="nav-bar">
+    <div class="nav-item active" onclick="setView('gallery')">
+        <span class="nav-icon">🖼️</span><span>Galeri</span>
+    </div>
+    <div class="nav-item" onclick="setView('swipe')">
+        <span class="nav-icon">🧹</span><span>Ayıkla</span>
+    </div>
+    <div class="nav-item" onclick="setView('compare')">
+        <span class="nav-icon">⚖️</span><span>Kıyasla</span>
+    </div>
+    <div class="nav-item" onclick="setView('albums')">
+        <span class="nav-icon">📁</span><span>Albümler</span>
+    </div>
+</div>
+
+<div class="btn-add" onclick="document.getElementById('fileInput').click()">+</div>
+<input type="file" id="fileInput" multiple accept="image/*" style="display:none" onchange="handleFiles(this.files)">
+
+<div id="detailModal" class="detail-view">
+    <div style="padding: 16px; display: flex; justify-content: space-between;">
+        <button onclick="closeDetail()" style="background:none; border:none; color:white; font-size:24px;">✕</button>
+        <button onclick="deleteCurrent()" style="background:none; border:none; color:var(--red);">SİL</button>
+    </div>
+    <img id="detailImg" class="detail-img">
+    <div class="detail-info">
+        <div id="detailMeta"></div>
+        <canvas id="histCanvas" class="histogram-canvas"></canvas>
+        <div id="detailTags" style="margin-top:10px;"></div>
+    </div>
+</div>
+
+<script>
+    const APP_ID = 'pinakotheke';
+    let state = {
+        view: 'gallery',
+        photos: [],
+        trash: [],
+        compareSelection: [],
+        currentIndex: 0
+    };
+
+    const storage = {
+        get: (k) => {
+            try { return window.MACBridge ? window.MACBridge.storageGet(APP_ID, k) : JSON.parse(localStorage.getItem(`${APP_ID}_${k}`)); }
+            catch(e) { return null; }
+        },
+        set: (k, v) => {
+            if (window.MACBridge) window.MACBridge.storageSet(APP_ID, k, v);
+            else localStorage.setItem(`${APP_ID}_${k}`, JSON.stringify(v));
+        }
+    };
+
+    function init() {
+        const saved = storage.get('photos');
+        if (saved) state.photos = saved;
+        render();
+    }
+
+    function setView(v) {
+        state.view = v;
+        document.querySelectorAll('.nav-item').forEach((el, i) => {
+            el.classList.toggle('active', ['gallery','swipe','compare','albums'][i] === v);
+        });
+        render();
+    }
+
+    window.MACAppBack = function() {
+        if (document.getElementById('detailModal').style.display === 'flex') {
+            closeDetail();
+            return true;
+        }
+        if (state.view !== 'gallery') {
+            setView('gallery');
+            return true;
+        }
+        return false;
+    };
+
+    function handleFiles(files) {
+        Array.from(files).forEach(file => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const photo = {
+                        id: Date.now() + Math.random(),
+                        src: e.target.result,
+                        name: file.name,
+                        size: (file.size / 1024).toFixed(1) + ' KB',
+                        res: `${img.width}x${img.height}`,
+                        date: new Date().toLocaleDateString('tr-TR'),
+                        tags: ['Yeni']
+                    };
+                    state.photos.unshift(photo);
+                    savePhotos();
+                    render();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function savePhotos() {
+        storage.set('photos', state.photos);
+    }
+
+    function render() {
+        const main = document.getElementById('app');
+        const title = document.getElementById('viewTitle');
+        main.innerHTML = '';
+
+        if (state.view === 'gallery') {
+            title.innerText = 'PİNAKOTHEKE';
+            if (state.photos.length === 0) {
+                main.innerHTML = '<div class="empty-state">Henüz fotoğraf yok.<br>Eklemek için + butonuna basın.</div>';
+                return;
+            }
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+            state.photos.forEach((p, idx) => {
+                const item = document.createElement('div');
+                item.className = 'grid-item';
+                item.innerHTML = `<img src="${p.src}" loading="lazy">`;
+                item.onclick = () => showDetail(idx);
+                grid.appendChild(item);
+            });
+            main.appendChild(grid);
+        } 
+        else if (state.view === 'swipe') {
+            title.innerText = 'AYIKLA';
+            renderSwipe();
+        }
+        else if (state.view === 'compare') {
+            title.innerText = 'KIYASLA';
+            renderCompare();
+        }
+        else if (state.view === 'albums') {
+            title.innerText = 'ALBÜMLER';
+            main.innerHTML = '<div class="empty-state">Akıllı Albümler yakında...</div>';
+        }
+    }
+
+    function showDetail(idx) {
+        state.currentIndex = idx;
+        const p = state.photos[idx];
+        const modal = document.getElementById('detailModal');
+        const img = document.getElementById('detailImg');
+        img.src = p.src;
+        document.getElementById('detailMeta').innerHTML = `<b>${p.name}</b><br>${p.res} • ${p.size} • ${p.date}`;
+        document.getElementById('detailTags').innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
+        modal.style.display = 'flex';
+        
+        setTimeout(() => drawHistogram(img), 100);
+    }
+
+    function closeDetail() {
+        document.getElementById('detailModal').style.display = 'none';
+    }
+
+    function deleteCurrent() {
+        if (confirm('Bu fotoğrafı silmek istediğinize emin misiniz?')) {
+            state.photos.splice(state.currentIndex, 1);
+            savePhotos();
+            closeDetail();
+            render();
+        }
+    }
+
+    function drawHistogram(imgEl) {
+        const canvas = document.getElementById('histCanvas');
+        const ctx = canvas.getContext('2d');
+        const tempCanvas = document.createElement('canvas');
+        const tCtx = tempCanvas.getContext('2d');
+        tempCanvas.width = 100;
+        tempCanvas.height = 100;
+        tCtx.drawImage(imgEl, 0, 0, 100, 100);
+        const data = tCtx.getImageData(0, 0, 100, 100).data;
+        
+        let r = new Array(256).fill(0), g = new Array(256).fill(0), b = new Array(256).fill(0);
+        for(let i=0; i<data.length; i+=4) {
+            r[data[i]]++; g[data[i+1]]++; b[data[i+2]]++;
+        }
+        
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const max = Math.max(...r, ...g, ...b);
+        const step = canvas.width / 256;
+        
+        const drawPath = (arr, color) => {
+            ctx.beginPath();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1;
+            for(let i=0; i<256; i++) {
+                const h = (arr[i] / max) * canvas.height;
+                ctx.lineTo(i * step, canvas.height - h);
+            }
+            ctx.stroke();
+        };
+        
+        drawPath(r, '#ff4444');
+        drawPath(g, '#00c851');
+        drawPath(b, '#33b5e5');
+    }
+
+    // Swipe Logic
+    let startX = 0;
+    function renderSwipe() {
+        const main = document.getElementById('app');
+        if (state.photos.length === 0) {
+            main.innerHTML = '<div class="empty-state">Ayıklanacak fotoğraf yok.</div>';
+            return;
+        }
+        const container = document.createElement('div');
+        container.className = 'swipe-container';
+        
+        const p = state.photos[0];
+        const card = document.createElement('div');
+        card.className = 'swipe-card';
+        card.innerHTML = `
+            <img src="${p.src}">
+            <div class="swipe-hint hint-keep">SAKLA</div>
+            <div class="swipe-hint hint-trash">ÇÖP</div>
+        `;
+        
+        card.ontouchstart = (e) => startX = e.touches[0].clientX;
+        card.ontouchmove = (e) => {
+            const delta = e.touches[0].clientX - startX;
+            const rot = delta / 10;
+            card.style.transform = `translateX(${delta}px) rotate(${rot}deg)`;
+            card.querySelector('.hint-keep').style.opacity = delta > 50 ? (delta-50)/100 : 0;
+            card.querySelector('.hint-trash').style.opacity = delta < -50 ? (Math.abs(delta)-50)/100 : 0;
+        };
+        card.ontouchend = (e) => {
+            const delta = e.changedTouches[0].clientX - startX;
+            if (Math.abs(delta) > 120) {
+                if (delta > 0) {
+                    // Keep: move to end of list
+                    const kept = state.photos.shift();
+                    state.photos.push(kept);
+                    if (window.MACBridge) window.MACBridge.vibrate(25);
+                } else {
+                    // Trash
+                    state.photos.shift();
+                    if (window.MACBridge) window.MACBridge.vibrate(50);
+                }
+                savePhotos();
+                renderSwipe();
+            } else {
+                card.style.transform = '';
+                card.querySelector('.hint-keep').style.opacity = 0;
+                card.querySelector('.hint-trash').style.opacity = 0;
+            }
+        };
+        
+        container.appendChild(card);
+        main.appendChild(container);
+    }
+
+    function renderCompare() {
+        const main = document.getElementById('app');
+        if (state.photos.length < 2) {
+            main.innerHTML = '<div class="empty-state">Kıyaslamak için en az 2 fotoğraf gerekli.</div>';
+            return;
+        }
+        
+        const view = document.createElement('div');
+        view.className = 'compare-view';
+        view.style.display = 'flex';
+        
+        // Simple logic: compare first two for demo
+        const p1 = state.photos[0];
+        const p2 = state.photos[1];
+        
+        view.innerHTML = `
+            <div class="compare-pane"><img src="${p1.src}"></div>
+            <div class="compare-pane"><img src="${p2.src}"></div>
+        `;
+        main.appendChild(view);
+    }
+
+    init();
+</script>
+</body>
+</html>

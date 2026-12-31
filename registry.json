@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-28T00:30:44Z",
+  "updated_at": "2026-12-31T14:57:26Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1696,6 +1696,36 @@
       "updated_at": "2026-12-28T00:15:16Z"
     },
     {
+      "id": "echo",
+      "number": 59,
+      "name": "Echo",
+      "mythological_meaning": "Sesi berrakça saklayan ve geri getiren yankı perisi",
+      "category": "Araçlar",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Canlı dalga formlu ses kaydedici, kayıt anında bayrak (bookmark), vokal/ders profilleri ve etiketli arşiv.",
+      "description": "Braun / Teenage Engineering esintili minimalist ses kayıt cihazı: canlı frekans dalgası ve saniye damgalı işaretleme.",
+      "features": [
+        "Gerçek MediaRecorder Ses Kaydı + Canlı Canvas Dalga Formu (Waveform) Göstergesi",
+        "Kayıt Esnasında Tek Tuşla Zaman Damgalı Bayrak (Bookmark) Ekleme & Direkt O Saniyeye Atlama",
+        "Vokal / Ders / Müzik Mikrofon Profilleri (echoCancellation & noiseSuppression toggle)",
+        "Hız Ayarlı Oynatıcı (0.8x–2.0x) & Baş/Son Kırpma İşaretçisi",
+        "Etiketli, Aranabilir Sesli Fikir Notu Arşivi"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Endüstriyel mat gümüş/antrasit (#141518), keskin turuncu (#f97316) kayıt noktası ve canlı Canvas dalga formu.",
+      "permissions": [
+        "audio"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='12' y='5' width='8' height='14' rx='4' stroke='#f97316' stroke-width='2'/><path d='M8 15A8 8 0 0 0 24 15M16 23V27M12 27H20' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/echo.macpkg",
+      "sha256": "014c4e26a41ecf4c6dff1843ef0188a388ce3d4dcee0a0ae406ee77d2d5e2c71",
+      "size_bytes": 4981,
+      "updated_at": "2026-12-31T14:57:26Z"
+    },
+    {
       "id": "zephyrus",
       "number": 61,
       "name": "Zephyrus",
@@ -1989,6 +2019,34 @@
       "updated_at": "2026-12-28T00:24:27Z"
     },
     {
+      "id": "archimedes",
+      "number": 71,
+      "name": "Archimedes",
+      "mythological_meaning": "Antik çağın büyük matematik ve mekanik dehası",
+      "category": "Araçlar",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Braun ET66 tuş takımlı hesap makinesi, canlı metin defteri, malzeme bazlı mutfak/birim dönüştürücü, HEX/BIN ve f(x) grafik.",
+      "description": "Sıfır gecikmeli dokunsal hesap makinesi + satır satır doğal metin hesaplayıcısı ('Kira 12000 + %18 KDV') ve fonksiyon grafiği.",
+      "features": [
+        "Braun ET66 Bilimsel & Standart Dokunsal Tuş Takımı (sıfır gecikme, haptik tık, sürükle-kullan geçmiş)",
+        "Canlı Metin Defteri Hesaplayıcı ('Kira 12000 + Elektrik 850 + %18 KDV' -> satır satır sonuç & genel toplam)",
+        "Akıllı Birim & Malzeme Bazlı Mutfak Dönüştürücü (1 su bardağı un=120g vs. su=200g, uzunluk, veri, KDV)",
+        "Programcı Modu (DEC/HEX/BIN/OCT) & Canvas y=f(x) Fonksiyon Grafik Çizici",
+        "Bileşik Faiz & Hesap/Bahşiş Bölüşüm Modülü"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Dieter Rams / Braun ET66 estetiği: mat antrasit gövde (#1b1d20), keskin yuvarlak tuşlar, sarı eşittir (#eab308) ve yeşil LCD ekran.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='6' y='4' width='20' height='24' rx='3' stroke='#eab308' stroke-width='2'/><rect x='9' y='7' width='14' height='5' rx='1' fill='#34d399' opacity='0.8'/><circle cx='11' cy='16.5' r='1.3' fill='#eef2f8'/><circle cx='16' cy='16.5' r='1.3' fill='#eef2f8'/><circle cx='21' cy='16.5' r='1.3' fill='#eab308'/><circle cx='11' cy='22' r='1.3' fill='#eef2f8'/><circle cx='16' cy='22' r='1.3' fill='#eef2f8'/><circle cx='21' cy='22' r='1.3' fill='#eab308'/></svg>",
+      "package_path": "dist/packages/archimedes.macpkg",
+      "sha256": "99dc93e25808f39b9a6b4e504729d160b3187681bab8918d03dba692f96c1c6e",
+      "size_bytes": 5616,
+      "updated_at": "2026-12-31T14:57:26Z"
+    },
+    {
       "id": "lyra",
       "number": 72,
       "name": "Lyra",
@@ -2017,6 +2075,34 @@
       "sha256": "85c4c3fc774119634ac21927500c35f1b8776a2d628d6bc7508dbc05b29d3508",
       "size_bytes": 8952,
       "updated_at": "2026-12-28T00:24:27Z"
+    },
+    {
+      "id": "pinakotheke",
+      "number": 73,
+      "name": "Pinakotheke",
+      "mythological_meaning": "Antik Yunan'da seçkin resim ve sanat galerisi",
+      "category": "Medya",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Sola/sağa kaydırarak galeri temizleme, baskın renk filtresi, yan yana netlik kıyaslama ve EXIF/histogram.",
+      "description": "Çerçevesiz saf fotoğraf deneyimi: cihaz görsellerini hızla ayıkla, iki benzer kareyi yan yana yakınlaştırarak kıyasla.",
+      "features": [
+        "'Kaydırarak Temizle' (Sola Çöp / Sağa Sakla hızlı ayıklama modu)",
+        "Canvas RGB Histogram & Çözünürlük/Boyut Bilgi Dedektifi",
+        "Baskın Renk Tonu & Özel Etiketlere Göre Anında Filtreleme",
+        "İki Benzer Fotoğrafı Yan Yana Kıyaslama & Yakınlaştırma Modu",
+        "Albüm Klasörleri & Tam Ekran Slayt Gösterisi"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Çerçevesiz galeri siyahı (#07080a), temiz keskin fotoğraf ızgarası ve akıcı kaydırma kartları.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='6' width='10' height='10' rx='2' stroke='#eef2f8' stroke-width='1.8'/><rect x='18' y='6' width='10' height='10' rx='2' stroke='#38bdf8' stroke-width='1.8'/><rect x='4' y='18' width='10' height='8' rx='2' stroke='#8b9ab2' stroke-width='1.8'/><rect x='18' y='18' width='10' height='8' rx='2' stroke='#eef2f8' stroke-width='1.8'/></svg>",
+      "package_path": "dist/packages/pinakotheke.macpkg",
+      "sha256": "d8456bc4b174fa1c5f70a1fff74df48f4f16a86152aa30d4667a8be78b378545",
+      "size_bytes": 5335,
+      "updated_at": "2026-12-31T14:57:26Z"
     },
     {
       "id": "melpomene",
