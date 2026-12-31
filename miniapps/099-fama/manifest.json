@@ -1,0 +1,25 @@
+{
+  "id": "fama",
+  "number": 99,
+  "name": "Fama",
+  "mythological_meaning": "Clio Brief / Fama — Gündem, haber ve doğrulanmış bilgi akışı",
+  "category": "Eğlence",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Özgür RSS okuyucu, reklamsız Reader View, 'Sabah 5 Dakika' sakin bülten, Sonra Oku arşivi ve kaynak kıyas.",
+  "description": "Kaliteli gazete/dergi tipografisinde tık tuzağından uzak RSS haber okuyucu ve çevrimdışı 'Sonra Oku' arşivi.",
+  "features": [
+    "Kategori Bazlı RSS & Küratör Bülten Akışı (Teknoloji, Bilim, Kültür, Gastronomi + kendi RSS kaynağını ekle)",
+    "Dikkat Dağıtmayan Sade Okuma Modu (Reader View — punto & tema ayarlı)",
+    "'Sabah 5 Dakika' Günlük Sakin Özet Akışı (sonsuz kaydırma yerine öz 5 başlık)",
+    "Çevrimdışı 'Sonra Oku' (Read-it-Later) Kişisel Makale Arşivi",
+    "Bilgi Kirliliği & Kaynak Doğrulama 5 Adımlı Kontrol Kartı"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Kaliteli gazete kâğıdı (#f8f6f1), derin siyah serif manşetler ve sıfır görsel gürültü.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='6' width='22' height='20' rx='2' stroke='#e2e8f0' stroke-width='2'/><path d='M9 11H23M9 16H16M9 20H16M19 16H23V21H19V16Z' stroke='#9fb8c6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+}

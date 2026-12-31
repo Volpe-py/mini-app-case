@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Ludus – Mini‑App #100</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+  --bg:#090b12;
+  --accent:#0ff;
+  --text:#e0e0e0;
+  --panel:#11131a;
+}
+html,body{margin:0;padding:0;height:100%;font-family:sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+#nav{display:flex;background:var(--panel);height:48px;align-items:center;justify-content:space-around}
+#nav button{background:none;border:none;color:var(--accent);font-size:1rem;padding:0 1rem;cursor:pointer}
+#nav button.active{border-bottom:2px solid var(--accent)}
+#content{position:relative;height:calc(100% - 48px);overflow:auto}
+.game{display:none;position:absolute;top:0;left:0;width:100%;height:100%;padding:8px;box-sizing:border-box}
+.game.active{display:block}
+canvas{background:#111;display:block;margin:auto}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:10}
+.modal .box{background:var(--panel);padding:16px;border-radius:8px;max-width:90%;color:var(--text)}
+button{background:var(--accent);border:none;color:#000;padding:8px 12px;margin:4px;cursor:pointer;border-radius:4px}
+input[type=range]{width:100%}
+</style>
+</head>
+<body>
+<div id="nav">
+  <button data-game="reflex" class="active">Aegis Reflex</button>
+  <button data-game="chrono">Chrono Grid</button>
+  <button data-game="labirent">Sözcük Labirenti</button>
+  <button data-game="bounce">Orbital Bounce</button>
+  <button data-game="kararlar">Gölge Kararları</button>
+  <button id="audioToggle">Ses: Açık</button>
+</div>
+<div id="content">
+  <!-- Aegis Reflex -->
+  <div id="reflex" class="game active">
+    <canvas id="reflexCanvas" width="320" height="480"></canvas>
+    <div id="reflexScore">Skor: 0</div>
+  </div>
+  <!-- Chrono Grid -->
+  <div id="chrono" class="game">
+    <div id="chronoBoard"></div>
+    <button id="chronoUndo">Geri Al</button>
+    <div id="chronoScore">Skor: 0</div>
+  </div>
+  <!-- Sözcük Labirenti -->
+  <div id="labirent" class="game">
+    <div id="labirentPrompt">5 harfli kelimeyi tahmin edin (6 deneme)</div>
+    <input id="labirentInput" maxlength="5" placeholder="Tahmin..." />
+    <button id="labirentGuess">Tahmin Et</button>
+    <div id="labirentLog"></div>
+  </div>
+  <!-- Orbital Bounce -->
+  <div id="bounce" class="game">
+    <canvas id="bounceCanvas" width="320" height="480"></canvas>
+    <div id="bounceInfo">Açı: <span id="bounceAngle">45</span>°</div>
+  </div>
+  <!-- Gölge Kararları -->
+  <div id="kararlar" class="game">
+    <div id="kararlarResources">
+      <div>Halk: <span id="resHalk">50</span></div>
+      <div>Hazine: <span id="resHazine">50</span></div>
+      <div>Ordu: <span id="resOrdu">50</span></div>
+      <div>Bilim: <span id="resBilim">50</span></div>
+    </div>
+    <button id="kararlarTurn">Karar Ver</button>
+    <div id="kararlarLog"></div>
+  </div>
+</div>
+
+<script>
+/* ---------- MACBridge fallback ---------- */
+(function(){
+  const bridge = window.MACBridge||{};
+  bridge.storageGet = bridge.storageGet||function(app,key){
+    const data = localStorage.getItem(app+':'+key);
+    return data===null?null:JSON.parse(data);
+  };
+  bridge.storageSet = bridge.storageSet||function(app,key,value){
+    localStorage.setItem(app+':'+key,JSON.stringify(value));
+  };
+  bridge.vibrate = bridge.vibrate||function(ms){navigator.vibrate&&navigator.vibrate(ms);};
+  window.MACBridge = bridge;
+})();
+
+/* ---------- Global state ---------- */
+const APP_ID='ludus';
+let audioOn=true;
+const audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+function beep(freq, dur){
+  if(!audioOn) return;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.frequency.value=freq;
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+  osc.start();
+  osc.stop(audioCtx.currentTime+dur);
+}
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll('#nav button[data-game]').forEach(btn=>{
+  btn.addEventListener('click',()=>{switchGame(btn.dataset.game);});
+});
+function switchGame(name){
+  document.querySelectorAll('.game').forEach(g=>g.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  document.querySelectorAll('#nav button[data-game]').forEach(b=>b.classList.toggle('active',b.dataset.game===name));
+}
+
+/* ---------- Audio toggle ---------- */
+document.getElementById('audioToggle').addEventListener('click',()=>{
+  audioOn=!audioOn;
+  document.getElementById('audioToggle').textContent='Ses: '+(audioOn?'Açık':'Kapalı');
+});
+
+/* ---------- Aegis Reflex ---------- */
+(() => {
+  const canvas=document.getElementById('reflexCanvas');
+  const ctx=canvas.getContext('2d');
+  const size=20;
+  let player={x:canvas.width/2-size/2,y:canvas.height-size*2,w:size,h:size,dx:0,dy:0};
+  let enemies=[];
+  let score=0, level=1, tick=0;
+  function spawnEnemy(){
+    const side=Math.floor(Math.random()*4);
+    let e={w:size,h:size,dx:0,dy:0};
+    if(side===0){e.x=0;e.y=Math.random()*canvas.height;e.dx=1;}
+    else if(side===1){e.x=canvas.width;e.y=Math.random()*canvas.height;e.dx=-1;}
+    else if(side===2){e.x=Math.random()*canvas.width;e.y=0;e.dy=1;}
+    else{e.x=Math.random()*canvas.width;e.y=canvas.height;e.dy=-1;}
+    enemies.push(e);
+  }
+  function update(){
+    tick++;
+    if(tick%60===0){spawnEnemy();}
+    // move player
+    player.x+=player.dx;
+    player.y+=player.dy;
+    // bounds
+    player.x=Math.max(0,Math.min(canvas.width-player.w,player.x));
+    player.y=Math.max(0,Math.min(canvas.height-player.h,player.y));
+    // move enemies
+    enemies.forEach(e=>{e.x+=e.dx*2;e.y+=e.dy*2;});
+    // collision
+    enemies = enemies.filter(e=>{
+      const coll = !(e.x>player.x+player.w||e.x+e.w<player.x||e.y>player.y+player.h||e.y+e.h<player.y);
+      if(coll){
+        score+=10;
+        beep(400,0.05);
+        MACBridge.vibrate(25);
+      }
+      return !coll && e.x>-size && e.x<canvas.width+size && e.y>-size && e.y<canvas.height+size;
+    });
+    // level up
+    if(score>=level*200){
+      level++;
+      const choice=prompt('Seviye '+level+'! 3 güçlendirme: 1) Hız +1 2) Boyut -2 3) Skor x2. Birini seçin (1-3)');
+      if(choice==='1') player.dx+=1;
+      else if(choice==='2') {size>8 && (player.w-=2,player.h-=2);}
+      else if(choice==='3') score*=2;
+    }
+    document.getElementById('reflexScore').textContent='Skor: '+score;
+  }
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle=var(--accent);
+    ctx.fillRect(player.x,player.y,player.w,player.h);
+    ctx.fillStyle='#f55';
+    enemies.forEach(e=>ctx.fillRect(e.x,e.y,e.w,e.h));
+  }
+  function loop(){update();draw();requestAnimationFrame(loop);}
+  // touch controls
+  let touchStart=null;
+  canvas.addEventListener('touchstart',e=>{touchStart=e.touches[0];});
+  canvas.addEventListener('touchmove',e=>{
+    const t=e.touches[0];
+    const dx=t.clientX-touchStart.clientX;
+    const dy=t.clientY-touchStart.clientY;
+    player.dx=dx>5?2:(dx<-5?-2:0);
+    player.dy=dy>5?2:(dy<-5?-2:0);
+    touchStart=t;
+  });
+  canvas.addEventListener('touchend',()=>{player.dx=player.dy=0;});
+  loop();
+})();
+
+/* ---------- Chrono Grid (2048) ---------- */
+(() => {
+  const size=4;
+  let board=[];
+  let score=0;
+  let history=[];
+  const boardDiv=document.getElementById('chronoBoard');
+  const scoreDiv=document.getElementById('chronoScore');
+  function init(){
+    board=Array(size).fill().map(()=>Array(size).fill(0));
+    addTile();addTile();
+    render();
+  }
+  function addTile(){
+    const empties=[];
+    board.forEach((r,i)=>r.forEach((v,j)=>v===0&&empties.push([i,j])));
+    if(!empties.length) return;
+    const [i,j]=empties[Math.floor(Math.random()*empties.length)];
+    board[i][j]=Math.random()<0.9?2:4;
+  }
+  function render(){
+    boardDiv.innerHTML='';
+    boardDiv.style.display='grid';
+    boardDiv.style.gridTemplateColumns=`repeat(${size},1fr)`;
+    boardDiv.style.gap='4px';
+    board.forEach(row=>row.forEach(v=>{
+      const cell=document.createElement('div');
+      cell.textContent=v||'';
+      cell.style.background=v?'#0ff':'#111';
+      cell.style.color=v?'#000':'#555';
+      cell.style.height='60px';
+      cell.style.display='flex';
+      cell.style.alignItems='center';
+      cell.style.justifyContent='center';
+      cell.style.fontSize='1.5rem';
+      boardDiv.appendChild(cell);
+    }));
+    scoreDiv.textContent='Skor: '+score;
+  }
+  function compress(arr){
+    const newArr=arr.filter(v=>v);
+    while(newArr.length<size) newArr.push(0);
+    return newArr;
+  }
+  function merge(arr){
+    for(let i=0;i<size-1;i++){
+      if(arr[i] && arr[i]===arr[i+1]){
+        arr[i]*=2;
+        score+=arr[i];
+        arr[i+1]=0;
+        beep(600,0.04);
+        MACBridge.vibrate(20);
+      }
+    }
+    return arr;
+  }
+  function move(dir){
+    history.push({board:board.map(r=>r.slice()),score});
+    let moved=false;
+    for(let i=0;i<size;i++){
+      let line;
+      if(dir==='left') line=board[i];
+      else if(dir==='right') line=board[i].slice().reverse();
+      else if(dir==='up') line=board.map(r=>r[i]);
+      else line=board.map(r=>r[size-1-i]).reverse();
+      const compressed=compress(line);
+      const merged=merge(compressed);
+      const final=compress(merged);
+      if(dir==='right') final.reverse();
+      if(dir==='down'){
+        final.reverse();
+        for(let r=0;r<size;r++) board[r][size-1-i]=final[r];
+      }else if(dir==='up'){
+        for(let r=0;r<size;r++) board[r][i]=final[r];
+      }else if(dir==='left'){
+        board[i]=final;
+      }else{
+        board[i]=final;
+      }
+    }
+    addTile();
+    render();
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft') move('left');
+    else if(e.key==='ArrowRight') move('right');
+    else if(e.key==='ArrowUp') move('up');
+    else if(e.key==='ArrowDown') move('down');
+  });
+  document.getElementById('chronoUndo').addEventListener('click',()=>{
+    if(history.length){
+      const prev=history.pop();
+      board=prev.board;
+      score=prev.score;
+      render();
+    }
+  });
+  // Daily seed (simple deterministic start)
+  const seed=MACBridge.storageGet(APP_ID,'chronoSeed')||Date.now()%1000;
+  MACBridge.storageSet(APP_ID,'chronoSeed',seed);
+  Math.seedrandom(seed);
+  init();
+})();
+
+/* ---------- Sözcük Labirenti ---------- */
+(() => {
+  const words=['ARABA','KİTAP','MAVİS','YAZGI','BİLGE','ÇİÇEK','DOSTL','EFSUN','FIRMA','GÜLME'];
+  const target=words[Math.floor(Math.random()*words.length)];
+  let attempts=0;
+  const log=document.getElementById('labirentLog');
+  function guess(){
+    const inp=document.getElementById('labirentInput').value.toUpperCase();
+    if(inp.length!==5){alert('5 harf girin');return;}
+    attempts++;
+    let res='';
+    for(let i=0;i<5;i++){
+      if(inp[i]===target[i]) res+='🟩';
+      else if(target.includes(inp[i])) res+='🟨';
+      else res+='⬜';
+    }
+    const line=document.createElement('div');
+    line.textContent=`${inp} ${res}`;
+    log.appendChild(line);
+    beep(800,0.03);
+    MACBridge.vibrate(15);
+    if(inp===target){
+      alert('Kazandınız! '+attempts+' deneme');
+      MACBridge.storageSet(APP_ID,'labirentBest',Math.min(attempts,MACBridge.storageGet(APP_ID,'labirentBest')||Infinity));
+    }else if(attempts>=6){
+      alert('Kaybettiniz. Kelime: '+target);
+    }
+    document.getElementById('labirentInput').value='';
+  }
+  document.getElementById('labirentGuess').addEventListener('click',guess);
+  document.getElementById('labirentInput').addEventListener('keydown',e=>{if(e.key==='Enter')guess();});
+})();
+
+/* ---------- Orbital Bounce ---------- */
+(() => {
+  const canvas=document.getElementById('bounceCanvas');
+  const ctx=canvas.getContext('2d');
+  const ball={x:canvas.width/2,y:canvas.height-30,r:8,vx:0,vy:0};
+  const blocks=[];
+  let angle=45;
+  function init(){
+    for(let i=0;i<5;i++)for(let j=0;j<6;j++)blocks.push({x:20+j*45,y:20+i*30,w:40,h:20});
+    render();
+  }
+  function render(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    // ball
+    ctx.fillStyle='#0ff';
+    ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,2*Math.PI);ctx.fill();
+    // blocks
+    ctx.fillStyle='#f55';
+    blocks.forEach(b=>ctx.fillRect(b.x,b.y,b.w,b.h));
+  }
+  function update(){
+    ball.x+=ball.vx;
+    ball.y+=ball.vy;
+    ball.vy+=0.2; // gravity
+    // walls
+    if(ball.x<ball.r||ball.x>canvas.width-ball.r){ball.vx*=-0.8;MACBridge.vibrate(10);}
+    if(ball.y<ball.r){ball.vy*=-0.8;MACBridge.vibrate(10);}
+    // blocks collision
+    for(let i=blocks.length-1;i>=0;i--){
+      const b=blocks[i];
+      if(ball.x>b.x && ball.x<b.x+b.w && ball.y>b.y && ball.y<b.y+b.h){
+        blocks.splice(i,1);
+        ball.vy*=-0.6;
+        beep(500,0.05);
+        MACBridge.vibrate(20);
+      }
+    }
+    // floor reset
+    if(ball.y>canvas.height+ball.r){
+      ball.x=canvas.width/2;ball.y=canvas.height-30;ball.vx=0;ball.vy=0;
+    }
+    render();
+    requestAnimationFrame(update);
+  }
+  canvas.addEventListener('click',e=>{
+    const rad=angle*Math.PI/180;
+    ball.vx=Math.cos(rad)*5;
+    ball.vy=-Math.sin(rad)*5;
+  });
+  canvas.addEventListener('touchstart',e=>{canvas.dispatchEvent(new Event('click'));});
+  // angle control
+  canvas.addEventListener('wheel',e=>{
+    angle+=e.deltaY>0?-5:5;
+    angle=Math.max(10,Math.min(80,angle));
+    document.getElementById('bounceAngle').textContent=angle;
+  });
+  init();
+  update();
+})();
+
+/* ---------- Gölge Kararları ---------- */
+(() => {
+  const resources={Halk:50,Hazine:50,Ordu:50,Bilim:50};
+  const log=document.getElementById('kararlarLog');
+  function updateUI(){
+    Object.keys(resources).forEach(k=>document.getElementById('res'+k).textContent=resources[k]);
+  }
+  document.getElementById('kararlarTurn').addEventListener('click',()=>{
+    const changes={Halk:-5+Math.round(Math.random()*10),Hazine:-5+Math.round(Math.random()*10),Ordu:-5+Math.round(Math.random()*10),Bilim:-5+Math.round(Math.random()*10)};
+    Object.keys(changes).forEach(k=>resources[k]=Math.max(0,resources[k]+changes[k]));
+    const line=document.createElement('div');
+    line.textContent='Değişimler: '+Object.entries(changes).map(c=>c[0]+':'+c[1]).join(' ');
+    log.appendChild(line);
+    updateUI();
+    beep(300,0.04);
+    MACBridge.vibrate(15);
+    // check lose condition
+    if(Object.values(resources).some(v=>v===0)){
+      alert('Kaybettiniz! Bir kaynak tükendi.');
+    }
+  });
+  updateUI();
+})();
+
+/* ---------- MACAppBack ---------- */
+window.MACAppBack = function(){
+  const modals=document.querySelectorAll('.modal');
+  if(modals.length){
+    modals[modals.length-1].remove();
+    return true;
+  }
+  // no modal, at root view
+  return false;
+};
+</script>
+</body>
+</html>

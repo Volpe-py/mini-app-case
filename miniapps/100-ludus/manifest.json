@@ -1,0 +1,26 @@
+{
+  "id": "ludus",
+  "number": 100,
+  "name": "Ludus",
+  "mythological_meaning": "Latince'de oyun, strateji, ustalık ve saf keyif meydanı",
+  "category": "Oyun",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "5'li tam oynanabilir 60 FPS mini oyun koleksiyonu: Aegis Reflex, Chrono Grid (2048), Sözcük Labirenti, Orbital Bounce ve Gölge Kararları.",
+  "description": "Web Audio prosedürel ses efektli, yüksek skorlu, 100% çevrimdışı 5 farklı tam oynanabilir mobil arcade ve strateji oyunu tek çatıda!",
+  "features": [
+    "Oyun 1 — Aegis Reflex: 60 FPS dokunmatik roguelike hayatta kalma arenası + seviye atlayınca 3 güçlendirme seçimi",
+    "Oyun 2 — Chrono Grid: Geri alma (Undo) ve Günlük Sabit Tohum (Daily Seed) destekli 2048 taktik bulmacası",
+    "Oyun 3 — Sözcük Labirenti: 6 denemeli 5 harfli Türkçe gizli kelime bulma oyunu",
+    "Oyun 4 — Orbital Bounce: Açı nişanlayıp toplarla blokları zincirleme kıran fizik tabanlı arcade",
+    "Oyun 5 — Gölge Kararları: 4 kaynağı (Halk/Hazine/Ordu/Bilim) dengede tutmaya çalıştığın sola/sağa karar oyunu",
+    "Ortak Sistem: Web Audio prosedürel ses efektleri (aç/kapa), yerel yüksek skor tablosu ve haptik geri bildirim"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 6 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Modern indie arcade koyu zemin (#090b12), keskin geometrik neon-dengeli 60 FPS Canvas ve tatmin edici haptik ses efektleri.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='9' width='24' height='14' rx='7' stroke='#38bdf8' stroke-width='2'/><path d='M10 13V19M7 16H13' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/><circle cx='20' cy='14.5' r='1.3' fill='#f43f5e'/><circle cx='23' cy='17.5' r='1.3' fill='#34d399'/></svg>"
+}

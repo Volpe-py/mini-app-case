@@ -1,6 +1,22 @@
 {
   "reports": [
     {
+      "batch": "batch-99-100",
+      "timestamp": "2026-12-31T15:15:09Z",
+      "published": [
+        {
+          "number": 99,
+          "id": "fama",
+          "name": "Fama",
+          "version": "1.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": [
+        "100-ludus"
+      ]
+    },
+    {
       "batch": "batch-95-98",
       "timestamp": "2026-12-31T15:12:13Z",
       "published": [

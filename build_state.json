@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 96,
+  "completed_count": 97,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -868,7 +868,16 @@
       "sha256": "80a44f84886d02f4",
       "size_bytes": 6225,
       "updated_at": "2026-12-31T15:12:13Z"
+    },
+    "fama": {
+      "number": 99,
+      "name": "Fama",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "85b2cf722e7d8db3",
+      "size_bytes": 5144,
+      "updated_at": "2026-12-31T15:15:09Z"
     }
   },
-  "updated_at": "2026-12-31T15:12:13Z"
+  "updated_at": "2026-12-31T15:15:09Z"
 }

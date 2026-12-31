@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Fama – Güncel Haber Akışı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+:root{
+    --bg:#f8f6f1;
+    --txt:#000;
+    --accent:#333;
+    --header:#111;
+    --reader-bg:#fff;
+    --reader-txt:#000;
+}
+html,body{margin:0;padding:0;height:100%;font-family:serif;background:var(--bg);color:var(--txt);}
+header{position:fixed;top:0;left:0;right:0;height:48px;background:var(--header);color:#fff;display:flex;align-items:center;padding:0 12px;z-index:10;}
+header .back{margin-left:auto;background:#555;color:#fff;padding:4px 8px;border-radius:4px;cursor:pointer;}
+nav{position:fixed;bottom:0;left:0;right:0;height:48px;background:var(--header);display:flex;z-index:10;}
+nav button{flex:1;background:none;border:none;color:#fff;font-size:14px;cursor:pointer;}
+main{padding:56px 12px 56px;overflow-y:auto;height:calc(100% - 96px);}
+section{display:none;}
+section.active{display:block;}
+.article{border-bottom:1px solid #ccc;padding:8px 0;}
+.article h3{margin:0;font-size:1.1rem;font-weight:normal;}
+.article p{margin:4px 0;font-size:.9rem;color:#555;}
+.article button{margin-right:6px;background:#eee;border:none;padding:4px 8px;border-radius:3px;cursor:pointer;font-size:.8rem;}
+.reader{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--reader-bg);color:var(--reader-txt);padding:12px;overflow-y:auto;display:none;flex-direction:column;}
+.reader header{position:sticky;top:0;background:var(--reader-bg);padding-bottom:8px;}
+.reader .close{position:absolute;right:12px;top:12px;background:#555;color:#fff;padding:4px 8px;border-radius:4px;cursor:pointer;}
+.reader .content{font-size:1rem;line-height:1.5;}
+.controls{margin-top:8px;}
+.controls button{background:#ddd;border:none;padding:4px 8px;border-radius:3px;cursor:pointer;margin-right:4px;}
+#summary{font-size:.95rem;}
+#summary .item{margin-bottom:8px;}
+#summary .item h4{margin:0;font-weight:normal;}
+</style>
+</head>
+<body>
+<header>
+    <span>Fama</span>
+    <div class="back" onclick="if(!window.MACAppBack()){}">← Kasa</div>
+</header>
+
+<main>
+    <section id="feed" class="active"></section>
+    <section id="summary"></section>
+    <section id="saved"></section>
+    <section id="verify"></section>
+</main>
+
+<nav>
+    <button onclick="showSection('feed')">Akış</button>
+    <button onclick="showSection('summary')">Özet</button>
+    <button onclick="showSection('saved')">Sonra Oku</button>
+    <button onclick="showSection('verify')">Doğrula</button>
+</nav>
+
+<div class="reader" id="reader">
+    <header>
+        <h2 id="readerTitle"></h2>
+        <div class="close" onclick="toggleReader()">✕</div>
+    </header>
+    <div class="content" id="readerContent"></div>
+    <div class="controls">
+        <button onclick="adjustFont(-1)">A‑</button>
+        <button onclick="adjustFont(1)">A+</button>
+        <button onclick="toggleTheme()">Tema</button>
+        <button onclick="copyArticle()">Kopyala</button>
+        <button onclick="shareArticle()">Paylaş</button>
+        <button onclick="saveArticle()">Kaydet</button>
+    </div>
+</div>
+
+<script>
+/* ---------- Persistence Helper ---------- */
+const APP_ID = 'fama';
+const storage = {
+    get(k){ 
+        if(window.MACBridge?.storageGet) return window.MACBridge.storageGet(APP_ID,k);
+        return JSON.parse(localStorage.getItem(APP_ID+'_'+k));
+    },
+    set(k,v){
+        if(window.MACBridge?.storageSet) window.MACBridge.storageSet(APP_ID,k,JSON.stringify(v));
+        else localStorage.setItem(APP_ID+'_'+k,JSON.stringify(v));
+    }
+};
+
+/* ---------- Default RSS Sources ---------- */
+const defaultFeeds = {
+    Teknoloji: 'https://feeds.bbci.co.uk/news/technology/rss.xml',
+    Bilim:     'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml',
+    Kültür:    'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml',
+    Gastronomi:'https://www.bbc.com/turkce/rss/turkiye/food_and_drink.rss'
+};
+
+/* ---------- UI State ---------- */
+let currentArticles = [];
+let readerFont = 16;
+let readerDark = false;
+let currentArticle = null;
+
+/* ---------- Initialization ---------- */
+document.addEventListener('DOMContentLoaded',()=>{ loadFeed(); loadSummary(); loadSaved(); loadVerify(); });
+
+/* ---------- Section Navigation ---------- */
+function showSection(id){
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+/* ---------- Feed Handling ---------- */
+async function loadFeed(){
+    const container = document.getElementById('feed');
+    container.innerHTML = '<h2>Akış</h2>';
+    const custom = storage.get('customFeeds')||[];
+    const feeds = {...defaultFeeds};
+    custom.forEach(u=>feeds[u]=u);
+    for(const [cat,url] of Object.entries(feeds)){
+        const sec = document.createElement('div');
+        sec.innerHTML = `<h3>${cat}</h3>`;
+        container.appendChild(sec);
+        try{
+            const items = await fetchRSS(url);
+            items.slice(0,10).forEach(item=>sec.appendChild(renderArticle(item)));
+        }catch(e){
+            sec.innerHTML += '<p>Kaynak alınamadı.</p>';
+        }
+    }
+    // Add custom feed form
+    const form = document.createElement('div');
+    form.innerHTML = `<input id="newFeed" placeholder="Yeni RSS URL" style="width:70%"><button id="addFeedBtn">Ekle</button>`;
+    container.appendChild(form);
+    document.getElementById('addFeedBtn').onclick = addCustomFeed;
+}
+
+/* ---------- RSS Fetch & Parse ---------- */
+async function fetchRSS(url){
+    const resp = await fetch(url);
+    const txt = await resp.text();
+    const parser = new DOMParser();
+    const xml = parser.parseFromString(txt,'application/xml');
+    const items = [...xml.querySelectorAll('item')].map(i=>({
+        title: i.querySelector('title')?.textContent||'Başlıksız',
+        link: i.querySelector('link')?.textContent||'',
+        desc: i.querySelector('description')?.textContent||'',
+        pubDate: i.querySelector('pubDate')?.textContent||'',
+        guid: i.querySelector('guid')?.textContent||Math.random()
+    }));
+    return items;
+}
+
+/* ---------- Article Rendering ---------- */
+function renderArticle(a){
+    const div = document.createElement('div');
+    div.className='article';
+    div.innerHTML = `<h3>${a.title}</h3><p>${a.pubDate}</p>
+        <button onclick="openReader(${a.guid})">Oku</button>
+        <button onclick="saveArticle(${a.guid})">Kaydet</button>`;
+    div.dataset.guid = a.guid;
+    div.dataset.title = a.title;
+    div.dataset.link = a.link;
+    div.dataset.desc = a.desc;
+    currentArticles.push(a);
+    return div;
+}
+
+/* ---------- Reader View ---------- */
+function openReader(guid){
+    const art = currentArticles.find(a=>a.guid==guid);
+    if(!art) return;
+    currentArticle = art;
+    document.getElementById('readerTitle').textContent = art.title;
+    document.getElementById('readerContent').innerHTML = art.desc || `<a href="${art.link}" target="_blank">Kaynağa git</a>`;
+    document.getElementById('reader').style.display='flex';
+    applyReaderStyle();
+}
+function toggleReader(){ document.getElementById('reader').style.display='none'; }
+function adjustFont(delta){ readerFont = Math.max(12,readerFont+delta); applyReaderStyle(); }
+function toggleTheme(){ readerDark = !readerDark; applyReaderStyle(); }
+function applyReaderStyle(){
+    const r = document.getElementById('reader');
+    r.style.background = readerDark?'#000':'#fff';
+    r.style.color = readerDark?'#fff':'#000';
+    document.getElementById('readerContent').style.fontSize=readerFont+'px';
+}
+function copyArticle(){
+    const txt = `${currentArticle.title}\n${currentArticle.link}`;
+    if(navigator.clipboard){ navigator.clipboard.writeText(txt); }
+    else { const el=document.createElement('textarea');el.value=txt;document.body.appendChild(el);el.select();document.execCommand('copy');document.body.removeChild(el); }
+    notify('Metin kopyalandı');
+}
+function shareArticle(){
+    const data={title:currentArticle.title,text:currentArticle.desc,url:currentArticle.link};
+    if(navigator.share){ navigator.share(data).catch(()=>notify('Paylaşım başarısız')); }
+    else if(window.MACBridge?.shareText){ window.MACBridge.shareText(data.title+' '+data.url); }
+    else notify('Paylaşım desteklenmiyor');
+}
+function saveArticle(guid){
+    const art = guid? currentArticles.find(a=>a.guid==guid) : currentArticle;
+    if(!art) return;
+    const saved = storage.get('saved')||[];
+    if(!saved.some(s=>s.guid===art.guid)) saved.push(art);
+    storage.set('saved',saved);
+    loadSaved();
+    notify('Kaydedildi');
+}
+
+/* ---------- Summary (5 Başlık) ---------- */
+async function loadSummary(){
+    const container=document.getElementById('summary');
+    container.innerHTML='<h2>Sabah 5 Dakika</h2>';
+    const feeds = Object.values(defaultFeeds);
+    const headlines=[];
+    for(const url of feeds){
+        try{
+            const items=await fetchRSS(url);
+            headlines.push(...items.slice(0,2));
+        }catch(e){}
+        if(headlines.length>=5) break;
+    }
+    headlines.slice(0,5).forEach(i=>{
+        const div=document.createElement('div');
+        div.className='item';
+        div.innerHTML=`<h4>${i.title}</h4><button onclick="openReader(${i.guid})">Oku</button>`;
+        container.appendChild(div);
+        currentArticles.push(i);
+    });
+}
+
+/* ---------- Saved Articles ---------- */
+function loadSaved(){
+    const container=document.getElementById('saved');
+    container.innerHTML='<h2>Sonra Oku</h2>';
+    const saved=storage.get('saved')||[];
+    if(saved.length===0){ container.innerHTML+='<p>Henüz kaydedilmiş bir makale yok.</p>'; return; }
+    saved.forEach(a=>{
+        const div=document.createElement('div');
+        div.className='article';
+        div.innerHTML=`<h3>${a.title}</h3><button onclick="openReader(${a.guid})">Oku</button>
+            <button onclick="removeSaved(${a.guid})">Sil</button>`;
+        div.dataset.guid=a.guid;
+        container.appendChild(div);
+    });
+}
+function removeSaved(guid){
+    let saved=storage.get('saved')||[];
+    saved=saved.filter(a=>a.guid!==guid);
+    storage.set('saved',saved);
+    loadSaved();
+    notify('Silindi');
+}
+
+/* ---------- Verification Card ---------- */
+function loadVerify(){
+    const container=document.getElementById('verify');
+    container.innerHTML=`<h2>Bilgi Kirliliği Kontrol Kartı</h2>
+    <ol>
+        <li>Kaynağın URL’sini kontrol et.</li>
+        <li>Yazar ve yayın tarihini doğrula.</li>
+        <li>Bağımsız bir kaynaktan aynı haberi ara.</li>
+        <li>Görsel ve alıntıların orijinalini incele.</li>
+        <li>İddiaları mantıksal tutarlılık açısından değerlendir.</li>
+    </ol>`;
+}
+
+/* ---------- Custom Feed Addition ---------- */
+function addCustomFeed(){
+    const url=document.getElementById('newFeed').value.trim();
+    if(!url) return;
+    const custom=storage.get('customFeeds')||[];
+    if(!custom.includes(url)) custom.push(url);
+    storage.set('customFeeds',custom);
+    document.getElementById('newFeed').value='';
+    loadFeed();
+}
+
+/* ---------- Helper: Notification ---------- */
+function notify(msg){
+    if(window.MACBridge?.notify) window.MACBridge.notify(msg);
+    else alert(msg);
+}
+
+/* ---------- MACAppBack Implementation ---------- */
+window.MACAppBack = function(){
+    const reader=document.getElementById('reader');
+    if(reader.style.display==='flex'){
+        toggleReader();
+        return true;
+    }
+    // No modal open, at root view
+    return false;
+};
+
+/* ---------- Optional Device APIs ---------- */
+function vibrate(){ if(window.MACBridge?.vibrate) window.MACBridge.vibrate(25); else if(navigator.vibrate) navigator.vibrate(25); }
+function getLocation(){ 
+    if(window.MACBridge?.getLocation) window.MACBridge.getLocation();
+    else if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(p=>notify('Konum: '+p.coords.latitude+','+p.coords.longitude)); }
+}
+function setTorch(on){ 
+    if(window.MACBridge?.setTorch) window.MACBridge.setTorch(on);
+}
+</script>
+</body>
+</html>
