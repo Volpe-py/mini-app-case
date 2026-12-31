@@ -4,8 +4,8 @@
   "name": "Sideros",
   "mythological_meaning": "Demir yollar, istasyonlar ve kesintisiz hatların simgesi",
   "category": "Ulaşım",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "1.0.1",
+  "build": 2,
   "short_description": "Tren/YHT sefer tablosu, vagon/güneş koltuk stratejisi, aktarma tampon hesabı, iniş alarmı ve demiryolu pasaportu.",
   "description": "Klasik tren istasyonu kalkış panosu estetiğinde YHT/banliyö planlama, koltuk yönü rehberi ve çevrimdışı sefer defteri.",
   "features": [
@@ -16,6 +16,7 @@
     "Kişisel Demiryolu Pasaportu (toplam kat edilen km ve geçilen istasyon günlüğü)"
   ],
   "changelog": [
+    "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Split-flap tren istasyonu siyahı (#111317), sarı kalkış harfleri (#fbbf24) ve net hat diyagramı.",

@@ -204,7 +204,7 @@ let mathProblemsNeeded=2;
 let solvedMath=0;
 
 /* ---------- UI Helpers ---------- */
-function $(id){return document.getElementById(id);}
+function $(id){return document.getElementById(id&&id.startsWith('#')?id.slice(1):id);}
 function showSection(id){
     document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
     $(id).classList.add('active');
@@ -344,10 +344,14 @@ document.querySelectorAll('.napBtn').forEach(btn=>{
 });
 
 /* ---------- Parallel Timers ---------- */
+function getTimers(){
+    try{const r=MACBridge.storageGet(APP_ID,'timers');if(Array.isArray(r))return r;return r?JSON.parse(r):[];}catch(e){return [];}
+}
+function saveTimers(arr){ MACBridge.storageSet(APP_ID,'timers',JSON.stringify(arr)); }
 function renderTimers(){
     const container=$('timerContainer');
     container.innerHTML='';
-    const timers=MACBridge.storageGet(APP_ID,'timers')||[];
+    const timers=getTimers();
     timers.forEach((t,i)=>{
         const div=document.createElement('div');
         div.className='timer-item';
@@ -364,20 +368,20 @@ function renderTimers(){
     });
 }
 function startTimer(name, minutes){
-    const timers=MACBridge.storageGet(APP_ID,'timers')||[];
+    const timers=getTimers();
     const end=Date.now()+minutes*60*1000;
     timers.push({name, end, remaining:minutes*60});
-    MACBridge.storageSet(APP_ID,'timers',timers);
+    saveTimers(timers);
     renderTimers();
 }
 function deleteTimer(idx){
-    const timers=MACBridge.storageGet(APP_ID,'timers')||[];
+    const timers=getTimers();
     timers.splice(idx,1);
-    MACBridge.storageSet(APP_ID,'timers',timers);
+    saveTimers(timers);
     renderTimers();
 }
 function tickTimers(){
-    const timers=MACBridge.storageGet(APP_ID,'timers')||[];
+    const timers=getTimers();
     let changed=false;
     timers.forEach(t=>{
         const left=Math.max(0, Math.floor((t.end-Date.now())/1000));
@@ -392,7 +396,7 @@ function tickTimers(){
             MACBridge.vibrate?.(300);
         }
     });
-    if(changed) MACBridge.storageSet(APP_ID,'timers',timers);
+    if(changed) saveTimers(timers);
     renderTimers();
 }
 function formatTime(sec){

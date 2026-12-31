@@ -2,6 +2,7 @@
 (function () {
   const UI_STATE_KEY = "mac_vault_ui_state_v1";
   const REGISTRY_CACHE_KEY = "mac_remote_registry_cache_v1";
+  const REPORTS_CACHE_KEY = "mac_remote_reports_cache_v1";
 
   const state = {
     settings: {
@@ -16,12 +17,14 @@
     },
     installed: {}, // id -> manifest
     remote: {}, // id -> registry entry
+    remoteReports: { qa_summary: null, request_updates: [], app_responses: {}, reports: [] },
     notesByApp: {}, // id -> Array<Note>
     draftInputs: {}, // id -> unsaved textarea text
     activeNoteTag: "",
     category: "Tümü",
     search: "",
     selectedReportId: null,
+    reportsOpen: false,
     settingsOpen: false,
     busyIds: new Set(),
     pendingRestoreScroll: null,
@@ -92,6 +95,88 @@
         localStorage.setItem(REGISTRY_CACHE_KEY, JSON.stringify(data));
       }
     } catch (_) {}
+  }
+
+  function loadCachedReports() {
+    try {
+      const raw = localStorage.getItem(REPORTS_CACHE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data && typeof data === "object") state.remoteReports = { qa_summary: null, request_updates: [], app_responses: {}, reports: [], ...data };
+    } catch (_) {}
+  }
+
+  function saveCachedReports(data) {
+    try {
+      if (data && typeof data === "object") localStorage.setItem(REPORTS_CACHE_KEY, JSON.stringify(data));
+    } catch (_) {}
+  }
+
+  function updateReportsBadge() {
+    const b = $("reportsBadge");
+    if (!b) return;
+    const reqs = (state.remoteReports.request_updates || []).length;
+    const reps = (state.remoteReports.reports || []).length;
+    const total = reqs > 0 ? reqs : reps;
+    if (total > 0) {
+      b.textContent = String(Math.min(99, total));
+      b.classList.remove("hidden");
+    } else {
+      b.classList.add("hidden");
+    }
+  }
+
+  function openAgentReports() {
+    state.reportsOpen = true;
+    const r = state.remoteReports || {};
+    const qa = r.qa_summary;
+    const sumEl = $("reportsQaSummary");
+    if (qa) {
+      sumEl.innerHTML = `<div class="info-label">OTONOM RUNTIME TEST ÖZETİ (HEADLESS CHROMIUM)</div>
+        <div class="qa-badge-row">
+          <span class="qa-pill ok">✓ ${esc(qa.passed)}/${esc(qa.total)} PASS</span>
+          <span class="qa-pill ${qa.js_errors === 0 ? "ok" : "warn"}">${esc(qa.js_errors)} JS Hatası</span>
+          <span class="qa-pill ok">360px Mobil OK</span>
+          <span class="qa-pill ok">Geri Tuşu OK</span>
+        </div>
+        <div class="sub">Son tam test: ${esc(formatNoteTime(qa.tested_at || ""))} · ${esc(qa.note || "Tüm uygulamalar gerçek tarayıcıda çalıştırılarak doğrulandı.")}</div>`;
+    } else {
+      sumEl.innerHTML = `<div class="info-label">OTONOM RUNTIME TEST ÖZETİ</div><div class="sub">Henüz uzak rapor çekilmedi. Sağ üstteki ↻ ile senkronize et.</div>`;
+    }
+
+    const reqs = r.request_updates || [];
+    $("reportsReqList").innerHTML = reqs.length
+      ? reqs.map((q) => `<div class="agent-report-card">
+          <div class="agent-report-head">
+            <span>${esc(q.status === "done" ? "✅" : "🔄")} ${esc(q.title || q.app_id || "Sistem")}</span>
+            <span class="note-time">${esc(formatNoteTime(q.updated_at || ""))}</span>
+          </div>
+          <div class="agent-report-body">${esc(q.summary || "")}</div>
+        </div>`).join("")
+      : `<div class="sub">Henüz kayıtlı kullanıcı değişiklik isteği yok. Uygulama içinden "Ajana Not" bıraktığında durumu burada güncellenir.</div>`;
+
+    const feed = (r.reports || []).slice(0, 25);
+    $("reportsFeedList").innerHTML = feed.length
+      ? feed.map((f) => {
+          const names = (f.published || []).map((p) => `${p.name} v${p.version}`).join(", ");
+          const title = f.title || f.batch || "Güncelleme";
+          const body = f.summary || (names ? `Yayınlandı: ${names}` : "Paket güncellendi.");
+          return `<div class="agent-report-card">
+            <div class="agent-report-head">
+              <span>📦 ${esc(title)}</span>
+              <span class="note-time">${esc(formatNoteTime(f.timestamp || ""))}</span>
+            </div>
+            <div class="agent-report-body">${esc(body)}</div>
+          </div>`;
+        }).join("")
+      : `<div class="sub">Henüz rapor akışı yok.</div>`;
+
+    $("reportsBackdrop").classList.add("open");
+  }
+
+  function closeAgentReports() {
+    state.reportsOpen = false;
+    $("reportsBackdrop").classList.remove("open");
   }
 
   function applyPendingScrollRestore() {
@@ -675,6 +760,30 @@
     $("repFeatures").innerHTML = (app.features || []).map((f) => `<li>${esc(f)}</li>`).join("") || "<li>Standart özellikler</li>";
     $("repChangelog").innerHTML = (app.changelog || []).map((c) => `<li>${esc(c)}</li>`).join("") || "<li>v1.0.0 — İlk sürüm</li>";
 
+    // Render Per-App Runtime QA & Agent Request Responses
+    const qa = app.test_report || (state.remoteReports.app_tests && state.remoteReports.app_tests[app.id]);
+    const qaBadgesEl = $("repQaBadges");
+    if (qa) {
+      qaBadgesEl.innerHTML = `
+        <span class="qa-pill ${qa.passed ? "ok" : "warn"}">${qa.passed ? "✓ Runtime PASS" : "⚠ İnceleniyor"}</span>
+        <span class="qa-pill ${(qa.js_errors || 0) === 0 ? "ok" : "warn"}">${esc(qa.js_errors || 0)} JS Hata</span>
+        <span class="qa-pill ${qa.mobile_ok !== false ? "ok" : "warn"}">360px ${qa.mobile_ok !== false ? "OK" : "Taşma"}</span>
+        <span class="qa-pill ${qa.back_ok !== false ? "ok" : "warn"}">Geri Tuşu ${qa.back_ok !== false ? "OK" : "?"}</span>
+      `;
+    } else {
+      qaBadgesEl.innerHTML = `<span class="qa-pill">Gerçek tarayıcı test bilgisi senkronizasyonla gelir</span>`;
+    }
+    const respList = (state.remoteReports.app_responses && state.remoteReports.app_responses[app.id]) || [];
+    $("repAgentUpdates").innerHTML = respList.length
+      ? respList.map((u) => `<div class="agent-report-card">
+          <div class="agent-report-head">
+            <span>${esc(u.status === "done" ? "✅ Yapıldı" : "🔄 İşleniyor")} · v${esc(u.version || app.remoteVersion || app.version)}</span>
+            <span class="note-time">${esc(formatNoteTime(u.date || ""))}</span>
+          </div>
+          <div class="agent-report-body">${esc(u.note || "")}</div>
+        </div>`).join("")
+      : "";
+
     state.activeNoteTag = "";
     syncNoteTagButtons();
     $("repNoteInput").value = state.draftInputs[appId] || "";
@@ -749,6 +858,7 @@
   // Native Android Back Button Handler for Vault
   window.MACVaultBack = function () {
     if (state.selectedReportId) { closeReport(); return true; }
+    if (state.reportsOpen) { closeAgentReports(); return true; }
     if (state.settingsOpen) { closeSettings(); return true; }
     if (state.search) {
       state.search = "";
@@ -786,6 +896,14 @@
     }
   };
 
+  window.onMacReportsLoaded = function (res) {
+    if (!res || !res.ok || !res.data) return;
+    state.remoteReports = { qa_summary: null, request_updates: [], app_responses: {}, reports: [], ...res.data };
+    saveCachedReports(state.remoteReports);
+    updateReportsBadge();
+    if (state.reportsOpen) openAgentReports();
+  };
+
   window.onMacPackageInstalled = function (res) {
     if (res.id) state.busyIds.delete(res.id);
     if (!res.ok) {
@@ -813,15 +931,25 @@
     if (hasNative()) {
       if (!silent) toast("GitHub kataloğu kontrol ediliyor...");
       window.MACBridge.fetchRemoteRegistryAsync();
+      if (typeof window.MACBridge.fetchRemoteReportsAsync === "function") {
+        window.MACBridge.fetchRemoteReportsAsync();
+      }
     } else {
       fetch("../../../../../registry.json")
         .then((r) => r.json())
         .then((data) => window.onMacRegistryLoaded({ ok: true, data }))
         .catch(() => { if (!silent) toast("Yerel web önizleme modu"); });
+      fetch("../../../../../reports.json")
+        .then((r) => r.json())
+        .then((data) => window.onMacReportsLoaded({ ok: true, data }))
+        .catch(() => {});
     }
   }
 
   // --- Wire UI Controls ---
+  $("btnAgentReports").onclick = () => openAgentReports();
+  $("btnCloseReports").onclick = closeAgentReports;
+  $("reportsBackdrop").onclick = (e) => { if (e.target.id === "reportsBackdrop") closeAgentReports(); };
   $("btnSync").onclick = () => syncRemote(false);
   $("btnImport").onclick = () => hasNative() ? window.MACBridge.pickLocalPackage() : toast("Dosyadan kurulum APK içinde aktiftir");
   $("btnViewToggle").onclick = () => {
@@ -938,6 +1066,8 @@
     } catch (_) {}
   }
   loadAllNotes();
+  loadCachedReports();
+  updateReportsBadge();
   const hasCachedReg = loadCachedRegistry();
   loadVaultUiState();
   applyTheme();

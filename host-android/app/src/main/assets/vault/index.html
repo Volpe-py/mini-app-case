@@ -26,6 +26,9 @@
       </div>
 
       <div class="actions">
+        <button id="btnAgentReports" class="icon-btn" title="Ajan Raporları & Test Durumu">
+          📋<span id="reportsBadge" class="badge-dot info hidden">0</span>
+        </button>
         <button id="btnSync" class="icon-btn" title="Güncellemeleri Kontrol Et">
           ↻<span id="updateBadge" class="badge-dot hidden">0</span>
         </button>
@@ -86,6 +89,12 @@
           <div id="repNotesList" class="notes-list"></div>
         </div>
 
+        <div class="info-block" id="repQaBlock">
+          <div class="info-label">AJAN TEST &amp; DEĞİŞİKLİK RAPORU</div>
+          <div id="repQaBadges" class="qa-badge-row"></div>
+          <div id="repAgentUpdates" class="agent-updates-list"></div>
+        </div>
+
         <div class="info-block">
           <div class="info-label">MİTOLOJİK / KAVRAMSAL ANLAM</div>
           <p id="repMyth"></p>
@@ -111,6 +120,31 @@
           <button id="btnRepShare" class="btn-secondary hidden">Paketi Paylaş</button>
           <button id="btnRepReset" class="btn-secondary hidden">Veriyi Sıfırla</button>
           <button id="btnRepRemove" class="btn-danger hidden">Kaldır</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agent Reports & QA Dashboard Sheet -->
+  <div id="reportsBackdrop" class="sheet-backdrop">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <h2>Ajan Raporları &amp; Testler</h2>
+          <div id="reportsMeta" class="sub">Uygulama içi güncel test ve teslimat kayıtları</div>
+        </div>
+        <button id="btnCloseReports" class="icon-btn sm">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div id="reportsQaSummary" class="info-block"></div>
+        <div class="info-block">
+          <div class="info-label">İSTEK &amp; DEĞİŞİKLİK TAKİBİ</div>
+          <div id="reportsReqList" class="agent-updates-list"></div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">SON ÜRETİM &amp; GÜNCELLEME RAPORLARI</div>
+          <div id="reportsFeedList" class="agent-updates-list"></div>
         </div>
       </div>
     </div>

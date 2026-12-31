@@ -1,6 +1,14 @@
 {
   "reports": [
     {
+      "batch": "milestone-101-qa-v1.2.0",
+      "title": "101/101 Modül Tamamlandı & %100 Gerçek Tarayıcı Testi PASS",
+      "timestamp": "2026-12-31T15:20:41Z",
+      "summary": "100/100 mini uygulama + 000 Tanı modülü paketlendi, 101/101 gerçek headless Chromium testinden 0 JS hatasıyla geçti ve Host APK v1.2.0 (uygulama içi rapor paneli) derlendi.",
+      "published": [],
+      "failed": []
+    },
+    {
       "batch": "batch-99-100",
       "timestamp": "2026-12-31T15:15:09Z",
       "published": [
@@ -239,6 +247,955 @@
       "failed": [
         "060-aureus"
       ]
+    }
+  ],
+  "qa_summary": {
+    "passed": 101,
+    "total": 101,
+    "failed": 0,
+    "js_errors": 0,
+    "tested_at": "2026-12-31T15:20:20Z",
+    "note": "Headless Chromium (360x800 mobil viewport) ile gerçek tarayıcı runtime testi yapıldı."
+  },
+  "app_tests": {
+    "mac-diagnostic": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 318,
+      "back_ok": true,
+      "buttons": 10,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "phaethon": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 13,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "mnemosyne": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 6,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "hermes": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 11,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "terminus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 12,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "heimdall": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 13,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "demeter": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 11,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "hestia": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 12,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "atalanta": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 8,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "vesta": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 7,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "chariot": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 15,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "iris": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 6,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "agora": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 10,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "plutus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 8,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "aether": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 315,
+      "back_ok": true,
+      "buttons": 12,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "arachne": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 12,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "chiron": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 17,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "kairos": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 3,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "eros": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 10,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "symposium": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 0,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "harmonia": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 10,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "nike": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 9,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "thespis": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 6,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "odysseus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 302,
+      "back_ok": true,
+      "buttons": 10,
+      "tested_at": "2026-12-31T15:20:20Z"
+    },
+    "herakles": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 315,
+      "back_ok": true,
+      "buttons": 8,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "nirvana": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 349,
+      "back_ok": true,
+      "buttons": 12,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "hebe": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 324,
+      "back_ok": true,
+      "buttons": 12,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "chronos": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 8,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "dionysos": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 8,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "asklepios": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 4,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "aphrodite": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 336,
+      "back_ok": true,
+      "buttons": 8,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "bacchus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 3,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "themis": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 7,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "hephaestus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 11,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "atlas": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 12,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "minerva": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 8,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "janus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 16,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "koinonia": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 10,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "mercurius": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 10,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "daedalus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 5,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "vulcan": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 6,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "charon": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 0,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "aegis-vault": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 8,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "calliope": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 9,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "terpsichore": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 16,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "eirene": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 6,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "penates": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 2,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "panacea": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 13,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "pygmalion": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 9,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "clio": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 7,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "thoth": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 300,
+      "back_ok": true,
+      "buttons": 11,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "oracle": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 6,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "bricolage": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 6,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "apollo": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 324,
+      "back_ok": true,
+      "buttons": 11,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "orpheus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 10,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "janus-tempo": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 1,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "midas": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 336,
+      "back_ok": true,
+      "buttons": 11,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "iris-atelier": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 295,
+      "back_ok": true,
+      "buttons": 6,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "kino": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 17,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "echo": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 4,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "aureus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 1,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "zephyrus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 8,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "vocation": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 326,
+      "back_ok": true,
+      "buttons": 17,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "iris-live": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 13,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "musa": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 24,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "pegasus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 310,
+      "back_ok": true,
+      "buttons": 9,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "hygeia": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 17,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "ariadne": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 6,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "sideros": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 13,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "babel": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 25,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "veritas": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 5,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "archimedes": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 25,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "lyra": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 46,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "pinakotheke": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 2,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "melpomene": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 17,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "aoidos": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 7,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "rhapsode": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 11,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "sisyphus-breaker": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 6,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "cerberus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 2,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "selene": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 331,
+      "back_ok": true,
+      "buttons": 11,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "argos": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 19,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "mentor": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 6,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "prometheus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 2,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "plouton": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 5,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "argus-eye": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 20,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "hermes-ledger": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 1,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "hygieia-shield": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 3,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "aegis": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 10,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "athena": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 3,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "arete": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 3,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "libra": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 2,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "plutus-growth": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 7,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "asclepia": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 5,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "hera": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 5,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "euphrosyne": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 5,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "helios": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 11,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "tabula": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 306,
+      "back_ok": true,
+      "buttons": 7,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "eos": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 13,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "cadmus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 17,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "fama": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 283,
+      "back_ok": true,
+      "buttons": 11,
+      "tested_at": "2026-12-31T15:19:03Z"
+    },
+    "ludus": {
+      "passed": true,
+      "js_errors": 0,
+      "mobile_ok": true,
+      "scroll_width": 298,
+      "back_ok": true,
+      "buttons": 9,
+      "tested_at": "2026-12-31T15:19:03Z"
+    }
+  },
+  "request_updates": [
+    {
+      "id": "req-tg-speed",
+      "title": "Telegram hızlı dönüş & /ilerleme komutu",
+      "status": "done",
+      "updated_at": "2026-12-31T15:20:41Z",
+      "summary": "Telegram köprüsüne <1sn anında onay ('Aldım, işleme koyuyorum') ve anlık /ilerleme durum komutu eklendi."
+    },
+    {
+      "id": "req-inapp-reports",
+      "title": "Uygulama içi Ajan Raporları & Not Takibi (Telegram spam iptali)",
+      "status": "done",
+      "updated_at": "2026-12-31T15:20:41Z",
+      "summary": "Rutin üretim/test raporları Telegram yerine doğrudan uygulama içindeki 📋 Ajan Raporları paneline ve her uygulamanın Rapor › ekranına taşındı (v1.2.0)."
+    },
+    {
+      "id": "req-real-tests",
+      "title": "Tüm 101/101 modülde gerçek tarayıcı (Headless Chromium) testi",
+      "status": "done",
+      "updated_at": "2026-12-31T15:20:41Z",
+      "summary": "101/101 uygulama gerçek headless Chromium 360x800 mobil görünümünde çalıştırıldı: 0 JS hatası, 0 yatay taşma, 101/101 Geri Tuşu doğrulandı (22 runtime hatası tespit edilip v1.0.1 ile giderildi)."
+    },
+    {
+      "id": "req-v2-ui",
+      "title": "v2.0.0 Stüdyo Arayüz & Derinlik Yükseltmeleri (OTA)",
+      "status": "in_progress",
+      "updated_at": "2026-12-31T15:20:41Z",
+      "summary": "Tüm mini uygulamalar sırayla 4'erli paketler halinde v2.0.0 stüdyo arayüzüne (alt gezinme çubuğu, özel SVG grafikler, hazır Türkçe veriler) yükseltiliyor ve OTA .macpkg olarak yayınlanıyor."
     }
   ]
 }

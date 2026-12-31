@@ -106,24 +106,28 @@ def main() -> int:
 
     if args.write_reports:
         rep = json.loads(REPORTS_PATH.read_text(encoding="utf-8")) if REPORTS_PATH.exists() else {"reports": []}
+        merged_tests = rep.setdefault("app_tests", {})
+        merged_tests.update(app_tests_by_id)
+        tot_all = len(merged_tests)
+        pass_all = sum(1 for v in merged_tests.values() if v.get("passed"))
+        err_all = sum(int(v.get("js_errors", 0)) for v in merged_tests.values())
         rep["qa_summary"] = {
-            "passed": passed,
-            "total": len(folders),
-            "failed": len(failed_list),
-            "js_errors": total_js_errs,
+            "passed": pass_all,
+            "total": tot_all,
+            "failed": tot_all - pass_all,
+            "js_errors": err_all,
             "tested_at": now_iso,
             "note": "Headless Chromium (360x800 mobil viewport) ile gerçek tarayıcı runtime testi yapıldı.",
         }
-        rep.setdefault("app_tests", {}).update(app_tests_by_id)
         REPORTS_PATH.write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
         if REGISTRY_PATH.exists():
             reg = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
             for a in reg.get("apps", []):
-                if a.get("id") in app_tests_by_id:
-                    a["test_report"] = app_tests_by_id[a["id"]]
+                if a.get("id") in merged_tests:
+                    a["test_report"] = merged_tests[a["id"]]
             REGISTRY_PATH.write_text(json.dumps(reg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print("Updated reports.json and registry.json with live QA badges.")
+        print(f"Updated reports.json and registry.json with live QA badges ({pass_all}/{tot_all} PASS).")
 
     return 0 if not failed_list else 1
 

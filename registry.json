@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:15:09Z",
+  "updated_at": "2026-12-31T15:16:31Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -36,7 +36,16 @@
       "package_path": "dist/packages/mac-diagnostic.macpkg",
       "sha256": "ecd831e96f13bf8b91d45e4c057462425e96ec3cf71b5d175475c4ac8b03d382",
       "size_bytes": 4334,
-      "updated_at": "2026-12-27T23:24:01Z"
+      "updated_at": "2026-12-27T23:24:01Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 318,
+        "back_ok": true,
+        "buttons": 10,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "phaethon",
@@ -66,7 +75,16 @@
       "package_path": "dist/packages/phaethon.macpkg",
       "sha256": "8a574fc769464d6568e818a9b768100a72aa349d7a26607bc4516d0221639969",
       "size_bytes": 4902,
-      "updated_at": "2026-12-27T23:33:56Z"
+      "updated_at": "2026-12-27T23:33:56Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 13,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "mnemosyne",
@@ -97,7 +115,16 @@
       "package_path": "dist/packages/mnemosyne.macpkg",
       "sha256": "1c99d4fb3f7018b78ca816b3c2d21e55a93762cb9d61349be2a33171d96eace1",
       "size_bytes": 7630,
-      "updated_at": "2026-12-31T15:01:11Z"
+      "updated_at": "2026-12-31T15:01:11Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 6,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "hermes",
@@ -127,7 +154,16 @@
       "package_path": "dist/packages/hermes.macpkg",
       "sha256": "c62eea4b92823a46c76787fe1642e5d2dd76229a634b2b494a10cc0505977679",
       "size_bytes": 6837,
-      "updated_at": "2026-12-27T23:33:56Z"
+      "updated_at": "2026-12-27T23:33:56Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 11,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "terminus",
@@ -159,7 +195,16 @@
       "package_path": "dist/packages/terminus.macpkg",
       "sha256": "c88de0a1e29bc58ed796eed8df6d218b79e970a223d03448e6c3bcc81925cec6",
       "size_bytes": 5617,
-      "updated_at": "2026-12-31T15:01:11Z"
+      "updated_at": "2026-12-31T15:01:11Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 12,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "heimdall",
@@ -167,8 +212,8 @@
       "name": "Heimdall",
       "mythological_meaning": "İskandinav mitolojisinde her şeyi gören ve duyan gök köprüsü nöbetçisi",
       "category": "Güvenlik",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Hareket algılamalı nöbetçi kamera, ses desibel tetikleyicisi, ivmeölçer tuzağı ve caydırıcı siren.",
       "description": "Eski veya mevcut telefonu hareket, ses ve ivmeölçer sensörleriyle akıllı dış çevre güvenlik nöbetçisine dönüştüren komuta paneli.",
       "features": [
@@ -179,6 +224,7 @@
         "Olay Zaman Çizelgesi & OLED Pil Koruma (Karartmalı Nöbet) Modu"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Koyu antrasit (#0d1015) güvenlik komuta paneli, yeşil/kehribar/kırmızı LED durum ışıkları, teknik monospaced olay günlüğü.",
@@ -189,9 +235,18 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 4L27 9V16#34d39927 22.5 22 27 16 29#34d39910 27 5 22.5 5 16V9L16 4Z' stroke='#34d399' stroke-width='2'/><circle cx='16' cy='16' r='3.5' fill='#eef2f8'/></svg>",
       "package_path": "dist/packages/heimdall.macpkg",
-      "sha256": "c245840110befcc4b4415c6bde3958cd75693d1e07a0b0e5412188fb34e496c6",
-      "size_bytes": 5661,
-      "updated_at": "2026-12-27T23:36:48Z"
+      "sha256": "2fc8945afbfd066dd446a81cabf9509dc187fe56d5ae8a16799d40c4e1d09109",
+      "size_bytes": 5739,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 13,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "demeter",
@@ -219,7 +274,16 @@
       "package_path": "dist/packages/demeter.macpkg",
       "sha256": "3bfa80623bf86b084134faded9c246984146de2ec75ee90142ecbaf8e5507efd",
       "size_bytes": 4774,
-      "updated_at": "2026-12-27T23:36:48Z"
+      "updated_at": "2026-12-27T23:36:48Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 11,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "hestia",
@@ -227,8 +291,8 @@
       "name": "Hestia",
       "mythological_meaning": "Yunan mitolojisinde ocak, yuva ve sıcak ev yemeği tanrıçası",
       "category": "Yemek",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Yemek siparişi, 'Ne Yesem?' karar çarkı, alerjen kalkanı, grup hesap bölücü ve makro şeffaflığı.",
       "description": "Sıcak toprak/terakota tonlarında restoran keşfi, alerjen kalkanı, grup siparişi bölücüsü ve net gerçek maliyet karşılaştırıcısı.",
       "features": [
@@ -239,15 +303,25 @@
         "Gerçek Maliyet Sıralayıcı (ürün + getirme ücreti - kupon sonrası net tutar)"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Sıcak terakota (#c2410c), kırık krem (#faf5ef) ve koyu kahve (#291d18) iştah açıcı sade menü hiyerarşisi.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 5#ea580c12 10 10 13 10 17#ea580c10 20.8 12.7 24 16 24#ea580c19.3 24 22 20.8 22 17#ea580c22 13 19.5 9.5 16 5Z' stroke='#ea580c' stroke-width='2'/><path d='M9 27H23' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/hestia.macpkg",
-      "sha256": "45eb5fef57e2172a7fc7405e65475efa48adadf180f5ca1d3c1eaf92bbb6b98e",
-      "size_bytes": 5665,
-      "updated_at": "2026-12-27T23:36:48Z"
+      "sha256": "0b309061100be46fc6f0348c1e0d8f6363ab7decf799ff1cbeabfa5f5003f6c2",
+      "size_bytes": 5739,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 12,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "atalanta",
@@ -275,7 +349,16 @@
       "package_path": "dist/packages/atalanta.macpkg",
       "sha256": "f3524514bfabdf58ce138c41def56d7d069dd448bfb010d19ccb610056470892",
       "size_bytes": 4533,
-      "updated_at": "2026-12-27T23:36:48Z"
+      "updated_at": "2026-12-27T23:36:48Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 8,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "vesta",
@@ -306,7 +389,16 @@
       "package_path": "dist/packages/vesta.macpkg",
       "sha256": "09a067fe74ed615514c305dd1eea14d5d4c85016fcdefa1c13dcc7aa88c0df44",
       "size_bytes": 4869,
-      "updated_at": "2026-12-27T23:37:09Z"
+      "updated_at": "2026-12-27T23:37:09Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 7,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "chariot",
@@ -314,8 +406,8 @@
       "name": "Chariot",
       "mythological_meaning": "Auriga — Gökyüzündeki araba sürücüsü takımyıldızı",
       "category": "Ulaşım",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Canlı paralel taksimetre doğrulayıcı, gece güvenlik kalkanı, çoklu durak sıralayıcı ve unutulan eşya kartı.",
       "description": "Gece sürüşüne uygun yüksek okunabilirlikli taksi asistanı: canlı taksimetre, plaka/rota güvenlik kartı ve çoklu durak maliyet optimizasyonu.",
       "features": [
@@ -326,6 +418,7 @@
         "Unutulan Eşya Hızlı Özet Kartı (son yolculuğun plaka, saat ve güzergâhını tek tıkla kopyala/paylaş)"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Derin gece laciverti (#0c1324) ve taksi kehribarı (#f59e0b), büyük dijital taksimetre rakamları.",
@@ -334,9 +427,18 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#f59e0b' stroke-width='2'/><path d='M16 6V16L22 20' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/chariot.macpkg",
-      "sha256": "19eb01d492711955e212bf26e5522aa9a9933523eafe60697f1f747dc6e04179",
-      "size_bytes": 4927,
-      "updated_at": "2026-12-27T23:43:10Z"
+      "sha256": "58114ed06f9d299efcbb2cf69544cb69bb87fefc7522c9b9819da3020d9331bd",
+      "size_bytes": 5032,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 15,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "iris",
@@ -364,7 +466,16 @@
       "package_path": "dist/packages/iris.macpkg",
       "sha256": "f41a7d95dc780b81097bd31e008caf043d56d089d28b3a3187c6c26e56cba29e",
       "size_bytes": 4573,
-      "updated_at": "2026-12-27T23:43:10Z"
+      "updated_at": "2026-12-27T23:43:10Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 6,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "agora",
@@ -392,7 +503,16 @@
       "package_path": "dist/packages/agora.macpkg",
       "sha256": "d594bea561666cdd7b8ad26cd1064e484f754592cdfc20590aad9f6c50787046",
       "size_bytes": 5696,
-      "updated_at": "2026-12-27T23:43:10Z"
+      "updated_at": "2026-12-27T23:43:10Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 10,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "plutus",
@@ -420,7 +540,16 @@
       "package_path": "dist/packages/plutus.macpkg",
       "sha256": "d794b6b5cf6a760c40ce37f303324ad3bea122748ef416dd03a2a7c93f5c607e",
       "size_bytes": 6935,
-      "updated_at": "2026-12-27T23:43:10Z"
+      "updated_at": "2026-12-27T23:43:10Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 8,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "aether",
@@ -428,8 +557,8 @@
       "name": "Aether",
       "mythological_meaning": "Gökyüzünü ve görünmez dalgaları dolduran saf hava",
       "category": "Araçlar",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Anında Wi-Fi QR kartı üretici, canlı ping/hız testi, misafir şifre üretici ve kafe Wi-Fi defteri.",
       "description": "Wi-Fi ağlarını QR ile şıkça paylaşan, gecikme/sinyal notları tutan ve halka açık ağ güvenlik rehberi sunan teknik bağlantı aracı.",
       "features": [
@@ -440,15 +569,25 @@
         "Kafe & Çalışma Alanı Wi-Fi Defteri (hız, priz puanı ve kayıtlı notlar)"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Temiz teknik beyaz (#f3f7f9) ve camgöbeği turkuaz (#0891b2) sinyal dalgası estetiği.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 13#06b6d411.5 8 20.5 8 26 13M10 18#06b6d413.3 15 18.7 15 22 18M14 23#06b6d415.1 22 16.9 22 18 23' stroke='#06b6d4' stroke-width='2.2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/aether.macpkg",
-      "sha256": "2063df7d84ede28657677f803940a2cc2c3dcc5f08a5b018eab5199511ed936d",
-      "size_bytes": 5251,
-      "updated_at": "2026-12-27T23:44:38Z"
+      "sha256": "9d24ba46c356824c641a9eb049c6cce28bd23203c65dd61d02f5022d1f6bb34b",
+      "size_bytes": 5329,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 315,
+        "back_ok": true,
+        "buttons": 12,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "arachne",
@@ -477,7 +616,16 @@
       "package_path": "dist/packages/arachne.macpkg",
       "sha256": "71f005824688de6af4eb142c99a86c0ade8bd9524b214b1e8c4320c0a82af942",
       "size_bytes": 5444,
-      "updated_at": "2026-12-31T15:01:11Z"
+      "updated_at": "2026-12-31T15:01:11Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 12,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "chiron",
@@ -485,8 +633,8 @@
       "name": "Chiron",
       "mythological_meaning": "Kahramanları yetiştiren bilge öğretmen",
       "category": "Eğitim",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Özel ders yönetimi, vektörel beyaz tahta, öğrenci ders paketi defteri, Pomodoro ve konu hakimiyet matrisi.",
       "description": "Öğretmenler ve öğrenciler için dikkat dağıtmayan çalışma odası: çizilebilir beyaz tahta, ders paketi/ücret takibi ve müfredat ilerleme haritası.",
       "features": [
@@ -497,15 +645,25 @@
         "Renkli Konu Hakimiyet Matrisi (Anlaşıldı / Tekrar Gerekli / İşlenmedi)"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Kırık çalışma kağıdı (#fbfaf6), ince kareli defter kılavuzu, lacivert mürekkep (#1e3a5f) ve fosforlu sarı vurgular.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='6' width='24' height='16' rx='2.5' stroke='#3b82f6' stroke-width='2'/><path d='M10 26L14 22H18L22 26M9 12H18M9 16H15' stroke='#eef2f8' stroke-width='1.8' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/chiron.macpkg",
-      "sha256": "4acad559b12ac549ca6e489da2c7f74b79b6cc91011389ae8a74e887c36198e1",
-      "size_bytes": 5291,
-      "updated_at": "2026-12-27T23:37:32Z"
+      "sha256": "34c1a68a625ed1841e1643aa9e1b22524ce2105c8f022baa1a659735f2cf7623",
+      "size_bytes": 5368,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 17,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "kairos",
@@ -535,7 +693,16 @@
       "package_path": "dist/packages/kairos.macpkg",
       "sha256": "cb225cc817eb2a4db7a0dcd93ef4031bef28b6cc00d251463f47125d9c6c9485",
       "size_bytes": 4919,
-      "updated_at": "2026-12-27T23:44:38Z"
+      "updated_at": "2026-12-27T23:44:38Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 3,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "eros",
@@ -543,8 +710,8 @@
       "name": "Eros",
       "mythological_meaning": "Çekim, sevgi ve anlamlı bağ tanrısı",
       "category": "Sosyal",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Yavaş tanışma (Slow-Reveal), buz kırıcı ikilem kartları, değer uyumu pusulası ve ilk buluşma güvenlik çek-ini.",
       "description": "Yüzeysel kaydırma yerine ortak değerlere ve derin sohbete odaklanan, güvenli buluşma çek-ini ve 3 aktif sohbet kuralı içeren tanışma uygulaması.",
       "features": [
@@ -555,15 +722,25 @@
         "Ghosting Önleyici Bilinçli 3 Aktif Sohbet Limiti"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Sıcak şampanya/gül kurusu (#be185d / #f9f3f0) zarif kartlar, sakin tipografi ve radar uyum grafiği.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 26#f472b616 26 6 19.8 6 12.5#f472b66 9 8.7 6.5 11.8 6.5#f472b613.7 6.5 15.2 7.5 16 9#f472b616.8 7.5 18.3 6.5 20.2 6.5#f472b623.3 6.5 26 9 26 12.5#f472b626 19.8 16 26 16 26Z' stroke='#f472b6' stroke-width='2' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/eros.macpkg",
-      "sha256": "35b7b6eaca64ba399080165ccabb33ff6c2acc35b5e155fdfaa0acb1fbf8a286",
-      "size_bytes": 4876,
-      "updated_at": "2026-12-27T23:39:49Z"
+      "sha256": "27942a8738cabb18eb62019c7753484856fa522759b38a154beca43d23b8f00f",
+      "size_bytes": 4962,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 10,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "symposium",
@@ -591,7 +768,16 @@
       "package_path": "dist/packages/symposium.macpkg",
       "sha256": "bbeb441460b30965363c622ac9d4c03627b189c388c48d9eb57cbe1d14d7bb49",
       "size_bytes": 5913,
-      "updated_at": "2026-12-27T23:44:38Z"
+      "updated_at": "2026-12-27T23:44:38Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 0,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "harmonia",
@@ -619,7 +805,16 @@
       "package_path": "dist/packages/harmonia.macpkg",
       "sha256": "aa5cbaa441948cb332e2d094ce3435c90a05c3973fa01f0453ee6a6ac1a0198e",
       "size_bytes": 6902,
-      "updated_at": "2026-12-27T23:39:49Z"
+      "updated_at": "2026-12-27T23:39:49Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 10,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "nike",
@@ -648,7 +843,16 @@
       "package_path": "dist/packages/nike.macpkg",
       "sha256": "8a21883fe3984da321dfd9d59d68bdd879de0052b324dfc56b8b98bfd5e919cc",
       "size_bytes": 4800,
-      "updated_at": "2026-12-31T15:01:11Z"
+      "updated_at": "2026-12-31T15:01:11Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 9,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "thespis",
@@ -676,7 +880,16 @@
       "package_path": "dist/packages/thespis.macpkg",
       "sha256": "c16ee6012b628bda5f799a5c4a0aff5b690e46dcb46d3009bd6293fe4ba1eecb",
       "size_bytes": 6741,
-      "updated_at": "2026-12-27T23:49:06Z"
+      "updated_at": "2026-12-27T23:49:06Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 6,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "odysseus",
@@ -684,8 +897,8 @@
       "name": "Odysseus",
       "mythological_meaning": "Destansı yolculukların bilge gezgini ve rota ustası",
       "category": "Seyahat",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Seyahat planlayıcı, iklim bazlı akıllı valiz listesi, çoklu döviz defteri ve acil taksici kartı.",
       "description": "Pasaport damgaları ve harita konturlarından ilham alan eksiksiz gezi yöneticisi: gün gün rota, valiz listesi ve döviz harcama takibi.",
       "features": [
@@ -696,15 +909,25 @@
         "Gezi Günlüğü & Ziyaret Edilen Şehirler İstatistik Pasaportu"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Sıcak seyahat kremi (#f6f1e7), petrol mavisi (#155e75) ve pas turuncusu (#c2410c) pasaport damga estetiği.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='11' stroke='#0e7490' stroke-width='2'/><polygon points='16,8 19,16 16,24 13,16' fill='#eef2f8'/></svg>",
       "package_path": "dist/packages/odysseus.macpkg",
-      "sha256": "ced1c60f6f44d9b037d54148090ee1912e396ad4d557f50c73dcc92c7c00dd1b",
-      "size_bytes": 4891,
-      "updated_at": "2026-12-27T23:49:06Z"
+      "sha256": "daf7137f26c22a44df699697b5f66fd99c4059b0abbbe5d78202fc81aa0fe088",
+      "size_bytes": 4998,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 302,
+        "back_ok": true,
+        "buttons": 10,
+        "tested_at": "2026-12-31T15:20:20Z"
+      }
     },
     {
       "id": "herakles",
@@ -733,7 +956,16 @@
       "package_path": "dist/packages/herakles.macpkg",
       "sha256": "bc23714832d5112ec4f44219f856e095f2acb3d10a675aab56aad98ffc1c7746",
       "size_bytes": 5689,
-      "updated_at": "2026-12-31T15:01:11Z"
+      "updated_at": "2026-12-31T15:01:11Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 315,
+        "back_ok": true,
+        "buttons": 8,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "nirvana",
@@ -761,7 +993,16 @@
       "package_path": "dist/packages/nirvana.macpkg",
       "sha256": "260ba4dbca268d662ef53e756e118a47a5e05d13043761e38bc9802ad6c79eec",
       "size_bytes": 4844,
-      "updated_at": "2026-12-27T23:49:06Z"
+      "updated_at": "2026-12-27T23:49:06Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 349,
+        "back_ok": true,
+        "buttons": 12,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "hebe",
@@ -789,7 +1030,16 @@
       "package_path": "dist/packages/hebe.macpkg",
       "sha256": "976963f4eb283db8968f2a5e25c563cffeab26d29d498e92cbfca28675c97adb",
       "size_bytes": 4592,
-      "updated_at": "2026-12-27T23:49:50Z"
+      "updated_at": "2026-12-27T23:49:50Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 324,
+        "back_ok": true,
+        "buttons": 12,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "chronos",
@@ -817,7 +1067,16 @@
       "package_path": "dist/packages/chronos.macpkg",
       "sha256": "470ebb161c46e44039c5b35b993436eceab4a74c1b4168cae85003856c07b229",
       "size_bytes": 6336,
-      "updated_at": "2026-12-27T23:49:50Z"
+      "updated_at": "2026-12-27T23:49:50Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 8,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "dionysos",
@@ -845,7 +1104,16 @@
       "package_path": "dist/packages/dionysos.macpkg",
       "sha256": "7a68779cd3e2fcc05caadd35a30e8fba5b0deb51e135bdced2e0eec4e64ca01f",
       "size_bytes": 6364,
-      "updated_at": "2026-12-27T23:49:50Z"
+      "updated_at": "2026-12-27T23:49:50Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 8,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "asklepios",
@@ -873,7 +1141,16 @@
       "package_path": "dist/packages/asklepios.macpkg",
       "sha256": "45610c12b3329d9c025a15f50c9c8b6485d9cced7fe40e287bfc790ce1a2439e",
       "size_bytes": 6206,
-      "updated_at": "2026-12-27T23:49:50Z"
+      "updated_at": "2026-12-27T23:49:50Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 4,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "aphrodite",
@@ -881,8 +1158,8 @@
       "name": "Aphrodite",
       "mythological_meaning": "Güzellik, zarafet ve kişisel bakım tanrıçası",
       "category": "Yaşam",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Saç/bakım geçmişi günlüğü, sabah-akşam rutin & içerik çakışma uyarısı, ürün PAO (6M/12M) sayacı.",
       "description": "Minimalist spa estetiğinde kişisel bakım asistanı: kesim/boya kodları, kozmetik ömrü takibi ve hizmet bütçe hesaplayıcısı.",
       "features": [
@@ -893,15 +1170,25 @@
         "Periyodik Bakım Randevu Hatırlatıcı"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Yumuşak spa kumu (#f7f2ee), gül kurusu (#9d4c65) ve sakin kömür metinler, ferah rutin kartları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='13' r='6.5' stroke='#ec4899' stroke-width='2'/><path d='M16 19.5V27M12.5 23.5H19.5' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/aphrodite.macpkg",
-      "sha256": "c6c80b517b645a62d93dbbf99b2ae6105e441afb529f14dc639d5eec8bfe65f3",
-      "size_bytes": 5731,
-      "updated_at": "2026-12-27T23:50:38Z"
+      "sha256": "a7fd1b05a904ca1b388a84992a3dc68ada8eace5d7cf93e597b7c5b9c3b66fe7",
+      "size_bytes": 5817,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 336,
+        "back_ok": true,
+        "buttons": 8,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "bacchus",
@@ -929,7 +1216,16 @@
       "package_path": "dist/packages/bacchus.macpkg",
       "sha256": "da464ac240261f3fad8ecd1c6d8e62da62409c20029ec9314b977ab2225fb2e9",
       "size_bytes": 5787,
-      "updated_at": "2026-12-27T23:50:38Z"
+      "updated_at": "2026-12-27T23:50:38Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 3,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "themis",
@@ -957,7 +1253,16 @@
       "package_path": "dist/packages/themis.macpkg",
       "sha256": "e783b2ad2e79c5de4990291139c1e31ea5148aa0f2708bce1847741b7a13f7cc",
       "size_bytes": 6306,
-      "updated_at": "2026-12-27T23:50:38Z"
+      "updated_at": "2026-12-27T23:50:38Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 7,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "hephaestus",
@@ -987,7 +1292,16 @@
       "package_path": "dist/packages/hephaestus.macpkg",
       "sha256": "5180cea8f6b3a9b03d97aa651eaea7440149e969d0ece606466c262629401675",
       "size_bytes": 6293,
-      "updated_at": "2026-12-27T23:50:38Z"
+      "updated_at": "2026-12-27T23:50:38Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 11,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "atlas",
@@ -1016,7 +1330,16 @@
       "package_path": "dist/packages/atlas.macpkg",
       "sha256": "9783110da847587bfe4b0754dde32c0d962bbc7f5aa06bc2f7a2586b7bcd1362",
       "size_bytes": 5133,
-      "updated_at": "2026-12-31T15:01:11Z"
+      "updated_at": "2026-12-31T15:01:11Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 12,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "minerva",
@@ -1044,7 +1367,16 @@
       "package_path": "dist/packages/minerva.macpkg",
       "sha256": "7f51fe57faf085b3e613bc35ab83d079943b84d670fec4ea0d1d36a9ba376bb4",
       "size_bytes": 4861,
-      "updated_at": "2026-12-27T23:51:31Z"
+      "updated_at": "2026-12-27T23:51:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 8,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "janus",
@@ -1072,7 +1404,16 @@
       "package_path": "dist/packages/janus.macpkg",
       "sha256": "9ebd52c8a010e4cea99225efebba97cfca9862daefa907c0e6f0fae86ab3d64b",
       "size_bytes": 8107,
-      "updated_at": "2026-12-27T23:51:31Z"
+      "updated_at": "2026-12-27T23:51:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 16,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "koinonia",
@@ -1100,7 +1441,16 @@
       "package_path": "dist/packages/koinonia.macpkg",
       "sha256": "6860b9dc0250f45f32284986d33b962d712bce465af09487aee1530a85968177",
       "size_bytes": 6327,
-      "updated_at": "2026-12-27T23:51:31Z"
+      "updated_at": "2026-12-27T23:51:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 10,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "mercurius",
@@ -1129,7 +1479,16 @@
       "package_path": "dist/packages/mercurius.macpkg",
       "sha256": "c645d2e5eb9c740563c6d9e0af2cb353d16ce651a9181a3c529a91b13c5b4c35",
       "size_bytes": 5064,
-      "updated_at": "2026-12-31T15:01:11Z"
+      "updated_at": "2026-12-31T15:01:11Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 10,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "daedalus",
@@ -1159,7 +1518,16 @@
       "package_path": "dist/packages/daedalus.macpkg",
       "sha256": "ea1059c78768c7d4c22b51addeb57967a76e80aaa3d05f4f37523892440ec949",
       "size_bytes": 5678,
-      "updated_at": "2026-12-27T23:52:16Z"
+      "updated_at": "2026-12-27T23:52:16Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 5,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "vulcan",
@@ -1187,7 +1555,16 @@
       "package_path": "dist/packages/vulcan.macpkg",
       "sha256": "e0c5449bf743f468e2feb950cc2ec784d4d176ce72d147c332272e737ec4ebe8",
       "size_bytes": 6914,
-      "updated_at": "2026-12-27T23:52:16Z"
+      "updated_at": "2026-12-27T23:52:16Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 6,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "charon",
@@ -1218,7 +1595,16 @@
       "package_path": "dist/packages/charon.macpkg",
       "sha256": "8092bac9b72f1f88a0ea89cf5b112fe385ab83bfd068cd54ecf1201bcec746bb",
       "size_bytes": 6124,
-      "updated_at": "2026-12-27T23:52:16Z"
+      "updated_at": "2026-12-27T23:52:16Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 0,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "aegis-vault",
@@ -1226,8 +1612,8 @@
       "name": "Aegis Vault",
       "mythological_meaning": "Koruyucu kalkan ve güvenli görsel arşivi",
       "category": "Medya",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "PIN korumalı gizli fotoğraf kasası, WebP boyut küçültücü, belge/fiş etiketleyici ve depolama analizi.",
       "description": "Minimalist koyu fotoğraf kasası: görselleri cihazda sıkıştırır, PIN arkasında izole saklar ve belge/anı olarak ayırır.",
       "features": [
@@ -1238,15 +1624,25 @@
         "Seçili Anıları Tarihli JSON/Görsel Paket Olarak Dışa Aktarma"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Derin galeri siyahı (#090b0f), ince gümüş kasa çizgileri ve net MB tasarruf çubuğu.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='7' width='22' height='18' rx='3' stroke='#a855f7' stroke-width='2'/><circle cx='12' cy='13' r='2' fill='#eef2f8'/><path d='M7 22L13 17L17 20L21 15L25 22' stroke='#a855f7' stroke-width='1.8' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/aegis-vault.macpkg",
-      "sha256": "0b4064c8c2ac0a21314b954b83d102984fe15dd0e4fd7a620f3810581befe5a0",
-      "size_bytes": 4581,
-      "updated_at": "2026-12-27T23:55:49Z"
+      "sha256": "fcfd5db1157eabed84141921cdcc9d30d42cd481734f8c7baf74a2ff38137156",
+      "size_bytes": 4662,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 8,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "calliope",
@@ -1274,7 +1670,16 @@
       "package_path": "dist/packages/calliope.macpkg",
       "sha256": "e89b8bbebbbbf8b8dc9ccb994e73d911cafe60d17f8c19c2c0c5087849176735",
       "size_bytes": 6748,
-      "updated_at": "2026-12-27T23:55:49Z"
+      "updated_at": "2026-12-27T23:55:49Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 9,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "terpsichore",
@@ -1282,8 +1687,8 @@
       "name": "Terpsichore",
       "mythological_meaning": "Ritim, dans ve hareketli sahnenin ilham perisi",
       "category": "Medya",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "9:16 dikey klip oynatıcı, A-B döngü & 0.5x inceleme, bilinçli izleme sayacı ve zaman damgalı notlar.",
       "description": "Eğitim ve mikro-bilgi odaklı tam ekran dikey video oynatıcı: belirli 5 saniyeyi A-B döngüsüne alma ve saniye bazlı not düşme.",
       "features": [
@@ -1294,15 +1699,25 @@
         "Konu Etiketli Koleksiyon Klasörleri & 9:16 Kapak Karesi Yakalama"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Tam ekran sinematik siyah (#060709), yarı saydam ince yan aksiyon kapsülleri ve parlak beyaz kontroller.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='9' y='4' width='14' height='24' rx='3' stroke='#ec4899' stroke-width='2'/><polygon points='14,12 20,16 14,20' fill='#eef2f8'/></svg>",
       "package_path": "dist/packages/terpsichore.macpkg",
-      "sha256": "c033c011714bb2ab912f5d35d0479dd38a65bb6c48ca5829243082ce903d8bdd",
-      "size_bytes": 4724,
-      "updated_at": "2026-12-27T23:55:49Z"
+      "sha256": "c2bab70c42535f2131e2ba3a8a18f429881d1c447f6224b8eebc04e43ccce10a",
+      "size_bytes": 4804,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 16,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "eirene",
@@ -1330,7 +1745,16 @@
       "package_path": "dist/packages/eirene.macpkg",
       "sha256": "7db860f113a2e3e425e264f5ae03d5e7671e956e8dc1ed4b42d42b5375065a0b",
       "size_bytes": 4377,
-      "updated_at": "2026-12-27T23:55:49Z"
+      "updated_at": "2026-12-27T23:55:49Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 6,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "penates",
@@ -1358,7 +1782,16 @@
       "package_path": "dist/packages/penates.macpkg",
       "sha256": "9b02dcc429790d2483d69abfde3dfc022702ed8d9174e86602ad9fe77f5f0229",
       "size_bytes": 6418,
-      "updated_at": "2026-12-28T00:00:00Z"
+      "updated_at": "2026-12-28T00:00:00Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 2,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "panacea",
@@ -1388,7 +1821,16 @@
       "package_path": "dist/packages/panacea.macpkg",
       "sha256": "b82145318bdff9625cb059dffbcf2f68f6ecf0c6bbdf3bda8fba10ad7455f2ae",
       "size_bytes": 5042,
-      "updated_at": "2026-12-28T00:00:00Z"
+      "updated_at": "2026-12-28T00:00:00Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 13,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "pygmalion",
@@ -1396,8 +1838,8 @@
       "name": "Pygmalion",
       "mythological_meaning": "Eserlerine hayat veren efsanevi heykeltraş ve sanatçı",
       "category": "Tasarım",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Katmanlı mobil grafik tasarım stüdyosu, hazır oran şablonları, WCAG kontrast denetçisi ve PNG/SVG çıktı.",
       "description": "Koyu nötr tuval üzerinde katmanlı metin/şekil ekleme, hizalama ızgarası, renk uyumu ve yüksek çözünürlüklü dışa aktarma.",
       "features": [
@@ -1408,15 +1850,25 @@
         "Yüksek Çözünürlüklü PNG & Şeffaf Arka Plan Dışa Aktarma"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Profesyonel nötr koyu gri stüdyo (#141519), katman çekmecesi, hassas kaydırıcılar ve sade ikon araç çubuğu.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='6' y='6' width='14' height='14' rx='2' stroke='#38bdf8' stroke-width='2'/><circle cx='20' cy='20' r='7' stroke='#eef2f8' stroke-width='2' fill='#141519'/></svg>",
       "package_path": "dist/packages/pygmalion.macpkg",
-      "sha256": "b6b88214752eade1c749fcfc298a3bfc6b4a47c59aef6e6ae4feb337fcc93d64",
-      "size_bytes": 3998,
-      "updated_at": "2026-12-28T00:00:00Z"
+      "sha256": "e1d941ffbfa2291bc7327f5d2ab8d8b65ae4ee2e7d766aa0e21d44a12a39f980",
+      "size_bytes": 4075,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 9,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "clio",
@@ -1444,7 +1896,16 @@
       "package_path": "dist/packages/clio.macpkg",
       "sha256": "325dd443321c873dfc56b782b22240bcce8fc8230c728c52a64fe2fe22c91a23",
       "size_bytes": 5900,
-      "updated_at": "2026-12-28T00:00:00Z"
+      "updated_at": "2026-12-28T00:00:00Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 7,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "thoth",
@@ -1474,7 +1935,16 @@
       "package_path": "dist/packages/thoth.macpkg",
       "sha256": "325b61514004019a153f3093bd9fb33bf46d9491335a7b244928ec1c199ddd69",
       "size_bytes": 5607,
-      "updated_at": "2026-12-28T00:00:11Z"
+      "updated_at": "2026-12-28T00:00:11Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 300,
+        "back_ok": true,
+        "buttons": 11,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "oracle",
@@ -1502,7 +1972,16 @@
       "package_path": "dist/packages/oracle.macpkg",
       "sha256": "a57d8fc7343525baa4cf60d477ba7270a1c123a453f6e85e675dd21b32a6a38d",
       "size_bytes": 4791,
-      "updated_at": "2026-12-28T00:08:05Z"
+      "updated_at": "2026-12-28T00:08:05Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 6,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "bricolage",
@@ -1530,7 +2009,16 @@
       "package_path": "dist/packages/bricolage.macpkg",
       "sha256": "7ac6a419b9df98e634ebe81e0530a1464c1385b23fc6c6d71a310a2738715119",
       "size_bytes": 5328,
-      "updated_at": "2026-12-28T00:08:05Z"
+      "updated_at": "2026-12-28T00:08:05Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 6,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "apollo",
@@ -1558,7 +2046,16 @@
       "package_path": "dist/packages/apollo.macpkg",
       "sha256": "a377e2506f152235ecc3d261e355299ac14451b5b41c4c5c22e954dc48129e2b",
       "size_bytes": 4673,
-      "updated_at": "2026-12-28T00:12:16Z"
+      "updated_at": "2026-12-28T00:12:16Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 324,
+        "back_ok": true,
+        "buttons": 11,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "orpheus",
@@ -1566,8 +2063,8 @@
       "name": "Orpheus",
       "mythological_meaning": "Liriyle tüm doğayı büyüleyen efsanevi müzisyen",
       "category": "Müzik",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Yerel ses oynatıcı, gerçek 10-bant Web Audio ekolayzır, A-B döngü/hız kontrolü, akor/söz notu ve uyku sayacı.",
       "description": "Plak/kaset sadeliğinde çalışan, gerçek 10-bant ekolayzırlı ve müzisyenler için A-B döngü destekli yerel müzik oynatıcısı.",
       "features": [
@@ -1578,15 +2075,25 @@
         "Yumuşak Fade-Out Uyku Zamanlayıcısı & Dinleme Sayacı"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Sıcak analog vinil siyahı (#111114), turuncu/bakır VU çizgileri ve temiz kaydırmalı ekolayzır.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M12 22V9L24 6V19' stroke='#f59e0b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='9.5' cy='22' r='2.8' stroke='#eef2f8' stroke-width='2'/><circle cx='21.5' cy='19' r='2.8' stroke='#eef2f8' stroke-width='2'/></svg>",
       "package_path": "dist/packages/orpheus.macpkg",
-      "sha256": "be5a2bffb29c0a8c21ecea03f8ae8da644ee3c483f35f7af7d45bba3a1340feb",
-      "size_bytes": 5103,
-      "updated_at": "2026-12-28T00:12:16Z"
+      "sha256": "5000dec195e3b842b1f51f36288ace6789dd261cfd054dae140c62edae60bc78",
+      "size_bytes": 5184,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 10,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "janus-tempo",
@@ -1594,8 +2101,8 @@
       "name": "Janus Tempo",
       "mythological_meaning": "Zaman geçitleri, takvim ve düzenli yaşam döngüleri",
       "category": "Verimlilik",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Zaman bloklamalı takvim, enerji haritası, sınav/hedef geri sayımı, .ics içe/dışa aktarma ve yıllık ısı haritası.",
       "description": "İsviçre tipografisi netliğinde günlük/aylık takvim, 30 dakikalık zaman bloklama ve yıllık yoğunluk ısı haritası.",
       "features": [
@@ -1606,6 +2113,7 @@
         "12 Aylık Kuşbakışı Yoğunluk Isı Haritası"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "İsviçre ızgara beyazı (#fcfcfd), keskin siyah rakamlar ve tek kırmızı (#dc2626) güncel gün çizgisi.",
@@ -1614,9 +2122,18 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='7' width='22' height='20' rx='3' stroke='#ef4444' stroke-width='2'/><path d='M5 13H27M11 4V9M21 4V9' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/janus-tempo.macpkg",
-      "sha256": "950c69f2e945b7e5afd7e73631862b2e992154118b423a4b2d028a0df169d6c8",
-      "size_bytes": 4792,
-      "updated_at": "2026-12-28T00:12:16Z"
+      "sha256": "4a015c5e139f63387c29971a27898f542ecf4497ea8c603f4fd72143fc246aaa",
+      "size_bytes": 4867,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 1,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "midas",
@@ -1644,7 +2161,16 @@
       "package_path": "dist/packages/midas.macpkg",
       "sha256": "f3390fd11a949f240dc8fb8a94a1dae1b9a3a4cab2781bb56f8d60fae9d8d1bc",
       "size_bytes": 4732,
-      "updated_at": "2026-12-28T00:12:16Z"
+      "updated_at": "2026-12-28T00:12:16Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 336,
+        "back_ok": true,
+        "buttons": 11,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "iris-atelier",
@@ -1672,7 +2198,16 @@
       "package_path": "dist/packages/iris-atelier.macpkg",
       "sha256": "f436fbef44a328532176931f2e17175f9d56263271be72d7b93ca121ca93e5a5",
       "size_bytes": 4918,
-      "updated_at": "2026-12-28T00:15:16Z"
+      "updated_at": "2026-12-28T00:15:16Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 295,
+        "back_ok": true,
+        "buttons": 6,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "kino",
@@ -1680,8 +2215,8 @@
       "name": "Kino",
       "mythological_meaning": "Aion / Kino — Hareketli zamanın sanatsal kurgusu",
       "category": "Medya",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Video kırpma & kesit kurgu, 0.25x-4x hız kontrolü, renk filtresi, 9:16 oran ve milisaniye kare yakalama.",
       "description": "Koyu kurgu ekranında cihazdaki videoları kırpma, hız değiştirme, renk tonlama ve yüksek kaliteli kare (Frame Grab) çıkarma aracı.",
       "features": [
@@ -1692,15 +2227,25 @@
         "Milisaniye Hassasiyetli Kare Yakalama (Frame Grab -> yüksek çözünürlüklü PNG kaydet)"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Koyu kurgu masası (#0d0f14), hassas sarı/turkuaz kırpma tutamaçları ve canlı önizleme penceresi.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='8' width='18' height='16' rx='3' stroke='#38bdf8' stroke-width='2'/><path d='M22 13L28 9.5V22.5L22 19V13Z' stroke='#eef2f8' stroke-width='2' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/kino.macpkg",
-      "sha256": "fe16ca3723744ec77742d1af418837f3b9bf277df4068cc6296f12c49ee73fb8",
-      "size_bytes": 3985,
-      "updated_at": "2026-12-28T00:15:16Z"
+      "sha256": "f14d08183199d058dbbb9248dc6ffb02b933964cdfda37216016c4a938bd3896",
+      "size_bytes": 5033,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 17,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "echo",
@@ -1730,7 +2275,16 @@
       "package_path": "dist/packages/echo.macpkg",
       "sha256": "014c4e26a41ecf4c6dff1843ef0188a388ce3d4dcee0a0ae406ee77d2d5e2c71",
       "size_bytes": 4981,
-      "updated_at": "2026-12-31T14:57:26Z"
+      "updated_at": "2026-12-31T14:57:26Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 4,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "aureus",
@@ -1758,7 +2312,16 @@
       "package_path": "dist/packages/aureus.macpkg",
       "sha256": "5f9b5d56ea4b2211e282ab174e5f16eb6a9c08116f64c7e5e9dc0aca351cf2c7",
       "size_bytes": 5729,
-      "updated_at": "2026-12-31T15:01:26Z"
+      "updated_at": "2026-12-31T15:01:26Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 1,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "zephyrus",
@@ -1788,7 +2351,16 @@
       "package_path": "dist/packages/zephyrus.macpkg",
       "sha256": "33e3d3d651399049a0b74394871fdf3a7772ca3122fdd76f2d44f523e89e066f",
       "size_bytes": 4989,
-      "updated_at": "2026-12-28T00:17:40Z"
+      "updated_at": "2026-12-28T00:17:40Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 8,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "vocation",
@@ -1816,7 +2388,16 @@
       "package_path": "dist/packages/vocation.macpkg",
       "sha256": "3f472a5d8a31435332ff5e1aecaab9c3153a7faeabb38238f085d363df2d8993",
       "size_bytes": 5280,
-      "updated_at": "2026-12-28T00:17:40Z"
+      "updated_at": "2026-12-28T00:17:40Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 326,
+        "back_ok": true,
+        "buttons": 17,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "iris-live",
@@ -1847,7 +2428,16 @@
       "package_path": "dist/packages/iris-live.macpkg",
       "sha256": "ad157f12028f0cf323516ec27cc4d15397dea008fd46343c7c59e64083f52d38",
       "size_bytes": 4712,
-      "updated_at": "2026-12-28T00:17:40Z"
+      "updated_at": "2026-12-28T00:17:40Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 13,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "musa",
@@ -1875,7 +2465,16 @@
       "package_path": "dist/packages/musa.macpkg",
       "sha256": "fd2046ee16804e32170a0953ec86ed6c75e93935da6fa0acb857d0a71d9b82e5",
       "size_bytes": 8342,
-      "updated_at": "2026-12-28T00:17:40Z"
+      "updated_at": "2026-12-28T00:17:40Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 24,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "pegasus",
@@ -1903,7 +2502,16 @@
       "package_path": "dist/packages/pegasus.macpkg",
       "sha256": "149e40f860ac5acddf8f99fae1bb413eadd71968669c9dba68c13e7651fff9a2",
       "size_bytes": 4970,
-      "updated_at": "2026-12-28T00:21:39Z"
+      "updated_at": "2026-12-28T00:21:39Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 310,
+        "back_ok": true,
+        "buttons": 9,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "hygeia",
@@ -1931,7 +2539,16 @@
       "package_path": "dist/packages/hygeia.macpkg",
       "sha256": "773916672ec74566c9802345a693679e7f33e9908a69d1f60b7a39a591cee721",
       "size_bytes": 7987,
-      "updated_at": "2026-12-28T00:21:39Z"
+      "updated_at": "2026-12-28T00:21:39Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 17,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "ariadne",
@@ -1961,7 +2578,16 @@
       "package_path": "dist/packages/ariadne.macpkg",
       "sha256": "34f6b36f49ee2bef84ff872d77f10466935febe299fb052ffed8963103baa2bc",
       "size_bytes": 5269,
-      "updated_at": "2026-12-28T00:21:39Z"
+      "updated_at": "2026-12-28T00:21:39Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 6,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "sideros",
@@ -1969,8 +2595,8 @@
       "name": "Sideros",
       "mythological_meaning": "Demir yollar, istasyonlar ve kesintisiz hatların simgesi",
       "category": "Ulaşım",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "1.0.1",
+      "build": 2,
       "short_description": "Tren/YHT sefer tablosu, vagon/güneş koltuk stratejisi, aktarma tampon hesabı, iniş alarmı ve demiryolu pasaportu.",
       "description": "Klasik tren istasyonu kalkış panosu estetiğinde YHT/banliyö planlama, koltuk yönü rehberi ve çevrimdışı sefer defteri.",
       "features": [
@@ -1981,6 +2607,7 @@
         "Kişisel Demiryolu Pasaportu (toplam kat edilen km ve geçilen istasyon günlüğü)"
       ],
       "changelog": [
+        "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Split-flap tren istasyonu siyahı (#111317), sarı kalkış harfleri (#fbbf24) ve net hat diyagramı.",
@@ -1989,9 +2616,18 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='8' y='5' width='16' height='18' rx='4' stroke='#fbbf24' stroke-width='2'/><path d='M8 14H24M11 23L8 27M21 23L24 27' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/><circle cx='12' cy='18.5' r='1.3' fill='#fbbf24'/><circle cx='20' cy='18.5' r='1.3' fill='#fbbf24'/></svg>",
       "package_path": "dist/packages/sideros.macpkg",
-      "sha256": "960035f74d51cfb79c0e9de517cdd37395bdb86be0ce7dd9a6c04bd7221806f4",
-      "size_bytes": 7375,
-      "updated_at": "2026-12-28T00:21:39Z"
+      "sha256": "57829019d3275429facefb5807fda36cddaf5f2a510b27456602abb631dec1d8",
+      "size_bytes": 7455,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 13,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "babel",
@@ -2021,7 +2657,16 @@
       "package_path": "dist/packages/babel.macpkg",
       "sha256": "b565565c16d3434e43bed7ead46c9d931a0cb25813084eeee5c92c6ba74289e4",
       "size_bytes": 4764,
-      "updated_at": "2026-12-28T00:24:27Z"
+      "updated_at": "2026-12-28T00:24:27Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 25,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "veritas",
@@ -2051,7 +2696,16 @@
       "package_path": "dist/packages/veritas.macpkg",
       "sha256": "b524f60b852f8961f9f19e0cd0d10b945e8fd08e20e29a80437ca0080783008b",
       "size_bytes": 5057,
-      "updated_at": "2026-12-28T00:24:27Z"
+      "updated_at": "2026-12-28T00:24:27Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 5,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "archimedes",
@@ -2079,7 +2733,16 @@
       "package_path": "dist/packages/archimedes.macpkg",
       "sha256": "99dc93e25808f39b9a6b4e504729d160b3187681bab8918d03dba692f96c1c6e",
       "size_bytes": 5616,
-      "updated_at": "2026-12-31T14:57:26Z"
+      "updated_at": "2026-12-31T14:57:26Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 25,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "lyra",
@@ -2109,7 +2772,16 @@
       "package_path": "dist/packages/lyra.macpkg",
       "sha256": "85c4c3fc774119634ac21927500c35f1b8776a2d628d6bc7508dbc05b29d3508",
       "size_bytes": 8952,
-      "updated_at": "2026-12-28T00:24:27Z"
+      "updated_at": "2026-12-28T00:24:27Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 46,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "pinakotheke",
@@ -2137,7 +2809,16 @@
       "package_path": "dist/packages/pinakotheke.macpkg",
       "sha256": "d8456bc4b174fa1c5f70a1fff74df48f4f16a86152aa30d4667a8be78b378545",
       "size_bytes": 5335,
-      "updated_at": "2026-12-31T14:57:26Z"
+      "updated_at": "2026-12-31T14:57:26Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 2,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "melpomene",
@@ -2165,7 +2846,16 @@
       "package_path": "dist/packages/melpomene.macpkg",
       "sha256": "45849c5aa9a0317539624b380b69edf7060e15594b754b44edfa5cf7445f1a7b",
       "size_bytes": 7697,
-      "updated_at": "2026-12-28T00:27:38Z"
+      "updated_at": "2026-12-28T00:27:38Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 17,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "aoidos",
@@ -2193,7 +2883,16 @@
       "package_path": "dist/packages/aoidos.macpkg",
       "sha256": "e98810488ba17d3114cb43f6cc64b017befb49696cee370dc7ad4a3271a83ba0",
       "size_bytes": 4136,
-      "updated_at": "2026-12-31T15:01:26Z"
+      "updated_at": "2026-12-31T15:01:26Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 7,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "rhapsode",
@@ -2223,7 +2922,16 @@
       "package_path": "dist/packages/rhapsode.macpkg",
       "sha256": "192a084e4fc7f823c515b4c3cde70b0088be0c7acd761152789a7e8300b96442",
       "size_bytes": 4302,
-      "updated_at": "2026-12-31T15:01:26Z"
+      "updated_at": "2026-12-31T15:01:26Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 11,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "sisyphus-breaker",
@@ -2253,7 +2961,16 @@
       "package_path": "dist/packages/sisyphus-breaker.macpkg",
       "sha256": "fe9fe071c4bd150eaa2b695d7f23ab4b7508f1db073643713da39b279c7a1962",
       "size_bytes": 4204,
-      "updated_at": "2026-12-31T15:01:26Z"
+      "updated_at": "2026-12-31T15:01:26Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 6,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "cerberus",
@@ -2283,7 +3000,16 @@
       "package_path": "dist/packages/cerberus.macpkg",
       "sha256": "1703437e498f1ef4e006add5d4e2f3a5e52d0d61ad8bf5f786e3e6d49a4b626a",
       "size_bytes": 5193,
-      "updated_at": "2026-12-31T15:02:25Z"
+      "updated_at": "2026-12-31T15:02:25Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 2,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "selene",
@@ -2313,7 +3039,16 @@
       "package_path": "dist/packages/selene.macpkg",
       "sha256": "621b76ebfc6e8b4c6601161df3f01a5cdaefd526696c80d3a11f8f5344bf31b8",
       "size_bytes": 4339,
-      "updated_at": "2026-12-31T15:02:25Z"
+      "updated_at": "2026-12-31T15:02:25Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 331,
+        "back_ok": true,
+        "buttons": 11,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "argos",
@@ -2344,7 +3079,16 @@
       "package_path": "dist/packages/argos.macpkg",
       "sha256": "5904ec24069be0ab927147305a698fa39c9773e2a895c4d1a9495309c5c84b26",
       "size_bytes": 8345,
-      "updated_at": "2026-12-28T00:30:44Z"
+      "updated_at": "2026-12-28T00:30:44Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 19,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "mentor",
@@ -2372,7 +3116,16 @@
       "package_path": "dist/packages/mentor.macpkg",
       "sha256": "6b7c8b760a90b8eb15283c946769047666f48d8f5bb1ada47237e98259f9d94c",
       "size_bytes": 4627,
-      "updated_at": "2026-12-31T15:02:25Z"
+      "updated_at": "2026-12-31T15:02:25Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 6,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "prometheus",
@@ -2400,7 +3153,92 @@
       "package_path": "dist/packages/prometheus.macpkg",
       "sha256": "ae5b4366ebb4f092b9664f33cffccf098b2e9e336d3aaa115c737480f044be94",
       "size_bytes": 5825,
-      "updated_at": "2026-12-31T15:02:25Z"
+      "updated_at": "2026-12-31T15:02:25Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 2,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
+    },
+    {
+      "id": "plouton",
+      "number": 83,
+      "name": "Plouton",
+      "mythological_meaning": "Değerli hazinelerin, kartların ve geçişlerin koruyucusu",
+      "category": "Finans",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Katmanlı sadakat/barkod kart cüzdanı, hediye çeki SKT alarmı, QR vCard kartvizit ve 2 sn nakit fişi.",
+      "description": "Fiziksel deri kartlık hissiyatında üst üste dizilen kart destesi, kasada tam parlaklık barkod/QR ve nakit harcama fişi.",
+      "features": [
+        "Katmanlı Renkli Sadakat/Üyelik Kartı Destesi (Code128/Barkod çizici + kasada tek tık tam parlak görünüm)",
+        "Hediye Çeki & Puan Son Kullanma Tarihi Hatırlatıcısı",
+        "Kişisel Dijital vCard (Ad/Tel/Mail -> okutulabilir QR Kartvizit)",
+        "2 Saniyede Hızlı Nakit Harcama Fişi & Günlük Cep Özeti",
+        "Özelleştirilebilir Kart Renkleri & Kategori Etiketleri"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Fiziksel mat deri siyahı (#0e1015), renkli katmanlı (stacked) kart destesi ve dokununca öne çıkan kartlar.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='7' width='24' height='18' rx='4' stroke='#a78bfa' stroke-width='2'/><path d='M20 14H28V18H20A2 2 0 0 1 20 14Z' stroke='#eef2f8' stroke-width='1.8'/></svg>",
+      "package_path": "dist/packages/plouton.macpkg",
+      "sha256": "0fed73ba26706932d0ae582b52c1901af3f7eb4defaf3b8a2f71db9c4f0bf609",
+      "size_bytes": 5304,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 5,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
+    },
+    {
+      "id": "argus-eye",
+      "number": 84,
+      "name": "Argus Eye",
+      "mythological_meaning": "Anında gören ve her kodu çözen keskin göz",
+      "category": "Araçlar",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Canlı QR/barkod tarayıcı (BarcodeDetector), oltalama link kontrolü, SVG/PNG QR üretici ve toplu tarama CSV.",
+      "description": "Sıfır gecikmeli kamera vizörü ve güçlü çok amaçlı QR üreticisi: şüpheli URL'leri açmadan alan adını analiz eder.",
+      "features": [
+        "Canlı Kamera QR/Barkod Tarayıcı (BarcodeDetector + manuel/görsel giriş & fener anahtarı MACBridge.setTorch)",
+        "Güvenli Link & Oltalama (Phishing) Ön Denetleyici (alan adı, HTTP/HTTPS, punycode/kısaltma uyarısı)",
+        "Tam Çevrimdışı Saf JS QR Kod Üretici (Link, Wi-Fi, WhatsApp, vCard, Metin -> PNG indir)",
+        "Toplu Envanter Tarama (Batch Scan) & Tek Tıkla CSV Dışa Aktarma",
+        "Aranabilir, Favorilenebilir Tarama Geçmişi"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Saf siyah vizör (#07090d), keskin köşe tarama çerçevesi (#38bdf8), tek dokunuş fener ve üretici sekmesi.",
+      "permissions": [
+        "camera"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 11V6H10M22 6H27V11M27 21V26H22M10 26H5V21' stroke='#38bdf8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/><rect x='11' y='11' width='4' height='4' fill='#eef2f8'/><rect x='17' y='11' width='4' height='4' fill='#38bdf8'/><rect x='11' y='17' width='4' height='4' fill='#38bdf8'/><rect x='17' y='17' width='4' height='4' fill='#eef2f8'/></svg>",
+      "package_path": "dist/packages/argus-eye.macpkg",
+      "sha256": "1d3c84544c85f69425998cab997efbc8f2bfdcd172396b61d662da1c1c8bdf60",
+      "size_bytes": 7307,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 20,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "hermes-ledger",
@@ -2428,7 +3266,16 @@
       "package_path": "dist/packages/hermes-ledger.macpkg",
       "sha256": "79ba9d9c02597423371801c1fbb2b1d1bc1ced55533bb7eef678d835196bff9d",
       "size_bytes": 7220,
-      "updated_at": "2026-12-31T15:04:16Z"
+      "updated_at": "2026-12-31T15:04:16Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 1,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "hygieia-shield",
@@ -2456,7 +3303,16 @@
       "package_path": "dist/packages/hygieia-shield.macpkg",
       "sha256": "3201c7516719aacaa14d20e15e79418e4b2ed1838dc09a081186c1e3ed7a292b",
       "size_bytes": 6625,
-      "updated_at": "2026-12-31T15:04:16Z"
+      "updated_at": "2026-12-31T15:04:16Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 3,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "aegis",
@@ -2484,7 +3340,16 @@
       "package_path": "dist/packages/aegis.macpkg",
       "sha256": "a8c3951621045a05a674e3359fea8061b02a548135a7af93ddbf4a62626f89af",
       "size_bytes": 5962,
-      "updated_at": "2026-12-31T15:05:18Z"
+      "updated_at": "2026-12-31T15:05:18Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 10,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "athena",
@@ -2512,7 +3377,16 @@
       "package_path": "dist/packages/athena.macpkg",
       "sha256": "b859190f120f6684c42580f994eef27e3705c2680dd6bc4bc15d7af53543d251",
       "size_bytes": 6560,
-      "updated_at": "2026-12-31T15:05:18Z"
+      "updated_at": "2026-12-31T15:05:18Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 3,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "arete",
@@ -2540,7 +3414,16 @@
       "package_path": "dist/packages/arete.macpkg",
       "sha256": "706d82496607616623982dd1cbe16e461e10939ad8bee6c2d44fd56f5558b7ea",
       "size_bytes": 6040,
-      "updated_at": "2026-12-31T15:05:18Z"
+      "updated_at": "2026-12-31T15:05:18Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 3,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "libra",
@@ -2568,7 +3451,16 @@
       "package_path": "dist/packages/libra.macpkg",
       "sha256": "2b041fb0133dc4ddfefc5f069d533d4f2cf3959c79792aab9fb82ce9a5a3f32f",
       "size_bytes": 6648,
-      "updated_at": "2026-12-31T15:05:18Z"
+      "updated_at": "2026-12-31T15:05:18Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 2,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "plutus-growth",
@@ -2596,7 +3488,16 @@
       "package_path": "dist/packages/plutus-growth.macpkg",
       "sha256": "657101f321b413bc5f79cf53c57ca2d138c1567a5cd8da00b4dc3f6bf99a095f",
       "size_bytes": 4393,
-      "updated_at": "2026-12-31T15:07:53Z"
+      "updated_at": "2026-12-31T15:07:53Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 7,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "asclepia",
@@ -2624,7 +3525,16 @@
       "package_path": "dist/packages/asclepia.macpkg",
       "sha256": "861ed9158c136eeb9ee68753e63549fc741c3a8a8b7c958b5ea6b8c63fc0f66e",
       "size_bytes": 6354,
-      "updated_at": "2026-12-31T15:07:53Z"
+      "updated_at": "2026-12-31T15:07:53Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 5,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "hera",
@@ -2652,7 +3562,16 @@
       "package_path": "dist/packages/hera.macpkg",
       "sha256": "3e9eb30afebfae85c33d37f438a96a475ca648a948f7da4245b5de734785fe88",
       "size_bytes": 6579,
-      "updated_at": "2026-12-31T15:07:53Z"
+      "updated_at": "2026-12-31T15:07:53Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 5,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "euphrosyne",
@@ -2680,7 +3599,16 @@
       "package_path": "dist/packages/euphrosyne.macpkg",
       "sha256": "b16b27efe73d0ba245faf2b9eebea42fed0738066733d9a51938ca4293f5655d",
       "size_bytes": 6817,
-      "updated_at": "2026-12-31T15:07:53Z"
+      "updated_at": "2026-12-31T15:07:53Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 5,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "helios",
@@ -2710,7 +3638,16 @@
       "package_path": "dist/packages/helios.macpkg",
       "sha256": "7c22c0d8007652a6a02de55d5b314fc2d1e0ef552aba631796bf1bc5de6e1462",
       "size_bytes": 4349,
-      "updated_at": "2026-12-31T15:12:13Z"
+      "updated_at": "2026-12-31T15:12:13Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 11,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "tabula",
@@ -2738,7 +3675,55 @@
       "package_path": "dist/packages/tabula.macpkg",
       "sha256": "80a44f84886d02f411873e120fa8f4876d604ec151da2c708bbe60a40b85ee87",
       "size_bytes": 6225,
-      "updated_at": "2026-12-31T15:12:13Z"
+      "updated_at": "2026-12-31T15:12:13Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 306,
+        "back_ok": true,
+        "buttons": 7,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
+    },
+    {
+      "id": "eos",
+      "number": 97,
+      "name": "Eos",
+      "mythological_meaning": "Yunan mitolojisinde yeni güne uyandıran şafak tanrıçası",
+      "category": "Verimlilik",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "Erteleme savar matematik/sallama görevli alarm, şafak aydınlatma, Power Nap (15/26/90 dk) ve 5'li paralel sayaç.",
+      "description": "OLED başucu saati estetiğinde güvenilir alarm: uyanma görevleri, yumuşak şafak ışığı ve çoklu mutfak/çalışma zamanlayıcısı.",
+      "features": [
+        "Erteleme Savar Uyanma Görevleri (Alarmı kapatmak için 2 matematik sorusu çözme veya 10 kez sallama/dokunma)",
+        "Yumuşak Şafak (Fade-In) Ekran Aydınlatma & Kademeli Artan Web Audio Alarm Melodisi",
+        "Tek Dokunuşlu Power Nap (15 dk Zihin, 26 dk NASA, 90 dk Tam Döngü) Hazır Alarmları",
+        "5 Dakika Sonra 'Gerçekten Uyandın mı?' Wake-Up Check Teyidi",
+        "İsimlendirilebilir 5 Paralel Geri Sayım Zamanlayıcısı (Fırın, Çay, Mola vb.)"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "OLED gece siyahı (#050608), iri kısık kehribar/kırmızı rakamlar ve gün doğumu gradyan uyandırma ekranı.",
+      "permissions": [
+        "notifications"
+      ],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 22H26M9 22A7 7 0 0 1 23 22M16 8V11M8.5 13L10.5 15M23.5 13L21.5 15' stroke='#fb923c' stroke-width='2' stroke-linecap='round'/></svg>",
+      "package_path": "dist/packages/eos.macpkg",
+      "sha256": "37382661831e5fba202d96337dc91167c75200b3bf5d3b52e48f137011a3e141",
+      "size_bytes": 5201,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 13,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "cadmus",
@@ -2766,7 +3751,16 @@
       "package_path": "dist/packages/cadmus.macpkg",
       "sha256": "9cefeef804417d3f3cc5c44e5799b97261ec5985a626904bbcaae0a24597905a",
       "size_bytes": 6733,
-      "updated_at": "2026-12-31T15:12:13Z"
+      "updated_at": "2026-12-31T15:12:13Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 17,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     },
     {
       "id": "fama",
@@ -2794,7 +3788,54 @@
       "package_path": "dist/packages/fama.macpkg",
       "sha256": "85b2cf722e7d8db3c57b7e11c74c833c29b6ca6e7373c1a0e8d026db0dc1f0ae",
       "size_bytes": 5144,
-      "updated_at": "2026-12-31T15:15:09Z"
+      "updated_at": "2026-12-31T15:15:09Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 283,
+        "back_ok": true,
+        "buttons": 11,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
+    },
+    {
+      "id": "ludus",
+      "number": 100,
+      "name": "Ludus",
+      "mythological_meaning": "Latince'de oyun, strateji, ustalık ve saf keyif meydanı",
+      "category": "Oyun",
+      "version": "1.0.0",
+      "build": 1,
+      "short_description": "5'li tam oynanabilir 60 FPS mini oyun koleksiyonu: Aegis Reflex, Chrono Grid (2048), Sözcük Labirenti, Orbital Bounce ve Gölge Kararları.",
+      "description": "Web Audio prosedürel ses efektli, yüksek skorlu, 100% çevrimdışı 5 farklı tam oynanabilir mobil arcade ve strateji oyunu tek çatıda!",
+      "features": [
+        "Oyun 1 — Aegis Reflex: 60 FPS dokunmatik roguelike hayatta kalma arenası + seviye atlayınca 3 güçlendirme seçimi",
+        "Oyun 2 — Chrono Grid: Geri alma (Undo) ve Günlük Sabit Tohum (Daily Seed) destekli 2048 taktik bulmacası",
+        "Oyun 3 — Sözcük Labirenti: 6 denemeli 5 harfli Türkçe gizli kelime bulma oyunu",
+        "Oyun 4 — Orbital Bounce: Açı nişanlayıp toplarla blokları zincirleme kıran fizik tabanlı arcade",
+        "Oyun 5 — Gölge Kararları: 4 kaynağı (Halk/Hazine/Ordu/Bilim) dengede tutmaya çalıştığın sola/sağa karar oyunu",
+        "Ortak Sistem: Web Audio prosedürel ses efektleri (aç/kapa), yerel yüksek skor tablosu ve haptik geri bildirim"
+      ],
+      "changelog": [
+        "v1.0.0: İlk tam sürüm — 6 özgün özellik, izole depolama ve geri tuşu desteği."
+      ],
+      "theme_dna": "Modern indie arcade koyu zemin (#090b12), keskin geometrik neon-dengeli 60 FPS Canvas ve tatmin edici haptik ses efektleri.",
+      "permissions": [],
+      "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='9' width='24' height='14' rx='7' stroke='#38bdf8' stroke-width='2'/><path d='M10 13V19M7 16H13' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/><circle cx='20' cy='14.5' r='1.3' fill='#f43f5e'/><circle cx='23' cy='17.5' r='1.3' fill='#34d399'/></svg>",
+      "package_path": "dist/packages/ludus.macpkg",
+      "sha256": "0515c7ead5a127232d58a46d0f782242c685d0ae375c469ae5eb4fdbe4ee9e5c",
+      "size_bytes": 6311,
+      "updated_at": "2026-12-31T15:16:31Z",
+      "test_report": {
+        "passed": true,
+        "js_errors": 0,
+        "mobile_ok": true,
+        "scroll_width": 298,
+        "back_ok": true,
+        "buttons": 9,
+        "tested_at": "2026-12-31T15:19:03Z"
+      }
     }
   ]
 }

@@ -571,6 +571,36 @@ public class MainActivity extends AppCompatActivity {
         }
 
         @JavascriptInterface
+        public void fetchRemoteReportsAsync() {
+            ioPool.execute(() -> {
+                try {
+                    String repo = settingsPrefs.getString("repo", "Volpe-py/mini-app-case");
+                    String branch = settingsPrefs.getString("branch", "main");
+                    String pat = settingsPrefs.getString("pat", "");
+                    HttpURLConnection conn = openGitHubRequest(repo, branch, "reports.json", pat);
+                    int code = conn.getResponseCode();
+                    if (code != 200) throw new Exception("GitHub HTTP " + code);
+                    StringBuilder sb = new StringBuilder();
+                    try (BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
+                        String line;
+                        while ((line = br.readLine()) != null) sb.append(line).append('\n');
+                    }
+                    String quoted = JSONObject.quote(sb.toString());
+                    runOnUiThread(() -> webView.evaluateJavascript(
+                            "window.onMacReportsLoaded && window.onMacReportsLoaded({ok:true,data:JSON.parse(" + quoted + ")})",
+                            null
+                    ));
+                } catch (Exception e) {
+                    String msg = JSONObject.quote(e.getMessage() != null ? e.getMessage() : "Rapor alınamadı");
+                    runOnUiThread(() -> webView.evaluateJavascript(
+                            "window.onMacReportsLoaded && window.onMacReportsLoaded({ok:false,error:" + msg + "})",
+                            null
+                    ));
+                }
+            });
+        }
+
+        @JavascriptInterface
         public void installRemoteAppAsync(String appId, String packagePath, String expectedSha256) {
             ioPool.execute(() -> {
                 try {
@@ -817,7 +847,7 @@ public class MainActivity extends AppCompatActivity {
                 o.put("sdk", Build.VERSION.SDK_INT);
                 o.put("model", Build.MODEL);
                 o.put("batteryPct", pct);
-                o.put("hostVersion", "1.1.1");
+                o.put("hostVersion", "1.2.0");
                 o.put("torchAvailable", getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH));
             } catch (Exception ignored) {
             }

@@ -167,7 +167,7 @@ document.getElementById('audioToggle').addEventListener('click',()=>{
   }
   function draw(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.fillStyle=var(--accent);
+    ctx.fillStyle='#00ffcc';
     ctx.fillRect(player.x,player.y,player.w,player.h);
     ctx.fillStyle='#f55';
     enemies.forEach(e=>ctx.fillRect(e.x,e.y,e.w,e.h));
@@ -285,10 +285,9 @@ document.getElementById('audioToggle').addEventListener('click',()=>{
       render();
     }
   });
-  // Daily seed (simple deterministic start)
+  // Daily seed
   const seed=MACBridge.storageGet(APP_ID,'chronoSeed')||Date.now()%1000;
   MACBridge.storageSet(APP_ID,'chronoSeed',seed);
-  Math.seedrandom(seed);
   init();
 })();
 

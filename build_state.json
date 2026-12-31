@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 97,
+  "completed_count": 101,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -53,11 +53,11 @@
     "heimdall": {
       "number": 5,
       "name": "Heimdall",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "c245840110befcc4",
-      "size_bytes": 5661,
-      "updated_at": "2026-12-27T23:36:48Z"
+      "sha256": "2fc8945afbfd066d",
+      "size_bytes": 5739,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "demeter": {
       "number": 6,
@@ -71,11 +71,11 @@
     "hestia": {
       "number": 7,
       "name": "Hestia",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "45eb5fef57e2172a",
-      "size_bytes": 5665,
-      "updated_at": "2026-12-27T23:36:48Z"
+      "sha256": "0b309061100be46f",
+      "size_bytes": 5739,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "atalanta": {
       "number": 8,
@@ -98,11 +98,11 @@
     "chiron": {
       "number": 16,
       "name": "Chiron",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "4acad559b12ac549",
-      "size_bytes": 5291,
-      "updated_at": "2026-12-27T23:37:32Z"
+      "sha256": "34c1a68a625ed184",
+      "size_bytes": 5368,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "harmonia": {
       "number": 20,
@@ -116,11 +116,11 @@
     "eros": {
       "number": 18,
       "name": "Eros",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "35b7b6eaca64ba39",
-      "size_bytes": 4876,
-      "updated_at": "2026-12-27T23:39:49Z"
+      "sha256": "27942a8738cabb18",
+      "size_bytes": 4962,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "nike": {
       "number": 21,
@@ -134,11 +134,11 @@
     "chariot": {
       "number": 10,
       "name": "Chariot",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "19eb01d492711955",
-      "size_bytes": 4927,
-      "updated_at": "2026-12-27T23:43:10Z"
+      "sha256": "58114ed06f9d299e",
+      "size_bytes": 5032,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "iris": {
       "number": 11,
@@ -170,11 +170,11 @@
     "aether": {
       "number": 14,
       "name": "Aether",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "2063df7d84ede286",
-      "size_bytes": 5251,
-      "updated_at": "2026-12-27T23:44:38Z"
+      "sha256": "9d24ba46c356824c",
+      "size_bytes": 5329,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "arachne": {
       "number": 15,
@@ -215,11 +215,11 @@
     "odysseus": {
       "number": 23,
       "name": "Odysseus",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "ced1c60f6f44d9b0",
-      "size_bytes": 4891,
-      "updated_at": "2026-12-27T23:49:06Z"
+      "sha256": "daf7137f26c22a44",
+      "size_bytes": 4998,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "herakles": {
       "number": 24,
@@ -278,11 +278,11 @@
     "aphrodite": {
       "number": 30,
       "name": "Aphrodite",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "c6c80b517b645a62",
-      "size_bytes": 5731,
-      "updated_at": "2026-12-27T23:50:38Z"
+      "sha256": "a7fd1b05a904ca1b",
+      "size_bytes": 5817,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "bacchus": {
       "number": 31,
@@ -386,11 +386,11 @@
     "aegis-vault": {
       "number": 42,
       "name": "Aegis Vault",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "0b4064c8c2ac0a21",
-      "size_bytes": 4581,
-      "updated_at": "2026-12-27T23:55:49Z"
+      "sha256": "fcfd5db1157eabed",
+      "size_bytes": 4662,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "calliope": {
       "number": 43,
@@ -413,11 +413,11 @@
     "terpsichore": {
       "number": 44,
       "name": "Terpsichore",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "c033c011714bb2ab",
-      "size_bytes": 4724,
-      "updated_at": "2026-12-27T23:55:49Z"
+      "sha256": "c2bab70c42535f21",
+      "size_bytes": 4804,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "penates": {
       "number": 46,
@@ -431,11 +431,11 @@
     "pygmalion": {
       "number": 48,
       "name": "Pygmalion",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "b6b88214752eade1",
-      "size_bytes": 3998,
-      "updated_at": "2026-12-28T00:00:00Z"
+      "sha256": "e1d941ffbfa2291b",
+      "size_bytes": 4075,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "panacea": {
       "number": 47,
@@ -485,11 +485,11 @@
     "janus-tempo": {
       "number": 55,
       "name": "Janus Tempo",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "950c69f2e945b7e5",
-      "size_bytes": 4792,
-      "updated_at": "2026-12-28T00:12:16Z"
+      "sha256": "4a015c5e139f6338",
+      "size_bytes": 4867,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "midas": {
       "number": 56,
@@ -512,20 +512,20 @@
     "orpheus": {
       "number": 54,
       "name": "Orpheus",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "be5a2bffb29c0a8c",
-      "size_bytes": 5103,
-      "updated_at": "2026-12-28T00:12:16Z"
+      "sha256": "5000dec195e3b842",
+      "size_bytes": 5184,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "kino": {
       "number": 58,
       "name": "Kino",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "fe16ca3723744ec7",
-      "size_bytes": 3985,
-      "updated_at": "2026-12-28T00:15:16Z"
+      "sha256": "f14d08183199d058",
+      "size_bytes": 5033,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "iris-atelier": {
       "number": 57,
@@ -602,11 +602,11 @@
     "sideros": {
       "number": 68,
       "name": "Sideros",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "status": "published",
-      "sha256": "960035f74d51cfb7",
-      "size_bytes": 7375,
-      "updated_at": "2026-12-28T00:21:39Z"
+      "sha256": "57829019d3275429",
+      "size_bytes": 7455,
+      "updated_at": "2026-12-31T15:16:31Z"
     },
     "babel": {
       "number": 69,
@@ -877,7 +877,43 @@
       "sha256": "85b2cf722e7d8db3",
       "size_bytes": 5144,
       "updated_at": "2026-12-31T15:15:09Z"
+    },
+    "plouton": {
+      "number": 83,
+      "name": "Plouton",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "0fed73ba26706932",
+      "size_bytes": 5304,
+      "updated_at": "2026-12-31T15:16:31Z"
+    },
+    "argus-eye": {
+      "number": 84,
+      "name": "Argus Eye",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "1d3c84544c85f694",
+      "size_bytes": 7307,
+      "updated_at": "2026-12-31T15:16:31Z"
+    },
+    "eos": {
+      "number": 97,
+      "name": "Eos",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "37382661831e5fba",
+      "size_bytes": 5201,
+      "updated_at": "2026-12-31T15:16:31Z"
+    },
+    "ludus": {
+      "number": 100,
+      "name": "Ludus",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "0515c7ead5a12723",
+      "size_bytes": 6311,
+      "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:15:09Z"
+  "updated_at": "2026-12-31T15:16:31Z"
 }

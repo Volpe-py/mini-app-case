@@ -4,8 +4,8 @@
   "name": "Aegis Vault",
   "mythological_meaning": "Koruyucu kalkan ve güvenli görsel arşivi",
   "category": "Medya",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "1.0.1",
+  "build": 2,
   "short_description": "PIN korumalı gizli fotoğraf kasası, WebP boyut küçültücü, belge/fiş etiketleyici ve depolama analizi.",
   "description": "Minimalist koyu fotoğraf kasası: görselleri cihazda sıkıştırır, PIN arkasında izole saklar ve belge/anı olarak ayırır.",
   "features": [
@@ -16,6 +16,7 @@
     "Seçili Anıları Tarihli JSON/Görsel Paket Olarak Dışa Aktarma"
   ],
   "changelog": [
+    "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Derin galeri siyahı (#090b0f), ince gümüş kasa çizgileri ve net MB tasarruf çubuğu.",

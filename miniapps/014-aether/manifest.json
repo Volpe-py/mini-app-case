@@ -4,8 +4,8 @@
   "name": "Aether",
   "mythological_meaning": "Gökyüzünü ve görünmez dalgaları dolduran saf hava",
   "category": "Araçlar",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "1.0.1",
+  "build": 2,
   "short_description": "Anında Wi-Fi QR kartı üretici, canlı ping/hız testi, misafir şifre üretici ve kafe Wi-Fi defteri.",
   "description": "Wi-Fi ağlarını QR ile şıkça paylaşan, gecikme/sinyal notları tutan ve halka açık ağ güvenlik rehberi sunan teknik bağlantı aracı.",
   "features": [
@@ -16,6 +16,7 @@
     "Kafe & Çalışma Alanı Wi-Fi Defteri (hız, priz puanı ve kayıtlı notlar)"
   ],
   "changelog": [
+    "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Temiz teknik beyaz (#f3f7f9) ve camgöbeği turkuaz (#0891b2) sinyal dalgası estetiği.",
