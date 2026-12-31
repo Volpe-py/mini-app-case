@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-64-67",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Musa, Pegasus, Hygeia, Ariadne)",
+      "timestamp": "2026-12-31T16:05:35Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Musa, Pegasus, Hygeia, Ariadne.",
+      "published": [
+        {
+          "number": 64,
+          "id": "musa",
+          "name": "Musa",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 65,
+          "id": "pegasus",
+          "name": "Pegasus",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 66,
+          "id": "hygeia",
+          "name": "Hygeia",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 67,
+          "id": "ariadne",
+          "name": "Ariadne",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-31-63",
       "title": "v2.0.0 Arayüz Yükseltmesi (Bacchus, Zephyrus, Vocation, Iris Live)",
       "timestamp": "2026-12-31T16:04:52Z",
@@ -1440,7 +1477,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 24,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:05:35Z"
     },
     "pegasus": {
       "passed": true,
@@ -1449,7 +1486,7 @@
       "scroll_width": 310,
       "back_ok": true,
       "buttons": 9,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:05:35Z"
     },
     "hygeia": {
       "passed": true,
@@ -1458,7 +1495,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 17,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:05:35Z"
     },
     "ariadne": {
       "passed": true,
@@ -1467,7 +1504,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 6,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:05:35Z"
     },
     "sideros": {
       "passed": true,
@@ -2299,6 +2336,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T16:04:52Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "musa": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:05:35Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "pegasus": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:05:35Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "hygeia": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:05:35Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "ariadne": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:05:35Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

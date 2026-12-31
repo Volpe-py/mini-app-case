@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T16:04:52Z",
+  "updated_at": "2026-12-31T16:05:35Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -2508,8 +2508,8 @@
       "name": "Musa",
       "mythological_meaning": "Güzel sanatlar ve yaratıcı estetik ilham perisi",
       "category": "Tasarım",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Çoklu fırçalı eskiz defteri, radyal simetri/mandala çizimi, fotoğraftan renk paleti çıkarıcı ve günlük çizim istemi.",
       "description": "Sanat galerisi sadeliğinde mobil çizim defteri: kurşun kalem/mürekkep/suluboya uçları, 4-8 eksen simetri ve ilham panosu.",
       "features": [
@@ -2520,15 +2520,16 @@
         "Yaratıcı Tıkanıklık Açan Günlük 5 Dakikalık Rastgele Tema + Renk Kısıtı İstemi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Sanat galerisi temizliği (#f8f7f5 tuval + mat koyu araç çubuğu), geniş nefes alan çizim alanı.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 25L10 17L21 6L26 11L15 22L6 25Z' stroke='#ec4899' stroke-width='2' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/musa.macpkg",
-      "sha256": "fd2046ee16804e32170a0953ec86ed6c75e93935da6fa0acb857d0a71d9b82e5",
-      "size_bytes": 8342,
-      "updated_at": "2026-12-28T00:17:40Z",
+      "sha256": "dfa6a41ede94f63fe9a327a5e29dddcad6a0e5668384b6e0f6c15b8bb11c0165",
+      "size_bytes": 8455,
+      "updated_at": "2026-12-31T16:05:35Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2536,7 +2537,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 24,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:05:35Z"
       }
     },
     {
@@ -2545,8 +2546,8 @@
       "name": "Pegasus",
       "mythological_meaning": "Kanatlı güç ve sadık yolculuk arkadaşı",
       "category": "Ulaşım",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Çoklu araç garajı, gösterge ikaz ışıkları rehberi, muayene/sigorta/bakım takvimi ve yakıt verimliliği.",
       "description": "Modern araç kokpiti estetiğinde otomobil/motosiklet bakım, sigorta, yakıt tüketimi ve arıza anı protokolü.",
       "features": [
@@ -2557,15 +2558,16 @@
         "Kaza / Arıza Anı Adım Adım Protokol & Çekici Bilgi Kartı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Kokpit mat siyahı (#0c0e12), hız göstergesi beyaz/kırmızı çizgileri ve net ikaz kartları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 20A11 11 0 1 1 27 20' stroke='#ef4444' stroke-width='2.2' stroke-linecap='round'/><path d='M16 19L21 12' stroke='#eef2f8' stroke-width='2.2' stroke-linecap='round'/><circle cx='16' cy='19' r='2' fill='#ef4444'/></svg>",
       "package_path": "dist/packages/pegasus.macpkg",
-      "sha256": "149e40f860ac5acddf8f99fae1bb413eadd71968669c9dba68c13e7651fff9a2",
-      "size_bytes": 4970,
-      "updated_at": "2026-12-28T00:21:39Z",
+      "sha256": "1865e5ea46e3b0acfd6c135c0fccb74c667e16045d04862ae6833b47252c5e29",
+      "size_bytes": 5088,
+      "updated_at": "2026-12-31T16:05:35Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2573,7 +2575,7 @@
         "scroll_width": 310,
         "back_ok": true,
         "buttons": 9,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:05:35Z"
       }
     },
     {
@@ -2582,8 +2584,8 @@
       "name": "Hygeia",
       "mythological_meaning": "Koruyucu sağlık ve bütünsel zindelik tanrıçası",
       "category": "Sağlık",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Adımsayar, 90 dk REM sirkadiyen uyku hesaplayıcı, günlük hazırlık skoru, VKİ/BMR ve 20-20-20 göz molası.",
       "description": "Adım, uyku, su ve vücut metriklerini tek bir bütünsel zindelik puanında birleştiren kişisel sağlık panosu.",
       "features": [
@@ -2594,15 +2596,16 @@
         "Ekran Çalışanları İçin 20-20-20 Göz & Duruş Mola Zamanlayıcısı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Ferah beyaz (#f8fafc) üzerinde hayati renk kodları (kalp mercanı #f43f5e, uyku çiviti #6366f1, adım yeşili #10b981).",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M4 16H10L13 9L17 23L20 16H28' stroke='#f43f5e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/hygeia.macpkg",
-      "sha256": "773916672ec74566c9802345a693679e7f33e9908a69d1f60b7a39a591cee721",
-      "size_bytes": 7987,
-      "updated_at": "2026-12-28T00:21:39Z",
+      "sha256": "b5a1ab245c4eedab321b4eca8fc96096e7e2cb40491723b612f45e4fd561814d",
+      "size_bytes": 8097,
+      "updated_at": "2026-12-31T16:05:35Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2610,7 +2613,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 17,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:05:35Z"
       }
     },
     {
@@ -2619,8 +2622,8 @@
       "name": "Ariadne",
       "mythological_meaning": "Labirentte doğru yolu gösteren efsanevi ip",
       "category": "Ulaşım",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "İnternetsiz pusula & kuş uçuşu hedef oku, kişisel yerler atlası, çoklu nokta mesafe/alan ölçer ve GPS hız/rakım.",
       "description": "İnternet çekmeyen doğa yürüyüşü veya şehir keşiflerinde çalışan koordinat pusulası, kişisel yer defteri ve Haversine mesafe ölçer.",
       "features": [
@@ -2631,6 +2634,7 @@
         "Anlık GPS Hız Göstergesi (km/sa) & Rakım (Altimetre)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Topoğrafik harita koyu zeytin/lacivert (#0e171e), ince eşyükselti çizgileri ve parlak pusula iğnesi.",
@@ -2639,9 +2643,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#34d399' stroke-width='2'/><path d='M16 6V9M16 23V26M6 16H9M23 16H26' stroke='#8b9ab2' stroke-width='1.6'/><polygon points='16,10 19,17 16,15.5 13,17' fill='#ef4444'/></svg>",
       "package_path": "dist/packages/ariadne.macpkg",
-      "sha256": "34f6b36f49ee2bef84ff872d77f10466935febe299fb052ffed8963103baa2bc",
-      "size_bytes": 5269,
-      "updated_at": "2026-12-28T00:21:39Z",
+      "sha256": "c28d3cd0eac374dc7b25e22d7c52f830ae8269b220e090425c7714d7810769da",
+      "size_bytes": 5380,
+      "updated_at": "2026-12-31T16:05:35Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2649,7 +2653,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 6,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:05:35Z"
       }
     },
     {

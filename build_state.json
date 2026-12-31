@@ -548,11 +548,11 @@
     "musa": {
       "number": 64,
       "name": "Musa",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "fd2046ee16804e32",
-      "size_bytes": 8342,
-      "updated_at": "2026-12-28T00:17:40Z"
+      "sha256": "dfa6a41ede94f63f",
+      "size_bytes": 8455,
+      "updated_at": "2026-12-31T16:05:35Z"
     },
     "zephyrus": {
       "number": 61,
@@ -575,29 +575,29 @@
     "hygeia": {
       "number": 66,
       "name": "Hygeia",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "773916672ec74566",
-      "size_bytes": 7987,
-      "updated_at": "2026-12-28T00:21:39Z"
+      "sha256": "b5a1ab245c4eedab",
+      "size_bytes": 8097,
+      "updated_at": "2026-12-31T16:05:35Z"
     },
     "ariadne": {
       "number": 67,
       "name": "Ariadne",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "34f6b36f49ee2bef",
-      "size_bytes": 5269,
-      "updated_at": "2026-12-28T00:21:39Z"
+      "sha256": "c28d3cd0eac374dc",
+      "size_bytes": 5380,
+      "updated_at": "2026-12-31T16:05:35Z"
     },
     "pegasus": {
       "number": 65,
       "name": "Pegasus",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "149e40f860ac5acd",
-      "size_bytes": 4970,
-      "updated_at": "2026-12-28T00:21:39Z"
+      "sha256": "1865e5ea46e3b0ac",
+      "size_bytes": 5088,
+      "updated_at": "2026-12-31T16:05:35Z"
     },
     "sideros": {
       "number": 68,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T16:04:52Z"
+  "updated_at": "2026-12-31T16:05:35Z"
 }
