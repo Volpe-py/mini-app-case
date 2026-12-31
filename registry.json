@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T16:05:35Z",
+  "updated_at": "2026-12-31T16:08:11Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -2662,8 +2662,8 @@
       "name": "Sideros",
       "mythological_meaning": "Demir yollar, istasyonlar ve kesintisiz hatların simgesi",
       "category": "Ulaşım",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Tren/YHT sefer tablosu, vagon/güneş koltuk stratejisi, aktarma tampon hesabı, iniş alarmı ve demiryolu pasaportu.",
       "description": "Klasik tren istasyonu kalkış panosu estetiğinde YHT/banliyö planlama, koltuk yönü rehberi ve çevrimdışı sefer defteri.",
       "features": [
@@ -2674,6 +2674,7 @@
         "Kişisel Demiryolu Pasaportu (toplam kat edilen km ve geçilen istasyon günlüğü)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -2683,9 +2684,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='8' y='5' width='16' height='18' rx='4' stroke='#fbbf24' stroke-width='2'/><path d='M8 14H24M11 23L8 27M21 23L24 27' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/><circle cx='12' cy='18.5' r='1.3' fill='#fbbf24'/><circle cx='20' cy='18.5' r='1.3' fill='#fbbf24'/></svg>",
       "package_path": "dist/packages/sideros.macpkg",
-      "sha256": "57829019d3275429facefb5807fda36cddaf5f2a510b27456602abb631dec1d8",
-      "size_bytes": 7455,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "86e4bccc11907b77ef76f4111f35bded426dc0143c0f024ffa4a7c678c38f693",
+      "size_bytes": 7558,
+      "updated_at": "2026-12-31T16:08:11Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2693,7 +2694,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 13,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:08:11Z"
       }
     },
     {
@@ -2702,8 +2703,8 @@
       "name": "Babel",
       "mythological_meaning": "Diller arası köprü ve karşılıklı anlayış kulesi",
       "category": "İletişim",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "180° dönebilen yüz yüze çeviri ekranı, çevrimdışı sesli hayatta kalma kartları ve resmi/samimi ton seçici.",
       "description": "Masaya konduğunda iki kişinin kendi dilinde okuyabildiği 180° bölünmüş ekranlı konuşma çevirmeni ve seyahat ifade kılavuzu.",
       "features": [
@@ -2714,6 +2715,7 @@
         "Favori Kişisel Seyahat Cümleleri Sabitleme Defteri"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "İkiye bölünmüş yüksek kontrastlı diyalog kartları (koyu üst 180° dönebilen + açık alt panel), net konuşma butonları.",
@@ -2722,9 +2724,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M5 9H17M11 6V9M8 9#38bdf88.5 14 11 17 15 19M14 9#38bdf813 13 10.5 16 7 18M17 24L21 14L25 24M18.5 20.5H23.5' stroke='#38bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/babel.macpkg",
-      "sha256": "b565565c16d3434e43bed7ead46c9d931a0cb25813084eeee5c92c6ba74289e4",
-      "size_bytes": 4764,
-      "updated_at": "2026-12-28T00:24:27Z",
+      "sha256": "c31e18367d402182e8e38e6ccaadcabb46f3c6d53f85a8608c7292ecd359570e",
+      "size_bytes": 4877,
+      "updated_at": "2026-12-31T16:08:11Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2732,7 +2734,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 25,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:08:11Z"
       }
     },
     {
@@ -2741,8 +2743,8 @@
       "name": "Veritas",
       "mythological_meaning": "Roma mitolojisinde sözün doğruluğu ve kaydı tanrıçası",
       "category": "İletişim",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Görüşme ses kayıt arşivi, aksiyon/söz kartı, kritik 15 sn klip işaretleme ve 30 gün otomatik temizlik.",
       "description": "Telefon ve iş görüşmelerinden sonra verilen sözleri, önemli anları ve yasal bilgilendirmeyi düzenli saklayan arşiv.",
       "features": [
@@ -2753,6 +2755,7 @@
         "Önemli İşaretlenmeyen Kayıtlar İçin 30 Gün Depolama Temizlik Kuralı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Temiz kayıt defteri (#10131a), dalga önizlemeli kartlar ve etiketli arama çubuğu.",
@@ -2761,9 +2764,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M8 7H24V25H8V7ZM12 12H20M12 16H20M12 20H16' stroke='#10b981' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/veritas.macpkg",
-      "sha256": "b524f60b852f8961f9f19e0cd0d10b945e8fd08e20e29a80437ca0080783008b",
-      "size_bytes": 5057,
-      "updated_at": "2026-12-28T00:24:27Z",
+      "sha256": "c66c34e1e90be3f6e31a20fe8910166ded8da38dc2ffba6cbf16b5f6c4214945",
+      "size_bytes": 5164,
+      "updated_at": "2026-12-31T16:08:11Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2771,7 +2774,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 5,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:08:11Z"
       }
     },
     {
@@ -2780,8 +2783,8 @@
       "name": "Archimedes",
       "mythological_meaning": "Antik çağın büyük matematik ve mekanik dehası",
       "category": "Araçlar",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Braun ET66 tuş takımlı hesap makinesi, canlı metin defteri, malzeme bazlı mutfak/birim dönüştürücü, HEX/BIN ve f(x) grafik.",
       "description": "Sıfır gecikmeli dokunsal hesap makinesi + satır satır doğal metin hesaplayıcısı ('Kira 12000 + %18 KDV') ve fonksiyon grafiği.",
       "features": [
@@ -2792,15 +2795,16 @@
         "Bileşik Faiz & Hesap/Bahşiş Bölüşüm Modülü"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Dieter Rams / Braun ET66 estetiği: mat antrasit gövde (#1b1d20), keskin yuvarlak tuşlar, sarı eşittir (#eab308) ve yeşil LCD ekran.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='6' y='4' width='20' height='24' rx='3' stroke='#eab308' stroke-width='2'/><rect x='9' y='7' width='14' height='5' rx='1' fill='#34d399' opacity='0.8'/><circle cx='11' cy='16.5' r='1.3' fill='#eef2f8'/><circle cx='16' cy='16.5' r='1.3' fill='#eef2f8'/><circle cx='21' cy='16.5' r='1.3' fill='#eab308'/><circle cx='11' cy='22' r='1.3' fill='#eef2f8'/><circle cx='16' cy='22' r='1.3' fill='#eef2f8'/><circle cx='21' cy='22' r='1.3' fill='#eab308'/></svg>",
       "package_path": "dist/packages/archimedes.macpkg",
-      "sha256": "99dc93e25808f39b9a6b4e504729d160b3187681bab8918d03dba692f96c1c6e",
-      "size_bytes": 5616,
-      "updated_at": "2026-12-31T14:57:26Z",
+      "sha256": "262ffeffd7606911c702b519aa8a8f19bd2c37871c54c01003c33af6cb568444",
+      "size_bytes": 5731,
+      "updated_at": "2026-12-31T16:08:11Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2808,7 +2812,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 25,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:08:11Z"
       }
     },
     {

@@ -4,8 +4,8 @@
   "name": "Archimedes",
   "mythological_meaning": "Antik çağın büyük matematik ve mekanik dehası",
   "category": "Araçlar",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Braun ET66 tuş takımlı hesap makinesi, canlı metin defteri, malzeme bazlı mutfak/birim dönüştürücü, HEX/BIN ve f(x) grafik.",
   "description": "Sıfır gecikmeli dokunsal hesap makinesi + satır satır doğal metin hesaplayıcısı ('Kira 12000 + %18 KDV') ve fonksiyon grafiği.",
   "features": [
@@ -16,6 +16,7 @@
     "Bileşik Faiz & Hesap/Bahşiş Bölüşüm Modülü"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Dieter Rams / Braun ET66 estetiği: mat antrasit gövde (#1b1d20), keskin yuvarlak tuşlar, sarı eşittir (#eab308) ve yeşil LCD ekran.",

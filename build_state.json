@@ -602,29 +602,29 @@
     "sideros": {
       "number": 68,
       "name": "Sideros",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "57829019d3275429",
-      "size_bytes": 7455,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "86e4bccc11907b77",
+      "size_bytes": 7558,
+      "updated_at": "2026-12-31T16:08:11Z"
     },
     "babel": {
       "number": 69,
       "name": "Babel",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "b565565c16d3434e",
-      "size_bytes": 4764,
-      "updated_at": "2026-12-28T00:24:27Z"
+      "sha256": "c31e18367d402182",
+      "size_bytes": 4877,
+      "updated_at": "2026-12-31T16:08:11Z"
     },
     "veritas": {
       "number": 70,
       "name": "Veritas",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "b524f60b852f8961",
-      "size_bytes": 5057,
-      "updated_at": "2026-12-28T00:24:27Z"
+      "sha256": "c66c34e1e90be3f6",
+      "size_bytes": 5164,
+      "updated_at": "2026-12-31T16:08:11Z"
     },
     "lyra": {
       "number": 72,
@@ -656,11 +656,11 @@
     "archimedes": {
       "number": 71,
       "name": "Archimedes",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "99dc93e25808f39b",
-      "size_bytes": 5616,
-      "updated_at": "2026-12-31T14:57:26Z"
+      "sha256": "262ffeffd7606911",
+      "size_bytes": 5731,
+      "updated_at": "2026-12-31T16:08:11Z"
     },
     "echo": {
       "number": 59,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T16:05:35Z"
+  "updated_at": "2026-12-31T16:08:11Z"
 }

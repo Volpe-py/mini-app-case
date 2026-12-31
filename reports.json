@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-68-71",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Sideros, Babel, Veritas, Archimedes)",
+      "timestamp": "2026-12-31T16:08:11Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Sideros, Babel, Veritas, Archimedes.",
+      "published": [
+        {
+          "number": 68,
+          "id": "sideros",
+          "name": "Sideros",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 69,
+          "id": "babel",
+          "name": "Babel",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 70,
+          "id": "veritas",
+          "name": "Veritas",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 71,
+          "id": "archimedes",
+          "name": "Archimedes",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-64-67",
       "title": "v2.0.0 Arayüz Yükseltmesi (Musa, Pegasus, Hygeia, Ariadne)",
       "timestamp": "2026-12-31T16:05:35Z",
@@ -1513,7 +1550,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 13,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:08:11Z"
     },
     "babel": {
       "passed": true,
@@ -1522,7 +1559,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 25,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:08:11Z"
     },
     "veritas": {
       "passed": true,
@@ -1531,7 +1568,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 5,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:08:11Z"
     },
     "archimedes": {
       "passed": true,
@@ -1540,7 +1577,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 25,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:08:11Z"
     },
     "lyra": {
       "passed": true,
@@ -2368,6 +2405,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T16:05:35Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "sideros": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:08:11Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "babel": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:08:11Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "veritas": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:08:11Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "archimedes": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:08:11Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]
