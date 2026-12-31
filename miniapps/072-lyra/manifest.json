@@ -4,8 +4,8 @@
   "name": "Lyra",
   "mythological_meaning": "Orpheus'un çalgısı — müzikal kulak, akort ve ritim rehberi",
   "category": "Müzik",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Canlı mikrofon kromatik akort (Gitar/Bağlama), aksak 5/8-7/8-9/8 metronom, gitar akor kütüphanesi ve kulak oyunu.",
   "description": "Sıcak ahşap/abanoz estetiğinde gerçek zamanlı otokorelasyon akort cihazı, Türk aksak usullü metronom ve sentezli akor rehberi.",
   "features": [
@@ -16,6 +16,7 @@
     "Günlük Enstrüman Pratik Kronometresi & Hedef Günlüğü"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Sıcak abanoz/ceviz (#17120e), pirinç akort ibresi (#d4a359) ve yüksek kontrastlı sap/klavye diyagramları.",

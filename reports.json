@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-72-75",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Lyra, Pinakotheke, Melpomene, Aoidos)",
+      "timestamp": "2026-12-31T16:08:51Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Lyra, Pinakotheke, Melpomene, Aoidos.",
+      "published": [
+        {
+          "number": 72,
+          "id": "lyra",
+          "name": "Lyra",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 73,
+          "id": "pinakotheke",
+          "name": "Pinakotheke",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 74,
+          "id": "melpomene",
+          "name": "Melpomene",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 75,
+          "id": "aoidos",
+          "name": "Aoidos",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-68-71",
       "title": "v2.0.0 Arayüz Yükseltmesi (Sideros, Babel, Veritas, Archimedes)",
       "timestamp": "2026-12-31T16:08:11Z",
@@ -1586,7 +1623,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 46,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:08:51Z"
     },
     "pinakotheke": {
       "passed": true,
@@ -1595,7 +1632,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 2,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:08:51Z"
     },
     "melpomene": {
       "passed": true,
@@ -1604,7 +1641,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 17,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:08:51Z"
     },
     "aoidos": {
       "passed": true,
@@ -1613,7 +1650,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 7,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:08:51Z"
     },
     "rhapsode": {
       "passed": true,
@@ -2437,6 +2474,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T16:08:11Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "lyra": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:08:51Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "pinakotheke": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:08:51Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "melpomene": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:08:51Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "aoidos": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:08:51Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

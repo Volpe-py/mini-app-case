@@ -629,20 +629,20 @@
     "lyra": {
       "number": 72,
       "name": "Lyra",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "85c4c3fc77411963",
-      "size_bytes": 8952,
-      "updated_at": "2026-12-28T00:24:27Z"
+      "sha256": "1475a47533155ba7",
+      "size_bytes": 9068,
+      "updated_at": "2026-12-31T16:08:51Z"
     },
     "melpomene": {
       "number": 74,
       "name": "Melpomene",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "45849c5aa9a03175",
-      "size_bytes": 7697,
-      "updated_at": "2026-12-28T00:27:38Z"
+      "sha256": "6cb2c28e08a89620",
+      "size_bytes": 7807,
+      "updated_at": "2026-12-31T16:08:51Z"
     },
     "argos": {
       "number": 80,
@@ -674,11 +674,11 @@
     "pinakotheke": {
       "number": 73,
       "name": "Pinakotheke",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "d8456bc4b174fa1c",
-      "size_bytes": 5335,
-      "updated_at": "2026-12-31T14:57:26Z"
+      "sha256": "326ec7ba14d94ccf",
+      "size_bytes": 5449,
+      "updated_at": "2026-12-31T16:08:51Z"
     },
     "aureus": {
       "number": 60,
@@ -692,11 +692,11 @@
     "aoidos": {
       "number": 75,
       "name": "Aoidos",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "e98810488ba17d31",
-      "size_bytes": 4136,
-      "updated_at": "2026-12-31T15:01:26Z"
+      "sha256": "cbee5a8c5780260c",
+      "size_bytes": 4255,
+      "updated_at": "2026-12-31T16:08:51Z"
     },
     "rhapsode": {
       "number": 76,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T16:08:11Z"
+  "updated_at": "2026-12-31T16:08:51Z"
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T16:08:11Z",
+  "updated_at": "2026-12-31T16:08:51Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -2821,8 +2821,8 @@
       "name": "Lyra",
       "mythological_meaning": "Orpheus'un çalgısı — müzikal kulak, akort ve ritim rehberi",
       "category": "Müzik",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Canlı mikrofon kromatik akort (Gitar/Bağlama), aksak 5/8-7/8-9/8 metronom, gitar akor kütüphanesi ve kulak oyunu.",
       "description": "Sıcak ahşap/abanoz estetiğinde gerçek zamanlı otokorelasyon akort cihazı, Türk aksak usullü metronom ve sentezli akor rehberi.",
       "features": [
@@ -2833,6 +2833,7 @@
         "Günlük Enstrüman Pratik Kronometresi & Hedef Günlüğü"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Sıcak abanoz/ceviz (#17120e), pirinç akort ibresi (#d4a359) ve yüksek kontrastlı sap/klavye diyagramları.",
@@ -2841,9 +2842,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M9 8#d4a3599 17 11 24 16 26#d4a35921 24 23 17 23 8M7 10H25M13 10V23M16 10V25M19 10V23' stroke='#d4a359' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/lyra.macpkg",
-      "sha256": "85c4c3fc774119634ac21927500c35f1b8776a2d628d6bc7508dbc05b29d3508",
-      "size_bytes": 8952,
-      "updated_at": "2026-12-28T00:24:27Z",
+      "sha256": "1475a47533155ba711b0a87b7642b58a20a7116dd41347208ea3f5ccd8c2d1b7",
+      "size_bytes": 9068,
+      "updated_at": "2026-12-31T16:08:51Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2851,7 +2852,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 46,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:08:51Z"
       }
     },
     {
@@ -2860,8 +2861,8 @@
       "name": "Pinakotheke",
       "mythological_meaning": "Antik Yunan'da seçkin resim ve sanat galerisi",
       "category": "Medya",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Sola/sağa kaydırarak galeri temizleme, baskın renk filtresi, yan yana netlik kıyaslama ve EXIF/histogram.",
       "description": "Çerçevesiz saf fotoğraf deneyimi: cihaz görsellerini hızla ayıkla, iki benzer kareyi yan yana yakınlaştırarak kıyasla.",
       "features": [
@@ -2872,15 +2873,16 @@
         "Albüm Klasörleri & Tam Ekran Slayt Gösterisi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Çerçevesiz galeri siyahı (#07080a), temiz keskin fotoğraf ızgarası ve akıcı kaydırma kartları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='6' width='10' height='10' rx='2' stroke='#eef2f8' stroke-width='1.8'/><rect x='18' y='6' width='10' height='10' rx='2' stroke='#38bdf8' stroke-width='1.8'/><rect x='4' y='18' width='10' height='8' rx='2' stroke='#8b9ab2' stroke-width='1.8'/><rect x='18' y='18' width='10' height='8' rx='2' stroke='#eef2f8' stroke-width='1.8'/></svg>",
       "package_path": "dist/packages/pinakotheke.macpkg",
-      "sha256": "d8456bc4b174fa1c5f70a1fff74df48f4f16a86152aa30d4667a8be78b378545",
-      "size_bytes": 5335,
-      "updated_at": "2026-12-31T14:57:26Z",
+      "sha256": "326ec7ba14d94ccfa4b2ba4afcae866e2ee7ad9520f9c2899deb9b4c6f56dabd",
+      "size_bytes": 5449,
+      "updated_at": "2026-12-31T16:08:51Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2888,7 +2890,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 2,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:08:51Z"
       }
     },
     {
@@ -2897,8 +2899,8 @@
       "name": "Melpomene",
       "mythological_meaning": "Tiyatro, sinema ve dram sanatının ilham perisi",
       "category": "Eğlence",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "'90 Dakikam Var' ruh hali motoru, iki kişilik ortak film seçici (Swipe Match), kült arşiv ve Top 10 listesi.",
       "description": "Ne izleyeceğine 10 saniyede karar verdiren çevrimdışı küratör sinema rehberi ve iki kişilik ortak eşleştirme modu.",
       "features": [
@@ -2909,15 +2911,16 @@
         "Kişisel İzleme Günlüğü & Paylaşılabilir Top 10 Listesi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Gece sineması kadife grisi (#121016), sıcak kırmızı sinema perdesi (#e11d48) ve şık afiş kartları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='7' width='24' height='18' rx='3' stroke='#e11d48' stroke-width='2'/><path d='M8 7V25M24 7V25M4 13H8M4 19H8M24 13H28M24 19H28' stroke='#eef2f8' stroke-width='1.6'/></svg>",
       "package_path": "dist/packages/melpomene.macpkg",
-      "sha256": "45849c5aa9a0317539624b380b69edf7060e15594b754b44edfa5cf7445f1a7b",
-      "size_bytes": 7697,
-      "updated_at": "2026-12-28T00:27:38Z",
+      "sha256": "6cb2c28e08a896204f137a79313ec48218ba52987aa4004d56aee8c9e59b5cd2",
+      "size_bytes": 7807,
+      "updated_at": "2026-12-31T16:08:51Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2925,7 +2928,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 17,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:08:51Z"
       }
     },
     {
@@ -2934,8 +2937,8 @@
       "name": "Aoidos",
       "mythological_meaning": "Antik çağın sesli hikâye anlatıcısı ve destan ozanı",
       "category": "Müzik",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "RSS & yerel MP3 podcast oynatıcı, ses güçlendirici (Voice Boost), zaman damgalı alıntı ve kaldığın yer hafızası.",
       "description": "Tek elle erişilen 15 sn ileri/geri tuşlu, her bölümün tam saniyesini hatırlayan ve zaman damgalı not alan podcast oynatıcısı.",
       "features": [
@@ -2946,15 +2949,16 @@
         "Intro/Outro Otomatik Atlama Kuralı & Uyku Zamanlayıcısı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Sıcak mat koyu tema (#141210), iri kapak kartı ve tek el başparmak kontrol kemeri.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='14' r='4' stroke='#f59e0b' stroke-width='2'/><path d='M10 21#f59e0b11.5 18.5 20.5 18.5 22 21M7 14A9 9 0 0 1 25 14M16 18V27' stroke='#eef2f8' stroke-width='1.9' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/aoidos.macpkg",
-      "sha256": "e98810488ba17d3114cb43f6cc64b017befb49696cee370dc7ad4a3271a83ba0",
-      "size_bytes": 4136,
-      "updated_at": "2026-12-31T15:01:26Z",
+      "sha256": "cbee5a8c5780260c7e3f87ca2e96dfe204c31690b97c5d57267e8774bb5d1d64",
+      "size_bytes": 4255,
+      "updated_at": "2026-12-31T16:08:51Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2962,7 +2966,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 7,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:08:51Z"
       }
     },
     {
