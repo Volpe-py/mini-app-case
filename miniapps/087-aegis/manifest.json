@@ -1,0 +1,25 @@
+{
+  "id": "aegis",
+  "number": 87,
+  "name": "Aegis",
+  "mythological_meaning": "Zeus ve Athena'nın sarsılmaz koruyucu kalkanı",
+  "category": "Finans",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Poliçe kasası (Sağlık/Kasko/DASK/Trafik), bitiş radarı, 3 maddelik teminat özeti ve acil hasar dosyası.",
+  "description": "Tüm sigorta poliçelerini tek güvenli kasada toplayan, bitiş tarihlerini izleyen ve kaza/hasar anında adım adım rehberlik eden araç.",
+  "features": [
+    "Poliçe Bitiş & Yenileme Radarı (30/15/3 gün kala üstte uyarı)",
+    "Karmaşık Poliçeler İçin 3 Maddelik Sade Özet (Neyi Kapsar / Kapsamaz / Limit)",
+    "Acil Hasar & Kaza Dosyası Rehberi (çekilecek fotoğraflar, tutanak adımları, tek tık çağrı/not)",
+    "Yenileme Dönemi 3 Şirket Teklif & Kapsam Puanlayıcı",
+    "Çevrimdışı Poliçe Numarası & Acente Kasası"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Güven veren derin lacivert (#0f1d36) ve saf beyaz kartlar, kırmızı acil hasar şeridi.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 4L27 8.5V16#3b82f627 22.4 22.3 27 16 29#3b82f69.7 27 5 22.4 5 16V8.5L16 4Z' stroke='#3b82f6' stroke-width='2'/><path d='M11 16.5L14.5 20L21.5 12.5' stroke='#eef2f8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+}

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Libra - Finansal Terazi</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --primary: #1e293b;
+            --accent: #0ea5e9;
+            --success: #22c55e;
+            --warning: #eab308;
+            --danger: #ef4444;
+            --text: #334155;
+            --border: #e2e8f0;
+            --mono: 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', monospace;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { 
+            margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden;
+        }
+
+        #app { max-width: 600px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+
+        header { padding: 20px; padding-right: 60px; background: var(--card); border-bottom: 1px solid var(--border); }
+        header h1 { margin: 0; font-size: 24px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+        header p { margin: 4px 0 0; font-size: 13px; color: #64748b; }
+
+        .nav { 
+            display: flex; overflow-x: auto; background: var(--card); border-bottom: 1px solid var(--border);
+            scrollbar-width: none; sticky: top; top: 0; z-index: 10;
+        }
+        .nav::-webkit-scrollbar { display: none; }
+        .nav-item { 
+            padding: 14px 20px; white-space: nowrap; font-size: 14px; font-weight: 600; color: #94a3b8; 
+            cursor: pointer; border-bottom: 2px solid transparent; transition: 0.2s;
+        }
+        .nav-item.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+        .content { flex: 1; padding: 16px; }
+        .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .card-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .input-group { margin-bottom: 12px; }
+        .input-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #64748b; }
+        .input-group input { 
+            width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; 
+            font-family: var(--mono); font-size: 15px; outline: none; transition: border-color 0.2s;
+        }
+        .input-group input:focus { border-color: var(--accent); }
+
+        /* DTI Dial */
+        .dti-container { text-align: center; padding: 20px 0; }
+        .dial-svg { width: 200px; height: 100px; }
+        .dial-bg { fill: none; stroke: #f1f5f9; stroke-width: 20; stroke-linecap: round; }
+        .dial-progress { fill: none; stroke-width: 20; stroke-linecap: round; transition: stroke-dasharray 0.5s ease, stroke 0.5s; }
+        .dial-value { font-family: var(--mono); font-size: 28px; font-weight: 800; margin-top: -30px; }
+        .dial-label { font-size: 12px; font-weight: 600; color: #64748b; }
+
+        /* Table */
+        .table-container { overflow-x: auto; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+        th { text-align: left; padding: 8px; border-bottom: 2px solid var(--border); color: #64748b; }
+        td { padding: 8px; border-bottom: 1px solid var(--border); }
+        .row-even { background: #f8fafc; }
+
+        /* Comparison */
+        .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .compare-col { background: #f1f5f9; padding: 10px; border-radius: 8px; }
+        .compare-col.winner { border: 2px solid var(--success); background: #f0fdf4; }
+        .compare-val { font-family: var(--mono); font-weight: 700; font-size: 14px; }
+
+        /* Checklist */
+        .check-item { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+        .check-box { width: 20px; height: 20px; border: 2px solid var(--border); border-radius: 4px; margin-right: 12px; display: flex; align-items: center; justify-content: center; }
+        .check-item.done .check-box { background: var(--success); border-color: var(--success); }
+        .check-item.done .check-box::after { content: '✓'; color: white; font-size: 14px; }
+        .check-item.done span { text-decoration: line-through; color: #94a3b8; }
+
+        .btn { 
+            width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: 700; 
+            cursor: pointer; transition: 0.2s; font-size: 14px;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:active { transform: scale(0.98); opacity: 0.9; }
+
+        .badge { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+        .badge-success { background: #dcfce7; color: #166534; }
+        .badge-warning { background: #fef9c3; color: #854d0e; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+
+        .hidden { display: none; }
+        .modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: white; z-index: 100; overflow-y: auto; padding: 20px; }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <header>
+        <h1>Libra</h1>
+        <p>Finansal Denge ve Kredi Analizi</p>
+    </header>
+
+    <div class="nav">
+        <div class="nav-item active" onclick="switchTab('dti')">Sağlık (DTI)</div>
+        <div class="nav-item" onclick="switchTab('loan')">Kredi Hesapla</div>
+        <div class="nav-item" onclick="switchTab('compare')">Kıyasla</div>
+        <div class="nav-item" onclick="switchTab('checklist')">Güçlendir</div>
+    </div>
+
+    <div class="content">
+        <!-- DTI SECTION -->
+        <div id="tab-dti" class="tab-content">
+            <div class="card">
+                <div class="card-title">Borç/Gelir Oranı (DTI)</div>
+                <div class="dti-container">
+                    <svg class="dial-svg" viewBox="0 0 200 100">
+                        <path class="dial-bg" d="M 20 90 A 70 70 0 0 1 180 90" />
+                        <path id="dti-progress" class="dial-progress" d="M 20 90 A 70 70 0 0 1 180 90" stroke-dasharray="0, 251" stroke="var(--success)" />
+                    </svg>
+                    <div id="dti-val" class="dial-value">0%</div>
+                    <div id="dti-status" class="dial-label">Veri Giriniz</div>
+                </div>
+                <div class="input-group">
+                    <label>Aylık Net Gelir (₺)</label>
+                    <input type="number" id="dti-income" placeholder="10000" oninput="calcDTI()">
+                </div>
+                <div class="input-group">
+                    <label>Mevcut Aylık Borç Ödemeleri (₺)</label>
+                    <input type="number" id="dti-debt" placeholder="2000" oninput="calcDTI()">
+                </div>
+                <p style="font-size: 11px; color: #64748b;">* DTI oranınızın %35'in altında olması finansal sağlığınız için idealdir.</p>
+            </div>
+        </div>
+
+        <!-- LOAN SECTION -->
+        <div id="tab-loan" class="tab-content hidden">
+            <div class="card">
+                <div class="card-title">Kredi Simülatörü</div>
+                <div class="input-group">
+                    <label>Kredi Tutarı (₺)</label>
+                    <input type="number" id="loan-amount" value="100000" oninput="calcLoan()">
+                </div>
+                <div class="compare-grid">
+                    <div class="input-group">
+                        <label>Faiz Oranı (%)</label>
+                        <input type="number" id="loan-rate" value="3.5" step="0.01" oninput="calcLoan()">
+                    </div>
+                    <div class="input-group">
+                        <label>Vade (Ay)</label>
+                        <input type="number" id="loan-term" value="12" oninput="calcLoan()">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Aylık Ara Ödeme (₺) - <small>Opsiyonel</small></label>
+                    <input type="number" id="loan-extra" value="0" oninput="calcLoan()">
+                </div>
+                <div id="loan-summary" style="margin-top: 15px; padding: 12px; background: #f8fafc; border-radius: 8px; border: 1px dashed var(--border);">
+                    <div style="display:flex; justify-content: space-between; margin-bottom: 4px;">
+                        <span>Taksit:</span>
+                        <span id="res-monthly" class="compare-val">0 ₺</span>
+                    </div>
+                    <div style="display:flex; justify-content: space-between; margin-bottom: 4px;">
+                        <span>Toplam Geri Ödeme:</span>
+                        <span id="res-total" class="compare-val">0 ₺</span>
+                    </div>
+                    <div id="res-savings-box" style="display:none; justify-content: space-between; color: var(--success);">
+                        <span>Faiz Tasarrufu:</span>
+                        <span id="res-savings" class="compare-val">0 ₺</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 12px;" onclick="showAmortization()">Amortisman Tablosunu Gör</button>
+            </div>
+        </div>
+
+        <!-- COMPARE SECTION -->
+        <div id="tab-compare" class="tab-content hidden">
+            <div class="card">
+                <div class="card-title">Teklif Kıyaslama</div>
+                <div class="compare-grid">
+                    <div>
+                        <label style="font-size:10px; font-weight:bold;">TEKLİF A</label>
+                        <input type="number" id="c1-rate" placeholder="Faiz %" class="input-group" style="width:100%; padding:8px; margin-bottom:5px;" oninput="compareLoans()">
+                        <input type="number" id="c1-fee" placeholder="Masraf ₺" class="input-group" style="width:100%; padding:8px;" oninput="compareLoans()">
+                    </div>
+                    <div>
+                        <label style="font-size:10px; font-weight:bold;">TEKLİF B</label>
+                        <input type="number" id="c2-rate" placeholder="Faiz %" class="input-group" style="width:100%; padding:8px; margin-bottom:5px;" oninput="compareLoans()">
+                        <input type="number" id="c2-fee" placeholder="Masraf ₺" class="input-group" style="width:100%; padding:8px;" oninput="compareLoans()">
+                    </div>
+                </div>
+                <div id="compare-results" style="margin-top:15px;">
+                    <div class="compare-grid">
+                        <div id="c1-res" class="compare-col">
+                            <div style="font-size:11px;">Maliyet</div>
+                            <div class="compare-val" id="c1-total">-</div>
+                        </div>
+                        <div id="c2-res" class="compare-col">
+                            <div style="font-size:11px;">Maliyet</div>
+                            <div class="compare-val" id="c2-total">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHECKLIST SECTION -->
+        <div id="tab-checklist" class="tab-content hidden">
+            <div class="card">
+                <div class="card-title">Kredi Notu Güçlendirme</div>
+                <div id="checklist-items">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FOR AMORTIZATION -->
+    <div id="amort-modal" class="modal hidden">
+        <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="margin:0; font-size:18px;">Ödeme Planı</h2>
+            <button onclick="closeAmort()" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ay</th>
+                        <th>Taksit</th>
+                        <th>Anapara</th>
+                        <th>Faiz</th>
+                        <th>Kalan</th>
+                    </tr>
+                </thead>
+                <tbody id="amort-body"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const APP_ID = 'libra';
+    let state = {
+        dti: { income: 0, debt: 0 },
+        loan: { amount: 100000, rate: 3.5, term: 12, extra: 0 },
+        compare: { r1: 0, f1: 0, r2: 0, f2: 0 },
+        checklist: [
+            { id: 1, text: "Faturaları son ödeme tarihinden önce öde", done: false },
+            { id: 2, text: "Kredi kartı limit kullanımını %30 altında tut", done: false },
+            { id: 3, text: "Sık sık yeni kredi başvurusu yapma", done: false },
+            { id: 4, text: "Kullanmadığın eski kredi kartlarını kapatma (yaş önemli)", done: false },
+            { id: 5, text: "Kredili mevduat hesabını (KMH) ekside bırakma", done: false }
+        ]
+    };
+
+    // Persistence
+    function saveState() {
+        if (window.MACBridge?.storageSet) {
+            window.MACBridge.storageSet(APP_ID, 'state', JSON.stringify(state));
+        } else {
+            localStorage.setItem(`${APP_ID}_state`, JSON.stringify(state));
+        }
+    }
+
+    function loadState() {
+        let saved;
+        if (window.MACBridge?.storageGet) {
+            saved = window.MACBridge.storageGet(APP_ID, 'state');
+        } else {
+            saved = localStorage.getItem(`${APP_ID}_state`);
+        }
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                state = { ...state, ...parsed };
+                // Sync UI
+                document.getElementById('dti-income').value = state.dti.income || '';
+                document.getElementById('dti-debt').value = state.dti.debt || '';
+                document.getElementById('loan-amount').value = state.loan.amount;
+                document.getElementById('loan-rate').value = state.loan.rate;
+                document.getElementById('loan-term').value = state.loan.term;
+                document.getElementById('loan-extra').value = state.loan.extra;
+                document.getElementById('c1-rate').value = state.compare.r1 || '';
+                document.getElementById('c1-fee').value = state.compare.f1 || '';
+                document.getElementById('c2-rate').value = state.compare.r2 || '';
+                document.getElementById('c2-fee').value = state.compare.f2 || '';
+            } catch(e) {}
+        }
+        renderChecklist();
+        calcDTI();
+        calcLoan();
+        compareLoans();
+    }
+
+    // Navigation
+    function switchTab(tab) {
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+        event.target.classList.add('active');
+        document.getElementById(`tab-${tab}`).classList.remove('hidden');
+        window.MACBridge?.vibrate?.(10);
+    }
+
+    // DTI Logic
+    function calcDTI() {
+        const inc = parseFloat(document.getElementById('dti-income').value) || 0;
+        const debt = parseFloat(document.getElementById('dti-debt').value) || 0;
+        state.dti = { income: inc, debt: debt };
+        saveState();
+
+        const ratio = inc > 0 ? (debt / inc) * 100 : 0;
+        const dtiVal = document.getElementById('dti-val');
+        const dtiStatus = document.getElementById('dti-status');
+        const progress = document.getElementById('dti-progress');
+
+        dtiVal.innerText = `${ratio.toFixed(1)}%`;
+        
+        // SVG Gauge: 251 is full length
+        const dash = (ratio / 100) * 251;
+        progress.setAttribute('stroke-dasharray', `${Math.min(dash, 251)}, 251`);
+
+        if (ratio === 0) {
+            dtiStatus.innerText = "Veri Giriniz";
+            progress.setAttribute('stroke', 'var(--border)');
+        } else if (ratio <= 35) {
+            dtiStatus.innerHTML = '<span class="badge badge-success">Güvenli</span>';
+            progress.setAttribute('stroke', 'var(--success)');
+        } else if (ratio <= 50) {
+            dtiStatus.innerHTML = '<span class="badge badge-warning">Riskli</span>';
+            progress.setAttribute('stroke', 'var(--warning)');
+        } else {
+            dtiStatus.innerHTML = '<span class="badge badge-danger">Tehlikeli</span>';
+            progress.setAttribute('stroke', 'var(--danger)');
+        }
+    }
+
+    // Loan Logic
+    function calcLoan() {
+        const p = parseFloat(document.getElementById('loan-amount').value) || 0;
+        const r = (parseFloat(document.getElementById('loan-rate').value) || 0) / 100;
+        const n = parseInt(document.getElementById('loan-term').value) || 0;
+        const extra = parseFloat(document.getElementById('loan-extra').value) || 0;
+
+        state.loan = { amount: p, rate: r*100, term: n, extra: extra };
+        saveState();
+
+        if (p <= 0 || r <= 0 || n <= 0) return;
+
+        // Standard PMT
+        const monthlyRate = r;
+        const payment = p * (monthlyRate * Math.pow(1 + monthlyRate, n)) / (Math.pow(1 + monthlyRate, n) - 1);
+        
+        document.getElementById('res-monthly').innerText = payment.toLocaleString('tr-TR', {maximumFractionDigits:2}) + ' ₺';
+        
+        // Total without extra
+        const totalNormal = payment * n;
+        
+        // Total with extra (simulation)
+        let balance = p;
+        let totalWithExtra = 0;
+        let months = 0;
+        while (balance > 0 && months < 600) {
+            let interest = balance * monthlyRate;
+            let principal = (payment + extra) - interest;
+            if (principal > balance) principal = balance;
+            balance -= principal;
+            totalWithExtra += (interest + principal);
+            months++;
+            if (balance <= 0) break;
+        }
+
+        document.getElementById('res-total').innerText = totalWithExtra.toLocaleString('tr-TR', {maximumFractionDigits:2}) + ' ₺';
+        
+        const savings = totalNormal - totalWithExtra;
+        const savingsBox = document.getElementById('res-savings-box');
+        if (extra > 0 && savings > 1) {
+            savingsBox.style.display = 'flex';
+            document.getElementById('res-savings').innerText = savings.toLocaleString('tr-TR', {maximumFractionDigits:2}) + ' ₺';
+        } else {
+            savingsBox.style.display = 'none';
+        }
+    }
+
+    function showAmortization() {
+        const p = parseFloat(document.getElementById('loan-amount').value) || 0;
+        const r = (parseFloat(document.getElementById('loan-rate').value) || 0) / 100;
+        const n = parseInt(document.getElementById('loan-term').value) || 0;
+        const extra = parseFloat(document.getElementById('loan-extra').value) || 0;
+
+        if (p <= 0 || r <= 0 || n <= 0) return;
+
+        const monthlyRate = r;
+        const payment = p * (monthlyRate * Math.pow(1 + monthlyRate, n)) / (Math.pow(1 + monthlyRate, n) - 1);
+        
+        let balance = p;
+        let html = '';
+        let month = 1;
+
+        while (balance > 0 && month <= 600) {
+            let interest = balance * monthlyRate;
+            let principal = (payment + extra) - interest;
+            if (principal > balance) principal = balance;
+            balance -= principal;
+            
+            html += `<tr class="${month % 2 === 0 ? 'row-even' : ''}">
+                <td>${month}</td>
+                <td>${(interest + principal).toFixed(2)}</td>
+                <td>${principal.toFixed(2)}</td>
+                <td>${interest.toFixed(2)}</td>
+                <td>${Math.max(0, balance).toFixed(2)}</td>
+            </tr>`;
+            
+            if (balance <= 0) break;
+            month++;
+        }
+
+        document.getElementById('amort-body').innerHTML = html;
+        document.getElementById('amort-modal').classList.remove('hidden');
+    }
+
+    function closeAmort() {
+        document.getElementById('amort-modal').classList.add('hidden');
+    }
+
+    // Comparison Logic
+    function compareLoans() {
+        const p = parseFloat(document.getElementById('loan-amount').value) || 100000;
+        const n = parseInt(document.getElementById('loan-term').value) || 12;
+        
+        const r1 = (parseFloat(document.getElementById('c1-rate').value) || 0) / 100;
+        const f1 = parseFloat(document.getElementById('c1-fee').value) || 0;
+        const r2 = (parseFloat(document.getElementById('c2-rate').value) || 0) / 100;
+        const f2 = parseFloat(document.getElementById('c2-fee').value) || 0;
+
+        state.compare = { r1: r1*100, f1: f1, r2: r2*100, f2: f2 };
+        saveState();
+
+        const calcTotal = (rate, fee) => {
+            if (rate <= 0) return 0;
+            const pmt = p * (rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1);
+            return (pmt * n) + fee;
+        };
+
+        const t1 = calcTotal(r1, f1);
+        const t2 = calcTotal(r2, f2);
+
+        document.getElementById('c1-total').innerText = t1 > 0 ? t1.toLocaleString('tr-TR', {maximumFractionDigits:0}) + ' ₺' : '-';
+        document.getElementById('c2-total').innerText = t2 > 0 ? t2.toLocaleString('tr-TR', {maximumFractionDigits:0}) + ' ₺' : '-';
+
+        const col1 = document.getElementById('c1-res');
+        const col2 = document.getElementById('c2-res');
+        col1.classList.remove('winner');
+        col2.classList.remove('winner');
+
+        if (t1 > 0 && t2 > 0) {
+            if (t1 < t2) col1.classList.add('winner');
+            else if (t2 < t1) col2.classList.add('winner');
+        }
+    }
+
+    // Checklist Logic
+    function renderChecklist() {
+        const container = document.getElementById('checklist-items');
+        container.innerHTML = state.checklist.map(item => `
+            <div class="check-item ${item.done ? 'done' : ''}" onclick="toggleCheck(${item.id})">
+                <div class="check-box"></div>
+                <span>${item.text}</span>
+            </div>
+        `).join('');
+    }
+
+    function toggleCheck(id) {
+        state.checklist = state.checklist.map(item => item.id === id ? { ...item, done: !item.done } : item);
+        saveState();
+        renderChecklist();
+        window.MACBridge?.vibrate?.(20);
+    }
+
+    // Back Button Handling
+    window.MACAppBack = function() {
+        const modal = document.getElementById('amort-modal');
+        if (!modal.classList.contains('hidden')) {
+            closeAmort();
+            return true;
+        }
+        return false;
+    };
+
+    // Init
+    loadState();
+</script>
+
+</body>
+</html>
+<!-- End of Libra Mini-App -->

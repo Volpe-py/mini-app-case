@@ -1,0 +1,25 @@
+{
+  "id": "arete",
+  "number": 89,
+  "name": "Arete",
+  "mythological_meaning": "Antik Yunanca'da mükemmellik, disiplin ve erdem",
+  "category": "Eğitim",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Optik form sınav simülatörü, hata defteri (yanlış soru kütüphanesi), zayıf konu radarı ve net artış grafiği.",
+  "description": "DGS, YKS, KPSS ve üniversite sınavları için optik form kronometresi, net analizi ve yanlış soru tekrar sistemi.",
+  "features": [
+    "Gerçekçi Sınav Kronometresi & Optik Form Simülatörü (4Y=1D kuralı ayarlı, anında net & soru başı saniye)",
+    "Hata Defteri (Yanlış Sorular: 'Bilgi Eksiği / Dikkat Hatası / Zaman Yetmedi' sınıflandırması & tekrar modu)",
+    "Konu Bazlı Zayıf Halka Radarı (en çok puan kaybettiren ilk 3 konuyu öne çıkarır)",
+    "Sınav Günü Geri Sayımı & Deneme Net Artış Çizgi Grafiği",
+    "Hızlı Formül & Kritik Bilgi Özet Çekmecesi"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Optik form temizliğinde keskin beyaz (#ffffff) ve antrasit (#111827), kırmızı yanlış/yeşil doğru daireleri.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#ef4444' stroke-width='2'/><circle cx='16' cy='16' r='5' stroke='#eef2f8' stroke-width='1.8'/><circle cx='16' cy='16' r='1.8' fill='#ef4444'/></svg>"
+}

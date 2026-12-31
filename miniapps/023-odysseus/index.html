@@ -177,7 +177,7 @@ function saveState(){
 }
 
 /* ---------- UI Helpers ---------- */
-function $(id){return document.getElementById(id);}
+function $(id){return document.getElementById(id&&id.startsWith('#')?id.slice(1):id);}
 function renderAll(){
   renderChecklist();
   renderExpenses();

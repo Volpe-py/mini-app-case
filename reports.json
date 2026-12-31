@@ -1,6 +1,41 @@
 {
   "reports": [
     {
+      "batch": "batch-87-90",
+      "timestamp": "2026-12-31T15:05:17Z",
+      "published": [
+        {
+          "number": 87,
+          "id": "aegis",
+          "name": "Aegis",
+          "version": "1.0.0",
+          "status": "done"
+        },
+        {
+          "number": 88,
+          "id": "athena",
+          "name": "Athena",
+          "version": "1.0.0",
+          "status": "done"
+        },
+        {
+          "number": 89,
+          "id": "arete",
+          "name": "Arete",
+          "version": "1.0.0",
+          "status": "done"
+        },
+        {
+          "number": 90,
+          "id": "libra",
+          "name": "Libra",
+          "version": "1.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "batch-83-86",
       "timestamp": "2026-12-31T15:04:16Z",
       "published": [

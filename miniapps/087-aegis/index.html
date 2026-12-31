@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aegis - Sigorta Kalkanı</title>
+    <style>
+        :root {
+            --navy: #0f1d36;
+            --white: #ffffff;
+            --red: #e63946;
+            --gray: #f4f7f9;
+            --text: #2d3436;
+            --accent: #00d2d3;
+            --gold: #f1c40f;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--navy);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.4;
+        }
+
+        .app-container {
+            max-width: 500px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 80px;
+        }
+
+        /* Header & Breathing Room */
+        header {
+            padding: 24px 20px;
+            padding-top: 40px;
+            color: var(--white);
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .header-title h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .header-title p {
+            margin: 4px 0 0;
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        /* Emergency Strip */
+        .emergency-strip {
+            background: var(--red);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.85; }
+            100% { opacity: 1; }
+        }
+
+        /* Main Content */
+        .content {
+            background: var(--gray);
+            border-radius: 30px 30px 0 0;
+            flex-grow: 1;
+            padding: 20px;
+            margin-top: 10px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .policy-card {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        .policy-card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 4px;
+            background: var(--accent);
+        }
+        .policy-card.warning::before { background: var(--gold); }
+        .policy-card.danger::before { background: var(--red); }
+
+        .policy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .policy-name { font-weight: 700; font-size: 16px; }
+        .policy-days { font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 20px; }
+        .days-red { background: #ffebee; color: var(--red); }
+        .days-gold { background: #fffde7; color: #d4ac0d; }
+        .days-blue { background: #e3f2fd; color: #1976d2; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 11px;
+        }
+        .summary-item {
+            background: #f8f9fa;
+            padding: 8px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .summary-label { font-weight: 700; color: #636e72; margin-bottom: 4px; display: block; }
+
+        /* Tabs */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            color: #b2bec3;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .nav-item.active { color: var(--navy); font-weight: 700; }
+        .nav-icon { font-size: 20px; margin-bottom: 4px; }
+
+        /* Modals */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 29, 54, 0.95);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            padding: 20px;
+            color: white;
+            overflow-y: auto;
+        }
+        .modal.active { display: flex; }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-top: 20px;
+        }
+        .close-btn { font-size: 24px; cursor: pointer; }
+
+        /* Emergency Guide Steps */
+        .step-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--red);
+        }
+        .step-num { font-weight: 800; color: var(--red); margin-right: 8px; }
+
+        /* Comparison Table */
+        .compare-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .offer-card {
+            background: white;
+            color: var(--navy);
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .offer-score { font-size: 20px; font-weight: 800; color: var(--accent); }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .btn-red { background: var(--red); }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="emergency-strip" onclick="openModal('emergencyModal')">
+        <span>🚨 ACİL HASAR & KAZA REHBERİ</span>
+        <span>YARDIM AL →</span>
+    </div>
+
+    <header>
+        <div class="header-top">
+            <div class="header-title">
+                <h1>Aegis</h1>
+                <p>Güvenli Sigorta Kasası</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="content" id="mainContent">
+        <!-- Dashboard View -->
+        <div id="view-dashboard">
+            <h3 style="margin-top:0">Poliçe Radarı</h3>
+            <div id="policyList">
+                <!-- Policies injected here -->
+            </div>
+        </div>
+
+        <!-- Vault View -->
+        <div id="view-vault" class="hidden">
+            <h3 style="margin-top:0">Poliçe & Acente Kasası</h3>
+            <div id="vaultList">
+                <!-- Vault items injected here -->
+            </div>
+            <button class="btn" onclick="openModal('addPolicyModal')">+ Yeni Poliçe Ekle</button>
+        </div>
+
+        <!-- Renewal View -->
+        <div id="view-renewal" class="hidden">
+            <h3 style="margin-top:0">Yenileme Analizi</h3>
+            <div class="card">
+                <p><strong>Kasko Sigortası</strong> için en iyi 3 teklif:</p>
+                <div class="compare-row">
+                    <div class="offer-card">
+                        <div style="font-size:10px">A Sigorta</div>
+                        <div class="offer-score">9.2</div>
+                        <div style="font-size:12px; font-weight:700">₺12.400</div>
+                    </div>
+                    <div class="offer-card" style="border: 2px solid var(--accent)">
+                        <div style="font-size:10px">B Global</div>
+                        <div class="offer-score">9.8</div>
+                        <div style="font-size:12px; font-weight:700">₺13.100</div>
+                    </div>
+                    <div class="offer-card">
+                        <div style="font-size:10px">C Kasko</div>
+                        <div class="offer-score">8.5</div>
+                        <div style="font-size:12px; font-weight:700">₺11.900</div>
+                    </div>
+                </div>
+                <p style="font-size:12px; color:#636e72; margin-top:15px;">* Aegis Puanı; kapsam genişliği, hasar ödeme hızı ve müşteri memnuniyetine göre hesaplanır.</p>
+            </div>
+        </div>
+    </div>
+
+    <nav class="nav-bar">
+        <div class="nav-item active" onclick="switchTab('dashboard')">
+            <span class="nav-icon">🛡️</span>
+            <span>Radar</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('vault')">
+            <span class="nav-icon">📂</span>
+            <span>Kasa</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('renewal')">
+            <span class="nav-icon">📊</span>
+            <span>Yenileme</span>
+        </div>
+    </nav>
+</div>
+
+<!-- Emergency Modal -->
+<div id="emergencyModal" class="modal">
+    <div class="modal-header">
+        <h2>Kaza/Hasar Rehberi</h2>
+        <span class="close-btn" onclick="closeModal()">✕</span>
+    </div>
+    <div class="step-card">
+        <span class="step-num">1</span>
+        <strong>Güvenliği Sağlayın:</strong> Dörtlüleri yakın, reflektörü 30m uzağa koyun.
+    </div>
+    <div class="step-card">
+        <span class="step-num">2</span>
+        <strong>Fotoğraf Çekin:</strong> Araçları yerinden oynatmadan 4 farklı açıdan ve plakalar görünecek şekilde çekin.
+    </div>
+    <div class="step-card">
+        <span class="step-num">3</span>
+        <strong>Tutanak Tutun:</strong> Karşı tarafın ehliyet, ruhsat ve trafik sigortası fotolarını alın.
+    </div>
+    <div class="step-card">
+        <span class="step-num">4</span>
+        <strong>Acente/Asistans:</strong> Hemen çekici veya dosya açılışı için arayın.
+    </div>
+    <button class="btn btn-red" onclick="callEmergency()">📞 Acil Yardım Hattını Ara</button>
+    <button class="btn" style="background:#555" onclick="setTorch()">🔦 Feneri Aç</button>
+</div>
+
+<!-- Add Policy Modal -->
+<div id="addPolicyModal" class="modal">
+    <div class="modal-header">
+        <h2>Yeni Poliçe</h2>
+        <span class="close-btn" onclick="closeModal()">✕</span>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:15px;">
+        <input type="text" id="pName" placeholder="Poliçe Adı (Örn: Kasko)" style="padding:12px; border-radius:8px; border:none;">
+        <input type="text" id="pNo" placeholder="Poliçe No" style="padding:12px; border-radius:8px; border:none;">
+        <input type="date" id="pDate" style="padding:12px; border-radius:8px; border:none;">
+        <input type="text" id="pAgent" placeholder="Acente Telefon" style="padding:12px; border-radius:8px; border:none;">
+        <button class="btn" onclick="savePolicy()">Kaydet</button>
+    </div>
+</div>
+
+<script>
+    const APP_ID = 'aegis';
+    let state = {
+        policies: [
+            { id: 1, name: 'Kasko Sigortası', no: 'KSK-99283', date: '2024-12-20', agent: '0532 000 00 00', covers: 'Çarpma, Yanma, Hırsızlık', excludes: 'Alkol, Ehliyetsizlik', limit: '₺850.000' },
+            { id: 2, name: 'DASK', no: 'DSK-11223', date: '2024-11-05', agent: '0212 111 22 33', covers: 'Deprem, Yangın, İnfilak', excludes: 'Enkaz Kaldırma', limit: '₺640.000' },
+            { id: 3, name: 'Tamamlayıcı Sağlık', no: 'TSS-4455', date: '2025-05-15', agent: '0850 222 0 222', covers: 'Yatarak + Ayakta Tedavi', excludes: 'Estetik, Diş', limit: 'Limitsiz' }
+        ],
+        activeTab: 'dashboard',
+        activeModal: null
+    };
+
+    // Persistence
+    function loadState() {
+        const saved = window.MACBridge?.storageGet ? window.MACBridge.storageGet(APP_ID, 'state') : localStorage.getItem(APP_ID + '_state');
+        if (saved) {
+            try { state = JSON.parse(saved); } catch(e) {}
+        }
+        render();
+    }
+
+    function saveState() {
+        const data = JSON.stringify(state);
+        if (window.MACBridge?.storageSet) {
+            window.MACBridge.storageSet(APP_ID, 'state', data);
+        } else {
+            localStorage.setItem(APP_ID + '_state', data);
+        }
+    }
+
+    // Navigation
+    function switchTab(tab) {
+        state.activeTab = tab;
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        document.querySelector(`.nav-item[onclick="switchTab('${tab}')"]`).classList.add('active');
+        
+        document.getElementById('view-dashboard').classList.add('hidden');
+        document.getElementById('view-vault').classList.add('hidden');
+        document.getElementById('view-renewal').classList.add('hidden');
+        document.getElementById(`view-${tab}`).classList.remove('hidden');
+        
+        window.MACBridge?.vibrate?.(10);
+        render();
+    }
+
+    function openModal(id) {
+        state.activeModal = id;
+        document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal() {
+        if (state.activeModal) {
+            document.getElementById(state.activeModal).classList.remove('active');
+            state.activeModal = null;
+        }
+    }
+
+    window.MACAppBack = function() {
+        if (state.activeModal) {
+            closeModal();
+            return true;
+        }
+        if (state.activeTab !== 'dashboard') {
+            switchTab('dashboard');
+            return true;
+        }
+        return false;
+    };
+
+    // Logic
+    function getDaysRemaining(dateStr) {
+        const diff = new Date(dateStr) - new Date();
+        return Math.ceil(diff / (1000 * 60 * 60 * 24));
+    }
+
+    function render() {
+        const list = document.getElementById('policyList');
+        const vault = document.getElementById('vaultList');
+        list.innerHTML = '';
+        vault.innerHTML = '';
+
+        state.policies.sort((a, b) => new Date(a.date) - new Date(b.date)).forEach(p => {
+            const days = getDaysRemaining(p.date);
+            let statusClass = 'blue';
+            let cardClass = '';
+            if (days <= 7) { statusClass = 'red'; cardClass = 'danger'; }
+            else if (days <= 30) { statusClass = 'gold'; cardClass = 'warning'; }
+
+            // Dashboard Card
+            const card = document.createElement('div');
+            card.className = `card policy-card ${cardClass}`;
+            card.innerHTML = `
+                <div class="policy-header">
+                    <span class="policy-name">${p.name}</span>
+                    <span class="policy-days days-${statusClass}">${days > 0 ? days + ' gün kaldı' : 'Süresi doldu'}</span>
+                </div>
+                <div class="summary-grid">
+                    <div class="summary-item"><span class="summary-label">Kapsar</span>${p.covers}</div>
+                    <div class="summary-item"><span class="summary-label">Kapsamaz</span>${p.excludes}</div>
+                    <div class="summary-item"><span class="summary-label">Limit</span>${p.limit}</div>
+                </div>
+            `;
+            list.appendChild(card);
+
+            // Vault Card
+            const vCard = document.createElement('div');
+            vCard.className = 'card';
+            vCard.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center">
+                    <div>
+                        <div style="font-weight:700">${p.name}</div>
+                        <div style="font-size:12px; color:#636e72">No: ${p.no}</div>
+                    </div>
+                    <div style="display:flex; gap:10px">
+                        <button onclick="copyNo('${p.no}')" style="border:none; background:none; font-size:18px">📋</button>
+                        <button onclick="callAgent('${p.agent}')" style="border:none; background:none; font-size:18px">📞</button>
+                    </div>
+                </div>
+            `;
+            vault.appendChild(vCard);
+        });
+    }
+
+    function savePolicy() {
+        const name = document.getElementById('pName').value;
+        const no = document.getElementById('pNo').value;
+        const date = document.getElementById('pDate').value;
+        const agent = document.getElementById('pAgent').value;
+
+        if (!name || !date) return;
+
+        state.policies.push({
+            id: Date.now(),
+            name, no, date, agent,
+            covers: 'Standart Kapsam',
+            excludes: 'Belirtilmedi',
+            limit: 'Poliçeye Bakınız'
+        });
+
+        saveState();
+        closeModal();
+        render();
+        window.MACBridge?.notify?.("Poliçe başarıyla eklendi.");
+    }
+
+    function copyNo(no) {
+        if (window.MACBridge?.copyText) {
+            window.MACBridge.copyText(no);
+        } else {
+            navigator.clipboard.writeText(no);
+        }
+        window.MACBridge?.vibrate?.(25);
+    }
+
+    function callAgent(tel) {
+        window.location.href = `tel:${tel}`;
+    }
+
+    function callEmergency() {
+        window.location.href = 'tel:112';
+    }
+
+    let torchOn = false;
+    function setTorch() {
+        torchOn = !torchOn;
+        window.MACBridge?.setTorch?.(torchOn);
+    }
+
+    // Init
+    loadState();
+</script>
+
+</body>
+</html>
+</html>

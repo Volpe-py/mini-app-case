@@ -1,0 +1,25 @@
+{
+  "id": "libra",
+  "number": 90,
+  "name": "Libra",
+  "mythological_meaning": "Finansal denge, ölçüm ve adil değerlendirme terazisi",
+  "category": "Finans",
+  "version": "1.0.0",
+  "build": 1,
+  "short_description": "Borç/Gelir (DTI) sağlık ölçeri, erken kapama/ara ödeme tasarruf simülatörü, APR kıyaslama ve amortisman tablosu.",
+  "description": "Kredi kararlarını şeffaflaştıran finansal terazi: ay ay anapara/faiz dökümü ve ara ödemenin faiz tasarrufunu hesaplar.",
+  "features": [
+    "Borç/Gelir Oranı (DTI) Güvenli/Riskli Sağlık Kadranı",
+    "Erken Kapama & Ara Ödeme Faiz Tasarruf Simülatörü",
+    "İki Kredi Teklifini Yan Yana Kıyaslama (faiz, dosya masrafı, sigorta ve efektif maliyet)",
+    "Ay Ay Anapara vs. Faiz Amortisman Döküm Tablosu",
+    "Kredi Notu Güçlendirme Kontrol Listesi"
+  ],
+  "changelog": [
+    "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
+  ],
+  "theme_dna": "Şeffaf finansal tablo beyazı (#f8fafc), yeşil/sarı/kırmızı DTI kadranı ve monospaced taksit satırları.",
+  "permissions": [],
+  "entry_point": "index.html",
+  "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 6V26M9 26H23M6 12H26M9 12L6 19H12L9 12ZM23 12L20 19H26L23 12Z' stroke='#10b981' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round'/></svg>"
+}

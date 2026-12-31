@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Athena Akademi</title>
+    <style>
+        :root {
+            --bg: #f9f8f5;
+            --olive: #556b2f;
+            --indigo: #283593;
+            --text: #2c2c2c;
+            --border: #dcd9d0;
+            --accent: #8b9467;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            margin: 0; 
+            padding: 0; 
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 20px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 { margin: 0; font-size: 1.4rem; color: var(--olive); font-weight: 800; letter-spacing: -0.5px; }
+        .header-spacer { width: 48px; }
+
+        .container { padding: 16px; padding-bottom: 80px; max-width: 600px; margin: 0 auto; }
+
+        /* Tabs */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 100;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.7rem;
+            color: #888;
+            cursor: pointer;
+            flex: 1;
+        }
+        .nav-item.active { color: var(--olive); font-weight: bold; }
+        .nav-icon { font-size: 1.2rem; margin-bottom: 2px; }
+
+        /* Progress Circle */
+        .progress-container {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid var(--border);
+        }
+        .circle-svg { width: 60px; height: 60px; transform: rotate(-90deg); }
+        .circle-bg { fill: none; stroke: #eee; stroke-width: 5; }
+        .circle-val { fill: none; stroke: var(--olive); stroke-width: 5; stroke-linecap: round; transition: stroke-dasharray 0.5s; }
+
+        /* Cards & Modules */
+        .card { background: var(--white); border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid var(--border); }
+        .card-title { font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+        
+        /* Cornell Template */
+        .cornell-grid { display: grid; grid-template-columns: 1fr 2fr; border: 1px solid var(--border); min-height: 300px; }
+        .cornell-cue { border-right: 1px solid var(--border); padding: 10px; background: #fafafa; font-size: 0.85rem; }
+        .cornell-notes { padding: 10px; font-size: 0.9rem; min-height: 200px; outline: none; }
+        .cornell-summary { grid-column: span 2; border-top: 1px solid var(--border); padding: 10px; background: #f5f5f5; font-style: italic; }
+
+        /* Feynman */
+        .feynman-input { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-family: inherit; min-height: 100px; resize: none; }
+        .feynman-hint { font-size: 0.8rem; color: #666; margin-top: 8px; }
+
+        /* Active Recall */
+        .recall-card { perspective: 1000px; height: 150px; margin-bottom: 12px; cursor: pointer; }
+        .recall-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+        .recall-card.flipped .recall-inner { transform: rotateY(180deg); }
+        .recall-front, .recall-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; border-radius: 12px; border: 1px solid var(--border); }
+        .recall-front { background: var(--white); }
+        .recall-back { background: var(--olive); color: white; transform: rotateY(180deg); }
+
+        /* Heatmap */
+        .heatmap { display: flex; gap: 4px; margin-top: 10px; }
+        .heat-day { width: 100%; aspect-ratio: 1; background: #eee; border-radius: 3px; }
+        .heat-day.active { background: var(--olive); }
+
+        /* Buttons */
+        .btn { background: var(--olive); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+        .btn-outline { background: transparent; border: 1px solid var(--olive); color: var(--olive); }
+        .btn-sm { padding: 5px 10px; font-size: 0.75rem; }
+
+        /* Modal */
+        .modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .modal-content { background: var(--white); width: 100%; max-width: 500px; border-radius: 16px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+
+        .hidden { display: none; }
+        input[type="text"], textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; }
+        .list-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eee; }
+        .list-item:last-child { border-bottom: none; }
+        .checkbox { width: 20px; height: 20px; border: 2px solid var(--olive); border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .checkbox.checked { background: var(--olive); color: white; }
+        .checkbox.checked::after { content: '✓'; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ATHENA</h1>
+    <div class="header-spacer"></div>
+</header>
+
+<div class="container" id="main-content">
+    <!-- Views will be injected here -->
+</div>
+
+<nav class="nav-bar">
+    <div class="nav-item active" onclick="switchTab('curriculum')">
+        <span class="nav-icon">📚</span>
+        <span>Müfredat</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('cornell')">
+        <span class="nav-icon">📝</span>
+        <span>Notlar</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('feynman')">
+        <span class="nav-icon">💡</span>
+        <span>Feynman</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('recall')">
+        <span class="nav-icon">🧠</span>
+        <span>Hatırlama</span>
+    </div>
+    <div class="nav-item" onclick="switchTab('profile')">
+        <span class="nav-icon">🏛️</span>
+        <span>Profil</span>
+    </div>
+</nav>
+
+<!-- Modals -->
+<div id="modal" class="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <h3 id="modal-title">Yeni Ekle</h3>
+        <div id="modal-body"></div>
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button class="btn btn-outline" style="flex:1" onclick="closeModal()">İptal</button>
+            <button class="btn" style="flex:1" id="modal-save">Kaydet</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const APP_ID = 'athena';
+    let state = {
+        curriculum: [],
+        cornell: [],
+        feynman: [],
+        recall: [],
+        history: [],
+        activeTab: 'curriculum'
+    };
+
+    const bridge = {
+        storageGet: (k) => {
+            try { return window.MACBridge ? window.MACBridge.storageGet(APP_ID, k) : localStorage.getItem(`${APP_ID}_${k}`); } catch(e) { return null; }
+        },
+        storageSet: (k, v) => {
+            try { if(window.MACBridge) window.MACBridge.storageSet(APP_ID, k, v); else localStorage.setItem(`${APP_ID}_${k}`, v); } catch(e) {}
+        },
+        vibrate: (ms) => { window.MACBridge?.vibrate?.(ms); },
+        notify: (msg) => { window.MACBridge?.notify?.(msg); }
+    };
+
+    function saveData() {
+        bridge.storageSet('state', JSON.stringify(state));
+    }
+
+    function loadData() {
+        const saved = bridge.storageGet('state');
+        if (saved) {
+            try { state = { ...state, ...JSON.parse(saved) }; } catch(e) {}
+        }
+    }
+
+    window.MACAppBack = function() {
+        if (document.getElementById('modal').style.display === 'flex') {
+            closeModal();
+            return true;
+        }
+        return false;
+    };
+
+    function switchTab(tab) {
+        state.activeTab = tab;
+        document.querySelectorAll('.nav-item').forEach(el => {
+            el.classList.toggle('active', el.innerText.toLowerCase().includes(tab.substring(0,3)));
+        });
+        render();
+    }
+
+    function closeModal() {
+        document.getElementById('modal').style.display = 'none';
+    }
+
+    function openModal(title, bodyHtml, onSave) {
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-body').innerHTML = bodyHtml;
+        document.getElementById('modal-save').onclick = () => {
+            onSave();
+            closeModal();
+            render();
+        };
+        document.getElementById('modal').style.display = 'flex';
+    }
+
+    function toggleCurriculum(id) {
+        const item = state.curriculum.find(i => i.id === id);
+        if (item) {
+            item.done = !item.done;
+            if (item.done) {
+                state.history.push(new Date().toISOString().split('T')[0]);
+                bridge.vibrate(25);
+            }
+            saveData();
+            render();
+        }
+    }
+
+    function render() {
+        const container = document.getElementById('main-content');
+        container.innerHTML = '';
+
+        if (state.activeTab === 'curriculum') {
+            const doneCount = state.curriculum.filter(i => i.done).length;
+            const total = state.curriculum.length || 1;
+            const percent = Math.round((doneCount / (state.curriculum.length || 1)) * 100);
+            const dash = (percent / 100) * 157;
+
+            container.innerHTML = `
+                <div class="progress-container">
+                    <svg class="circle-svg" viewBox="0 0 60 60">
+                        <circle class="circle-bg" cx="30" cy="30" r="25"></circle>
+                        <circle class="circle-val" cx="30" cy="30" r="25" style="stroke-dasharray: ${dash} 157"></circle>
+                    </svg>
+                    <div>
+                        <div style="font-weight:800; font-size:1.2rem;">%${state.curriculum.length ? percent : 0} Tamamlandı</div>
+                        <div style="font-size:0.8rem; color:#666;">${doneCount}/${state.curriculum.length} Müfredat Maddesi</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">
+                        <span>Öğrenme Yolculuğum</span>
+                        <button class="btn btn-sm" onclick="addCurriculumItem()">+ Ekle</button>
+                    </div>
+                    <div id="curriculum-list">
+                        ${state.curriculum.map(item => `
+                            <div class="list-item">
+                                <div class="checkbox ${item.done ? 'checked' : ''}" onclick="toggleCurriculum(${item.id})"></div>
+                                <div style="flex:1; ${item.done ? 'text-decoration:line-through; opacity:0.6' : ''}">${item.title}</div>
+                                <div style="font-size:0.7rem; color:#999;">${item.type}</div>
+                            </div>
+                        `).join('') || '<p style="text-align:center; color:#999;">Henüz madde eklenmedi.</p>'}
+                    </div>
+                </div>
+            `;
+        } else if (state.activeTab === 'cornell') {
+            container.innerHTML = `
+                <div class="card-title">Cornell Notları <button class="btn btn-sm" onclick="addCornellNote()">+ Yeni Not</button></div>
+                ${state.cornell.map(note => `
+                    <div class="card" style="padding:0; overflow:hidden;">
+                        <div style="padding:10px; background:var(--olive); color:white; font-weight:bold;">${note.title}</div>
+                        <div class="cornell-grid">
+                            <div class="cornell-cue">${note.cues}</div>
+                            <div class="cornell-notes">${note.notes}</div>
+                            <div class="cornell-summary"><b>Özet:</b> ${note.summary}</div>
+                        </div>
+                    </div>
+                `).join('') || '<p style="text-align:center; color:#999;">Not bulunamadı.</p>'}
+            `;
+        } else if (state.activeTab === 'feynman') {
+            container.innerHTML = `
+                <div class="card">
+                    <div class="card-title">Feynman Tekniği</div>
+                    <p style="font-size:0.85rem; color:#555;">Bir konuyu gerçekten anlamak için onu 10 yaşındaki birine anlatır gibi 3 cümlede özetleyin.</p>
+                    <input type="text" id="f-topic" placeholder="Konu başlığı...">
+                    <textarea id="f-desc" class="feynman-input" placeholder="Anlatımınızı buraya yazın..."></textarea>
+                    <div class="feynman-hint" id="f-count">Cümle sayısı: 0 / 3</div>
+                    <button class="btn" style="width:100%; margin-top:10px;" onclick="saveFeynman()">Doğrula ve Kaydet</button>
+                </div>
+                <div id="feynman-history">
+                    ${state.feynman.map(f => `
+                        <div class="card">
+                            <div style="font-weight:bold; color:var(--olive);">${f.topic}</div>
+                            <div style="font-size:0.9rem; margin-top:5px;">${f.desc}</div>
+                        </div>
+                    `).reverse().join('')}
+                </div>
+            `;
+            document.getElementById('f-desc')?.addEventListener('input', (e) => {
+                const sentences = e.target.value.split(/[.!?]/).filter(s => s.trim().length > 5).length;
+                document.getElementById('f-count').innerText = `Cümle sayısı: ${sentences} / 3`;
+            });
+        } else if (state.activeTab === 'recall') {
+            container.innerHTML = `
+                <div class="card-title">Aktif Hatırlama Kartları <button class="btn btn-sm" onclick="addRecallCard()">+ Kart Ekle</button></div>
+                <div style="display:grid; grid-template-columns: 1fr; gap:10px;">
+                    ${state.recall.map(c => `
+                        <div class="recall-card" onclick="this.classList.toggle('flipped')">
+                            <div class="recall-inner">
+                                <div class="recall-front"><b>Soru:</b><br>${c.q}</div>
+                                <div class="recall-back"><b>Cevap:</b><br>${c.a}</div>
+                            </div>
+                        </div>
+                    `).join('') || '<p style="text-align:center; color:#999;">Kart bulunamadı.</p>'}
+                </div>
+            `;
+        } else if (state.activeTab === 'profile') {
+            const today = new Date();
+            const last7Days = Array.from({length: 7}, (_, i) => {
+                const d = new Date();
+                d.setDate(today.getDate() - (6 - i));
+                return d.toISOString().split('T')[0];
+            });
+
+            container.innerHTML = `
+                <div class="card" style="text-align:center;">
+                    <div style="font-size:3rem;">🏛️</div>
+                    <h2 style="margin:10px 0 5px 0;">Bilgelik Seviyesi</h2>
+                    <div style="color:var(--olive); font-weight:bold; font-size:1.2rem;">${getRank()}</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Haftalık Öğrenme Isı Haritası</div>
+                    <div class="heatmap">
+                        ${last7Days.map(date => {
+                            const count = state.history.filter(h => h === date).length;
+                            const active = count > 0 ? 'active' : '';
+                            const opacity = Math.min(count * 0.3, 1);
+                            return `<div class="heat-day ${active}" style="opacity: ${active ? opacity : 1}" title="${date}"></div>`;
+                        }).join('')}
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#999; margin-top:5px;">
+                        <span>${last7Days[0]}</span>
+                        <span>Bugün</span>
+                    </div>
+                </div>
+                <button class="btn btn-outline" style="width:100%" onclick="exportData()">Verileri Paylaş</button>
+            `;
+        }
+    }
+
+    function getRank() {
+        const score = state.curriculum.filter(i => i.done).length + state.feynman.length + state.recall.length;
+        if (score < 5) return "Çırak";
+        if (score < 15) return "Akademisyen";
+        if (score < 30) return "Filozof";
+        return "Bilge (Athena)";
+    }
+
+    function addCurriculumItem() {
+        openModal('Müfredat Maddesi', `
+            <input type="text" id="m-title" placeholder="Örn: Kuantum Fiziği Giriş">
+            <select id="m-type" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border);">
+                <option>Kitap</option>
+                <option>Video</option>
+                <option>Makale</option>
+                <option>Kurs</option>
+            </select>
+        `, () => {
+            const title = document.getElementById('m-title').value;
+            const type = document.getElementById('m-type').value;
+            if (title) {
+                state.curriculum.push({ id: Date.now(), title, type, done: false });
+                saveData();
+            }
+        });
+    }
+
+    function addCornellNote() {
+        openModal('Cornell Notu', `
+            <input type="text" id="c-title" placeholder="Konu Başlığı">
+            <textarea id="c-cue" placeholder="Anahtar Kelimeler / Sorular"></textarea>
+            <textarea id="c-note" placeholder="Notlar" style="height:100px"></textarea>
+            <textarea id="c-sum" placeholder="Özet"></textarea>
+        `, () => {
+            const title = document.getElementById('c-title').value;
+            const cues = document.getElementById('c-cue').value;
+            const notes = document.getElementById('c-note').value;
+            const summary = document.getElementById('c-sum').value;
+            if (title) {
+                state.cornell.push({ id: Date.now(), title, cues, notes, summary });
+                saveData();
+            }
+        });
+    }
+
+    function saveFeynman() {
+        const topic = document.getElementById('f-topic').value;
+        const desc = document.getElementById('f-desc').value;
+        const sentences = desc.split(/[.!?]/).filter(s => s.trim().length > 5).length;
+        
+        if (!topic || !desc) return bridge.notify("Lütfen tüm alanları doldurun.");
+        if (sentences > 3) return bridge.notify("Lütfen 3 cümleyi aşmayın (Basitleştirin!)");
+        
+        state.feynman.push({ id: Date.now(), topic, desc });
+        state.history.push(new Date().toISOString().split('T')[0]);
+        saveData();
+        render();
+        bridge.notify("Anlatım kaydedildi!");
+    }
+
+    function addRecallCard() {
+        openModal('Soru-Cevap Kartı', `
+            <input type="text" id="r-q" placeholder="Soru">
+            <input type="text" id="r-a" placeholder="Cevap">
+        `, () => {
+            const q = document.getElementById('r-q').value;
+            const a = document.getElementById('r-a').value;
+            if (q && a) {
+                state.recall.push({ id: Date.now(), q, a });
+                saveData();
+            }
+        });
+    }
+
+    function exportData() {
+        const text = `Athena Akademi İlerlemem: ${getRank()} seviyesindeyim. ${state.curriculum.filter(i => i.done).length} konu tamamladım!`;
+        if (window.MACBridge) window.MACBridge.shareText(text);
+        else alert(text);
+    }
+
+    // Init
+    loadData();
+    render();
+</script>
+
+</body>
+</html>

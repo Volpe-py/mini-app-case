@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Arete - Eğitim ve Disiplin</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #111827;
+            --primary: #111827;
+            --accent: #ef4444;
+            --success: #22c55e;
+            --gray: #f3f4f6;
+            --border: #e5e7eb;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); overflow-x: hidden; }
+        
+        .header { padding: 20px; padding-top: 40px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #fff; z-index: 100; }
+        .header h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+        .countdown { font-size: 12px; color: var(--accent); font-weight: 600; margin-top: 4px; }
+
+        .nav { display: flex; border-bottom: 1px solid var(--border); background: #fff; }
+        .nav-item { flex: 1; padding: 12px; text-align: center; font-size: 13px; font-weight: 600; color: #6b7280; cursor: pointer; }
+        .nav-item.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+
+        .content { padding: 16px; padding-bottom: 80px; }
+        .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+        .card-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; }
+
+        /* Optical Form */
+        .optical-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+        .q-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .q-num { width: 24px; font-size: 12px; font-weight: bold; color: #9ca3af; }
+        .opt-btn { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; cursor: pointer; }
+        .opt-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+        
+        /* Timer */
+        .timer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--primary); color: #fff; padding: 16px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; }
+        .timer-val { font-family: monospace; font-size: 20px; font-weight: bold; }
+        .btn-finish { background: var(--success); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; }
+
+        /* Stats */
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .stat-box { background: var(--gray); padding: 12px; border-radius: 8px; text-align: center; }
+        .stat-val { font-size: 18px; font-weight: 800; }
+        .stat-label { font-size: 10px; color: #6b7280; text-transform: uppercase; }
+
+        /* Error Log */
+        .error-item { border-left: 4px solid var(--accent); padding: 10px; margin-bottom: 8px; background: var(--gray); border-radius: 0 8px 8px 0; }
+        .error-cat { font-size: 10px; font-weight: bold; color: var(--accent); }
+        
+        /* Chart */
+        .chart-container { height: 120px; width: 100%; margin-top: 10px; display: flex; align-items: flex-end; gap: 4px; }
+        .chart-bar { flex: 1; background: var(--primary); min-height: 2px; border-radius: 2px 2px 0 0; position: relative; }
+        .chart-bar:hover::after { content: attr(data-val); position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: bold; }
+
+        /* Drawer */
+        .drawer { position: fixed; bottom: -100%; left: 0; right: 0; background: #fff; border-radius: 20px 20px 0 0; box-shadow: 0 -4px 20px rgba(0,0,0,0.1); transition: 0.3s; z-index: 2000; max-height: 80vh; overflow-y: auto; padding: 20px; }
+        .drawer.open { bottom: 0; }
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; z-index: 1999; }
+        .overlay.open { display: block; }
+
+        .hidden { display: none; }
+        .btn { padding: 10px 20px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div style="position:absolute; top:20px; right:20px; width:48px; height:48px;"></div>
+    <h1>Arete</h1>
+    <div id="countdown" class="countdown">YKS 2024'e 142 gün kaldı</div>
+</div>
+
+<div class="nav">
+    <div class="nav-item active" onclick="switchTab('exam')">Sınav</div>
+    <div class="nav-item" onclick="switchTab('analysis')">Analiz</div>
+    <div class="nav-item" onclick="switchTab('errors')">Hata Defteri</div>
+    <div class="nav-item" onclick="switchTab('info')">Bilgi</div>
+</div>
+
+<div id="view-exam" class="content">
+    <div id="exam-setup" class="card">
+        <div class="card-title">Yeni Deneme Başlat</div>
+        <div style="margin-bottom:15px;">
+            <label style="font-size:12px; display:block; margin-bottom:5px;">Soru Sayısı</label>
+            <input type="number" id="q-count" value="40" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:8px;">
+        </div>
+        <div style="margin-bottom:15px;">
+            <label style="font-size:12px; display:block; margin-bottom:5px;">Ders Adı</label>
+            <input type="text" id="exam-name" placeholder="Örn: Matematik Branş" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:8px;">
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="startExam()">Sınavı Başlat</button>
+    </div>
+
+    <div id="exam-active" class="hidden">
+        <div class="optical-grid" id="optical-form"></div>
+    </div>
+</div>
+
+<div id="view-analysis" class="content hidden">
+    <div class="card">
+        <div class="card-title">Net Artış Grafiği</div>
+        <div class="chart-container" id="net-chart"></div>
+    </div>
+    <div class="card">
+        <div class="card-title">Zayıf Halka Radarı</div>
+        <div id="weak-links">
+            <div style="font-size:12px; color:#6b7280;">Henüz yeterli veri yok.</div>
+        </div>
+    </div>
+</div>
+
+<div id="view-errors" class="content hidden">
+    <div class="card-title">Yanlış Sorular & Analiz</div>
+    <div id="error-list"></div>
+</div>
+
+<div id="view-info" class="content hidden">
+    <div class="card" onclick="openDrawer('mat')">
+        <div class="card-title">Matematik Formülleri <span>&rarr;</span></div>
+    </div>
+    <div class="card" onclick="openDrawer('geo')">
+        <div class="card-title">Geometri Kritik Bilgiler <span>&rarr;</span></div>
+    </div>
+    <div class="card" onclick="openDrawer('tur')">
+        <div class="card-title">Yazım Kuralları Özet <span>&rarr;</span></div>
+    </div>
+</div>
+
+<div class="timer-bar hidden" id="timer-bar">
+    <div class="timer-val" id="timer-display">00:00:00</div>
+    <button class="btn-finish" onclick="finishExam()">Bitir</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+    <div id="drawer-content"></div>
+    <button class="btn btn-outline" style="width:100%; margin-top:20px;" onclick="closeDrawer()">Kapat</button>
+</div>
+
+<script>
+    const APP_ID = 'arete';
+    let exams = [];
+    let currentExam = null;
+    let timerInterval = null;
+    let seconds = 0;
+
+    const bridge = {
+        get: (k) => {
+            try { return window.MACBridge ? window.MACBridge.storageGet(APP_ID, k) : JSON.parse(localStorage.getItem(`${APP_ID}_${k}`)); } catch(e) { return null; }
+        },
+        set: (k, v) => {
+            try { if(window.MACBridge) window.MACBridge.storageSet(APP_ID, k, v); else localStorage.setItem(`${APP_ID}_${k}`, JSON.stringify(v)); } catch(e) {}
+        },
+        vibrate: (ms) => window.MACBridge?.vibrate?.(ms),
+        notify: (t, m) => window.MACBridge?.notify?.(t, m)
+    };
+
+    function init() {
+        exams = bridge.get('exams') || [];
+        updateCountdown();
+        renderAnalysis();
+        renderErrors();
+    }
+
+    function updateCountdown() {
+        const target = new Date('2024-06-08T10:00:00');
+        const now = new Date();
+        const diff = target - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById('countdown').innerText = `YKS 2024'e ${days} gün kaldı`;
+    }
+
+    function switchTab(tab) {
+        if (currentExam) return; // Sınavdayken sekme değiştirme
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        document.querySelector(`.nav-item[onclick="switchTab('${tab}')"]`).classList.add('active');
+        document.querySelectorAll('.content').forEach(el => el.classList.add('hidden'));
+        document.getElementById(`view-${tab}`).classList.remove('hidden');
+    }
+
+    function startExam() {
+        const count = parseInt(document.getElementById('q-count').value) || 40;
+        const name = document.getElementById('exam-name').value || 'Genel Deneme';
+        
+        currentExam = {
+            id: Date.now(),
+            name: name,
+            qCount: count,
+            answers: {},
+            startTime: Date.now()
+        };
+
+        document.getElementById('exam-setup').classList.add('hidden');
+        document.getElementById('exam-active').classList.remove('hidden');
+        document.getElementById('timer-bar').classList.remove('hidden');
+        
+        const form = document.getElementById('optical-form');
+        form.innerHTML = '';
+        for (let i = 1; i <= count; i++) {
+            const row = document.createElement('div');
+            row.className = 'q-row';
+            row.innerHTML = `<div class="q-num">${i}</div>` + 
+                ['A','B','C','D','E'].map(opt => `<div class="opt-btn" onclick="mark('${i}', '${opt}', this)">${opt}</div>`).join('');
+            form.appendChild(row);
+        }
+
+        seconds = 0;
+        timerInterval = setInterval(() => {
+            seconds++;
+            const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
+            const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+            const s = (seconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${h}:${m}:${s}`;
+        }, 1000);
+        bridge.vibrate(50);
+    }
+
+    function mark(q, opt, el) {
+        const parent = el.parentElement;
+        parent.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+        if (currentExam.answers[q] === opt) {
+            delete currentExam.answers[q];
+        } else {
+            el.classList.add('selected');
+            currentExam.answers[q] = opt;
+        }
+        bridge.vibrate(20);
+    }
+
+    function finishExam() {
+        clearInterval(timerInterval);
+        const correctCount = prompt(`${currentExam.qCount} sorudan kaçı doğru? (Simülasyon için manuel giriş)`, Math.floor(Object.keys(currentExam.answers).length * 0.8));
+        const wrongCount = prompt(`Kaçı yanlış?`, Math.floor((Object.keys(currentExam.answers).length - correctCount)));
+        
+        const c = parseInt(correctCount) || 0;
+        const w = parseInt(wrongCount) || 0;
+        const net = c - (w / 4);
+        
+        const examResult = {
+            ...currentExam,
+            correct: c,
+            wrong: w,
+            net: net,
+            duration: seconds,
+            date: new Date().toLocaleDateString('tr-TR')
+        };
+
+        if (w > 0) {
+            const cat = prompt("Hataların genel sebebi nedir? (Bilgi Eksiği / Dikkat / Zaman)", "Bilgi Eksiği");
+            examResult.errorCategory = cat;
+        }
+
+        exams.push(examResult);
+        bridge.set('exams', exams);
+        
+        currentExam = null;
+        document.getElementById('exam-setup').classList.remove('hidden');
+        document.getElementById('exam-active').classList.add('hidden');
+        document.getElementById('timer-bar').classList.add('hidden');
+        
+        renderAnalysis();
+        renderErrors();
+        switchTab('analysis');
+        bridge.notify("Sınav Tamamlandı", `${net.toFixed(2)} net yaptınız.`);
+    }
+
+    function renderAnalysis() {
+        const chart = document.getElementById('net-chart');
+        chart.innerHTML = '';
+        const lastExams = exams.slice(-10);
+        const maxNet = Math.max(...lastExams.map(e => e.net), 1);
+        
+        lastExams.forEach(e => {
+            const bar = document.createElement('div');
+            bar.className = 'chart-bar';
+            bar.style.height = `${(e.net / maxNet) * 100}%`;
+            bar.setAttribute('data-val', e.net.toFixed(1));
+            chart.appendChild(bar);
+        });
+
+        const weak = document.getElementById('weak-links');
+        const cats = {};
+        exams.forEach(e => {
+            if (e.errorCategory) cats[e.errorCategory] = (cats[e.errorCategory] || 0) + e.wrong;
+        });
+        
+        const sortedCats = Object.entries(cats).sort((a,b) => b[1] - a[1]).slice(0, 3);
+        if (sortedCats.length > 0) {
+            weak.innerHTML = sortedCats.map(([cat, count]) => `
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:13px;">
+                    <span>${cat}</span>
+                    <span style="font-weight:bold; color:var(--accent)">-${count} Soru</span>
+                </div>
+            `).join('');
+        }
+    }
+
+    function renderErrors() {
+        const list = document.getElementById('error-list');
+        const errors = exams.filter(e => e.wrong > 0).reverse();
+        if (errors.length === 0) {
+            list.innerHTML = '<div style="text-align:center; color:#9ca3af; padding:20px;">Henüz hata kaydı yok.</div>';
+            return;
+        }
+        list.innerHTML = errors.map(e => `
+            <div class="error-item">
+                <div class="error-cat">${e.errorCategory || 'Genel'}</div>
+                <div style="font-weight:bold; font-size:14px;">${e.name}</div>
+                <div style="font-size:12px; color:#6b7280;">${e.date} • ${e.wrong} Yanlış • ${Math.floor(e.duration/60)} dk</div>
+            </div>
+        `).join('');
+    }
+
+    function openDrawer(type) {
+        const content = document.getElementById('drawer-content');
+        const data = {
+            'mat': '<h3>Matematik Formülleri</h3><ul><li><b>Diskriminant:</b> Δ = b² - 4ac</li><li><b>Logaritma:</b> log(a*b) = log a + log b</li><li><b>Türev:</b> (xⁿ)\' = n*xⁿ⁻¹</li></ul>',
+            'geo': '<h3>Geometri Kritik Bilgiler</h3><ul><li><b>Pisagor:</b> a² + b² = c²</li><li><b>Öklid:</b> h² = p * k</li><li><b>Sinüs Alan:</b> 1/2 * a * b * sin(C)</li></ul>',
+            'tur': '<h3>Yazım Kuralları</h3><ul><li>Bağlaç olan "de" her zaman ayrı yazılır.</li><li>Soru eki "mi" her zaman ayrı yazılır.</li><li>Kurallı birleşik fiiller her zaman bitişik yazılır.</li></ul>'
+        };
+        content.innerHTML = data[type] || 'Veri bulunamadı.';
+        document.getElementById('drawer').classList.add('open');
+        document.getElementById('overlay').classList.add('open');
+    }
+
+    function closeDrawer() {
+        document.getElementById('drawer').classList.remove('open');
+        document.getElementById('overlay').classList.remove('open');
+    }
+
+    window.MACAppBack = function() {
+        if (document.getElementById('drawer').classList.contains('open')) {
+            closeDrawer();
+            return true;
+        }
+        if (currentExam) {
+            if (confirm("Sınavdan çıkmak istediğinize emin misiniz? İlerleme silinecek.")) {
+                clearInterval(timerInterval);
+                currentExam = null;
+                document.getElementById('exam-setup').classList.remove('hidden');
+                document.getElementById('exam-active').classList.add('hidden');
+                document.getElementById('timer-bar').classList.add('hidden');
+                return true;
+            }
+            return true;
+        }
+        return false;
+    };
+
+    init();
+</script>
+
+</body>
+</html>

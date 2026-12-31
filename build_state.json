@@ -3,7 +3,7 @@
   "phase": "FAZ_2_BATCH_1",
   "host_apk_built": true,
   "host_version": "1.0.0",
-  "completed_count": 85,
+  "completed_count": 89,
   "apps": {
     "mac-diagnostic": {
       "number": 0,
@@ -769,7 +769,43 @@
       "sha256": "3201c7516719aaca",
       "size_bytes": 6625,
       "updated_at": "2026-12-31T15:04:16Z"
+    },
+    "aegis": {
+      "number": 87,
+      "name": "Aegis",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "a8c3951621045a05",
+      "size_bytes": 5962,
+      "updated_at": "2026-12-31T15:05:18Z"
+    },
+    "athena": {
+      "number": 88,
+      "name": "Athena",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "b859190f120f6684",
+      "size_bytes": 6560,
+      "updated_at": "2026-12-31T15:05:18Z"
+    },
+    "arete": {
+      "number": 89,
+      "name": "Arete",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "706d824966076166",
+      "size_bytes": 6040,
+      "updated_at": "2026-12-31T15:05:18Z"
+    },
+    "libra": {
+      "number": 90,
+      "name": "Libra",
+      "version": "1.0.0",
+      "status": "published",
+      "sha256": "2b041fb0133dc4dd",
+      "size_bytes": 6648,
+      "updated_at": "2026-12-31T15:05:18Z"
     }
   },
-  "updated_at": "2026-12-31T15:04:16Z"
+  "updated_at": "2026-12-31T15:05:18Z"
 }

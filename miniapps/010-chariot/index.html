@@ -172,7 +172,7 @@ const storage = {
 };
 
 /* ---------- UI Helpers ---------- */
-function $(id){return document.getElementById(id);}
+function $(id){return document.getElementById(id&&id.startsWith('#')?id.slice(1):id);}
 function notify(msg){ if(window.MACBridge?.notify) MACBridge.notify(msg); else alert(msg);}
 function vibrate(ms){ if(window.MACBridge?.vibrate) MACBridge.vibrate(ms); else navigator.vibrate?.(ms); }
 function copyText(txt){ if(window.MACBridge?.copyText) MACBridge.copyText(txt); else navigator.clipboard.writeText(txt); }
