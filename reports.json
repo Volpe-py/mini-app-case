@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-13-16",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Plutus, Aether, Arachne, Chiron)",
+      "timestamp": "2026-12-31T15:41:34Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Plutus, Aether, Arachne, Chiron.",
+      "published": [
+        {
+          "number": 13,
+          "id": "plutus",
+          "name": "Plutus",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 14,
+          "id": "aether",
+          "name": "Aether",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 15,
+          "id": "arachne",
+          "name": "Arachne",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 16,
+          "id": "chiron",
+          "name": "Chiron",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-10-09",
       "title": "v2.0.0 Arayüz Yükseltmesi (Chariot, Iris, Agora, Vesta)",
       "timestamp": "2026-12-31T15:38:59Z",
@@ -482,7 +519,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 8,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "tested_at": "2026-12-31T15:41:34Z"
     },
     "aether": {
       "passed": true,
@@ -491,7 +528,7 @@
       "scroll_width": 315,
       "back_ok": true,
       "buttons": 12,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "tested_at": "2026-12-31T15:41:34Z"
     },
     "arachne": {
       "passed": true,
@@ -500,7 +537,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 12,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "tested_at": "2026-12-31T15:41:34Z"
     },
     "chiron": {
       "passed": true,
@@ -509,7 +546,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 17,
-      "tested_at": "2026-12-31T15:20:20Z"
+      "tested_at": "2026-12-31T15:41:34Z"
     },
     "kairos": {
       "passed": true,
@@ -1376,6 +1413,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T15:38:59Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "plutus": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:41:34Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "aether": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:41:34Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "arachne": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:41:34Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "chiron": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:41:34Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

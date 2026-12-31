@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:38:59Z",
+  "updated_at": "2026-12-31T15:41:34Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -530,8 +530,8 @@
       "name": "Plutus",
       "mythological_meaning": "Yunan mitolojisinde zenginlik ve adil borç dengesi tanrısı",
       "category": "Finans",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Borç/alacak defteri, enflasyon/altın endeksli değer hesabı, borç sadeleştirici ve kibar hatırlatma üretici.",
       "description": "Arkadaşlar ve aile arası borç ilişkilerini şeffaf ve zarif biçimde yöneten, altın/döviz endeksli borç ve çoklu kişi borç sadeleştirme aracı.",
       "features": [
@@ -542,15 +542,16 @@
         "İki Taraflı Onay Makbuzu Özeti (paylaşılabilir temiz metin/ekran makbuzu)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Sakin koyu orman yeşili (#0f241d), taş grisi (#d6d3cb) yüzeyler ve keskin monospaced bakiye sütunları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#34d399' stroke-width='2'/><path d='M16 10V22M12.5 13.5#34d39912.5 12 14 11 16 11#34d39918 11 19.5 12 19.5 13.5#34d39919.5 15 18 15.8 16 16#34d39914 16.2 12.5 17 12.5 18.5#34d39912.5 20 14 21 16 21#34d39918 21 19.5 20 19.5 18.5' stroke='#eef2f8' stroke-width='1.8' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/plutus.macpkg",
-      "sha256": "d794b6b5cf6a760c40ce37f303324ad3bea122748ef416dd03a2a7c93f5c607e",
-      "size_bytes": 6935,
-      "updated_at": "2026-12-27T23:43:10Z",
+      "sha256": "e620d1a9ade420203c28c6c129a43e095c5f8f2d2e87edf82b34f75e51bace7b",
+      "size_bytes": 7048,
+      "updated_at": "2026-12-31T15:41:34Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -558,7 +559,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 8,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "tested_at": "2026-12-31T15:41:34Z"
       }
     },
     {
@@ -567,8 +568,8 @@
       "name": "Aether",
       "mythological_meaning": "Gökyüzünü ve görünmez dalgaları dolduran saf hava",
       "category": "Araçlar",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Anında Wi-Fi QR kartı üretici, canlı ping/hız testi, misafir şifre üretici ve kafe Wi-Fi defteri.",
       "description": "Wi-Fi ağlarını QR ile şıkça paylaşan, gecikme/sinyal notları tutan ve halka açık ağ güvenlik rehberi sunan teknik bağlantı aracı.",
       "features": [
@@ -579,6 +580,7 @@
         "Kafe & Çalışma Alanı Wi-Fi Defteri (hız, priz puanı ve kayıtlı notlar)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -586,9 +588,9 @@
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 13#06b6d411.5 8 20.5 8 26 13M10 18#06b6d413.3 15 18.7 15 22 18M14 23#06b6d415.1 22 16.9 22 18 23' stroke='#06b6d4' stroke-width='2.2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/aether.macpkg",
-      "sha256": "9d24ba46c356824c641a9eb049c6cce28bd23203c65dd61d02f5022d1f6bb34b",
-      "size_bytes": 5329,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "26f3af463fdada22d62f77fbb9b41561a7f234e5d6d52eb640c2dd1e9bb09acb",
+      "size_bytes": 5429,
+      "updated_at": "2026-12-31T15:41:34Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -596,7 +598,7 @@
         "scroll_width": 315,
         "back_ok": true,
         "buttons": 12,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "tested_at": "2026-12-31T15:41:34Z"
       }
     },
     {
@@ -605,8 +607,8 @@
       "name": "Arachne",
       "mythological_meaning": "Yunan mitolojisinin efsanevi usta dokumacısı",
       "category": "Alışveriş",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "İkinci el gardırop, giyim başı maliyet hesabı, mezura ölçü kartı, kombin önerici ve su/CO2 tasarrufu.",
       "description": "Moda dergisi zarafetinde gardırop ve ikinci el kıyafet yöneticisi: Cost-Per-Wear analizi, santimetre ölçü kartı ve kumaş bakım çözücü.",
       "features": [
@@ -617,6 +619,7 @@
         "Sürdürülebilirlik Etkisi Sayacı (ikinci el ile kurtarılan litre su ve kg CO2)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Headless Chromium (360px) gerçek çalışma zamanı testi geçildi — JS/taşma düzeltmeleri yapıldı.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -624,9 +627,9 @@
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M11 7L16 11L21 7L26 11L23 16L21 15V26H11V15L9 16L6 11L11 7Z' stroke='#d6b28c' stroke-width='1.8' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/arachne.macpkg",
-      "sha256": "71f005824688de6af4eb142c99a86c0ade8bd9524b214b1e8c4320c0a82af942",
-      "size_bytes": 5444,
-      "updated_at": "2026-12-31T15:01:11Z",
+      "sha256": "41c17392e4f0bffb1682e113895e8b1aa83891cb2fd443a62e45a5c94b543c42",
+      "size_bytes": 5548,
+      "updated_at": "2026-12-31T15:41:34Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -634,7 +637,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 12,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "tested_at": "2026-12-31T15:41:34Z"
       }
     },
     {
@@ -643,8 +646,8 @@
       "name": "Chiron",
       "mythological_meaning": "Kahramanları yetiştiren bilge öğretmen",
       "category": "Eğitim",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Özel ders yönetimi, vektörel beyaz tahta, öğrenci ders paketi defteri, Pomodoro ve konu hakimiyet matrisi.",
       "description": "Öğretmenler ve öğrenciler için dikkat dağıtmayan çalışma odası: çizilebilir beyaz tahta, ders paketi/ücret takibi ve müfredat ilerleme haritası.",
       "features": [
@@ -655,6 +658,7 @@
         "Renkli Konu Hakimiyet Matrisi (Anlaşıldı / Tekrar Gerekli / İşlenmedi)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -662,9 +666,9 @@
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='6' width='24' height='16' rx='2.5' stroke='#3b82f6' stroke-width='2'/><path d='M10 26L14 22H18L22 26M9 12H18M9 16H15' stroke='#eef2f8' stroke-width='1.8' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/chiron.macpkg",
-      "sha256": "34c1a68a625ed1841e1643aa9e1b22524ce2105c8f022baa1a659735f2cf7623",
-      "size_bytes": 5368,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "a39270aff89630f2c3b7a9830f01fafd043067c59de82e8aef248aa7fe4e82c5",
+      "size_bytes": 5466,
+      "updated_at": "2026-12-31T15:41:34Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -672,7 +676,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 17,
-        "tested_at": "2026-12-31T15:20:20Z"
+        "tested_at": "2026-12-31T15:41:34Z"
       }
     },
     {

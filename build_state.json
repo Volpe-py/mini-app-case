@@ -98,11 +98,11 @@
     "chiron": {
       "number": 16,
       "name": "Chiron",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "34c1a68a625ed184",
-      "size_bytes": 5368,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "a39270aff89630f2",
+      "size_bytes": 5466,
+      "updated_at": "2026-12-31T15:41:34Z"
     },
     "harmonia": {
       "number": 20,
@@ -161,29 +161,29 @@
     "plutus": {
       "number": 13,
       "name": "Plutus",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "d794b6b5cf6a760c",
-      "size_bytes": 6935,
-      "updated_at": "2026-12-27T23:43:10Z"
+      "sha256": "e620d1a9ade42020",
+      "size_bytes": 7048,
+      "updated_at": "2026-12-31T15:41:34Z"
     },
     "aether": {
       "number": 14,
       "name": "Aether",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "9d24ba46c356824c",
-      "size_bytes": 5329,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "26f3af463fdada22",
+      "size_bytes": 5429,
+      "updated_at": "2026-12-31T15:41:34Z"
     },
     "arachne": {
       "number": 15,
       "name": "Arachne",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "71f005824688de6a",
-      "size_bytes": 5444,
-      "updated_at": "2026-12-31T15:01:11Z"
+      "sha256": "41c17392e4f0bffb",
+      "size_bytes": 5548,
+      "updated_at": "2026-12-31T15:41:34Z"
     },
     "symposium": {
       "number": 19,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:38:59Z"
+  "updated_at": "2026-12-31T15:41:34Z"
 }
