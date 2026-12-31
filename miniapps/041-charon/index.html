@@ -1,523 +1,236 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Charon - Ulaşım Rehberi</title>
-    <style>
-        :root {
-            --bg: #f8fafc;
-            --text: #0f172a;
-            --m1: #e11d48; /* Kırmızı Hat */
-            --m2: #2563eb; /* Mavi Hat */
-            --m3: #16a34a; /* Yeşil Hat */
-            --m4: #ca8a04; /* Sarı Hat */
-            --border: #334155;
-            --node-size: 14px;
-        }
-
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body {
-            margin: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-            line-height: 1.4;
-        }
-
-        header {
-            padding: 20px;
-            padding-right: 60px;
-            border-bottom: 4px solid var(--text);
-            background: white;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        h1 { margin: 0; font-size: 28px; font-weight: 900; letter-spacing: -1px; text-transform: uppercase; }
-        .subtitle { font-size: 12px; font-weight: 600; color: #64748b; margin-top: -4px; }
-
-        .nav-tabs {
-            display: flex;
-            background: white;
-            border-bottom: 2px solid var(--text);
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-        .nav-tabs::-webkit-scrollbar { display: none; }
-        .nav-tab {
-            padding: 12px 20px;
-            font-weight: 800;
-            font-size: 13px;
-            white-space: nowrap;
-            cursor: pointer;
-            border-right: 1px solid #e2e8f0;
-            text-transform: uppercase;
-        }
-        .nav-tab.active { background: var(--text); color: white; }
-
-        .content { padding: 16px; padding-bottom: 100px; }
-
-        /* Vignelli Style Cards */
-        .card {
-            background: white;
-            border: 3px solid var(--text);
-            margin-bottom: 16px;
-            position: relative;
-        }
-        .card-header {
-            padding: 8px 12px;
-            border-bottom: 3px solid var(--text);
-            font-weight: 900;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .card-body { padding: 12px; }
-
-        /* Metro Line Visuals */
-        .line-strip { height: 8px; width: 100%; margin-bottom: 12px; }
-        .line-m1 { background: var(--m1); }
-        .line-m2 { background: var(--m2); }
-        .line-m3 { background: var(--m3); }
-        .line-m4 { background: var(--m4); }
-
-        .stop-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
-            position: relative;
-        }
-        .stop-node {
-            width: var(--node-size);
-            height: var(--node-size);
-            border-radius: 50%;
-            border: 3px solid var(--text);
-            background: white;
-            z-index: 2;
-        }
-        .stop-line {
-            position: absolute;
-            left: 5px;
-            top: 14px;
-            width: 4px;
-            height: 100%;
-            background: var(--text);
-            z-index: 1;
-        }
-        .stop-item:last-child .stop-line { display: none; }
-        .stop-info { flex: 1; }
-        .stop-name { font-weight: 700; font-size: 15px; }
-        .stop-time { font-size: 12px; color: #64748b; font-variant-numeric: tabular-nums; }
-
-        .countdown {
-            font-size: 24px;
-            font-weight: 900;
-            color: var(--m1);
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* Calculator & Inputs */
-        .input-group { margin-bottom: 12px; }
-        label { display: block; font-weight: 800; font-size: 12px; margin-bottom: 4px; text-transform: uppercase; }
-        input, select {
-            width: 100%;
-            padding: 10px;
-            border: 2px solid var(--text);
-            font-family: inherit;
-            font-weight: 700;
-            outline: none;
-        }
-        button {
-            width: 100%;
-            padding: 12px;
-            background: var(--text);
-            color: white;
-            border: none;
-            font-weight: 900;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-        button:active { opacity: 0.8; }
-
-        .badge {
-            padding: 2px 6px;
-            font-size: 10px;
-            font-weight: 900;
-            color: white;
-            border-radius: 2px;
-        }
-
-        .route-option {
-            border: 2px solid var(--text);
-            margin-bottom: 8px;
-            padding: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .route-meta { font-size: 11px; font-weight: 700; color: #64748b; }
-
-        .alarm-active {
-            background: #fee2e2;
-            border-color: var(--m1);
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.7; }
-            100% { opacity: 1; }
-        }
-
-        .fab {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 56px;
-            height: 56px;
-            background: var(--m1);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            z-index: 1000;
-            border: 3px solid var(--text);
-        }
-
-        .modal {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(15, 23, 42, 0.8);
-            z-index: 2000;
-            display: none;
-            padding: 20px;
-            align-items: center;
-            justify-content: center;
-        }
-        .modal.active { display: flex; }
-        .modal-content {
-            background: white;
-            border: 4px solid var(--text);
-            width: 100%;
-            max-width: 400px;
-            padding: 20px;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Charon – Metro Asistanı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+*,
+*::before,
+*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;width:100%;overflow-x:hidden;font-family:sans-serif;background:#f8fafc;color:#111;}
+header{position:sticky;top:0;z-index:10;background:#fff;padding:12px 16px 12px 112px;display:flex;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.1);}
+header .icon{width:32px;height:32px;background:#4a90e2;border-radius:8px;margin-right:12px;}
+header .title{font-size:1.2rem;font-weight:600;flex-grow:1;}
+header .pill{background:#4a90e2;color:#fff;padding:4px 8px;border-radius:12px;font-size:.85rem;}
+main{padding:16px;padding-bottom:80px;}
+section{display:none;}
+section.active{display:block;}
+.tab-bar{position:fixed;bottom:0;left:0;width:100%;height:64px;background:#fff;border-top:1px solid #e0e0e0;display:flex;justify-content:space-around;align-items:center;z-index:10;}
+.tab-bar button{background:none;border:none;padding:0;display:flex;flex-direction:column;align-items:center;font-size:.75rem;color:#555;cursor:pointer;}
+.tab-bar button.active{color:#4a90e2;}
+svg.icon{width:24px;height:24px;margin-bottom:4px;}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 16px;border-radius:4px;opacity:0;transition:opacity .3s;}
+.toast.show{opacity:1;}
+/* Simple donut chart */
+.donut{width:120px;height:120px;margin:auto;}
+.donut circle{fill:none;stroke-width:12;}
+.donut-bg{stroke:#e0e0e0;}
+.donut-fg{stroke:#4a90e2;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;}
+</style>
 </head>
 <body>
-
 <header>
-    <h1>CHARON</h1>
-    <div class="subtitle">Kıyıdan Kıyıya Ulaşım Rehberi</div>
+<div class="icon"></div>
+<div class="title">Charon</div>
+<div class="pill" id="next-pill">-- dk</div>
 </header>
+<main>
+<section id="home" class="active">
+<h2>Hoşgeldiniz</h2>
+<p>Metro haritası ve sefer bilgileri burada.</p>
+<svg class="donut" viewBox="0 0 120 120">
+  <circle class="donut-bg" cx="60" cy="60" r="50"></circle>
+  <circle class="donut-fg" cx="60" cy="60" r="50" stroke-dasharray="0 314"></circle>
+  <text x="50%" y="55%" text-anchor="middle" font-size="18" fill="#111" id="balance-text">0₺</text>
+</svg>
+</section>
 
-<div class="nav-tabs">
-    <div class="nav-tab active" onclick="switchTab('live')">Canlı</div>
-    <div class="nav-tab" onclick="switchTab('routes')">Rotalar</div>
-    <div class="nav-tab" onclick="switchTab('calc')">Bütçe</div>
-    <div class="nav-tab" onclick="switchTab('alarm')">Alarm</div>
+<section id="schedule">
+<h2>Sefer Kitapçığı</h2>
+<ul id="schedule-list"></ul>
+</section>
+
+<section id="alarm">
+<h2>Durağını Kaçırma Alarmı</h2>
+<label>Durak:
+<input type="text" id="alarm-stop" placeholder="Örn: AŞT">
+</label>
+<label>Saat:
+<input type="time" id="alarm-time">
+</label>
+<button id="set-alarm">Alarmı Ayarla</button>
+</section>
+
+<section id="card">
+<h2>Ulaşım Kartı</h2>
+<p>Bakiye: <span id="balance">0</span>₺</p>
+<p>Abonman: <span id="subscription">Yok</span></p>
+<button id="add-balance">Bakiye Ekle</button>
+<button id="add-subscription">Abonman Ekle</button>
+</section>
+
+<section id="route">
+<h2>Rota Karşılaştırıcı</h2>
+<label>Başlangıç:
+<input type="text" id="route-from" placeholder="Durak">
+</label>
+<label>Varış:
+<input type="text" id="route-to" placeholder="Durak">
+</label>
+<button id="calc-route">Hesapla</button>
+<ul id="route-results"></ul>
+</section>
+
+<section id="night">
+<h2>Gece Dönüşü Uyarısı</h2>
+<p>Son sefer: <span id="last-trip">--:--</span></p>
+<p>Kalan süre: <span id="night-countdown">-- dk</span></p>
+</section>
+</main>
+
+<div class="tab-bar">
+<button class="active" data-target="home"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9v9a3 3 0 0 1-3 3h-4v-6h-4v6H6a3 3 0 0 1-3-3z"/></svg>Ana</button>
+<button data-target="schedule"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>Sefer</button>
+<button data-target="alarm"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2zM6 10V9a6 6 0 0 1 12 0v1l1 2v5H5v-5l1-2z"/></svg>Alarm</button>
+<button data-target="card"><svg class="icon" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>Kart</button>
+<button data-target="route"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Rota</button>
+<button data-target="night"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0 0 20"/></svg>Gece</button>
 </div>
 
-<div class="content" id="main-content">
-    <!-- Content injected by JS -->
-</div>
-
-<div class="modal" id="modal">
-    <div class="modal-content" id="modal-body"></div>
-</div>
+<div class="toast" id="toast"></div>
 
 <script>
-    const APP_ID = 'charon';
-    let currentTab = 'live';
-    let activeAlarm = null;
-    let userBalance = 45.50;
-    let isSubscribed = false;
-
-    const DATA = {
-        lines: [
-            { id: 'M2', name: 'Yenikapı - Hacıosman', color: 'var(--m2)', interval: 4, lastTrip: '00:00' },
-            { id: 'M1', name: 'Yenikapı - Havalimanı', color: 'var(--m1)', interval: 6, lastTrip: '23:45' },
-            { id: 'M3', name: 'Kirazlı - Kayaşehir', color: 'var(--m3)', interval: 8, lastTrip: '23:30' },
-            { id: 'M4', name: 'Kadıköy - Sabiha Gökçen', color: 'var(--m4)', interval: 5, lastTrip: '23:55' }
-        ],
-        stops: ["Yenikapı", "Vezneciler", "Haliç", "Şişhane", "Taksim", "Osmanbey", "Şişli", "Gayrettepe", "Levent"]
-    };
-
-    const MAC = {
-        get: (k) => {
-            try { return window.MACBridge?.storageGet(APP_ID, k) || localStorage.getItem(`${APP_ID}_${k}`); } catch(e) { return null; }
-        },
-        set: (k, v) => {
-            try { window.MACBridge?.storageSet(APP_ID, k, v); localStorage.setItem(`${APP_ID}_${k}`, v); } catch(e) {}
-        },
-        vibrate: (ms) => window.MACBridge?.vibrate?.(ms),
-        notify: (title, body) => window.MACBridge?.notify?.(title, body)
-    };
-
-    function init() {
-        const savedBalance = MAC.get('balance');
-        if (savedBalance) userBalance = parseFloat(savedBalance);
-        const savedSub = MAC.get('isSubscribed');
-        if (savedSub) isSubscribed = savedSub === 'true';
-        
-        render();
-        setInterval(updateCountdowns, 1000);
-    }
-
-    function switchTab(tab) {
-        currentTab = tab;
-        document.querySelectorAll('.nav-tab').forEach(t => {
-            t.classList.toggle('active', t.innerText.toLowerCase().includes(tab.substring(0,3)));
-        });
-        render();
-    }
-
-    function render() {
-        const container = document.getElementById('main-content');
-        if (currentTab === 'live') {
-            container.innerHTML = `
-                <div class="card">
-                    <div class="card-header"><span>YAKLAŞAN SEFERLER</span> <span class="badge" style="background:var(--m3)">CANLI</span></div>
-                    <div class="card-body">
-                        ${DATA.lines.map(line => `
-                            <div class="line-strip" style="background:${line.color}"></div>
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-                                <div>
-                                    <div style="font-weight:900; font-size:18px;">${line.id}</div>
-                                    <div style="font-size:12px; font-weight:700; color:#64748b;">${line.name}</div>
-                                </div>
-                                <div class="countdown" data-interval="${line.interval}">--:--</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-header"><span>GECE DÖNÜŞÜ</span> <span class="badge" style="background:var(--text)">SON SEFER</span></div>
-                    <div class="card-body">
-                        <div style="font-size:13px; font-weight:700; margin-bottom:10px;">M2 Hattı için son sefer uyarısı:</div>
-                        <div id="last-trip-timer" style="font-size:32px; font-weight:900; color:var(--m1); text-align:center;">--:--:--</div>
-                    </div>
-                </div>
-            `;
-        } else if (currentTab === 'routes') {
-            container.innerHTML = `
-                <div class="card">
-                    <div class="card-header">ROTA KARŞILAŞTIRMA</div>
-                    <div class="card-body">
-                        <div class="input-group">
-                            <label>Nereden</label>
-                            <input type="text" value="Taksim" readonly>
-                        </div>
-                        <div class="input-group">
-                            <label>Nereye</label>
-                            <select id="route-to">
-                                <option>Levent</option>
-                                <option>Kadıköy</option>
-                                <option>Beşiktaş</option>
-                            </select>
-                        </div>
-                        <button onclick="calculateRoute()">ROTALARI BUL</button>
-                    </div>
-                </div>
-                <div id="route-results"></div>
-            `;
-        } else if (currentTab === 'calc') {
-            container.innerHTML = `
-                <div class="card">
-                    <div class="card-header">ULAŞIM BÜTÇESİ</div>
-                    <div class="card-body">
-                        <div style="font-size:24px; font-weight:900; margin-bottom:15px;">₺${userBalance.toFixed(2)}</div>
-                        <div class="input-group">
-                            <label>Bakiye Yükle</label>
-                            <input type="number" id="topup-amount" placeholder="Miktar (₺)">
-                        </div>
-                        <button onclick="updateBalance()">YÜKLE</button>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-header">ABONMAN ANALİZİ</div>
-                    <div class="card-body">
-                        <div class="input-group">
-                            <label>Günlük Ortalama Biniş</label>
-                            <input type="number" id="daily-rides" value="2">
-                        </div>
-                        <button style="background:var(--m2)" onclick="analyzeSub()">HESAPLA</button>
-                        <div id="calc-result" style="margin-top:15px; font-weight:700; font-size:13px;"></div>
-                    </div>
-                </div>
-            `;
-        } else if (currentTab === 'alarm') {
-            container.innerHTML = `
-                <div class="card ${activeAlarm ? 'alarm-active' : ''}">
-                    <div class="card-header">DURAĞIMI KAÇIRMA</div>
-                    <div class="card-body">
-                        <p style="font-size:12px; font-weight:700;">İneceğiniz durağı seçin, yaklaştığınızda sizi uyaralım.</p>
-                        <div class="input-group">
-                            <label>Hedef Durak</label>
-                            <select id="alarm-stop">
-                                ${DATA.stops.map(s => `<option>${s}</option>`).join('')}
-                            </select>
-                        </div>
-                        <div class="input-group">
-                            <label>Kaç Durak Kala?</label>
-                            <select id="alarm-offset">
-                                <option value="1">1 Durak Kala</option>
-                                <option value="2">2 Durak Kala</option>
-                            </select>
-                        </div>
-                        ${activeAlarm ? 
-                            `<button style="background:var(--m1)" onclick="cancelAlarm()">ALARM DURDUR</button>` : 
-                            `<button onclick="setAlarm()">ALARMI KUR</button>`
-                        }
-                    </div>
-                </div>
-                <div id="stop-list" style="margin-top:20px;">
-                    ${DATA.stops.map((s, i) => `
-                        <div class="stop-item">
-                            <div class="stop-node"></div>
-                            <div class="stop-line"></div>
-                            <div class="stop-info">
-                                <div class="stop-name">${s}</div>
-                                <div class="stop-time">${i * 3} dk sonra</div>
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-        }
-    }
-
-    function updateCountdowns() {
-        const now = new Date();
-        
-        // Next Trip Countdowns
-        document.querySelectorAll('.countdown').forEach(el => {
-            const interval = parseInt(el.dataset.interval);
-            const secondsInDay = (now.getHours() * 3600) + (now.getMinutes() * 60) + now.getSeconds();
-            const remaining = (interval * 60) - (secondsInDay % (interval * 60));
-            const m = Math.floor(remaining / 60);
-            const s = remaining % 60;
-            el.innerText = `${m}:${s.toString().padStart(2, '0')}`;
-        });
-
-        // Last Trip Timer
-        const lastTripEl = document.getElementById('last-trip-timer');
-        if (lastTripEl) {
-            const target = new Date();
-            target.setHours(23, 59, 59);
-            const diff = target - now;
-            if (diff > 0) {
-                const h = Math.floor(diff / 3600000);
-                const m = Math.floor((diff % 3600000) / 60000);
-                const s = Math.floor((diff % 60000) / 1000);
-                lastTripEl.innerText = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-            } else {
-                lastTripEl.innerText = "SEFERLER BİTTİ";
-            }
-        }
-
-        // Alarm Logic Simulation
-        if (activeAlarm) {
-            activeAlarm.timer -= 1;
-            if (activeAlarm.timer <= 0) {
-                triggerAlarm();
-            }
-        }
-    }
-
-    function calculateRoute() {
-        const to = document.getElementById('route-to').value;
-        const results = document.getElementById('route-results');
-        results.innerHTML = `
-            <div class="route-option">
-                <div>
-                    <div style="font-weight:900;">EN HIZLI</div>
-                    <div class="route-meta">M2 Hattı • 12 dk • ₺15.00</div>
-                </div>
-                <div style="font-weight:900; color:var(--m3);">✓</div>
-            </div>
-            <div class="route-option">
-                <div>
-                    <div style="font-weight:900;">EN AZ YÜRÜMELİ</div>
-                    <div class="route-meta">Otobüs (DT1) • 22 dk • ₺15.00</div>
-                </div>
-            </div>
-            <div class="route-option">
-                <div>
-                    <div style="font-weight:900;">EN UCUZ</div>
-                    <div class="route-meta">Marmaray • 18 dk • ₺12.50</div>
-                </div>
-            </div>
-        `;
-    }
-
-    function updateBalance() {
-        const amt = parseFloat(document.getElementById('topup-amount').value);
-        if (isNaN(amt) || amt <= 0) return;
-        userBalance += amt;
-        MAC.set('balance', userBalance);
-        MAC.vibrate(50);
-        render();
-    }
-
-    function analyzeSub() {
-        const daily = parseInt(document.getElementById('daily-rides').value);
-        const singlePrice = 15;
-        const subPrice = 250; // Monthly
-        const monthlyCost = daily * 22 * singlePrice; // 22 working days
-        const resultEl = document.getElementById('calc-result');
-        
-        if (monthlyCost > subPrice) {
-            resultEl.innerHTML = `<span style="color:var(--m3)">ABONMAN DAHA KÂRLI!</span><br>Aylık ₺${monthlyCost - subPrice} tasarruf edersiniz.`;
-        } else {
-            resultEl.innerHTML = `<span style="color:var(--m1)">TEK BİNİŞ DAHA KÂRLI!</span><br>Abonman alırsanız ₺${subPrice - monthlyCost} zarar edersiniz.`;
-        }
-    }
-
-    function setAlarm() {
-        const stop = document.getElementById('alarm-stop').value;
-        const offset = parseInt(document.getElementById('alarm-offset').value);
-        activeAlarm = { stop, offset, timer: 10 }; // Simulated 10 seconds for demo
-        MAC.vibrate(100);
-        render();
-    }
-
-    function cancelAlarm() {
-        activeAlarm = null;
-        render();
-    }
-
-    function triggerAlarm() {
-        MAC.vibrate([500, 200, 500]);
-        MAC.notify("Durağa Yaklaştınız!", `${activeAlarm.stop} durağına gelmek üzeresiniz.`);
-        alert(`${activeAlarm.stop} durağına yaklaştınız!`);
-        activeAlarm = null;
-        render();
-    }
-
-    window.MACAppBack = function() {
-        const modal = document.getElementById('modal');
-        if (modal.classList.contains('active')) {
-            modal.classList.remove('active');
-            return true;
-        }
-        if (currentTab !== 'live') {
-            switchTab('live');
-            return true;
-        }
-        return false;
-    };
-
-    init();
+const APP_ID='charon';
+function storageGet(k){try{const raw=(window.MACBridge&&window.MACBridge.storageGet)?window.MACBridge.storageGet(APP_ID,k):localStorage.getItem(APP_ID+'_'+k);return raw?JSON.parse(raw):null;}catch(e){return null;}}
+function storageSet(k,v){const str=JSON.stringify(v);if(window.MACBridge&&window.MACBridge.storageSet){window.MACBridge.storageSet(APP_ID,k,str);}else{localStorage.setItem(APP_ID+'_'+k,str);}}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2000);}
+function vibrate(){if(window.MACBridge&&window.MACBridge.vibrate){window.MACBridge.vibrate(20);}else if(navigator.vibrate){navigator.vibrate(20);}}
+function seedData(){
+if(!storageGet('schedule')){
+storageSet('schedule',[
+{line:'M1',direction:'A',times:['08:00','08:15','08:30','08:45','09:00']},
+{line:'M2',direction:'B',times:['08:05','08:20','08:35','08:50','09:05']}
+]);
+}
+if(storageGet('balance')===null) storageSet('balance',15);
+if(!storageGet('subscriptions')) storageSet('subscriptions',[]);
+if(!storageGet('alarms')) storageSet('alarms',[]);
+if(!storageGet('lastTrip')) storageSet('lastTrip','23:30');
+}
+function renderSchedule(){
+const list=document.getElementById('schedule-list');
+list.innerHTML='';
+const data=storageGet('schedule')||[];
+data.forEach(item=>{
+const li=document.createElement('li');
+li.textContent=`${item.line} ${item.direction}: ${item.times.join(', ')}`;
+list.appendChild(li);
+});
+}
+function updateBalanceUI(){
+const bal=storageGet('balance')||0;
+document.getElementById('balance').textContent=bal;
+document.getElementById('balance-text').textContent=bal+'₺';
+const fg=document.querySelector('.donut-fg');
+const perc=Math.min(bal/100,1);
+const dash=2*Math.PI*50*perc;
+fg.setAttribute('stroke-dasharray',`${dash} 314`);
+}
+function updateNextPill(){
+const now=new Date();
+let minDiff=Infinity;
+const data=storageGet('schedule')||[];
+data.forEach(item=>item.times.forEach(t=>{const [h,m]=t.split(':');const d=new Date();d.setHours(+h,d.setMinutes(+m),0,0);let diff=(d-now)/60000;if(diff<0)diff+=24*60;if(diff<minDiff)minDiff=diff;}));
+document.getElementById('next-pill').textContent=`${Math.round(minDiff)} dk`;
+}
+function startTimers(){
+setInterval(updateNextPill,30000);
+setInterval(updateNightCountdown,60000);
+setInterval(checkAlarms,15000);
+}
+function addBalance(){let add=prompt('Eklenecek tutar (₺):');if(add!==null){add=+add;if(!isNaN(add)&&add>0){let bal=storageGet('balance')||0;bal+=add;storageSet('balance',bal);updateBalanceUI();toast('Bakiye eklendi');vibrate();}}}
+function addSubscription(){let type=prompt('Abonman türü (Aylık/Haftalık):');if(type){storageSet('subscriptions',[type]);document.getElementById('subscription').textContent=type;toast('Abonman eklendi');vibrate();}}
+function calcRoute(){
+const from=document.getElementById('route-from').value.trim();
+const to=document.getElementById('route-to').value.trim();
+if(!from||!to){toast('Başlangıç ve varış girin');return;}
+const results=document.getElementById('route-results');
+results.innerHTML='';
+const dummy=[
+{type:'En Hızlı',time:12,cost:3.5,walk:5},
+{type:'En Az Yürümeli',time:15,cost:3.5,walk:2},
+{type:'En Ucuz',time:20,cost:2.5,walk:8}
+];
+dummy.forEach(r=>{
+const li=document.createElement('li');
+li.textContent=`${r.type}: ${r.time} dk, ${r.walk} m yürüyüş, ${r.cost}₺`;
+results.appendChild(li);
+});
+toast('Rotalar hesaplandı');vibrate();
+}
+function setAlarm(){
+const stop=document.getElementById('alarm-stop').value.trim();
+const time=document.getElementById('alarm-time').value;
+if(!stop||!time){toast('Durak ve saat girin');return;}
+let alarms=storageGet('alarms')||[];
+alarms.push({stop,time});
+storageSet('alarms',alarms);
+toast('Alarm ayarlandı');vibrate();
+}
+function checkAlarms(){
+const now=new Date();
+const alarms=storageGet('alarms')||[];
+alarms.forEach((a,i)=>{
+const [h,m]=a.time.split(':');
+const alarmDate=new Date();alarmDate.setHours(+h,+m,0,0);
+if(Math.abs(alarmDate-now)/60000<1){
+toast(`Durak ${a.stop} yaklaşıyor!`);
+vibrate();
+alarms.splice(i,1);
+storageSet('alarms',alarms);
+}
+});
+}
+function updateNightCountdown(){
+const now=new Date();
+const [h,m]=storageGet('lastTrip').split(':');
+const last=new Date();last.setHours(+h,+m,0,0);
+let diff=(last-now)/60000;
+if(diff<0)diff=0;
+document.getElementById('night-countdown').textContent=`${Math.round(diff)} dk`;
+document.getElementById('last-trip').textContent=storageGet('lastTrip');
+}
+function initTabs(){
+document.querySelectorAll('.tab-bar button').forEach(btn=>{
+btn.addEventListener('click',()=>{
+document.querySelectorAll('.tab-bar button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(btn.dataset.target).classList.add('active');
+});
+});
+}
+window.MACAppBack=function(){
+const open=document.querySelector('.modal.open');
+if(open){open.classList.remove('open');return false;}
+const active=document.querySelector('section.active');
+if(active && active.id!=='home'){document.querySelector('[data-target="home"]').click();return false;}
+return false;
+};
+document.addEventListener('DOMContentLoaded',()=>{
+seedData();
+renderSchedule();
+updateBalanceUI();
+updateNextPill();
+updateNightCountdown();
+initTabs();
+document.getElementById('add-balance').addEventListener('click',addBalance);
+document.getElementById('add-subscription').addEventListener('click',addSubscription);
+document.getElementById('calc-route').addEventListener('click',calcRoute);
+document.getElementById('set-alarm').addEventListener('click',setAlarm);
+startTimers();
+});
 </script>
-
 </body>
 </html>
-<!-- End of Charon Mini-App -->

@@ -359,38 +359,38 @@
     "daedalus": {
       "number": 39,
       "name": "Daedalus",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "ea1059c78768c7d4",
-      "size_bytes": 5678,
-      "updated_at": "2026-12-27T23:52:16Z"
+      "sha256": "1dd8f6e752fda768",
+      "size_bytes": 5786,
+      "updated_at": "2026-12-31T15:55:07Z"
     },
     "vulcan": {
       "number": 40,
       "name": "Vulcan",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "e0c5449bf743f468",
-      "size_bytes": 6914,
-      "updated_at": "2026-12-27T23:52:16Z"
+      "sha256": "f2640b6b53f7e01b",
+      "size_bytes": 5603,
+      "updated_at": "2026-12-31T15:55:07Z"
     },
     "charon": {
       "number": 41,
       "name": "Charon",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "8092bac9b72f1f88",
-      "size_bytes": 6124,
-      "updated_at": "2026-12-27T23:52:16Z"
+      "sha256": "78cf197735f32f60",
+      "size_bytes": 4934,
+      "updated_at": "2026-12-31T15:55:07Z"
     },
     "aegis-vault": {
       "number": 42,
       "name": "Aegis Vault",
-      "version": "1.0.1",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "fcfd5db1157eabed",
-      "size_bytes": 4662,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "b65fd640082eec82",
+      "size_bytes": 4755,
+      "updated_at": "2026-12-31T15:55:07Z"
     },
     "calliope": {
       "number": 43,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T15:52:31Z"
+  "updated_at": "2026-12-31T15:55:07Z"
 }

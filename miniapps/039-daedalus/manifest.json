@@ -4,8 +4,8 @@
   "name": "Daedalus",
   "mythological_meaning": "Efsanevi mimar, mühendis ve labirent ustası",
   "category": "Tasarım",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "2D sürükle-bırak oda planlayıcı, 60-30-10 renk paleti çıkarıcı, ergonomi hesaplayıcı ve mobilya bütçesi.",
   "description": "Mimari taslak estetiğinde iç mekân tasarım stüdyosu: gerçek cm ölçekli 2D kuşbakışı oda planlama ve ergonomi denetimi.",
   "features": [
@@ -16,6 +16,7 @@
     "Oda Bazlı Mobilya Alışveriş & Toplam Bütçe Listesi"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Mimari çizim masası (#101826), ince ızgara çizgileri, beyaz teknik ölçüm okları ve sıcak meşe mobilya blokları.",

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T15:52:31Z",
+  "updated_at": "2026-12-31T15:55:07Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1533,8 +1533,8 @@
       "name": "Daedalus",
       "mythological_meaning": "Efsanevi mimar, mühendis ve labirent ustası",
       "category": "Tasarım",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "2D sürükle-bırak oda planlayıcı, 60-30-10 renk paleti çıkarıcı, ergonomi hesaplayıcı ve mobilya bütçesi.",
       "description": "Mimari taslak estetiğinde iç mekân tasarım stüdyosu: gerçek cm ölçekli 2D kuşbakışı oda planlama ve ergonomi denetimi.",
       "features": [
@@ -1545,6 +1545,7 @@
         "Oda Bazlı Mobilya Alışveriş & Toplam Bütçe Listesi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Mimari çizim masası (#101826), ince ızgara çizgileri, beyaz teknik ölçüm okları ve sıcak meşe mobilya blokları.",
@@ -1553,9 +1554,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='5' width='22' height='22' rx='2' stroke='#38bdf8' stroke-width='2'/><path d='M5 15H17V27M17 5V11' stroke='#eef2f8' stroke-width='1.8'/></svg>",
       "package_path": "dist/packages/daedalus.macpkg",
-      "sha256": "ea1059c78768c7d4c22b51addeb57967a76e80aaa3d05f4f37523892440ec949",
-      "size_bytes": 5678,
-      "updated_at": "2026-12-27T23:52:16Z",
+      "sha256": "1dd8f6e752fda768134006219446f61159fcdbae8fe99cd6b382bcd571592d88",
+      "size_bytes": 5786,
+      "updated_at": "2026-12-31T15:55:07Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1563,7 +1564,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 5,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:55:07Z"
       }
     },
     {
@@ -1572,8 +1573,8 @@
       "name": "Vulcan",
       "mythological_meaning": "Bağımsız zanaatkâr ve üretici ateş tanrısı",
       "category": "İş",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Freelancer stüdyo panosu, gerçek saatlik ücret hesabı, teklif/fatura üretici, kapsam kayması kalkanı ve kronometre.",
       "description": "Serbest çalışanlar için kârlılık ve proje yönetim konsolu: canlı kronometre, revizyon sayacı ve tek tıkla profesyonel teklif özeti.",
       "features": [
@@ -1584,23 +1585,24 @@
         "Müşteri Revizyon Hakkı Sayacı (örn. 2/3 kullanıldı)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Modern atölye antrasiti (#121318), kor turuncusu (#ea580c) kronometre vurgusu ve temiz proje kartları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 18H26L23 25H9L6 18ZM10 18V11H22V18M16 5V8' stroke='#f97316' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/vulcan.macpkg",
-      "sha256": "e0c5449bf743f468e2feb950cc2ec784d4d176ce72d147c332272e737ec4ebe8",
-      "size_bytes": 6914,
-      "updated_at": "2026-12-27T23:52:16Z",
+      "sha256": "f2640b6b53f7e01b0c55ddfcbf00d8a3c7cb31c92db77896aec29a1deb0e5515",
+      "size_bytes": 5603,
+      "updated_at": "2026-12-31T15:55:07Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
         "mobile_ok": true,
-        "scroll_width": 298,
+        "scroll_width": 283,
         "back_ok": true,
-        "buttons": 6,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "buttons": 13,
+        "tested_at": "2026-12-31T15:55:07Z"
       }
     },
     {
@@ -1609,8 +1611,8 @@
       "name": "Charon",
       "mythological_meaning": "Kıyıdan kıyıya taşıyan mitolojik geçiş rehberi",
       "category": "Ulaşım",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Metro/otobüs hat rehberi, çevrimdışı sefer saatleri, abonman kârlılık hesabı, durak alarmı ve son sefer sayacı.",
       "description": "Metro haritası sadeliğinde toplu taşıma asistanı: internetsiz sefer kitapçığı, sonraki araç geri sayımı ve ulaşım kartı bütçesi.",
       "features": [
@@ -1621,6 +1623,7 @@
         "Gece Dönüşü Son Sefer Geri Sayım Uyarısı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Vignelli metro haritası estetiği: net beyaz zemin (#f8fafc), canlı renkli hat çizgileri ve kalın durak düğümleri.",
@@ -1630,17 +1633,17 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 22L12 10H20L26 22' stroke='#ef4444' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='12' cy='10' r='2.5' fill='#eef2f8'/><circle cx='20' cy='10' r='2.5' fill='#eef2f8'/><path d='M8 17H24' stroke='#38bdf8' stroke-width='2'/></svg>",
       "package_path": "dist/packages/charon.macpkg",
-      "sha256": "8092bac9b72f1f88a0ea89cf5b112fe385ab83bfd068cd54ecf1201bcec746bb",
-      "size_bytes": 6124,
-      "updated_at": "2026-12-27T23:52:16Z",
+      "sha256": "78cf197735f32f60ca3ff83a664467f8d426793434f9c895bbf4b2da01fb9fb9",
+      "size_bytes": 4934,
+      "updated_at": "2026-12-31T15:55:07Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
         "mobile_ok": true,
-        "scroll_width": 283,
+        "scroll_width": 298,
         "back_ok": true,
-        "buttons": 0,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "buttons": 10,
+        "tested_at": "2026-12-31T15:55:07Z"
       }
     },
     {
@@ -1649,8 +1652,8 @@
       "name": "Aegis Vault",
       "mythological_meaning": "Koruyucu kalkan ve güvenli görsel arşivi",
       "category": "Medya",
-      "version": "1.0.1",
-      "build": 2,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "PIN korumalı gizli fotoğraf kasası, WebP boyut küçültücü, belge/fiş etiketleyici ve depolama analizi.",
       "description": "Minimalist koyu fotoğraf kasası: görselleri cihazda sıkıştırır, PIN arkasında izole saklar ve belge/anı olarak ayırır.",
       "features": [
@@ -1661,6 +1664,7 @@
         "Seçili Anıları Tarihli JSON/Görsel Paket Olarak Dışa Aktarma"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.1: Gerçek headless Chromium (360px) runtime testiyle tespit edilen JS hataları giderildi (0 JS hata, Geri Tuşu OK).",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
@@ -1668,9 +1672,9 @@
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='7' width='22' height='18' rx='3' stroke='#a855f7' stroke-width='2'/><circle cx='12' cy='13' r='2' fill='#eef2f8'/><path d='M7 22L13 17L17 20L21 15L25 22' stroke='#a855f7' stroke-width='1.8' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/aegis-vault.macpkg",
-      "sha256": "fcfd5db1157eabed84141921cdcc9d30d42cd481734f8c7baf74a2ff38137156",
-      "size_bytes": 4662,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "b65fd640082eec829990cef142853132d96ce1d0b5e54e8790c26e129ec81abe",
+      "size_bytes": 4755,
+      "updated_at": "2026-12-31T15:55:07Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1678,7 +1682,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 8,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T15:55:07Z"
       }
     },
     {

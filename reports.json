@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-39-42",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Daedalus, Vulcan, Charon, Aegis Vault)",
+      "timestamp": "2026-12-31T15:55:07Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Daedalus, Vulcan, Charon, Aegis Vault.",
+      "published": [
+        {
+          "number": 39,
+          "id": "daedalus",
+          "name": "Daedalus",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 40,
+          "id": "vulcan",
+          "name": "Vulcan",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 41,
+          "id": "charon",
+          "name": "Charon",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 42,
+          "id": "aegis-vault",
+          "name": "Aegis Vault",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-35-38",
       "title": "v2.0.0 Arayüz Yükseltmesi (Minerva, Janus, Koinonia, Mercurius)",
       "timestamp": "2026-12-31T15:52:31Z",
@@ -970,25 +1007,25 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 5,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:55:07Z"
     },
     "vulcan": {
       "passed": true,
       "js_errors": 0,
       "mobile_ok": true,
-      "scroll_width": 298,
+      "scroll_width": 283,
       "back_ok": true,
-      "buttons": 6,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "buttons": 13,
+      "tested_at": "2026-12-31T15:55:07Z"
     },
     "charon": {
       "passed": true,
       "js_errors": 0,
       "mobile_ok": true,
-      "scroll_width": 283,
+      "scroll_width": 298,
       "back_ok": true,
-      "buttons": 0,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "buttons": 10,
+      "tested_at": "2026-12-31T15:55:07Z"
     },
     "aegis-vault": {
       "passed": true,
@@ -997,7 +1034,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 8,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T15:55:07Z"
     },
     "calliope": {
       "passed": true,
@@ -1846,6 +1883,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T15:52:31Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "daedalus": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:55:07Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "vulcan": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:55:07Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "charon": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:55:07Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "aegis-vault": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T15:55:07Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]
