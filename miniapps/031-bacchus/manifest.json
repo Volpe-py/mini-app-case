@@ -4,8 +4,8 @@
   "name": "Bacchus",
   "mythological_meaning": "Bağbozumu, şarap ve tadım kültürü tanrısı",
   "category": "Yemek",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "18+ yaş kapılı içecek & yemek eşleştirme sommelieri, ev barı kokteyl rehberi, mahzen defteri ve soğutma sayacı.",
   "description": "Koyu meşe ve bordo mahzen estetiğinde tadım günlüğü, evdeki malzemelere göre kokteyl rehberi ve bilinçli tüketim takipçisi.",
   "features": [
@@ -16,6 +16,7 @@
     "İçecek Türüne Göre İdeal Servis Sıcaklığı Soğutma Geri Sayımı"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Koyu meşe mahzeni (#181113), şarap bordosu (#9f1239) ve sıcak pirinç (#d4a359) aroma göstergeleri.",

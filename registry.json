@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T16:02:02Z",
+  "updated_at": "2026-12-31T16:04:52Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -1226,8 +1226,8 @@
       "name": "Bacchus",
       "mythological_meaning": "Bağbozumu, şarap ve tadım kültürü tanrısı",
       "category": "Yemek",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "18+ yaş kapılı içecek & yemek eşleştirme sommelieri, ev barı kokteyl rehberi, mahzen defteri ve soğutma sayacı.",
       "description": "Koyu meşe ve bordo mahzen estetiğinde tadım günlüğü, evdeki malzemelere göre kokteyl rehberi ve bilinçli tüketim takipçisi.",
       "features": [
@@ -1238,15 +1238,16 @@
         "İçecek Türüne Göre İdeal Servis Sıcaklığı Soğutma Geri Sayımı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Koyu meşe mahzeni (#181113), şarap bordosu (#9f1239) ve sıcak pirinç (#d4a359) aroma göstergeleri.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='11' r='2.5' fill='#e11d48'/><circle cx='12.5' cy='16' r='2.5' fill='#e11d48'/><circle cx='19.5' cy='16' r='2.5' fill='#e11d48'/><circle cx='16' cy='21' r='2.5' fill='#e11d48'/><path d='M16 5V8.5' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/bacchus.macpkg",
-      "sha256": "da464ac240261f3fad8ecd1c6d8e62da62409c20029ec9314b977ab2225fb2e9",
-      "size_bytes": 5787,
-      "updated_at": "2026-12-27T23:50:38Z",
+      "sha256": "43095c62913dfe8d4642b812b7075d3b5d9930871cfe3c75e975308a2731fee3",
+      "size_bytes": 5895,
+      "updated_at": "2026-12-31T16:04:52Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -1254,7 +1255,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 3,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:04:52Z"
       }
     },
     {
@@ -2388,8 +2389,8 @@
       "name": "Zephyrus",
       "mythological_meaning": "Yunan mitolojisinde batı rüzgârı ve gökyüzünün habercisi",
       "category": "Yaşam",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Canlı Open-Meteo hava durumu, 'Ne Giymeliyim?' rehberi, Altın Saat, UV/AQI ve dış mekan aktivite skoru.",
       "description": "Anahtarsız gerçek Open-Meteo hava verisi + çevrimdışı önbellek ile saatlik/7 günlük tahmin ve pratik yaşam rehberi.",
       "features": [
@@ -2400,6 +2401,7 @@
         "Dış Mekan Aktivite Uygunluk Skorları (Koşu, Çamaşır, Bisiklet, Yıldız İzleme)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Gökyüzü tonlarına göre yumuşak değişen minimalist tipografik hava ekranı, büyük ince rakamlar.",
@@ -2408,9 +2410,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 18H21A4 4 0 1 0 18 11.2A5.5 5.5 0 0 0 7.5 14A3.5 3.5 0 0 0 7 18Z' stroke='#38bdf8' stroke-width='2' stroke-linejoin='round'/><path d='M6 23H22M10 26H18' stroke='#eef2f8' stroke-width='1.8' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/zephyrus.macpkg",
-      "sha256": "33e3d3d651399049a0b74394871fdf3a7772ca3122fdd76f2d44f523e89e066f",
-      "size_bytes": 4989,
-      "updated_at": "2026-12-28T00:17:40Z",
+      "sha256": "d7e298cbdf7610f20a47ea0341ff47e50f5637174428edd92efbb70446ed85c8",
+      "size_bytes": 5101,
+      "updated_at": "2026-12-31T16:04:52Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2418,7 +2420,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 8,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:04:52Z"
       }
     },
     {
@@ -2427,8 +2429,8 @@
       "name": "Vocation",
       "mythological_meaning": "Minerva Career — Meslek, çağrı ve kariyer pusulası",
       "category": "İş",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Kanban başvuru boru hattı, ATS CV yapılandırıcı, STAR mülakat provası ve iki teklif net değer kıyaslayıcı.",
       "description": "İş ve staj arayışını düzene sokan sade kariyer konsolu: başvuru aşamaları, mülakat kartları ve brüt-net teklif analizi.",
       "features": [
@@ -2439,15 +2441,16 @@
         "7 Gün Sonrası Kibar Takip Mesajı Şablonları"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Temiz editöryal kartlar (#f7f8fa), lacivert Kanban sütunları ve net aşama etiketleri.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='9' width='22' height='17' rx='3' stroke='#4f46e5' stroke-width='2'/><path d='M12 9V6.5#4f46e512 5.7 12.7 5 13.5 5H18.5#4f46e519.3 5 20 5.7 20 6.5V9M5 15H27' stroke='#eef2f8' stroke-width='1.8'/></svg>",
       "package_path": "dist/packages/vocation.macpkg",
-      "sha256": "3f472a5d8a31435332ff5e1aecaab9c3153a7faeabb38238f085d363df2d8993",
-      "size_bytes": 5280,
-      "updated_at": "2026-12-28T00:17:40Z",
+      "sha256": "c4a0cde06e796ad3dcbf58220a7abfa05b103e4331b3d1ec46341fab03649d6b",
+      "size_bytes": 5397,
+      "updated_at": "2026-12-31T16:04:52Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2455,7 +2458,7 @@
         "scroll_width": 326,
         "back_ok": true,
         "buttons": 17,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:04:52Z"
       }
     },
     {
@@ -2464,8 +2467,8 @@
       "name": "Iris Live",
       "mythological_meaning": "Görüntülü ve berrak canlı iletişim köprüsü",
       "category": "İletişim",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Ayna & ses kontrol lobisi, ekran dolgu ışığı (Ring Light), canlı toplantı notu ve WebRTC oda hazırlayıcı.",
       "description": "Görüntülü görüşme öncesi ve sırası için profesyonel kontrol lobisi, yüz aydınlatma çerçevesi ve entegre toplantı tutanağı.",
       "features": [
@@ -2476,6 +2479,7 @@
         "Verimli Toplantı Geri Sayım Zamanlayıcısı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Çerçevesiz sinematik koyu zemin (#090b10), alt kapsül kontrolleri ve ayarlanabilir sıcak beyaz dolgu çerçevesi.",
@@ -2485,9 +2489,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='10' stroke='#38bdf8' stroke-width='2'/><circle cx='16' cy='16' r='4.5' fill='#eef2f8'/><circle cx='24' cy='8' r='2.5' fill='#ef4444'/></svg>",
       "package_path": "dist/packages/iris-live.macpkg",
-      "sha256": "ad157f12028f0cf323516ec27cc4d15397dea008fd46343c7c59e64083f52d38",
-      "size_bytes": 4712,
-      "updated_at": "2026-12-28T00:17:40Z",
+      "sha256": "24aae87307a79229e24d44da24c62595a96692ef6446a2e8b269842f8b5cfcc8",
+      "size_bytes": 4824,
+      "updated_at": "2026-12-31T16:04:52Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -2495,7 +2499,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 13,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:04:52Z"
       }
     },
     {

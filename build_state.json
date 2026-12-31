@@ -287,11 +287,11 @@
     "bacchus": {
       "number": 31,
       "name": "Bacchus",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "da464ac240261f3f",
-      "size_bytes": 5787,
-      "updated_at": "2026-12-27T23:50:38Z"
+      "sha256": "43095c62913dfe8d",
+      "size_bytes": 5895,
+      "updated_at": "2026-12-31T16:04:52Z"
     },
     "themis": {
       "number": 32,
@@ -539,11 +539,11 @@
     "iris-live": {
       "number": 63,
       "name": "Iris Live",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "ad157f12028f0cf3",
-      "size_bytes": 4712,
-      "updated_at": "2026-12-28T00:17:40Z"
+      "sha256": "24aae87307a79229",
+      "size_bytes": 4824,
+      "updated_at": "2026-12-31T16:04:52Z"
     },
     "musa": {
       "number": 64,
@@ -557,20 +557,20 @@
     "zephyrus": {
       "number": 61,
       "name": "Zephyrus",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "33e3d3d651399049",
-      "size_bytes": 4989,
-      "updated_at": "2026-12-28T00:17:40Z"
+      "sha256": "d7e298cbdf7610f2",
+      "size_bytes": 5101,
+      "updated_at": "2026-12-31T16:04:52Z"
     },
     "vocation": {
       "number": 62,
       "name": "Vocation",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "3f472a5d8a314353",
-      "size_bytes": 5280,
-      "updated_at": "2026-12-28T00:17:40Z"
+      "sha256": "c4a0cde06e796ad3",
+      "size_bytes": 5397,
+      "updated_at": "2026-12-31T16:04:52Z"
     },
     "hygeia": {
       "number": 66,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T16:02:02Z"
+  "updated_at": "2026-12-31T16:04:52Z"
 }
