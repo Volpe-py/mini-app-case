@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T16:18:08Z",
+  "updated_at": "2026-12-31T16:18:49Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -3750,8 +3750,8 @@
       "name": "Tabula",
       "mythological_meaning": "Temiz zihin ve saf yazı levhası (Tabula Rasa)",
       "category": "Verimlilik",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Markdown not defteri, [[Not]] çift yönlü bağlantı & bilgi grafiği, hızlı yakalama, PIN kilidi ve sürüm geçmişi.",
       "description": "Obsidian/Zettelkasten ruhunda, sıcak kâğıt ve koyu mürekkep temalı, çift yönlü bağlantılı kişisel bilgi kasası.",
       "features": [
@@ -3762,15 +3762,16 @@
         "Kelime/Karakter Sayacı, Tahmini Okuma Süresi & Eski Sürüm Geçmişi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Sıcak kâğıt (#f9f6ef) ve saf koyu mürekkep (#0f1115) çift mod, pürüzsüz tipografi ve SVG bilgi grafiği.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 5H21L25 9V27H7V5ZM11 13H21M11 18H21M11 23H17' stroke='#e2e8f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/tabula.macpkg",
-      "sha256": "80a44f84886d02f411873e120fa8f4876d604ec151da2c708bbe60a40b85ee87",
-      "size_bytes": 6225,
-      "updated_at": "2026-12-31T15:12:13Z",
+      "sha256": "cea3c973dcdc9b46f48ddabcd85ae7363824865f8ade5fb763deac7afe2c5752",
+      "size_bytes": 6341,
+      "updated_at": "2026-12-31T16:18:49Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3778,7 +3779,7 @@
         "scroll_width": 306,
         "back_ok": true,
         "buttons": 7,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:18:49Z"
       }
     },
     {
@@ -3787,8 +3788,8 @@
       "name": "Eos",
       "mythological_meaning": "Yunan mitolojisinde yeni güne uyandıran şafak tanrıçası",
       "category": "Verimlilik",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Erteleme savar matematik/sallama görevli alarm, şafak aydınlatma, Power Nap (15/26/90 dk) ve 5'li paralel sayaç.",
       "description": "OLED başucu saati estetiğinde güvenilir alarm: uyanma görevleri, yumuşak şafak ışığı ve çoklu mutfak/çalışma zamanlayıcısı.",
       "features": [
@@ -3799,6 +3800,7 @@
         "İsimlendirilebilir 5 Paralel Geri Sayım Zamanlayıcısı (Fırın, Çay, Mola vb.)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "OLED gece siyahı (#050608), iri kısık kehribar/kırmızı rakamlar ve gün doğumu gradyan uyandırma ekranı.",
@@ -3807,9 +3809,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M6 22H26M9 22A7 7 0 0 1 23 22M16 8V11M8.5 13L10.5 15M23.5 13L21.5 15' stroke='#fb923c' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/eos.macpkg",
-      "sha256": "37382661831e5fba202d96337dc91167c75200b3bf5d3b52e48f137011a3e141",
-      "size_bytes": 5201,
-      "updated_at": "2026-12-31T15:16:31Z",
+      "sha256": "030da4e9c9b300a6521c3d202fb718b123b09f9738c41b10f992388017f2b87c",
+      "size_bytes": 5311,
+      "updated_at": "2026-12-31T16:18:49Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3817,7 +3819,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 13,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:18:49Z"
       }
     },
     {
@@ -3826,8 +3828,8 @@
       "name": "Cadmus",
       "mythological_meaning": "Alfabeyi ve yazıyı insanlığa getiren kurucu kahraman",
       "category": "Araçlar",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Metin genişletici (@mail/@iban), 50 kayıtlı pano yöneticisi, özel sembol klavyesi, WPM hız testi ve metin araçları.",
       "description": "Mekanik tuş estetiğinde mobil yazım stüdyosu: kısayol şablonları, aranabilir pano geçmişi ve özel Unicode karakter panosu.",
       "features": [
@@ -3838,15 +3840,16 @@
         "Metin Dönüştürücü Araç Çubuğu (BÜYÜK / küçük / Başlık / Boşluk Temizle / Kelime Say)"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Minimalist mekanik klavye grisi (#15171c), dokunsal tuş gölgeleri ve net araç üst şeridi.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='4' y='8' width='24' height='16' rx='3' stroke='#94a3b8' stroke-width='2'/><path d='M8 13H10M13 13H15M18 13H20M23 13H24M10 19H22' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/cadmus.macpkg",
-      "sha256": "9cefeef804417d3f3cc5c44e5799b97261ec5985a626904bbcaae0a24597905a",
-      "size_bytes": 6733,
-      "updated_at": "2026-12-31T15:12:13Z",
+      "sha256": "d22236278e521b23af48120dfb13fffaf72ba59d61a4f663c34539d281f35494",
+      "size_bytes": 6838,
+      "updated_at": "2026-12-31T16:18:49Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3854,7 +3857,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 17,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:18:49Z"
       }
     },
     {
@@ -3863,8 +3866,8 @@
       "name": "Fama",
       "mythological_meaning": "Clio Brief / Fama — Gündem, haber ve doğrulanmış bilgi akışı",
       "category": "Eğlence",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Özgür RSS okuyucu, reklamsız Reader View, 'Sabah 5 Dakika' sakin bülten, Sonra Oku arşivi ve kaynak kıyas.",
       "description": "Kaliteli gazete/dergi tipografisinde tık tuzağından uzak RSS haber okuyucu ve çevrimdışı 'Sonra Oku' arşivi.",
       "features": [
@@ -3875,15 +3878,16 @@
         "Bilgi Kirliliği & Kaynak Doğrulama 5 Adımlı Kontrol Kartı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Kaliteli gazete kâğıdı (#f8f6f1), derin siyah serif manşetler ve sıfır görsel gürültü.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='6' width='22' height='20' rx='2' stroke='#e2e8f0' stroke-width='2'/><path d='M9 11H23M9 16H16M9 20H16M19 16H23V21H19V16Z' stroke='#9fb8c6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/fama.macpkg",
-      "sha256": "85b2cf722e7d8db3c57b7e11c74c833c29b6ca6e7373c1a0e8d026db0dc1f0ae",
-      "size_bytes": 5144,
-      "updated_at": "2026-12-31T15:15:09Z",
+      "sha256": "40a20adb621d90c97741c53c850408304170f79aecd6769cf52a17b62b058593",
+      "size_bytes": 5252,
+      "updated_at": "2026-12-31T16:18:49Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3891,7 +3895,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 11,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:18:49Z"
       }
     },
     {

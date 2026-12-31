@@ -845,11 +845,11 @@
     "cadmus": {
       "number": 98,
       "name": "Cadmus",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "9cefeef804417d3f",
-      "size_bytes": 6733,
-      "updated_at": "2026-12-31T15:12:13Z"
+      "sha256": "d22236278e521b23",
+      "size_bytes": 6838,
+      "updated_at": "2026-12-31T16:18:49Z"
     },
     "helios": {
       "number": 95,
@@ -863,20 +863,20 @@
     "tabula": {
       "number": 96,
       "name": "Tabula",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "80a44f84886d02f4",
-      "size_bytes": 6225,
-      "updated_at": "2026-12-31T15:12:13Z"
+      "sha256": "cea3c973dcdc9b46",
+      "size_bytes": 6341,
+      "updated_at": "2026-12-31T16:18:49Z"
     },
     "fama": {
       "number": 99,
       "name": "Fama",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "85b2cf722e7d8db3",
-      "size_bytes": 5144,
-      "updated_at": "2026-12-31T15:15:09Z"
+      "sha256": "40a20adb621d90c9",
+      "size_bytes": 5252,
+      "updated_at": "2026-12-31T16:18:49Z"
     },
     "plouton": {
       "number": 83,
@@ -899,11 +899,11 @@
     "eos": {
       "number": 97,
       "name": "Eos",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "37382661831e5fba",
-      "size_bytes": 5201,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "030da4e9c9b300a6",
+      "size_bytes": 5311,
+      "updated_at": "2026-12-31T16:18:49Z"
     },
     "ludus": {
       "number": 100,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T16:18:08Z"
+  "updated_at": "2026-12-31T16:18:49Z"
 }

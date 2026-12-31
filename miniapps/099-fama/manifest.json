@@ -4,8 +4,8 @@
   "name": "Fama",
   "mythological_meaning": "Clio Brief / Fama — Gündem, haber ve doğrulanmış bilgi akışı",
   "category": "Eğlence",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Özgür RSS okuyucu, reklamsız Reader View, 'Sabah 5 Dakika' sakin bülten, Sonra Oku arşivi ve kaynak kıyas.",
   "description": "Kaliteli gazete/dergi tipografisinde tık tuzağından uzak RSS haber okuyucu ve çevrimdışı 'Sonra Oku' arşivi.",
   "features": [
@@ -16,6 +16,7 @@
     "Bilgi Kirliliği & Kaynak Doğrulama 5 Adımlı Kontrol Kartı"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Kaliteli gazete kâğıdı (#f8f6f1), derin siyah serif manşetler ve sıfır görsel gürültü.",
