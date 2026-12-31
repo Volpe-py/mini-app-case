@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-76-79",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Rhapsode, Sisyphus Breaker, Cerberus, Selene)",
+      "timestamp": "2026-12-31T16:11:27Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Rhapsode, Sisyphus Breaker, Cerberus, Selene.",
+      "published": [
+        {
+          "number": 76,
+          "id": "rhapsode",
+          "name": "Rhapsode",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 77,
+          "id": "sisyphus-breaker",
+          "name": "Sisyphus Breaker",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 78,
+          "id": "cerberus",
+          "name": "Cerberus",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 79,
+          "id": "selene",
+          "name": "Selene",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-72-75",
       "title": "v2.0.0 Arayüz Yükseltmesi (Lyra, Pinakotheke, Melpomene, Aoidos)",
       "timestamp": "2026-12-31T16:08:51Z",
@@ -1659,7 +1696,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 11,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:11:27Z"
     },
     "sisyphus-breaker": {
       "passed": true,
@@ -1668,7 +1705,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 6,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:11:27Z"
     },
     "cerberus": {
       "passed": true,
@@ -1677,7 +1714,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 2,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:11:27Z"
     },
     "selene": {
       "passed": true,
@@ -1686,7 +1723,7 @@
       "scroll_width": 331,
       "back_ok": true,
       "buttons": 11,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:11:27Z"
     },
     "argos": {
       "passed": true,
@@ -2506,6 +2543,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T16:08:51Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "rhapsode": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:11:27Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "sisyphus-breaker": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:11:27Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "cerberus": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:11:27Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "selene": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:11:27Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

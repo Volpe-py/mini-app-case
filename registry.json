@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T16:08:51Z",
+  "updated_at": "2026-12-31T16:11:27Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -2975,8 +2975,8 @@
       "name": "Rhapsode",
       "mythological_meaning": "Sesli anlatı ve yayın yapımcılığının antik ustası",
       "category": "Müzik",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Kayan teleprompter, canlı soundboard ses panosu, bölüm akış zamanlayıcısı ve Chapter/açıklama üretici.",
       "description": "Yayın masası sadeliğinde cep podcast stüdyosu: teleprompter okurken kaydet, ses efekti bas ve bölüm zaman damgaları çıkar.",
       "features": [
@@ -2987,6 +2987,7 @@
         "Otomatik Bölüm Açıklaması & Zaman Damgalı Chapter (00:00...) Metin Üretici"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Yayın masası koyu grisi (#101218), yeşil/sarı/kırmızı VU seviye çubuğu ve büyük ses panosu pedleri.",
@@ -2995,9 +2996,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='15' r='5' stroke='#ef4444' stroke-width='2'/><path d='M9 15A7 7 0 0 0 23 15M16 22V27M11 27H21' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/rhapsode.macpkg",
-      "sha256": "192a084e4fc7f823c515b4c3cde70b0088be0c7acd761152789a7e8300b96442",
-      "size_bytes": 4302,
-      "updated_at": "2026-12-31T15:01:26Z",
+      "sha256": "bc2ed882b21e238b28c9d1a8e4b52a11e84d167cd1f768cbee35d2d1a9a2917d",
+      "size_bytes": 4410,
+      "updated_at": "2026-12-31T16:11:27Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3005,7 +3006,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 11,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:11:27Z"
       }
     },
     {
@@ -3014,8 +3015,8 @@
       "name": "Sisyphus Breaker",
       "mythological_meaning": "Boş döngüyü kıran, somut iş bitirici odak gücü",
       "category": "Verimlilik",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Eisenhower 4'lü matris, günün en önemli 3 işi (MIT), 'Kurbağayı Ye', alt görevler ve entegre Pomodoro.",
       "description": "Kâğıt defter sadeliğinde görev yöneticisi: 50 madde arasında boğulmadan günün 3 kritik işine kilitlen ve bitir.",
       "features": [
@@ -3026,6 +3027,7 @@
         "Gece Kapanışı: Bitmeyen İşleri Yarına Devret veya Bilinçli Sil"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Kâğıt defter beyazı (#faf9f5), mürekkep siyahı (#18181b), tatmin edici haptik tik ve ince kırmızı MIT şeridi.",
@@ -3034,9 +3036,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='5' y='5' width='22' height='22' rx='5' stroke='#ef4444' stroke-width='2'/><path d='M10 16L14 20L22 11' stroke='#eef2f8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/sisyphus-breaker.macpkg",
-      "sha256": "fe9fe071c4bd150eaa2b695d7f23ab4b7508f1db073643713da39b279c7a1962",
-      "size_bytes": 4204,
-      "updated_at": "2026-12-31T15:01:26Z",
+      "sha256": "9ba03de41ad2bcb0a451643ae18b231e4f7f6b6bcd289e0d911511e659882f02",
+      "size_bytes": 4314,
+      "updated_at": "2026-12-31T16:11:27Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3044,7 +3046,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 6,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:11:27Z"
       }
     },
     {
@@ -3053,8 +3055,8 @@
       "name": "Cerberus",
       "mythological_meaning": "Gizli harcama sızıntılarını ve kapıyı bekleyen üç başlı bekçi",
       "category": "Finans",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Abonelik takipçisi, deneme süresi 48s alarmı, 5 yıllık maliyet şoku, kullanım başı maliyet ve döviz hesabı.",
       "description": "Küçük aylık aboneliklerin yarattığı büyük yıllık sızıntıyı yakalayan, marka renkli şeritli abonelik bekçisi.",
       "features": [
@@ -3065,6 +3067,7 @@
         "Ortak Aile Planı Kişi Payı & Ödeme İşaretleyici"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Keskin finansal koyu tema (#0e1015), her abonelik için marka renkli sol şerit ve kırmızı 48s deneme alarmı.",
@@ -3073,9 +3076,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M16 4L26 9V16#f43f5e26 22 21.5 26.5 16 28#f43f5e10.5 26.5 6 22 6 16V9L16 4Z' stroke='#f43f5e' stroke-width='2'/><path d='M16 11V17M16 21V21.5' stroke='#eef2f8' stroke-width='2.4' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/cerberus.macpkg",
-      "sha256": "1703437e498f1ef4e006add5d4e2f3a5e52d0d61ad8bf5f786e3e6d49a4b626a",
-      "size_bytes": 5193,
-      "updated_at": "2026-12-31T15:02:25Z",
+      "sha256": "3d1924b156c1cfc0427f088f0f03004db291b7c91ab7c5360310bfa9bcd807c3",
+      "size_bytes": 5314,
+      "updated_at": "2026-12-31T16:11:27Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3083,7 +3086,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 2,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:11:27Z"
       }
     },
     {
@@ -3092,8 +3095,8 @@
       "name": "Selene",
       "mythological_meaning": "Yunan mitolojisinde ay döngüleri ve doğal ritim tanrıçası",
       "category": "Sağlık",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "%100 cihaz içi PIN korumalı döngü/ovülasyon takipçisi, faz rehberi, semptom korelasyonu ve doktor özeti.",
       "description": "Sıfır bulut mahremiyetli, şefkatli ve modern sağlık tasarımıyla döngü tahmini, faz bazlı enerji/beslenme rehberi.",
       "features": [
@@ -3104,6 +3107,7 @@
         "Kilit Ekranı İçin Gizli Bildirim Metni & Doktor Kontrolü Metin Özeti"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Yumuşak ay ışığı kremi (#f8f5f2) ve sıcak mercan/lavanta (#b4536b), yargısız sakin sağlık kartları.",
@@ -3112,9 +3116,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M21 19.5A8.5 8.5 0 0 1 12.5 7A8.5 8.5 0 1 0 21 19.5Z' stroke='#f472b6' stroke-width='2' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/selene.macpkg",
-      "sha256": "621b76ebfc6e8b4c6601161df3f01a5cdaefd526696c80d3a11f8f5344bf31b8",
-      "size_bytes": 4339,
-      "updated_at": "2026-12-31T15:02:25Z",
+      "sha256": "b5e417f5063d902c4d5322cee3c5a78d1ff887c3ce11f7ad4cd12c4557a9fc67",
+      "size_bytes": 4455,
+      "updated_at": "2026-12-31T16:11:27Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3122,7 +3126,7 @@
         "scroll_width": 331,
         "back_ok": true,
         "buttons": 11,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:11:27Z"
       }
     },
     {

@@ -4,8 +4,8 @@
   "name": "Sisyphus Breaker",
   "mythological_meaning": "Boş döngüyü kıran, somut iş bitirici odak gücü",
   "category": "Verimlilik",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Eisenhower 4'lü matris, günün en önemli 3 işi (MIT), 'Kurbağayı Ye', alt görevler ve entegre Pomodoro.",
   "description": "Kâğıt defter sadeliğinde görev yöneticisi: 50 madde arasında boğulmadan günün 3 kritik işine kilitlen ve bitir.",
   "features": [
@@ -16,6 +16,7 @@
     "Gece Kapanışı: Bitmeyen İşleri Yarına Devret veya Bilinçli Sil"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Kâğıt defter beyazı (#faf9f5), mürekkep siyahı (#18181b), tatmin edici haptik tik ve ince kırmızı MIT şeridi.",

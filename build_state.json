@@ -701,38 +701,38 @@
     "rhapsode": {
       "number": 76,
       "name": "Rhapsode",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "192a084e4fc7f823",
-      "size_bytes": 4302,
-      "updated_at": "2026-12-31T15:01:26Z"
+      "sha256": "bc2ed882b21e238b",
+      "size_bytes": 4410,
+      "updated_at": "2026-12-31T16:11:27Z"
     },
     "sisyphus-breaker": {
       "number": 77,
       "name": "Sisyphus Breaker",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "fe9fe071c4bd150e",
-      "size_bytes": 4204,
-      "updated_at": "2026-12-31T15:01:26Z"
+      "sha256": "9ba03de41ad2bcb0",
+      "size_bytes": 4314,
+      "updated_at": "2026-12-31T16:11:27Z"
     },
     "cerberus": {
       "number": 78,
       "name": "Cerberus",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "1703437e498f1ef4",
-      "size_bytes": 5193,
-      "updated_at": "2026-12-31T15:02:25Z"
+      "sha256": "3d1924b156c1cfc0",
+      "size_bytes": 5314,
+      "updated_at": "2026-12-31T16:11:27Z"
     },
     "selene": {
       "number": 79,
       "name": "Selene",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "621b76ebfc6e8b4c",
-      "size_bytes": 4339,
-      "updated_at": "2026-12-31T15:02:25Z"
+      "sha256": "b5e417f5063d902c",
+      "size_bytes": 4455,
+      "updated_at": "2026-12-31T16:11:27Z"
     },
     "mentor": {
       "number": 81,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T16:08:51Z"
+  "updated_at": "2026-12-31T16:11:27Z"
 }
