@@ -4,8 +4,8 @@
   "name": "Asclepia",
   "mythological_meaning": "Uzaktan şifa, sağlık verisi ve berrak doktor iletişimi",
   "category": "Sağlık",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Kan tahlili trend defteri (B12/D Vit/Demir), 'Doktora Göster' 1 sayfa özeti, tansiyon/şeker günlüğü.",
   "description": "Uzaktan veya yüz yüze doktor görüşmelerine tüm tahlil trendlerini ve ölçümlerini tek temiz kartta hazırlayan dijital sağlık dosyası.",
   "features": [
@@ -16,6 +16,7 @@
     "Ameliyat / İyileşme Süreci Ağrı Skoru & Kontrol Takibi"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Sakinleştirici klinik buz mavisi (#f2f8fc), temiz grafik kartları ve yüksek okunabilirlikli tahlil etiketleri.",

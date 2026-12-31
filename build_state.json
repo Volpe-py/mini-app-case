@@ -818,29 +818,29 @@
     "asclepia": {
       "number": 92,
       "name": "Asclepia",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "861ed9158c136eeb",
-      "size_bytes": 6354,
-      "updated_at": "2026-12-31T15:07:53Z"
+      "sha256": "684f380c4dd7897b",
+      "size_bytes": 6462,
+      "updated_at": "2026-12-31T16:18:08Z"
     },
     "euphrosyne": {
       "number": 94,
       "name": "Euphrosyne",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "b16b27efe73d0ba2",
-      "size_bytes": 6817,
-      "updated_at": "2026-12-31T15:07:53Z"
+      "sha256": "b0b48ac357852d72",
+      "size_bytes": 6931,
+      "updated_at": "2026-12-31T16:18:08Z"
     },
     "hera": {
       "number": 93,
       "name": "Hera",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "3e9eb30afebfae85",
-      "size_bytes": 6579,
-      "updated_at": "2026-12-31T15:07:53Z"
+      "sha256": "8b306eee913baa3f",
+      "size_bytes": 6693,
+      "updated_at": "2026-12-31T16:18:08Z"
     },
     "cadmus": {
       "number": 98,
@@ -854,11 +854,11 @@
     "helios": {
       "number": 95,
       "name": "Helios",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "7c22c0d8007652a6",
-      "size_bytes": 4349,
-      "updated_at": "2026-12-31T15:12:13Z"
+      "sha256": "b18a6ad3ba481e31",
+      "size_bytes": 4468,
+      "updated_at": "2026-12-31T16:18:08Z"
     },
     "tabula": {
       "number": 96,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T16:15:25Z"
+  "updated_at": "2026-12-31T16:18:08Z"
 }

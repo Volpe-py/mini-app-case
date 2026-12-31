@@ -2,7 +2,7 @@
   "schema_version": 1,
   "host_name": "Mini App Case",
   "host_version": "1.0.0",
-  "updated_at": "2026-12-31T16:15:25Z",
+  "updated_at": "2026-12-31T16:18:08Z",
   "repo": "Volpe-py/mini-app-case",
   "branch": "main",
   "apps": [
@@ -3596,8 +3596,8 @@
       "name": "Asclepia",
       "mythological_meaning": "Uzaktan şifa, sağlık verisi ve berrak doktor iletişimi",
       "category": "Sağlık",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Kan tahlili trend defteri (B12/D Vit/Demir), 'Doktora Göster' 1 sayfa özeti, tansiyon/şeker günlüğü.",
       "description": "Uzaktan veya yüz yüze doktor görüşmelerine tüm tahlil trendlerini ve ölçümlerini tek temiz kartta hazırlayan dijital sağlık dosyası.",
       "features": [
@@ -3608,15 +3608,16 @@
         "Ameliyat / İyileşme Süreci Ağrı Skoru & Kontrol Takibi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Sakinleştirici klinik buz mavisi (#f2f8fc), temiz grafik kartları ve yüksek okunabilirlikli tahlil etiketleri.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect x='6' y='5' width='20' height='22' rx='4' stroke='#0284c7' stroke-width='2'/><path d='M16 10V18M12 14H20M11 22H21' stroke='#eef2f8' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/asclepia.macpkg",
-      "sha256": "861ed9158c136eeb9ee68753e63549fc741c3a8a8b7c958b5ea6b8c63fc0f66e",
-      "size_bytes": 6354,
-      "updated_at": "2026-12-31T15:07:53Z",
+      "sha256": "684f380c4dd7897bf099d55e4f8e686050dcb8e2a9dced01159c3a47b1dbd751",
+      "size_bytes": 6462,
+      "updated_at": "2026-12-31T16:18:08Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3624,7 +3625,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 5,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:18:08Z"
       }
     },
     {
@@ -3633,8 +3634,8 @@
       "name": "Hera",
       "mythological_meaning": "Evlilik, sadakat ve uzun vadeli hayat ortaklığı tanrıçası",
       "category": "Sosyal",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "100 kritik yaşam/evlilik sorusu, değer uyumu matrisi, evlilik hazırlık bütçesi ve iletişim rehberi.",
       "description": "Yüzeysel beğeni yerine derin hayat vizyonu uyumuna odaklanan ciddi ilişki ve evlilik planlama rehberi.",
       "features": [
@@ -3645,15 +3646,16 @@
         "Sağlıklı Çatışma Çözme & İletişim Kontrol Kartları"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Zarif fildişi (#faf7f2) ve asil gece laciverti (#172554), sade pirinç çizgiler ve okunaklı soru kartları.",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='12.5' cy='16' r='6' stroke='#d4af37' stroke-width='2'/><circle cx='19.5' cy='16' r='6' stroke='#eef2f8' stroke-width='2'/></svg>",
       "package_path": "dist/packages/hera.macpkg",
-      "sha256": "3e9eb30afebfae85c33d37f438a96a475ca648a948f7da4245b5de734785fe88",
-      "size_bytes": 6579,
-      "updated_at": "2026-12-31T15:07:53Z",
+      "sha256": "8b306eee913baa3f187f72edee6c46f1c267a48750cc31225e402d378ad8a5e9",
+      "size_bytes": 6693,
+      "updated_at": "2026-12-31T16:18:08Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3661,7 +3663,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 5,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:18:08Z"
       }
     },
     {
@@ -3670,8 +3672,8 @@
       "name": "Euphrosyne",
       "mythological_meaning": "Yunan mitolojisinde neşe, şenlik ve zarafet perisi",
       "category": "Eğlence",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Kişi başı yemek/içecek miktar hesaplayıcı, RSVP & diyet tablosu, kim ne getirecek listesi ve dijital davetiye.",
       "description": "Doğum günü, piknik ve ev buluşmalarını sıfır stresle organize eden, miktar hesaplayıcılı ve davetiyeli parti planlayıcı.",
       "features": [
@@ -3682,15 +3684,16 @@
         "Saat Saat Etkinlik Akışı & Buz Kırıcı Parti Oyunları Rehberi"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Dengeli neşeli kartlar (#141522 zemin, sıcak mercan/altın/turkuaz vurgular ve geri sayım başlığı).",
       "permissions": [],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><path d='M7 25L13 9L23 19L7 25ZM19 7L21 9M24 11L26 12M16 4V6' stroke='#fbbf24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>",
       "package_path": "dist/packages/euphrosyne.macpkg",
-      "sha256": "b16b27efe73d0ba245faf2b9eebea42fed0738066733d9a51938ca4293f5655d",
-      "size_bytes": 6817,
-      "updated_at": "2026-12-31T15:07:53Z",
+      "sha256": "b0b48ac357852d729e5612fe34d9c1c76734c066b7e3e653b00aeeab5b9ee787",
+      "size_bytes": 6931,
+      "updated_at": "2026-12-31T16:18:08Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3698,7 +3701,7 @@
         "scroll_width": 283,
         "back_ok": true,
         "buttons": 5,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:18:08Z"
       }
     },
     {
@@ -3707,8 +3710,8 @@
       "name": "Helios",
       "mythological_meaning": "Güneş ve saf ışığın titan tanrısı",
       "category": "Araçlar",
-      "version": "1.0.0",
-      "build": 1,
+      "version": "2.0.0",
+      "build": 10,
       "short_description": "Endüstriyel fener anahtarı, Mors kodu/SOS flaşörü, kırmızı gece ekran feneri, bisiklet strobe ve oto-kapanma.",
       "description": "Karanlıkta göz almayan endüstriyel mat siyah el feneri: gerçek Camera2 Torch, Mors çevirici ve gece görüşü koruyan ekran ışığı.",
       "features": [
@@ -3719,6 +3722,7 @@
         "Pil Koruyucu 2/5/15 Dakika Otomatik Kapanma Zamanlayıcısı"
       ],
       "changelog": [
+        "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
         "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
       ],
       "theme_dna": "Mat siyah endüstriyel gövde (#08090b), dev dokunsal şalter, kehribar/kırmızı gece ekranı ve pil yüzdesi.",
@@ -3727,9 +3731,9 @@
       ],
       "icon_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='6' stroke='#facc15' stroke-width='2.2'/><path d='M16 4V7M16 25V28M4 16H7M25 16H28M7.5 7.5L10 10M22 22L24.5 24.5M24.5 7.5L22 10M10 22L7.5 24.5' stroke='#facc15' stroke-width='2' stroke-linecap='round'/></svg>",
       "package_path": "dist/packages/helios.macpkg",
-      "sha256": "7c22c0d8007652a6a02de55d5b314fc2d1e0ef552aba631796bf1bc5de6e1462",
-      "size_bytes": 4349,
-      "updated_at": "2026-12-31T15:12:13Z",
+      "sha256": "b18a6ad3ba481e3100d152d0fc148f671922490edb875c69708798575683b359",
+      "size_bytes": 4468,
+      "updated_at": "2026-12-31T16:18:08Z",
       "test_report": {
         "passed": true,
         "js_errors": 0,
@@ -3737,7 +3741,7 @@
         "scroll_width": 298,
         "back_ok": true,
         "buttons": 11,
-        "tested_at": "2026-12-31T15:19:03Z"
+        "tested_at": "2026-12-31T16:18:08Z"
       }
     },
     {

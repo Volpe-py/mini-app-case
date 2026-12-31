@@ -4,8 +4,8 @@
   "name": "Hera",
   "mythological_meaning": "Evlilik, sadakat ve uzun vadeli hayat ortaklığı tanrıçası",
   "category": "Sosyal",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "100 kritik yaşam/evlilik sorusu, değer uyumu matrisi, evlilik hazırlık bütçesi ve iletişim rehberi.",
   "description": "Yüzeysel beğeni yerine derin hayat vizyonu uyumuna odaklanan ciddi ilişki ve evlilik planlama rehberi.",
   "features": [
@@ -16,6 +16,7 @@
     "Sağlıklı Çatışma Çözme & İletişim Kontrol Kartları"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Zarif fildişi (#faf7f2) ve asil gece laciverti (#172554), sade pirinç çizgiler ve okunaklı soru kartları.",

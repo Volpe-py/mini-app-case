@@ -4,8 +4,8 @@
   "name": "Helios",
   "mythological_meaning": "Güneş ve saf ışığın titan tanrısı",
   "category": "Araçlar",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Endüstriyel fener anahtarı, Mors kodu/SOS flaşörü, kırmızı gece ekran feneri, bisiklet strobe ve oto-kapanma.",
   "description": "Karanlıkta göz almayan endüstriyel mat siyah el feneri: gerçek Camera2 Torch, Mors çevirici ve gece görüşü koruyan ekran ışığı.",
   "features": [
@@ -16,6 +16,7 @@
     "Pil Koruyucu 2/5/15 Dakika Otomatik Kapanma Zamanlayıcısı"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Mat siyah endüstriyel gövde (#08090b), dev dokunsal şalter, kehribar/kırmızı gece ekranı ve pil yüzdesi.",
