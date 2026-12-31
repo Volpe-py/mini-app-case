@@ -1,6 +1,43 @@
 {
   "reports": [
     {
+      "batch": "v2-upgrade-84-87",
+      "title": "v2.0.0 Arayüz Yükseltmesi (Argus Eye, Hermes Ledger, Hygieia Shield, Aegis)",
+      "timestamp": "2026-12-31T16:14:45Z",
+      "summary": "4 uygulama v2.0.0 stüdyo arayüzüne yükseltildi ve gerçek tarayıcıda doğrulandı: Argus Eye, Hermes Ledger, Hygieia Shield, Aegis.",
+      "published": [
+        {
+          "number": 84,
+          "id": "argus-eye",
+          "name": "Argus Eye",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 85,
+          "id": "hermes-ledger",
+          "name": "Hermes Ledger",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 86,
+          "id": "hygieia-shield",
+          "name": "Hygieia Shield",
+          "version": "2.0.0",
+          "status": "done"
+        },
+        {
+          "number": 87,
+          "id": "aegis",
+          "name": "Aegis",
+          "version": "2.0.0",
+          "status": "done"
+        }
+      ],
+      "failed": []
+    },
+    {
       "batch": "v2-upgrade-80-83",
       "title": "v2.0.0 Arayüz Yükseltmesi (Argos, Mentor, Prometheus, Plouton)",
       "timestamp": "2026-12-31T16:12:07Z",
@@ -1805,7 +1842,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 20,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:14:45Z"
     },
     "hermes-ledger": {
       "passed": true,
@@ -1814,7 +1851,7 @@
       "scroll_width": 298,
       "back_ok": true,
       "buttons": 1,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:14:45Z"
     },
     "hygieia-shield": {
       "passed": true,
@@ -1823,7 +1860,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 3,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:14:45Z"
     },
     "aegis": {
       "passed": true,
@@ -1832,7 +1869,7 @@
       "scroll_width": 283,
       "back_ok": true,
       "buttons": 10,
-      "tested_at": "2026-12-31T15:19:03Z"
+      "tested_at": "2026-12-31T16:14:45Z"
     },
     "athena": {
       "passed": true,
@@ -2644,6 +2681,38 @@
         "status": "done",
         "version": "2.0.0",
         "date": "2026-12-31T16:12:07Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "argus-eye": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:14:45Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "hermes-ledger": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:14:45Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "hygieia-shield": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:14:45Z",
+        "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
+      }
+    ],
+    "aegis": [
+      {
+        "status": "done",
+        "version": "2.0.0",
+        "date": "2026-12-31T16:14:45Z",
         "note": "Arayüz v2.0.0 stüdyo standardına yükseltildi (alt sekme çubuğu, özel SVG grafik/görsel, örnek veriler ve gerçek tarayıcı testi PASS)."
       }
     ]

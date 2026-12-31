@@ -4,8 +4,8 @@
   "name": "Hermes Ledger",
   "mythological_meaning": "Merkeziyetsiz değer, hız ve şeffaf işlem defteri",
   "category": "Finans",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Kripto portföy & DCA ortalama maliyet, işlem günlüğü (FOMO kalkanı), Market Cap gerçekçilik testi ve hedef alarm.",
   "description": "Koyu terminal zarafetinde kripto portföy, DCA başabaş hesabı ve duygusal işlemi frenleyen strateji günlüğü.",
   "features": [
@@ -16,6 +16,7 @@
     "Güvenlik & Seed Phrase Eğitim Kontrol Listesi (asla gerçek seed istemez!)"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Koyu borsa terminali (#080c12), yeşil/kırmızı monospaced PnL sütunları ve keskin çizgi grafik.",

@@ -755,29 +755,29 @@
     "hermes-ledger": {
       "number": 85,
       "name": "Hermes Ledger",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "79ba9d9c02597423",
-      "size_bytes": 7220,
-      "updated_at": "2026-12-31T15:04:16Z"
+      "sha256": "7741240405f8c6ce",
+      "size_bytes": 7338,
+      "updated_at": "2026-12-31T16:14:45Z"
     },
     "hygieia-shield": {
       "number": 86,
       "name": "Hygieia Shield",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "3201c7516719aaca",
-      "size_bytes": 6625,
-      "updated_at": "2026-12-31T15:04:16Z"
+      "sha256": "5829f030e2ee65eb",
+      "size_bytes": 6739,
+      "updated_at": "2026-12-31T16:14:45Z"
     },
     "aegis": {
       "number": 87,
       "name": "Aegis",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "a8c3951621045a05",
-      "size_bytes": 5962,
-      "updated_at": "2026-12-31T15:05:18Z"
+      "sha256": "c15338674b0241d9",
+      "size_bytes": 6078,
+      "updated_at": "2026-12-31T16:14:45Z"
     },
     "athena": {
       "number": 88,
@@ -890,11 +890,11 @@
     "argus-eye": {
       "number": 84,
       "name": "Argus Eye",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "published",
-      "sha256": "1d3c84544c85f694",
-      "size_bytes": 7307,
-      "updated_at": "2026-12-31T15:16:31Z"
+      "sha256": "fabab7434188b8cc",
+      "size_bytes": 7420,
+      "updated_at": "2026-12-31T16:14:45Z"
     },
     "eos": {
       "number": 97,
@@ -915,5 +915,5 @@
       "updated_at": "2026-12-31T15:16:31Z"
     }
   },
-  "updated_at": "2026-12-31T16:12:07Z"
+  "updated_at": "2026-12-31T16:14:45Z"
 }

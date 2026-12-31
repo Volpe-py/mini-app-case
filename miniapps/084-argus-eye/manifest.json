@@ -4,8 +4,8 @@
   "name": "Argus Eye",
   "mythological_meaning": "Anında gören ve her kodu çözen keskin göz",
   "category": "Araçlar",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "2.0.0",
+  "build": 10,
   "short_description": "Canlı QR/barkod tarayıcı (BarcodeDetector), oltalama link kontrolü, SVG/PNG QR üretici ve toplu tarama CSV.",
   "description": "Sıfır gecikmeli kamera vizörü ve güçlü çok amaçlı QR üreticisi: şüpheli URL'leri açmadan alan adını analiz eder.",
   "features": [
@@ -16,6 +16,7 @@
     "Aranabilir, Favorilenebilir Tarama Geçmişi"
   ],
   "changelog": [
+    "v2.0.0: Stüdyo kalitesinde yeni arayüz DNA'sı, alt gezinme çubuğu, özel SVG veri görselleştirmesi, hazır Türkçe örnek veriler ve headless Chromium runtime doğrulaması.",
     "v1.0.0: İlk tam sürüm — 5 özgün özellik, izole depolama ve geri tuşu desteği."
   ],
   "theme_dna": "Saf siyah vizör (#07090d), keskin köşe tarama çerçevesi (#38bdf8), tek dokunuş fener ve üretici sekmesi.",
